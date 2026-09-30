@@ -59,6 +59,7 @@ with AnchorIndex.create(root,768,cell_capacity=64,auto_pack_bytes=0) as index:
 '''
     for name, disabled in [('avx512bw', '0'), ('avx2', '1')]:
         env = {**os.environ, 'FISSIONDB_DISABLE_AVX512': disabled,
+               'FISSIONDB_DISABLE_X86_FLOAT': '1',  # isolate exact integer kernels
                'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'FISSIONDB_INGEST_THREADS': '1'}
         subprocess.run([sys.executable, '-c', script, str(tmp_path/name), name], env=env, check=True, timeout=45)
     from fission_layout_fixture import read_layout

@@ -226,8 +226,15 @@ static uint64_t asm64(uint64_t* st) {
     return z ^ (z >> 31);
 }
 
+#include "anchor_x86.inc"
+#include "anchor_x86_float.inc"
+
 /* ---------- FWHT (dim = puissance de 2) + signes seedes ---------- */
 static void fwht(float* x, int d) {
+#if defined(__x86_64__) && defined(__GNUC__)
+    if(anchor_x86_fwht_mode==2){anchor_fwht_avx512(x,d);return;}
+    if(anchor_x86_fwht_mode==1){anchor_fwht_avx2(x,d);return;}
+#endif
     for (int h = 1; h < d; h <<= 1)
         for (int i = 0; i < d; i += h << 1)
             for (int j = i; j < i + h; j++) {
@@ -250,7 +257,17 @@ static void make_signs(int8_t* sgn, int d, uint64_t seed) {
         sgn[i] = (asm64(&st) & 1) ? 1 : -1;
 }
 
-#include "anchor_x86.inc"
+const char* anchor_float_backend(void){
+#if defined(__x86_64__) && defined(__GNUC__)
+    if(anchor_x86_float_mode==2)return "avx512";
+    if(anchor_x86_float_mode==1)return "avx2-fma";
+#endif
+#if ANC_NEON
+    return "neon";
+#else
+    return "generic";
+#endif
+}
 
 const char* anchor_integer_backend(void){
 #if defined(__x86_64__) && defined(__GNUC__)
@@ -284,6 +301,9 @@ static inline float h2f(uint16_t h) {
 }
 
 static void row_f16_to_unit(const uint16_t* src, float* dst, int d) {
+#if defined(__x86_64__) && defined(__GNUC__)
+    if(anchor_x86_row_f16_enabled){anchor_row_f16_avx2(src,dst,d);return;}
+#endif
     float n2 = 0.0f;
     for (int i = 0; i < d; i++) { dst[i] = h2f(src[i]); n2 += dst[i] * dst[i]; }
     float inv = 1.0f / (sqrtf(n2) + 1e-9f);
@@ -305,6 +325,10 @@ static int anchor_read_padded(FILE* f,uint16_t* raw,size_t count,int input_dim,i
 
 /* ---------- dot f32 NEON ---------- */
 static inline float dotf(const float* a, const float* b, int d) {
+#if defined(__x86_64__) && defined(__GNUC__)
+    if(anchor_x86_dotf_mode==2)return anchor_dotf_avx512(a,b,d);
+    if(anchor_x86_dotf_mode==1)return anchor_dotf_avx2(a,b,d);
+#endif
 #if ANC_NEON
     float32x4_t acc0 = vdupq_n_f32(0), acc1 = vdupq_n_f32(0);
     int i = 0;

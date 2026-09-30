@@ -7,6 +7,10 @@ typedef struct AnchorQuery AnchorQuery;
 /* Runtime backend for int8 routing/TQ1 scoring; shorter vectors may use AVX2.
    FISSIONDB_DISABLE_AVX512 is read once when loading the native library. */
 const char* anchor_integer_backend(void);
+/* Float reductions/transforms: generic, neon, avx2-fma or avx512. Float
+   AVX-512 is opt-in via FISSIONDB_ENABLE_AVX512_FLOAT; FISSIONDB_DISABLE_X86_FLOAT
+   selects the previous x86 float path. Both are read at library load. */
+const char* anchor_float_backend(void);
 typedef struct {
     double anchor_ms, io_ms, score_ms, rerank_ms, total_ms;
     uint64_t entries, bytes;

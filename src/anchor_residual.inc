@@ -126,11 +126,14 @@ static float residual_score_live(void* user,uint32_t cell,const uint8_t* code) {
             state->qsum+=v;c->c8[(d%streams)*stride+d/streams]=v;}
         state->cell=cell;
     }
-    uint16_t b,g;memcpy(&b,code,2);memcpy(&g,code+2,2);
     int dot;
     if(bits==1)dot=2*score_tq1(code+4,c->c8,stride,cd)-state->qsum;
     else if(bits==2)dot=2*score_tq2(code+4,c->c8,c->c8+stride,c->c8+2*stride,c->c8+3*stride,cd)+state->qsum;
     else dot=2*score_tq4(code+4,c->c8,c->c8+stride,cd)+state->qsum;
+#if defined(__x86_64__) && defined(__GNUC__)
+    if(anchor_x86_affine_enabled)return anchor_residual_affine_f16c(dot,state->qs,state->qa,code);
+#endif
+    uint16_t b,g;memcpy(&b,code,2);memcpy(&g,code+2,2);
     return dot*state->qs*h2f(g)+h2f(b)*state->qa;
 }
 typedef struct {ResidualLiveScore score;const int8_t* center;} ResidualFissionScore;

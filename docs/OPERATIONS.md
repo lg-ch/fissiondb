@@ -23,7 +23,7 @@ This builds `fissiondb-engine` and `libfissiondb_anchor.so`, and installs the
 The generic x86-64 build detects usable CPU/OS features at library load. It uses
 AVX-512F/BW for int8 routing and 512-bit TQ1 residual scoring when available,
 with AVX2 for shorter vectors and a scalar fallback without AVX2. The AVX-512
-kernels do not require VNNI. F16C conversion and the ARM NEON path are unchanged.
+kernels do not require VNNI. The ARM NEON path is unchanged.
 The build does not enable AVX-512 globally, and no index conversion is needed.
 
 ```python
@@ -36,7 +36,21 @@ vectors, set `FISSIONDB_DISABLE_AVX512=1` before starting the process. The value
 is read once when the native library loads; changing it afterward has no effect.
 Unset, empty or `0` enables automatic selection; any other nonempty value disables
 AVX-512. The reported backend concerns int8 routing and TQ1 scoring, not every
-operation in a query. TQ2/TQ4 and floating-point arithmetic are unchanged.
+operation in a query. TQ2/TQ4 integer kernels are unchanged.
+
+Floating-point kernels are selected separately. CPUs with AVX2, FMA and F16C
+use vectorized float32 dot products, Hadamard butterflies and grouped half
+conversion. AVX2 is the floating-point default even when integer scoring uses
+AVX-512. Set `FISSIONDB_ENABLE_AVX512_FLOAT=1` to compare the wider float kernels
+on supported CPUs, or `FISSIONDB_DISABLE_X86_FLOAT=1` to restore the previous
+x86 floating-point implementation. The latter overrides the float opt-in;
+`FISSIONDB_DISABLE_AVX512=1` also prevents wide float selection. All switches
+are read at library load. The C diagnostic `anchor_float_backend()` reports
+`generic`, `neon`, `avx2-fma` or `avx512`.
+
+Vectorized float reductions may produce small score differences from a scalar
+sum. The half conversion saturation policy and normalization order are retained;
+no index format migration is required. Compare recall as well as latency.
 
 Instruction width alone does not predict retrieval latency. Compare the same
 index, query budget, cache policy, memory cap and CPU affinity on the same host.

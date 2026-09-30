@@ -30,8 +30,9 @@ Exact reranking defaults to 400 candidates.
 
 Each query has its own bounded scratch buffers and IO context. The index is
 shared. On Linux, the native engine uses ARM NEON or runtime-selected x86
-AVX-512BW / AVX2 kernels for int8 routing and TQ1 scoring, plus F16C conversion.
-Generic x86 binaries retain the fallback for CPUs without those extensions.
+AVX-512BW / AVX2 kernels for int8 routing and TQ1 scoring. On supported x86 CPUs,
+floating-point dot products and residual transforms also use AVX, with grouped
+F16C conversion. Generic x86 binaries retain the fallback for older CPUs.
 
 [Architecture and data layout](docs/ARCHITECTURE.md)
 

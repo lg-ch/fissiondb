@@ -1,0 +1,70 @@
+{
+  "platform": "Kamatera 4A shared x86 VM, virtual non-rotational disk",
+  "pass_id": 4,
+  "source_base": "cd5ae11e2eae83eb236ad025b20950da2640d573",
+  "backend": "generic",
+  "library_sha256": "378fd2c595416f0f8451df2037b414f5ad23a1175d347f9145a8de14bd3106d2",
+  "n": 113520750,
+  "dim": 1024,
+  "anchors": 200000,
+  "probes": 1536,
+  "rerank": 400,
+  "threads": 1,
+  "queries": 600,
+  "protocol": "Full float16 originals and residual payload on guest disk. Same reused query-to-document validation panel and order as GB10. fadvise DONTNEED before every query; direct residual IO. CPU0 pinned, decimal1GB cgroup, swap0. No ingestion or concurrent queries. Physical device cache is not flushed. Native call latency excludes network and Python HTTP serving.",
+  "file_sizes": {
+    "base.f16bin": 232490496008,
+    "index-200k/anchors.bin": 819200000,
+    "index-200k/offs.bin": 1600008,
+    "index-200k/blocks.bin": 29954363208,
+    "index-200k/scale.bin": 4096,
+    "residual-200k/res512.bin": 16338743568
+  },
+  "workload_sha256": "cfc717722139d863ff06b7bd65d4e4eb7b83d77ad8ab5252f01c83e652848ce9",
+  "started_unix": 1790802764.8121848,
+  "completed_unix": 1790802833.9389496,
+  "resources": {
+    "memory.max": "999997440",
+    "memory.peak": "258998272",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.swap.max": "0",
+    "cpuset.cpus.effective": "0",
+    "cpu.stat": "usage_usec 66647361\nuser_usec 58101595\nsystem_usec 8545766\nnice_usec 0",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=464394\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=464394",
+    "io.stat": null
+  },
+  "resources_before": {
+    "memory.max": "999997440",
+    "memory.peak": "235249664",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.swap.max": "0",
+    "cpuset.cpus.effective": "0",
+    "cpu.stat": "usage_usec 1370106\nuser_usec 742637\nsystem_usec 627469\nnice_usec 0",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=979\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=979",
+    "io.stat": null
+  },
+  "cpu0_steal_percent": 0.0,
+  "recall": 0.9625,
+  "p50_ms": 113.79941401537508,
+  "p95_ms": 137.56243207026273,
+  "p99_ms": 165.98976068897173,
+  "mean_ms": 114.66544228508913,
+  "mean_cpu_ms": 108.3090809966665,
+  "mean_stages": {
+    "anchor_ms": 22.03964637418588,
+    "io_ms": 12.090830588936806,
+    "score_ms": 74.19994044492643,
+    "rerank_ms": 6.121918272872766,
+    "total_ms": 114.61035247653723,
+    "entries": 1845177.5033333334,
+    "bytes": 138387415.04
+  },
+  "arm_comparison": {
+    "reference_p50_ms": 52.693151868879795,
+    "reference_recall": 0.9625,
+    "identical_top10_queries": 600,
+    "different_top10_queries": [],
+    "equal_entries_queries": 600,
+    "max_score_delta_for_identical_ids": 1.430511474609375e-06
+  }
+}
