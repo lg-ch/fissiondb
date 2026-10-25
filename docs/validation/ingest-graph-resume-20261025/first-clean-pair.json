@@ -1,0 +1,34 @@
+{
+  "status": "preliminary_one_clean_pair",
+  "valid_runs": [
+    1,
+    2
+  ],
+  "pending_runs": [
+    3,
+    4
+  ],
+  "excluded_timing_runs": [
+    0
+  ],
+  "speedup": 1.206194915986895,
+  "throughput_gain_percent": 20.61949159868952,
+  "elapsed_reduction_percent": 17.094659681780268,
+  "identical_before_ids_scores_entries": true,
+  "per_query_checks": {
+    "1024": {
+      "queries": 512,
+      "same_recall": 512,
+      "same_ordered_ids": 511,
+      "same_id_sets": 512
+    },
+    "1536": {
+      "queries": 512,
+      "same_recall": 512,
+      "same_ordered_ids": 511,
+      "same_id_sets": 512
+    }
+  },
+  "graph_allocation_bytes": 48474232,
+  "source_gt_new_top10_neighbors": 23
+}

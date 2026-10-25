@@ -1,0 +1,14 @@
+{
+  "reuse_pristine_copy": true,
+  "cell_payload_sha256": "ce728f53a96a26615e870d6355471c36711d6c687f21079c2927e70dc0e603b2",
+  "excluded_timing_runs": [
+    0
+  ],
+  "planned_valid_runs": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "runner_sha256": "e28de8678b04df8bc97cdce1d40f0e8341515d49edbe762f6a98f9907d0a2ed9"
+}

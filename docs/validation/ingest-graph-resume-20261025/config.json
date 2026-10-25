@@ -1,0 +1,38 @@
+{
+  "collection_source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+  "vectors_source": "/root/fissiondb-qdrant50m/base.f16bin",
+  "queries_source": "/root/fission-qdrant10m-aws-20261003/queries/queries.npy",
+  "truth_source": "/root/fission-qdrant10m-aws-20261003/queries/gt-10000000.npz",
+  "base_rows": 10000000,
+  "add_rows": 50000,
+  "query_count": 512,
+  "before_query_count": 64,
+  "probes": [
+    1024,
+    1536
+  ],
+  "rerank": 400,
+  "batch": 256,
+  "ingest_threads": 1,
+  "cpu_pair": [
+    16,
+    17
+  ],
+  "memory_max": 2000000000,
+  "graph": {
+    "degree": 32,
+    "build_ef": 192,
+    "ef": 512,
+    "min_cells": 4096
+  },
+  "order": [
+    "scan",
+    "graph",
+    "scan",
+    "graph",
+    "scan"
+  ],
+  "free_reserve_bytes": 20000000000,
+  "note": "Same pristine 10M checkpoint before each run; sequential independent copy; isolated ingestion plus background fission, then quiescent direct-IO search. No concurrent search in this first routing A/B.",
+  "recovery_note": "Run0 ingestion timing invalid after manual pause; discard it. Runs1..4 are clean B/A/B/A repetitions. Aborted graph attempt was before insertion; preserved separately."
+}

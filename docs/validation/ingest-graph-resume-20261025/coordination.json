@@ -1,0 +1,14 @@
+{
+  "status": "resumed_no_competing_process",
+  "time": "2026-10-25T20:05:59.183976+00:00",
+  "paused_pid": 217936,
+  "paused_unit": "fission-ingest-graph-ab-10m-20261025-0-scan.service",
+  "other_unit": "fission-category-direct-20261025.service",
+  "note": "Correction after checking memory phase timestamps: SIGSTOP overlapped ingestion, not opening. Run0 throughput must be excluded; query correctness remains usable.",
+  "resumed_at": "2026-10-25T20:06:29.950234+00:00",
+  "other_outcome": "Other benchmark process exited before our timed ingestion; see its own logs for its failure.",
+  "invalid_timing_runs": [
+    0
+  ],
+  "replacement": "One additional clean scan run after the original four passes. Final comparison uses graph runs1/2 and scan runs3/4; resulting order is BBAA, not ABBA."
+}
