@@ -88,8 +88,6 @@ runs, and the two exhaustive builds also differ. Query medians at 512 probes sta
 around 5.54–5.56 ms. This motivated a provisional minimum of4096 representatives
 before graph allocation/activation. The exact crossover still needs measurement.
 
-## Engine lifecycle and limits
-
 ### Resuming the real 10M index: first clean pair
 
 On 2026-10-25, the same 10,000,000-row / 768d checkpoint (18,320 cells) was
@@ -112,7 +110,7 @@ less elapsed ingestion time**, including the initial graph construction and
 the final fission drain. Copying and opening are excluded. The graph accounts
 for 48,474,232 extra allocated bytes (capacity300,000), routes all50,000 rows
 without exhaustive fallback, and evaluates about3131 representatives per row.
-Both cgroups stay within the configured limit without OOM or swap.
+Both runs enforce the 2GB cgroup cap and report no OOM or swap.
 
 Initial IDs/scores/candidate counts match exactly. After ingestion, all512 query
 result ID sets and recall values also match between modes at each probe count;
@@ -131,6 +129,8 @@ latency varies between these runs (59.00 vs70.52ms at1536); the query algorithm 
 unchanged, so this is not evidence of a graph-induced retrieval speedup.
 
 [Raw reports and per-query evidence](../../docs/validation/ingest-graph-resume-20261025/).
+
+## Engine lifecycle and limits
 
 - Only ingestion assignment changes in the experimental engine. A new daughter
   joins the graph and the moved parent is repaired after fission publication.
