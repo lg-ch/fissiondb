@@ -73,11 +73,12 @@ def compile_engine(output,ef=128,*,min_cells=4096,degree=16,build_ef=128):
     """Build a separate opt-in engine; the normal product binary stays exact."""
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
     flags=['-march=armv8.2-a+dotprod+fp16'] if platform.machine()=='aarch64' else ['-march=x86-64']
-    subprocess.run(['cc','-O3',*flags,'-Wall','-Wextra','-Werror','-Wno-unused-parameter','-Wno-misleading-indentation',
-        '-std=c11','-fopenmp','-shared','-fPIC',f'-DFISSIONDB_EXPERIMENTAL_INGEST_GRAPH_EF={int(ef)}',
+    graph_flags=[] if ef is None else [f'-DFISSIONDB_EXPERIMENTAL_INGEST_GRAPH_EF={int(ef)}',
         f'-DFISSIONDB_EXPERIMENTAL_INGEST_GRAPH_MIN_CELLS={int(min_cells)}',
         f'-DFISSIONDB_EXPERIMENTAL_INGEST_GRAPH_DEGREE={int(degree)}',
-        f'-DFISSIONDB_EXPERIMENTAL_INGEST_GRAPH_BUILD_EF={int(build_ef)}',
+        f'-DFISSIONDB_EXPERIMENTAL_INGEST_GRAPH_BUILD_EF={int(build_ef)}']
+    subprocess.run(['cc','-O3',*flags,'-Wall','-Wextra','-Werror','-Wno-unused-parameter','-Wno-misleading-indentation',
+        '-std=c11','-fopenmp','-shared','-fPIC',*graph_flags,
         str(ROOT/'src/anchor.c'),str(ROOT/'src/anchor_live.c'),'-o',str(output),
         '-lm','-fopenmp','-luring','-lroaring','-lxxhash','-lpthread','-lcurl'],check=True)
     return output

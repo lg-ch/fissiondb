@@ -130,6 +130,37 @@ Use a new temporary collection for experiments. The `make product` library
 remains exhaustive. Enabling the macro manually also requires rebuilding from
 source; changing flags while reusing existing object files is insufficient.
 
+### Resume an existing live index: ABBA
+
+`resume_benchmark.py --output /new/experiment` reads `config.json` there. It
+compiles both libraries with identical compiler options (the scan build omits
+the graph macros), holds a read-open flock on the reference collection, and
+uses independent full copies in scan/graph/graph/scan order. Only its own copy
+is removed between completed runs. The checkpoint's file identities and XXH64
+are rebound to the copy; its cell payload remains byte-identical. Source size,
+inode and modification times are checked after copying and after every run.
+
+The 10M resume campaign uses 50,000 new source vectors, 256-row durable batches,
+one ingestion thread and the background fission worker on CPUs16/17. Each
+measurement gets a fresh 2GB user-systemd cgroup with swap disabled. Copying,
+compilation and ground-truth preparation happen outside that measurement cgroup.
+The initial graph build remains included in ingestion time and is also visible
+in the first batch timing. The final split drain is measured separately.
+
+Search runs before and after ingestion, without a simultaneous query workload:
+64 initial queries check identical IDs/scores/candidate counts between copies;
+512 final queries measure recall and latency at 1024/1536 probes and rerank400.
+Direct code reads must remain bounded by the selected-cell count. Ground truth
+merges the existing exhaustive old top100 with a float64 exhaustive scan of
+the added vectors, rescoring old candidates in float64. This relies on the old
+top100 being complete; it is not a new brute-force scan of the entire 10M base.
+Additional self-queries check visibility of newly inserted documents.
+
+Per-run reports retain full query results, graph counters, RSS sampling, cgroup
+peak and OOM counters. The controller aborts on a competing Python benchmark or
+an invalid initial comparison. The last working copy is retained. This small
+tail experiment cannot establish build quality or speed at 400M documents.
+
 Standalone read-only routing comparison:
 
 ```sh
