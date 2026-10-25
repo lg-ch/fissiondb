@@ -42,7 +42,7 @@ def metadata(root):
             for p in sorted(root.rglob('*')) if p.is_file()}
 
 
-def guard():
+def competitors():
     competitors = []
     for p in Path('/proc').iterdir():
         if not p.name.isdigit() or int(p.name) == os.getpid():
@@ -53,8 +53,26 @@ def guard():
                 competitors.append(dict(pid=int(p.name), script=os.fsdecode(args[1])))
         except OSError:
             pass
-    if competitors:
-        raise RuntimeError(f'Competing benchmark detected: {competitors}')
+    return competitors
+
+
+def guard():
+    found = competitors()
+    if found:
+        raise RuntimeError(f'Competing benchmark detected: {found}')
+
+
+def wait_idle(progress):
+    """Only call outside ingestion timers; contention there invalidates a run."""
+    waited = False
+    while found := competitors():
+        waited = True
+        progress(waiting_for=found)
+        time.sleep(5)
+    if waited:
+        time.sleep(2)
+        if competitors():
+            wait_idle(progress)
 
 
 def rebind_checkpoint(collection):
@@ -138,12 +156,16 @@ def worker(config, out, run, mode):
     dest = out/'collection'; result = out/f'{run}-{mode}'; result.mkdir()
     q = np.load(out/'queries.npy'); x = np.load(out/'append.npy')
     phase = ['opening']; samples = []; stop = threading.Event(); monitor_errors = []
+    interference = []; discarded_queries = []
     def monitor():
         while not stop.is_set():
             try:
                 status = {k:v.strip() for k,v in (s.split(':',1) for s in Path('/proc/self/status').read_text().splitlines() if ':' in s)}
                 samples.append(dict(t=time.monotonic(), phase=phase[0], rss=int(status['VmRSS'].split()[0])*1024,
                     cgroup=int((cg/'memory.current').read_text())))
+                if phase[0] in ('ingesting','draining') and len(samples)%5 == 0:
+                    if found := competitors():
+                        interference.append(dict(t=time.monotonic(), phase=phase[0], processes=found))
             except Exception as e:
                 monitor_errors.append(repr(e))
             stop.wait(.1)
@@ -170,10 +192,15 @@ def worker(config, out, run, mode):
                             ctx.residual_io(batch_cells=64, overlap=True, direct=True)
                             for qi in np.random.default_rng(92026).permutation(count):
                                 if len(group)%32 == 0:
-                                    guard(); progress(probes=probes, completed=len(group))
-                                for fd in fds: os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
-                                t = time.perf_counter_ns(); ids, scores, stats = ctx.search(q[qi])
-                                ms = (time.perf_counter_ns()-t)/1e6
+                                    progress(probes=probes, completed=len(group))
+                                while True:
+                                    wait_idle(progress)
+                                    for fd in fds: os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+                                    t = time.perf_counter_ns(); ids, scores, stats = ctx.search(q[qi])
+                                    ms = (time.perf_counter_ns()-t)/1e6
+                                    if not (found := competitors()):
+                                        break
+                                    discarded_queries.append(dict(phase=name, query=int(qi), probes=probes, competitors=found))
                                 assert stats['live']['code_reads'] == stats['live']['direct_reads'] > 0
                                 assert stats['live']['code_reads'] <= probes, 'Lost contiguous-cell IO'
                                 item = dict(query=int(qi), probes=probes, ms=ms, ids=ids.tolist(), scores=scores.tolist(),
@@ -186,10 +213,12 @@ def worker(config, out, run, mode):
                 os.sched_setaffinity(0, set(config['cpu_pair']))
                 return summaries
             before = query_phase('before', np.load(out/'before-gt.npy'), config['before_query_count'], [max(config['probes'])])
+            phase[0] = 'waiting_before_ingestion'; wait_idle(progress)
             phase[0] = 'ingesting'; progress(added=0)
             started = time.perf_counter()
             for first in range(0, len(x), config['batch']):
-                guard()
+                if found := competitors():
+                    interference.append(dict(t=time.monotonic(), phase=phase[0], processes=found))
                 t = time.perf_counter(); ids = index.insert_batch(x[first:first+config['batch']], group_commit=True)
                 seconds = time.perf_counter()-t
                 np.testing.assert_array_equal(ids, np.arange(config['base_rows']+first, config['base_rows']+first+len(ids)))
@@ -240,6 +269,8 @@ def worker(config, out, run, mode):
         new_document_visibility=visible, resources=resources, memory=phase_memory,
         maxrss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
         native_library_sha256=sha(Path(_lib._name)), overall_seconds=close_end-opening,
+        benchmark_sha256=sha(Path(__file__)), ingestion_timing_valid=not interference,
+        interference=interference, discarded_queries=discarded_queries,
         protocol=config, limitation='10M resume + 50K tail; not a 400M build. Search is measured quiescent, not concurrently with ingestion.')
     atom(result/'report.json', report); phase[0]='complete'; progress()
 

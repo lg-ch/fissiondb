@@ -157,9 +157,12 @@ top100 being complete; it is not a new brute-force scan of the entire 10M base.
 Additional self-queries check visibility of newly inserted documents.
 
 Per-run reports retain full query results, graph counters, RSS sampling, cgroup
-peak and OOM counters. The controller aborts on a competing Python benchmark or
-an invalid initial comparison. The last working copy is retained. This small
-tail experiment cannot establish build quality or speed at 400M documents.
+peak and OOM counters. Before timing, workers wait for competing Python benchmarks
+to finish. Queries overlapping a detected benchmark are discarded and repeated;
+contention detected during insertion/drain invalidates the ingestion timing
+without silently subtracting the delay. Initial IDs, scores and candidate counts
+must agree between copies. The last working copy is retained. This small tail
+experiment cannot establish build quality or speed at 400M documents.
 
 Standalone read-only routing comparison:
 
