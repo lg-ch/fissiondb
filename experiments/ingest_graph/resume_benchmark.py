@@ -24,6 +24,7 @@ import traceback
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNNER_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
 def atom(path, value):
@@ -42,6 +43,44 @@ def metadata(root):
             for p in sorted(root.rglob('*')) if p.is_file()}
 
 
+def benchmark_script(args):
+    """Recognize Python benchmark entrypoints, including `python -u script.py`."""
+    if not args or 'python' not in Path(os.fsdecode(args[0])).name:
+        return None
+    skip_value = False
+    for arg in args[1:]:
+        value = os.fsdecode(arg)
+        if skip_value:
+            skip_value = False
+            continue
+        if value in ('-c', '-m'):
+            return None  # No script filename; these require separate coordination.
+        if value in ('-W', '-X'):
+            skip_value = True
+            continue
+        if value.startswith('-'):
+            continue
+        if Path(value).name.startswith(('bench_', 'benchmark_', 'run_bench')):
+            return value
+        return None
+    return None
+
+
+def paused_process(proc, cgroups=Path('/sys/fs/cgroup')):
+    """Both SIGSTOP and systemd freeze release the benchmark's CPU/IO work."""
+    state = (proc/'status').read_text().split('State:', 1)[1].split()[0]
+    if state in ('T', 'Z'):
+        return True
+    for line in (proc/'cgroup').read_text().splitlines():
+        if line.startswith('0::'):
+            events = cgroups/line[3:].lstrip('/')/'cgroup.events'
+            try:
+                return 'frozen 1' in events.read_text().splitlines()
+            except FileNotFoundError:
+                return False
+    return False
+
+
 def competitors():
     competitors = []
     for p in Path('/proc').iterdir():
@@ -49,8 +88,9 @@ def competitors():
             continue
         try:
             args = (p/'cmdline').read_bytes().split(b'\0')
-            if len(args) > 1 and Path(os.fsdecode(args[1])).name.startswith(('bench_', 'benchmark_', 'run_bench')):
-                competitors.append(dict(pid=int(p.name), script=os.fsdecode(args[1])))
+            script = benchmark_script(args)
+            if script and not paused_process(p):
+                competitors.append(dict(pid=int(p.name), script=script))
         except OSError:
             pass
     return competitors
@@ -269,7 +309,7 @@ def worker(config, out, run, mode):
         new_document_visibility=visible, resources=resources, memory=phase_memory,
         maxrss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
         native_library_sha256=sha(Path(_lib._name)), overall_seconds=close_end-opening,
-        benchmark_sha256=sha(Path(__file__)), ingestion_timing_valid=not interference,
+        benchmark_sha256=RUNNER_SHA256, ingestion_timing_valid=not interference,
         interference=interference, discarded_queries=discarded_queries,
         protocol=config, limitation='10M resume + 50K tail; not a 400M build. Search is measured quiescent, not concurrently with ingestion.')
     atom(result/'report.json', report); phase[0]='complete'; progress()

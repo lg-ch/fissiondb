@@ -1,0 +1,236 @@
+{
+  "status": "complete",
+  "valid_runs": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "excluded_timing_runs": [
+    0
+  ],
+  "order": [
+    "graph",
+    "scan",
+    "graph",
+    "scan"
+  ],
+  "per_query_checks": {
+    "1024": {
+      "2": {
+        "compared_to_run": 1,
+        "queries": 512,
+        "same_recall": 512,
+        "same_id_sets": 512,
+        "same_ordered_ids": 511,
+        "max_score_difference_for_same_id": 0.0,
+        "max_abs_candidate_count_difference": 814
+      },
+      "3": {
+        "compared_to_run": 1,
+        "queries": 512,
+        "same_recall": 512,
+        "same_id_sets": 512,
+        "same_ordered_ids": 512,
+        "max_score_difference_for_same_id": 0.0,
+        "max_abs_candidate_count_difference": 0
+      },
+      "4": {
+        "compared_to_run": 1,
+        "queries": 512,
+        "same_recall": 512,
+        "same_id_sets": 512,
+        "same_ordered_ids": 512,
+        "max_score_difference_for_same_id": 0.0,
+        "max_abs_candidate_count_difference": 950
+      }
+    },
+    "1536": {
+      "2": {
+        "compared_to_run": 1,
+        "queries": 512,
+        "same_recall": 512,
+        "same_id_sets": 512,
+        "same_ordered_ids": 511,
+        "max_score_difference_for_same_id": 0.0,
+        "max_abs_candidate_count_difference": 739
+      },
+      "3": {
+        "compared_to_run": 1,
+        "queries": 512,
+        "same_recall": 512,
+        "same_id_sets": 512,
+        "same_ordered_ids": 512,
+        "max_score_difference_for_same_id": 0.0,
+        "max_abs_candidate_count_difference": 0
+      },
+      "4": {
+        "compared_to_run": 1,
+        "queries": 512,
+        "same_recall": 512,
+        "same_id_sets": 512,
+        "same_ordered_ids": 512,
+        "max_score_difference_for_same_id": 0.0,
+        "max_abs_candidate_count_difference": 1167
+      }
+    }
+  },
+  "source_unchanged": true,
+  "modes": {
+    "scan": {
+      "runs": [
+        2,
+        4
+      ],
+      "total_appended_across_independent_runs": 100000,
+      "total_ingestion_seconds": 48.535399419000896,
+      "mean_ingestion_seconds": 24.267699709500448,
+      "vectors_per_second": 2060.3518503414534,
+      "run_vectors_per_second": [
+        2046.06029597404,
+        2074.844459604588
+      ],
+      "sampled_peak_ingestion_rss_bytes": 228593664,
+      "sampled_peak_all_phases_rss_bytes": 244854784,
+      "cgroup_peak_bytes": 1999998976,
+      "oom_events": 0,
+      "swap_max_bytes": 0,
+      "search": [
+        {
+          "run": 2,
+          "results": [
+            {
+              "probes": 1024,
+              "count": 512,
+              "recall": 0.9583984375000001,
+              "p50_ms": 48.2517215,
+              "p95_ms": 54.046231999999996,
+              "mean_entries": 1134892.8203125,
+              "mean_code_reads": 1024.0
+            },
+            {
+              "probes": 1536,
+              "count": 512,
+              "recall": 0.96953125,
+              "p50_ms": 70.51958200000001,
+              "p95_ms": 78.0934821,
+              "mean_entries": 1702283.39453125,
+              "mean_code_reads": 1536.0
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "results": [
+            {
+              "probes": 1024,
+              "count": 512,
+              "recall": 0.9583984375000001,
+              "p50_ms": 40.958588,
+              "p95_ms": 41.92609485,
+              "mean_entries": 1134891.28125,
+              "mean_code_reads": 1024.0
+            },
+            {
+              "probes": 1536,
+              "count": 512,
+              "recall": 0.96953125,
+              "p50_ms": 58.903381499999995,
+              "p95_ms": 59.98007775,
+              "mean_entries": 1702288.736328125,
+              "mean_code_reads": 1536.0
+            }
+          ]
+        }
+      ]
+    },
+    "graph": {
+      "runs": [
+        1,
+        3
+      ],
+      "total_appended_across_independent_runs": 100000,
+      "total_ingestion_seconds": 40.99932182300108,
+      "mean_ingestion_seconds": 20.49966091150054,
+      "vectors_per_second": 2439.064734575655,
+      "run_vectors_per_second": [
+        2467.947526806529,
+        2410.8501621118126
+      ],
+      "sampled_peak_ingestion_rss_bytes": 272076800,
+      "sampled_peak_all_phases_rss_bytes": 287256576,
+      "cgroup_peak_bytes": 1999998976,
+      "oom_events": 0,
+      "swap_max_bytes": 0,
+      "search": [
+        {
+          "run": 1,
+          "results": [
+            {
+              "probes": 1024,
+              "count": 512,
+              "recall": 0.9583984375000001,
+              "p50_ms": 40.909887499999996,
+              "p95_ms": 41.844562350000004,
+              "mean_entries": 1134884.984375,
+              "mean_code_reads": 1024.0
+            },
+            {
+              "probes": 1536,
+              "count": 512,
+              "recall": 0.96953125,
+              "p50_ms": 58.999928999999995,
+              "p95_ms": 60.130325649999996,
+              "mean_entries": 1702274.01953125,
+              "mean_code_reads": 1536.0
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "results": [
+            {
+              "probes": 1024,
+              "count": 512,
+              "recall": 0.9583984375000001,
+              "p50_ms": 41.452563,
+              "p95_ms": 49.8706296,
+              "mean_entries": 1134884.984375,
+              "mean_code_reads": 1024.0
+            },
+            {
+              "probes": 1536,
+              "count": 512,
+              "recall": 0.96953125,
+              "p50_ms": 59.989186000000004,
+              "p95_ms": 70.99586765,
+              "mean_entries": 1702274.01953125,
+              "mean_code_reads": 1536.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "speedup": 1.1838098110142883,
+  "throughput_gain_percent": 18.38098110142883,
+  "elapsed_reduction_percent": 15.526971419234991,
+  "graph_allocation_bytes": 48474232,
+  "base_rows": 10000000,
+  "append_rows_per_run": 50000,
+  "dimension": 768,
+  "initial_cells": 18320,
+  "final_cells": 18408,
+  "query_count": 512,
+  "rerank": 400,
+  "new_gt_top10_neighbors": 23,
+  "limitation": "Two repetitions per mode on a 10M index +50k tail, not a 400M build. Query workload is quiescent, not simultaneous ingestion. Only23 of5120 GT neighbors are new documents. Timing isolation combines process heuristics and explicit inter-task coordination; other lightweight development remained possible.",
+  "coordination": {
+    "text_frozen_unix_time": 1792961686.8444664,
+    "run4_first_ingestion_sample_monotonic": 47071.78318765,
+    "estimated_freeze_to_ingestion_seconds": 156.6276309712266,
+    "measured_runner_sha256": "e28de8678b04df8bc97cdce1d40f0e8341515d49edbe762f6a98f9907d0a2ed9",
+    "run4_report_runner_sha256": "f7ad5391a0c1174bec88f3d099df9779b2b46c36bb0dae9123591581b96da7c4",
+    "provenance_note": "Run4 started21:54:33 CET; coordination guard source edited21:54:59, after import. Its report hashes source at completion, not imported code. runner-measured.py preserves the loaded version. The old process heuristic missed python -u; explicit owner freeze is recorded during opening, before timed ingestion. The guard is fixed/tested only for future runs."
+  }
+}

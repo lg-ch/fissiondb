@@ -88,45 +88,63 @@ runs, and the two exhaustive builds also differ. Query medians at 512 probes sta
 around 5.54–5.56 ms. This motivated a provisional minimum of4096 representatives
 before graph allocation/activation. The exact crossover still needs measurement.
 
-### Resuming the real 10M index: first clean pair
+### Resuming the real 10M index: completed comparison
 
 On 2026-10-25, the same 10,000,000-row / 768d checkpoint (18,320 cells) was
 resumed with 50,000 new corpus vectors. Degree32/build-ef192/search-ef512 was
 compared with the exhaustive router, under 2GB memory and no swap, with one
 ingestion thread plus the background fission worker on CPUs16/17. Each run had
-its own copy; both finished with 10,050,000 rows and 18,408 cells.
+its own copy; all four valid runs finished with 10,050,000 rows and 18,408 cells.
+The recovered campaign order was graph / exhaustive / graph / exhaustive.
 
-| Measurement | Exhaustive (run2) | Graph (run1) |
+| Measurement | Exhaustive (runs2/4) | Graph (runs1/3) |
 |---|---:|---:|
-| Ingestion including final split drain | 24.437 s | 20.260 s |
-| Drained ingestion throughput | 2,046.06 vectors/s | 2,467.95 vectors/s |
-| First batch (includes lazy graph build) | 0.141 s | 3.102 s |
+| Mean ingestion time, including final split drain | 24.268 s | 20.500 s |
+| Throughput: total appended / total ingestion time | 2,060.35 vectors/s | 2,439.06 vectors/s |
+| Individual run throughput | 2,046 / 2,075 vectors/s | 2,468 / 2,411 vectors/s |
+| First batch (includes lazy graph build) | 0.134–0.141 s | 3.102–3.211 s |
 | Recall@10, 1024 probes / rerank400 | 95.8398% | 95.8398% |
 | Recall@10, 1536 probes / rerank400 | 96.9531% | 96.9531% |
-| Sampled RSS peak during ingestion | 228.46 MB | 272.08 MB |
+| Maximum sampled RSS during ingestion | 228.59 MB | 272.08 MB |
+| Maximum sampled RSS across all phases | 244.85 MB | 287.26 MB |
 
-This first clean pair measures **20.62% more ingestion throughput**, or **17.09%
-less elapsed ingestion time**, including the initial graph construction and
+Two repetitions per mode measure **18.38% more ingestion throughput**, or
+**15.53% less elapsed ingestion time**, including the initial graph construction and
 the final fission drain. Copying and opening are excluded. The graph accounts
 for 48,474,232 extra allocated bytes (capacity300,000), routes all50,000 rows
 without exhaustive fallback, and evaluates about3131 representatives per row.
-Both runs enforce the 2GB cgroup cap and report no OOM or swap.
+All four runs enforce the 2GB cgroup cap and report no OOM or swap. The cgroup
+peak reaches this cap in both modes, including filesystem cache; the smaller
+process RSS figures are not a claim that the whole workload uses only that RAM.
 
 Initial IDs/scores/candidate counts match exactly. After ingestion, all512 query
-result ID sets and recall values also match between modes at each probe count;
-one query's result order differs. All64 sampled new-document self-queries find
+result ID sets, per-ID scores and recall values match across all four runs at
+each probe count; one tied result's order differs in run2. Candidate counts are
+slightly different between modes (at most1167 of roughly1.7M), as assignment and
+asynchronous fission can change layouts. All64 sampled new-document self-queries find
 the inserted document. Ground truth contains only23 new-document neighbors
 among5120 final top10 positions, so this is limited evidence for long-term
 assignment quality; it does not validate a 400M rebuild.
 
-**Preliminary:** these are one graph run and one clean control; a second pair
-is still running. The original run0 timing is excluded because a manual pause
+The original run0 timing is excluded because a manual pause
 overlapped ingestion. Another attempt stopped before insertion when a competing
 benchmark appeared. The revised driver waits outside timing windows and marks
 ingestion interference explicitly. The valid runs report no such interference;
-two overlapping search measurements in run2 were discarded and repeated. Search
-latency varies between these runs (59.00 vs70.52ms at1536); the query algorithm is
-unchanged, so this is not evidence of a graph-induced retrieval speedup.
+two overlapping search measurements in run2 were discarded and repeated. For
+run4, explicit inter-task coordination froze the text benchmark during opening,
+about157 seconds before ingestion. The older process heuristic missed Python's
+`-u` flag; the future-run guard now recognizes flags and systemd freezes, with
+four focused regression tests. It remains a heuristic, not a host-wide lock.
+
+Search latency varies: at1536 probes graph p50 is59.00/59.99ms, exhaustive
+70.52/58.90ms; at1024 it is40.91/41.45ms versus48.25/40.96ms. The query algorithm
+is unchanged, so these variations are not evidence of a graph-induced retrieval
+speedup. Per-run p95 values and discarded samples are retained in the reports.
+
+The measured runner source is preserved as `runner-measured.py`. Run4's original
+report hashes a coordination-only source edit made after its process started;
+`final-summary.json` records this provenance limitation and the actual loaded
+source hash. Native library hashes match within each mode throughout the test.
 
 [Raw reports and per-query evidence](../../docs/validation/ingest-graph-resume-20261025/).
 

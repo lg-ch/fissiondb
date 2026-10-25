@@ -1,0 +1,118 @@
+{
+  "seconds": 48.454837698998745,
+  "checkpoint": {
+    "cell_payload_sha256": "ce728f53a96a26615e870d6355471c36711d6c687f21079c2927e70dc0e603b2",
+    "header": [
+      3552864332391074118,
+      2,
+      1123880359013069359,
+      66306,
+      19301380,
+      41760000064,
+      66306,
+      19300541,
+      1024,
+      1536,
+      300000,
+      18320,
+      187648,
+      18318,
+      29851723,
+      10000000
+    ]
+  },
+  "files": {
+    "anchors.bin": {
+      "size": 8192,
+      "inode": 19300537,
+      "device": 66306,
+      "mtime_ns": 1792961238130018141
+    },
+    "base.f16bin": {
+      "size": 8,
+      "inode": 19300538,
+      "device": 66306,
+      "mtime_ns": 1792961238150667266
+    },
+    "blocks.bin": {
+      "size": 0,
+      "inode": 19300539,
+      "device": 66306,
+      "mtime_ns": 1792961238157371943
+    },
+    "live/fission.codes": {
+      "size": 8070365184,
+      "inode": 19300541,
+      "device": 66306,
+      "mtime_ns": 1792961242460396110
+    },
+    "live/fission.config": {
+      "size": 40,
+      "inode": 19300884,
+      "device": 66306,
+      "mtime_ns": 1792961244131759696
+    },
+    "live/fission.state": {
+      "size": 20554120,
+      "inode": 19301044,
+      "device": 66306,
+      "mtime_ns": 1792961286558779931
+    },
+    "live/live.lock": {
+      "size": 0,
+      "inode": 19301374,
+      "device": 66306,
+      "mtime_ns": 1792961244161405605
+    },
+    "live/live.log": {
+      "size": 41760000064,
+      "inode": 19301380,
+      "device": 66306,
+      "mtime_ns": 1792961284764622731
+    },
+    "meta.txt": {
+      "size": 29,
+      "inode": 19301381,
+      "device": 66306,
+      "mtime_ns": 1792961286386618779
+    },
+    "offs.bin": {
+      "size": 24,
+      "inode": 19301382,
+      "device": 66306,
+      "mtime_ns": 1792961286393705855
+    },
+    "residual/res512.bin": {
+      "size": 0,
+      "inode": 19301385,
+      "device": 66306,
+      "mtime_ns": 1792961286401631112
+    },
+    "residual/residual.checkpoint": {
+      "size": 35,
+      "inode": 19301389,
+      "device": 66306,
+      "mtime_ns": 1792961286412330575
+    },
+    "residual/residual.lock": {
+      "size": 0,
+      "inode": 19301412,
+      "device": 66306,
+      "mtime_ns": 1792961286421631214
+    },
+    "residual/residual.meta": {
+      "size": 51,
+      "inode": 19301501,
+      "device": 66306,
+      "mtime_ns": 1792961286432444549
+    },
+    "scale.bin": {
+      "size": 4096,
+      "inode": 19301502,
+      "device": 66306,
+      "mtime_ns": 1792961286442811674
+    }
+  },
+  "derived_live_rows_omitted": true,
+  "note": "Engine unconditionally truncates/rebuilds live.rows at opening. Authoritative log, codes and checkpoint copied unchanged."
+}

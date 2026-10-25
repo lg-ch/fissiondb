@@ -1,0 +1,101 @@
+{
+  "files": {
+    "anchors.bin": {
+      "size": 8192,
+      "inode": 195188067,
+      "device": 66306,
+      "mtime_ns": 1791023907034282281
+    },
+    "base.f16bin": {
+      "size": 8,
+      "inode": 195188071,
+      "device": 66306,
+      "mtime_ns": 1791023907037155165
+    },
+    "blocks.bin": {
+      "size": 0,
+      "inode": 195188070,
+      "device": 66306,
+      "mtime_ns": 1791023907035739595
+    },
+    "live/fission.codes": {
+      "size": 8070365184,
+      "inode": 195188081,
+      "device": 66306,
+      "mtime_ns": 1791026457932827237
+    },
+    "live/fission.config": {
+      "size": 40,
+      "inode": 195188083,
+      "device": 66306,
+      "mtime_ns": 1791023907045521591
+    },
+    "live/fission.state": {
+      "size": 20554120,
+      "inode": 195188089,
+      "device": 66306,
+      "mtime_ns": 1791026742205297302
+    },
+    "live/live.lock": {
+      "size": 0,
+      "inode": 195188078,
+      "device": 66306,
+      "mtime_ns": 1791023907041521586
+    },
+    "live/live.log": {
+      "size": 41760000064,
+      "inode": 195188079,
+      "device": 66306,
+      "mtime_ns": 1791026632061734978
+    },
+    "live/live.rows": {
+      "size": 40960000000,
+      "inode": 195188080,
+      "device": 66306,
+      "mtime_ns": 1791026632061734978
+    },
+    "meta.txt": {
+      "size": 29,
+      "inode": 195188066,
+      "device": 66306,
+      "mtime_ns": 1791023907031412150
+    },
+    "offs.bin": {
+      "size": 24,
+      "inode": 195188068,
+      "device": 66306,
+      "mtime_ns": 1791023907035073178
+    },
+    "residual/res512.bin": {
+      "size": 0,
+      "inode": 195188075,
+      "device": 66306,
+      "mtime_ns": 1791023907039110111
+    },
+    "residual/residual.checkpoint": {
+      "size": 35,
+      "inode": 195188076,
+      "device": 66306,
+      "mtime_ns": 1791023907039521584
+    },
+    "residual/residual.lock": {
+      "size": 0,
+      "inode": 195188073,
+      "device": 66306,
+      "mtime_ns": 1791023907037521581
+    },
+    "residual/residual.meta": {
+      "size": 51,
+      "inode": 195188074,
+      "device": 66306,
+      "mtime_ns": 1791023907040521585
+    },
+    "scale.bin": {
+      "size": 4096,
+      "inode": 195188069,
+      "device": 66306,
+      "mtime_ns": 1791023907035739595
+    }
+  },
+  "checkpoint_sha256": "6839622ae790a13b53b9df31d7be24bdd4205279c2ba2f2e11f6f4f1e8996235"
+}
