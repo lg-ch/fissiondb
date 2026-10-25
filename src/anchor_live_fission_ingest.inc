@@ -42,7 +42,7 @@ static int fission_append_encode(AnchorLive*l,FissionAppend*t,int row,uint32_t p
     for(int d=0;d<l->dim;d++)mx=fmaxf(mx,fabsf(v[d]));
     for(int d=0;d<l->dim;d++)q[d]=(int8_t)lrintf(v[d]*127/fmaxf(mx,1e-30f));
     float best[2]={-INFINITY,-INFINITY};pick[0]=0;pick[1]=1;
-    for(uint32_t k=0;k<f->K;k++){
+    if(!fission_graph_pick(f,q,pick))for(uint32_t k=0;k<f->K;k++){
         float score=f->ops.dot(q,f->centers+(size_t)k*f->ops.center_dim,f->ops.center_dim)*f->scales[k];
         if(score>best[1]){if(score>best[0]){best[1]=best[0];pick[1]=pick[0];best[0]=score;pick[0]=k;}else{best[1]=score;pick[1]=k;}}
     }
@@ -57,6 +57,7 @@ static int fission_append_encode(AnchorLive*l,FissionAppend*t,int row,uint32_t p
 }
 static int fission_append_plan(AnchorLive*l,FissionAppend*t){
     LiveFission*f=l->fission;uint32_t picks[256][2];int failed=0;
+    fission_graph_sync(l);
     int threads=f->ingest_threads<t->n?f->ingest_threads:t->n;
     if(threads<1)threads=1;
     #pragma omp parallel for num_threads(threads) if(threads>1 && t->n>=16) schedule(static) reduction(|:failed)

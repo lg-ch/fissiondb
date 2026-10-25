@@ -1,0 +1,68 @@
+{
+  "nodes": 500000,
+  "dimension": 768,
+  "degree": 16,
+  "build_ef": 128,
+  "build_seconds": 128.33135251899876,
+  "representative_source": "First sampled raw corpus vectors quantized to representatives; NOT representatives produced by fission",
+  "query_count": 512,
+  "repeats": 2,
+  "cpu": 17,
+  "results": [
+    {
+      "ef": 256,
+      "top1_match": 0.939453125,
+      "both_cells_match": 0.869140625,
+      "representative_recall_at_2": 0.923828125,
+      "p50_ms": 0.43880549999999996,
+      "p95_ms": 0.51183815,
+      "mean_dot_products": 3385.87890625,
+      "mean_cosine_regret": 0.0019350704459383363
+    },
+    {
+      "ef": 512,
+      "top1_match": 0.955078125,
+      "both_cells_match": 0.89453125,
+      "representative_recall_at_2": 0.94140625,
+      "p50_ms": 0.83001,
+      "p95_ms": 0.96227745,
+      "mean_dot_products": 6219.7734375,
+      "mean_cosine_regret": 0.0012220600919619598
+    },
+    {
+      "ef": 1024,
+      "top1_match": 0.966796875,
+      "both_cells_match": 0.921875,
+      "representative_recall_at_2": 0.9599609375,
+      "p50_ms": 1.585051,
+      "p95_ms": 1.8726115999999997,
+      "mean_dot_products": 11548.26953125,
+      "mean_cosine_regret": 0.0007748590566251537
+    },
+    {
+      "ef": 2048,
+      "top1_match": 0.97265625,
+      "both_cells_match": 0.939453125,
+      "representative_recall_at_2": 0.9697265625,
+      "p50_ms": 3.049989,
+      "p95_ms": 3.5966853999999997,
+      "mean_dot_products": 21433.486328125,
+      "mean_cosine_regret": 0.0006831693439843427
+    }
+  ],
+  "memory": {
+    "graph_bytes": 36635008,
+    "builder_scratch_bytes": 10000048,
+    "query_scratch_bytes": 10000048,
+    "borrowed_representative_bytes": 386000000
+  },
+  "exhaustive_p50_ms": 11.976162,
+  "exhaustive_p95_ms": 12.19753255,
+  "maxrss_bytes": 560013312,
+  "state_sha256": "98cfbd7349c8756dc1001482fd9d228e7ad784215fa512ce21e590331c5a6fc7",
+  "queries_sha256": "65ce7079f039df029f0ce30084f913e813034c49e1bbe9fc50ba2e48f9c1c6c5",
+  "router_source_sha256": "a814942e67ea81fa9e720fb7d8d5e19a1a498ad4098b02b36be83cab4d6f98ea",
+  "limitation": "Static routing experiment only. Does not measure document recall or end-to-end ingestion. Other DGX workloads may be active; timings are preliminary, single-thread on CPU17",
+  "legacy_state_sha256_note": "Historical field is SHA256(SHA256(raw sampled vector bytes)); not a fission checkpoint hash.",
+  "sampled_vector_bytes_sha256": "6c9aedf295e36339c698cd42285e3da8ad64d1a89c8cf47349b7887bd50e897d"
+}

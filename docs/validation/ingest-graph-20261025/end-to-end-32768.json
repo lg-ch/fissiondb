@@ -1,0 +1,463 @@
+{
+  "runs": [
+    {
+      "mode": "scan",
+      "rows": 32768,
+      "dimension": 768,
+      "queries": 128,
+      "build_seconds": 2.1961563549994025,
+      "vectors_per_second": 14920.61342782168,
+      "native": {
+        "cells": 1422,
+        "splits": 1420,
+        "rewritten": 114497,
+        "records": 32768,
+        "largest_cell": 64,
+        "owned_bytes": 1649288,
+        "arena_bytes": 122228736,
+        "max_cells": 4096,
+        "split_total_ms": 2115.6824749968946,
+        "split_max_ms": 17.28311800211668,
+        "last_split_ms": 0.46400799974799156,
+        "pending_cells": 0,
+        "preparing": 0,
+        "queries_during_prepare": 0,
+        "delta_records": 552,
+        "backpressure_waits": 22,
+        "scratch_bytes": 0,
+        "peak_scratch_bytes": 2659332,
+        "publishes": 1420,
+        "publish_total_ms": 0.9286369048058987,
+        "publish_max_ms": 0.020975999534130096,
+        "last_publish_ms": 0.0011200010776519775,
+        "center_dim": 768,
+        "center_bytes": 1092096,
+        "center_allocated_bytes": 1572864
+      },
+      "graph": null,
+      "search": [
+        {
+          "probes": 128,
+          "rerank": 400,
+          "recall": 0.88046875,
+          "p50_ms": 3.2354855000000002,
+          "p95_ms": 3.9272473999999997,
+          "mean_entries": 5991.8046875
+        },
+        {
+          "probes": 512,
+          "rerank": 400,
+          "recall": 0.9867187500000001,
+          "p50_ms": 5.54662,
+          "p95_ms": 5.76071565,
+          "mean_entries": 23823.484375
+        },
+        {
+          "probes": 1536,
+          "rerank": 400,
+          "recall": 0.99921875,
+          "p50_ms": 10.992901,
+          "p95_ms": 11.195104,
+          "mean_entries": 65536.0
+        }
+      ],
+      "progress": [
+        {
+          "rows": 128,
+          "seconds": 0.007598814001539722,
+          "cells": 4
+        },
+        {
+          "rows": 4224,
+          "seconds": 0.309125996001967,
+          "cells": 191
+        },
+        {
+          "rows": 8320,
+          "seconds": 0.563754811999388,
+          "cells": 378
+        },
+        {
+          "rows": 12416,
+          "seconds": 0.8206202410001424,
+          "cells": 554
+        },
+        {
+          "rows": 16512,
+          "seconds": 1.0649262459992315,
+          "cells": 714
+        },
+        {
+          "rows": 20608,
+          "seconds": 1.331650937001541,
+          "cells": 906
+        },
+        {
+          "rows": 24704,
+          "seconds": 1.641988700001093,
+          "cells": 1097
+        },
+        {
+          "rows": 28800,
+          "seconds": 1.9219591290020617,
+          "cells": 1253
+        }
+      ],
+      "maxrss_bytes": 587644928,
+      "limitations": "32K small-build validation, forced cell capacity64; two GB10 cores16/17; ingestion thread1 plus fission worker. Not a scale benchmark."
+    },
+    {
+      "mode": "graph",
+      "rows": 32768,
+      "dimension": 768,
+      "queries": 128,
+      "build_seconds": 2.8200590460000967,
+      "vectors_per_second": 11619.614861070848,
+      "native": {
+        "cells": 1446,
+        "splits": 1444,
+        "rewritten": 116504,
+        "records": 32768,
+        "largest_cell": 64,
+        "owned_bytes": 2030032,
+        "arena_bytes": 124293120,
+        "max_cells": 4096,
+        "split_total_ms": 2570.7654830291867,
+        "split_max_ms": 18.529327999800444,
+        "last_split_ms": 0.46432700008153915,
+        "pending_cells": 0,
+        "preparing": 0,
+        "queries_during_prepare": 0,
+        "delta_records": 557,
+        "backpressure_waits": 22,
+        "scratch_bytes": 0,
+        "peak_scratch_bytes": 2659332,
+        "publishes": 1444,
+        "publish_total_ms": 0.9717900045216084,
+        "publish_max_ms": 0.015184000134468079,
+        "last_publish_ms": 4.800036549568176e-05,
+        "center_dim": 768,
+        "center_bytes": 1110528,
+        "center_allocated_bytes": 1572864
+      },
+      "graph": {
+        "bytes": 380696,
+        "approximate_routes": 28544,
+        "scan_routes": 4224,
+        "dot_products": 13794532
+      },
+      "search": [
+        {
+          "probes": 128,
+          "rerank": 400,
+          "recall": 0.8882812500000001,
+          "p50_ms": 3.1927960000000004,
+          "p95_ms": 3.3571882499999997,
+          "mean_entries": 5920.640625
+        },
+        {
+          "probes": 512,
+          "rerank": 400,
+          "recall": 0.9859375,
+          "p50_ms": 5.5463465,
+          "p95_ms": 5.711512399999999,
+          "mean_entries": 23573.1484375
+        },
+        {
+          "probes": 1536,
+          "rerank": 400,
+          "recall": 0.9976562499999999,
+          "p50_ms": 11.028252,
+          "p95_ms": 11.216906849999999,
+          "mean_entries": 65536.0
+        }
+      ],
+      "progress": [
+        {
+          "rows": 128,
+          "seconds": 0.008040323999011889,
+          "cells": 4
+        },
+        {
+          "rows": 4224,
+          "seconds": 0.31098119499802124,
+          "cells": 191
+        },
+        {
+          "rows": 8320,
+          "seconds": 0.6461471049988177,
+          "cells": 378
+        },
+        {
+          "rows": 12416,
+          "seconds": 0.9862104089988861,
+          "cells": 552
+        },
+        {
+          "rows": 16512,
+          "seconds": 1.3538242200011155,
+          "cells": 727
+        },
+        {
+          "rows": 20608,
+          "seconds": 1.7046563299991249,
+          "cells": 917
+        },
+        {
+          "rows": 24704,
+          "seconds": 2.0598835359996883,
+          "cells": 1076
+        },
+        {
+          "rows": 28800,
+          "seconds": 2.4533841909978946,
+          "cells": 1264
+        }
+      ],
+      "maxrss_bytes": 587644928,
+      "limitations": "32K small-build validation, forced cell capacity64; two GB10 cores16/17; ingestion thread1 plus fission worker. Not a scale benchmark."
+    },
+    {
+      "mode": "graph",
+      "rows": 32768,
+      "dimension": 768,
+      "queries": 128,
+      "build_seconds": 2.858695828999771,
+      "vectors_per_second": 11462.569633183113,
+      "native": {
+        "cells": 1434,
+        "splits": 1432,
+        "rewritten": 115648,
+        "records": 32768,
+        "largest_cell": 64,
+        "owned_bytes": 2030032,
+        "arena_bytes": 123260928,
+        "max_cells": 4096,
+        "split_total_ms": 2599.1130850575864,
+        "split_max_ms": 20.480875998735428,
+        "last_split_ms": 0.46861499920487404,
+        "pending_cells": 0,
+        "preparing": 0,
+        "queries_during_prepare": 0,
+        "delta_records": 528,
+        "backpressure_waits": 22,
+        "scratch_bytes": 0,
+        "peak_scratch_bytes": 2659332,
+        "publishes": 1432,
+        "publish_total_ms": 0.9609250165522099,
+        "publish_max_ms": 0.017216000705957413,
+        "last_publish_ms": 4.800036549568176e-05,
+        "center_dim": 768,
+        "center_bytes": 1101312,
+        "center_allocated_bytes": 1572864
+      },
+      "graph": {
+        "bytes": 380696,
+        "approximate_routes": 28544,
+        "scan_routes": 4224,
+        "dot_products": 13797042
+      },
+      "search": [
+        {
+          "probes": 128,
+          "rerank": 400,
+          "recall": 0.884375,
+          "p50_ms": 3.2320599999999997,
+          "p95_ms": 3.7049678999999966,
+          "mean_entries": 5984.03125
+        },
+        {
+          "probes": 512,
+          "rerank": 400,
+          "recall": 0.98828125,
+          "p50_ms": 5.56329,
+          "p95_ms": 5.690928,
+          "mean_entries": 23826.046875
+        },
+        {
+          "probes": 1536,
+          "rerank": 400,
+          "recall": 1.0,
+          "p50_ms": 11.062835,
+          "p95_ms": 11.211625,
+          "mean_entries": 65536.0
+        }
+      ],
+      "progress": [
+        {
+          "rows": 128,
+          "seconds": 0.0074592899982235394,
+          "cells": 4
+        },
+        {
+          "rows": 4224,
+          "seconds": 0.3096495739991951,
+          "cells": 191
+        },
+        {
+          "rows": 8320,
+          "seconds": 0.6453427160013234,
+          "cells": 376
+        },
+        {
+          "rows": 12416,
+          "seconds": 1.004756673999509,
+          "cells": 564
+        },
+        {
+          "rows": 16512,
+          "seconds": 1.3421867549986928,
+          "cells": 733
+        },
+        {
+          "rows": 20608,
+          "seconds": 1.7166920050003682,
+          "cells": 904
+        },
+        {
+          "rows": 24704,
+          "seconds": 2.10367867199966,
+          "cells": 1075
+        },
+        {
+          "rows": 28800,
+          "seconds": 2.499291860000085,
+          "cells": 1263
+        }
+      ],
+      "maxrss_bytes": 587644928,
+      "limitations": "32K small-build validation, forced cell capacity64; two GB10 cores16/17; ingestion thread1 plus fission worker. Not a scale benchmark."
+    },
+    {
+      "mode": "scan",
+      "rows": 32768,
+      "dimension": 768,
+      "queries": 128,
+      "build_seconds": 2.2620771859983506,
+      "vectors_per_second": 14485.8010163513,
+      "native": {
+        "cells": 1434,
+        "splits": 1432,
+        "rewritten": 115578,
+        "records": 32768,
+        "largest_cell": 64,
+        "owned_bytes": 1649288,
+        "arena_bytes": 123260928,
+        "max_cells": 4096,
+        "split_total_ms": 2151.525968056172,
+        "split_max_ms": 17.568314000964165,
+        "last_split_ms": 0.4564880020916462,
+        "pending_cells": 0,
+        "preparing": 0,
+        "queries_during_prepare": 0,
+        "delta_records": 532,
+        "backpressure_waits": 22,
+        "scratch_bytes": 0,
+        "peak_scratch_bytes": 2659332,
+        "publishes": 1432,
+        "publish_total_ms": 0.9937919266521931,
+        "publish_max_ms": 0.02857699990272522,
+        "last_publish_ms": 6.400048732757568e-05,
+        "center_dim": 768,
+        "center_bytes": 1101312,
+        "center_allocated_bytes": 1572864
+      },
+      "graph": null,
+      "search": [
+        {
+          "probes": 128,
+          "rerank": 400,
+          "recall": 0.8929687500000001,
+          "p50_ms": 3.2194599999999998,
+          "p95_ms": 3.6139886499999974,
+          "mean_entries": 5976.53125
+        },
+        {
+          "probes": 512,
+          "rerank": 400,
+          "recall": 0.98515625,
+          "p50_ms": 5.539953000000001,
+          "p95_ms": 5.71998655,
+          "mean_entries": 23802.640625
+        },
+        {
+          "probes": 1536,
+          "rerank": 400,
+          "recall": 0.9984375,
+          "p50_ms": 11.010128,
+          "p95_ms": 11.1646284,
+          "mean_entries": 65536.0
+        }
+      ],
+      "progress": [
+        {
+          "rows": 128,
+          "seconds": 0.008269157999166055,
+          "cells": 4
+        },
+        {
+          "rows": 4224,
+          "seconds": 0.30822351399910985,
+          "cells": 191
+        },
+        {
+          "rows": 8320,
+          "seconds": 0.5629080839971721,
+          "cells": 377
+        },
+        {
+          "rows": 12416,
+          "seconds": 0.8360152159984864,
+          "cells": 548
+        },
+        {
+          "rows": 16512,
+          "seconds": 1.1019454149973171,
+          "cells": 736
+        },
+        {
+          "rows": 20608,
+          "seconds": 1.3954297870004666,
+          "cells": 903
+        },
+        {
+          "rows": 24704,
+          "seconds": 1.6707983759988565,
+          "cells": 1092
+        },
+        {
+          "rows": 28800,
+          "seconds": 1.9820802399990498,
+          "cells": 1265
+        }
+      ],
+      "maxrss_bytes": 587644928,
+      "limitations": "32K small-build validation, forced cell capacity64; two GB10 cores16/17; ingestion thread1 plus fission worker. Not a scale benchmark."
+    }
+  ],
+  "source": "/root/fissiondb-qdrant50m/base.f16bin",
+  "query_source": "Qdrant independent query prefix128; exhaustive float64 cosine on this exact32768-vector corpus",
+  "protocol": "ABBA build and query; same vectors and queries. No source index was changed.",
+  "verified_existing_library_files": {
+    "scan": {
+      "path": "libfissiondb_anchor.so",
+      "sha256": "1934691b5b4439a7099c631667b8c9bf979c7863a8a9b48dc62b8d55764a1398",
+      "mtime_precedes_first_collection_creation": true
+    },
+    "graph": {
+      "path": "build/ingest-graph/libgraph128.so",
+      "sha256": "71b2c10f8ed172bfe5058b84199f44094f71d37165d9d0d6e2d3ea7580bb3d04",
+      "mtime_precedes_first_collection_creation": true
+    }
+  },
+  "graph_configuration": {
+    "ef": 128,
+    "degree": 16,
+    "build_ef": 128,
+    "minimum_cells": 64,
+    "max_cells": 4096
+  },
+  "gt_sha256": "5784658226f1f4aba576a12c1fcc61c85cb8f5b8e8e3729aa92e2febfcc18692",
+  "vectors_sha256": "41bc5d3f92f833c5d3580b8890179822c3fb4fcfe21ab585f2843943ed6b1530",
+  "queries_sha256": "df20e6f6bead555ec8c55c95e34b4362c3bd0b0ae05a6aeebe61a6504abece59"
+}

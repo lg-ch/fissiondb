@@ -100,6 +100,10 @@ int anchor_index_enable_fission(AnchorIndex*idx,uint32_t cap,uint32_t maximum){
     AnchorFissionOps ops={doti8,residual_encode_fission,residual_sketch_fission,residual_center_dim(idx)};
     return anchor_live_enable_fission(idx->live,cap,maximum,&ops,idx);
 }
+#ifdef FISSIONDB_EXPERIMENTAL_INGEST_GRAPH_EF
+extern int anchor_live_experimental_graph_stats(AnchorLive*,uint64_t[4]);
+int anchor_index_experimental_graph_stats(AnchorIndex*idx,uint64_t out[4]){return idx?anchor_live_experimental_graph_stats(idx->live,out):-1;}
+#endif
 int anchor_index_fission_stats(AnchorIndex*idx,uint64_t values[8],double timings[3]){return idx?anchor_live_fission_stats(idx->live,values,timings):-1;}
 int anchor_index_fission_flush(AnchorIndex*idx){return idx?anchor_live_fission_flush(idx->live):-1;}
 int anchor_index_fission_set_capacity(AnchorIndex*idx,uint32_t cap){return idx?anchor_live_fission_set_capacity(idx->live,cap):-1;}

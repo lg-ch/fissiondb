@@ -227,7 +227,9 @@ static int fission_run_job(AnchorLive*l,uint32_t cell){
         f->active=FISSION_NONE;fission_enqueue(f,cell);if(j->split)fission_enqueue(f,j->other);
         f->last_publish_ms=fission_now()-published;f->publish_ms+=f->last_publish_ms;f->publish_max_ms=fmax(f->publish_max_ms,f->last_publish_ms);f->publishes++;
         f->last_split_ms=fission_now()-began;f->split_ms+=f->last_split_ms;f->split_max_ms=fmax(f->split_max_ms,f->last_split_ms);
-        fission_signal(f);pthread_rwlock_unlock(&l->lock);pthread_mutex_unlock(&f->publish_mutex);rc=0;break;
+        fission_signal(f);pthread_rwlock_unlock(&l->lock);
+        if(j->split)fission_graph_split(l,cell);
+        pthread_mutex_unlock(&f->publish_mutex);rc=0;break;
     }
 done:fission_job_free(j);pthread_rwlock_wrlock(&l->lock);f->scratch_bytes=0;pthread_rwlock_unlock(&l->lock);return rc;
 }

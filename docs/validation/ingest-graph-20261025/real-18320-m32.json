@@ -1,0 +1,55 @@
+{
+  "nodes": 18320,
+  "dimension": 768,
+  "degree": 32,
+  "build_ef": 192,
+  "build_seconds": 2.8169678750018647,
+  "query_count": 512,
+  "repeats": 2,
+  "cpu": 17,
+  "results": [
+    {
+      "ef": 64,
+      "top1_match": 0.986328125,
+      "both_cells_match": 0.98046875,
+      "representative_recall_at_2": 0.986328125,
+      "p50_ms": 0.034576,
+      "p95_ms": 0.04707754999999999,
+      "mean_dot_products": 655.90234375,
+      "mean_cosine_regret": 0.000299126631677833
+    },
+    {
+      "ef": 128,
+      "top1_match": 0.99609375,
+      "both_cells_match": 0.99609375,
+      "representative_recall_at_2": 0.9970703125,
+      "p50_ms": 0.061704,
+      "p95_ms": 0.08037514999999998,
+      "mean_dot_products": 1099.341796875,
+      "mean_cosine_regret": 7.706969471148733e-05
+    },
+    {
+      "ef": 256,
+      "top1_match": 0.99609375,
+      "both_cells_match": 0.99609375,
+      "representative_recall_at_2": 0.9970703125,
+      "p50_ms": 0.11704,
+      "p95_ms": 0.14156875,
+      "mean_dot_products": 1908.169921875,
+      "mean_cosine_regret": 7.706969471148733e-05
+    }
+  ],
+  "memory": {
+    "graph_bytes": 2592048,
+    "builder_scratch_bytes": 366448,
+    "query_scratch_bytes": 366448,
+    "borrowed_representative_bytes": 14143040
+  },
+  "exhaustive_p50_ms": 0.303543,
+  "exhaustive_p95_ms": 0.3106726,
+  "maxrss_bytes": 553000960,
+  "state_sha256": "320acb76ee80959c051a8c7da96d8bc18ca6b733c9c9937643f59c4f9b2051a2",
+  "queries_sha256": "65ce7079f039df029f0ce30084f913e813034c49e1bbe9fc50ba2e48f9c1c6c5",
+  "router_source_sha256": "a814942e67ea81fa9e720fb7d8d5e19a1a498ad4098b02b36be83cab4d6f98ea",
+  "limitation": "Static routing experiment only. Does not measure document recall or end-to-end ingestion. Other DGX workloads may be active; timings are preliminary, single-thread on CPU17"
+}
