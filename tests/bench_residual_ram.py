@@ -32,11 +32,38 @@ assert (cg/'memory.swap.max').read_text().strip()=='0','Disable swap for the com
 assert int((cg/'memory.max').read_text())<=a.require_memory_max,'Run in the documented memory cgroup'
 q=np.load(a.queries)[:a.query_count];truth=np.load(a.truth)['ids'][:len(q),:10]
 assert len(q)==len(truth) and len(q)>0
-rng=np.random.default_rng(20261025);rows=[];reference={};loads=[];phases=[]
+rng=np.random.default_rng(20261025);rows=[];reference={};loads=[];phases=[];memory_samples=[]
 def checksum(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def atom(name,value):
     tmp=a.output/(name+'.tmp');tmp.write_text(json.dumps(value,indent=2));tmp.replace(a.output/name)
 def ios():return {k:int(v) for k,v in (line.split(':') for line in Path('/proc/self/io').read_text().splitlines())}
+def competing_benchmarks():
+    active=[]
+    for entry in Path('/proc').iterdir():
+        if not entry.name.isdigit() or int(entry.name)==os.getpid():continue
+        try:
+            if not (entry/'comm').read_text().startswith('python'):continue
+            args=(entry/'cmdline').read_bytes().split(b'\0')
+            if len(args)>1 and Path(os.fsdecode(args[1])).name.startswith('bench_'):
+                active.append(dict(pid=int(entry.name),script=os.fsdecode(args[1])))
+        except (OSError,ValueError):continue
+    return active
+
+def memory_sample(label,run=None,mode=None,nprobe=None):
+    competitors=competing_benchmarks()
+    assert not competitors, f'Concurrent benchmark detected; discard this run: {competitors}'
+    status={k:v.strip() for k,v in (line.split(':',1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)}
+    memstat={k:int(v) for k,v in (line.split() for line in (cg/'memory.stat').read_text().splitlines())}
+    row=dict(label=label,run=run,mode=mode,nprobe=nprobe,completed=len(rows),
+        rss_bytes=int(status['VmRSS'].split()[0])*1024,
+        anonymous_rss_bytes=int(status['RssAnon'].split()[0])*1024,
+        cgroup_bytes=int((cg/'memory.current').read_text()),
+        cgroup_anon_bytes=memstat['anon'],cgroup_file_bytes=memstat['file'],
+        cgroup_kernel_bytes=memstat.get('kernel',0))
+    memory_samples.append(row)
+    return row
+atom('progress.json',dict(phase='opening'))
+memory_sample('before_open')
 opened=time.monotonic()
 with AnchorIndex(a.collection,a.collection/'base.f16bin',residual_dir=a.collection/'residual',
                  live_dir=a.collection/'live',auto_pack_bytes=0) as index:
@@ -45,6 +72,7 @@ with AnchorIndex(a.collection,a.collection/'base.f16bin',residual_dir=a.collecti
         assert int.from_bytes(frozen.read(4),'little')==0,'Use an adaptive-only collection'
     index.flush_fission();open_seconds=time.monotonic()-opened;topology=index.fission_stats
     assert topology['pending_cells']==0 and topology['preparing']==0
+    memory_sample('after_open')
     estimate=index.residual_cache_stats
     assert estimate['required_bytes']<=a.cache_budget
     fds=[os.open(a.collection/'live'/name,os.O_RDONLY) for name in ('fission.codes','live.log','live.rows')]
@@ -55,13 +83,15 @@ with AnchorIndex(a.collection,a.collection/'base.f16bin',residual_dir=a.collecti
                 if mode=='nvme':index.cache_residual_codes(0)
                 elif index.residual_cache_stats['allocated_bytes']==0:
                     t=time.monotonic();loaded=index.cache_residual_codes(a.cache_budget)
-                    loads.append(dict(seconds=time.monotonic()-t,allocation=loaded))
+                    loads.append(dict(seconds=time.monotonic()-t,allocation=loaded,memory=memory_sample('after_cache_load',run,mode)))
+                memory_sample('phase_begin',run,mode)
                 phase=dict(run=run,mode=mode,cache=index.residual_cache_stats,
                     memory_current_before=(cg/'memory.current').read_text().strip(),
                     rss_before=Path('/proc/self/status').read_text().split('VmRSS:')[1].splitlines()[0].strip())
                 for nprobe in a.nprobe:
                     with index.context(nprobe=nprobe,rerank=400,threads=1) as ctx:
                         ctx.residual_io(batch_cells=64,overlap=True,direct=True)
+                        memory_sample('context_open',run,mode,nprobe)
                         for qi in rng.permutation(len(q)):
                             for fd in fds:os.posix_fadvise(fd,0,0,os.POSIX_FADV_DONTNEED)
                             before=ios();t=time.perf_counter();ids,scores,stats=ctx.search(q[qi])
@@ -76,10 +106,12 @@ with AnchorIndex(a.collection,a.collection/'base.f16bin',residual_dir=a.collecti
                                 physical_read_bytes=after['read_bytes']-before['read_bytes'],
                                 recall=len(set(map(int,ids))&set(map(int,truth[qi])))/10)
                             raw.write(json.dumps(row)+'\n');rows.append(row)
+                            if len(rows)%16==0:memory_sample('queries',run,mode,nprobe)
                             if len(rows)%64==0:
                                 raw.flush();atom('progress.json',dict(phase='queries',completed=len(rows),run=run,mode=mode,nprobe=nprobe))
                 phase.update(memory_current_after=(cg/'memory.current').read_text().strip(),
                     rss_after=Path('/proc/self/status').read_text().split('VmRSS:')[1].splitlines()[0].strip())
+                memory_sample('phase_end',run,mode)
                 phases.append(phase)
                 assert index.count==a.expected_count and index.fission_stats['cells']==topology['cells']
                 assert index.fission_stats['pending_cells']==0 and index.fission_stats['preparing']==0
@@ -96,7 +128,9 @@ for mode in ('nvme','ram'):
             mean_entries=float(np.mean([r['stats']['entries'] for r in selected])),
             mean_live={k:float(np.mean([r['stats']['live'][k] for r in selected])) for k in selected[0]['stats']['live']}))
 report=dict(phase='complete',results=results,identical_ids_scores_entries=True,open_seconds=open_seconds,
-    loads=loads,phases=phases,estimate=estimate,topology=topology,
+    loads=loads,phases=phases,estimate=estimate,topology=topology,memory_samples=memory_samples,
+    memory_sampling='RSS and cgroup snapshots every 16 queries and at phase boundaries; memory.peak is the full-run cgroup peak',
+    concurrency_guard='No other Python bench_ process at opening, phase boundaries and every 16 queries; abort on detection',
     native_library_sha256=checksum(Path(_lib._name).resolve()),query_sha256=checksum(a.queries),truth_sha256=checksum(a.truth),
     maxrss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
     resources={name:(cg/name).read_text().strip() for name in ('memory.max','memory.peak','memory.events','memory.swap.max','memory.stat','cpu.stat','io.stat') if (cg/name).exists()},

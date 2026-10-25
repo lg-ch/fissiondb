@@ -1,0 +1,152 @@
+{
+  "source_reference_unchanged": true,
+  "source_manifest": {
+    "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+    "destination": "/home/chatelet/fission-residual-ram-10m-20261025/collection",
+    "files": [
+      {
+        "path": "anchors.bin",
+        "bytes": 8192,
+        "source_mtime_ns": 1791023907034282281,
+        "source_inode": 195188067,
+        "copy_inode": 19300243,
+        "sha256": "5fabb52233faf0865fea2d373af65a8856c1db329f748230c93624f9e80cab62"
+      },
+      {
+        "path": "base.f16bin",
+        "bytes": 8,
+        "source_mtime_ns": 1791023907037155165,
+        "source_inode": 195188071,
+        "copy_inode": 19300247,
+        "sha256": "6d44a28fcbe8def34caec2448223018a34e69563985921493760cb2abfff6b09"
+      },
+      {
+        "path": "blocks.bin",
+        "bytes": 0,
+        "source_mtime_ns": 1791023907035739595,
+        "source_inode": 195188070,
+        "copy_inode": 19300246,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "live/fission.codes",
+        "bytes": 8070365184,
+        "source_mtime_ns": 1791026457932827237,
+        "source_inode": 195188081,
+        "copy_inode": 19300111
+      },
+      {
+        "path": "live/fission.config",
+        "bytes": 40,
+        "source_mtime_ns": 1791023907045521591,
+        "source_inode": 195188083,
+        "copy_inode": 19300258,
+        "sha256": "a2e82ed2347aba5f847e1590086f2ecb034caf67e648bebb4e512592f92cb3fb"
+      },
+      {
+        "path": "live/fission.state",
+        "bytes": 20554120,
+        "source_mtime_ns": 1791026742205297302,
+        "source_inode": 195188089,
+        "copy_inode": 19300259,
+        "sha256": "6839622ae790a13b53b9df31d7be24bdd4205279c2ba2f2e11f6f4f1e8996235"
+      },
+      {
+        "path": "live/live.lock",
+        "bytes": 0,
+        "source_mtime_ns": 1791023907041521586,
+        "source_inode": 195188078,
+        "copy_inode": 19300254,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "live/live.log",
+        "bytes": 41760000064,
+        "source_mtime_ns": 1791026632061734978,
+        "source_inode": 195188079,
+        "copy_inode": 19300255
+      },
+      {
+        "path": "live/live.rows",
+        "bytes": 40960000000,
+        "source_mtime_ns": 1791026632061734978,
+        "source_inode": 195188080,
+        "copy_inode": 19299711
+      },
+      {
+        "path": "meta.txt",
+        "bytes": 29,
+        "source_mtime_ns": 1791023907031412150,
+        "source_inode": 195188066,
+        "copy_inode": 19300242,
+        "sha256": "68eec4a30a9156b3ef32bf86bc9e34db8471e6767c04735bd29101dcdcc1b053"
+      },
+      {
+        "path": "offs.bin",
+        "bytes": 24,
+        "source_mtime_ns": 1791023907035073178,
+        "source_inode": 195188068,
+        "copy_inode": 19300244,
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      {
+        "path": "residual/res512.bin",
+        "bytes": 0,
+        "source_mtime_ns": 1791023907039110111,
+        "source_inode": 195188075,
+        "copy_inode": 19300251,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "residual/residual.checkpoint",
+        "bytes": 35,
+        "source_mtime_ns": 1791023907039521584,
+        "source_inode": 195188076,
+        "copy_inode": 19300252,
+        "sha256": "401f2d4ec5ea26984ae7f6832044d8cb5fcff508e5d57a663ca352342ec8b0ef"
+      },
+      {
+        "path": "residual/residual.lock",
+        "bytes": 0,
+        "source_mtime_ns": 1791023907037521581,
+        "source_inode": 195188073,
+        "copy_inode": 19300249,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "residual/residual.meta",
+        "bytes": 51,
+        "source_mtime_ns": 1791023907040521585,
+        "source_inode": 195188074,
+        "copy_inode": 19300250,
+        "sha256": "a0647d1992deddcf548d9023b114407cbec9ebea83715a259372f0fd41d752d1"
+      },
+      {
+        "path": "scale.bin",
+        "bytes": 4096,
+        "source_mtime_ns": 1791023907035739595,
+        "source_inode": 195188069,
+        "copy_inode": 19300245,
+        "sha256": "e9bac255f4adc7cb4ada9298e193a5ff66b434d15afabd458505325f29c398c7"
+      }
+    ],
+    "note": "Independent full copy. Only checkpoint device/inode identity and its XXH64 changed; codes, anchors, vector journal and topology unchanged."
+  },
+  "run_plan": {
+    "status": "launching",
+    "git_commit": "5e12b0012d4cb8bdd2993ff08580e916de82cc32",
+    "collection": "/home/chatelet/fission-residual-ram-10m-20261025/collection",
+    "output": "/home/chatelet/fission-residual-ram-10m-20261025/results",
+    "launch": "/home/chatelet/fission-residual-ram-10m-20261025/launch.sh",
+    "native_sha256": "1934691b5b4439a7099c631667b8c9bf979c7863a8a9b48dc62b8d55764a1398",
+    "driver_sha256": "23862606b3753eb2b27619e6daf6e15c357517ca5486eca96af1e8ca812067d7",
+    "note": "Only benchmark memory instrumentation differs from committed code. Instrumentation smoke passed. Other categorical 10M build/search is pending; do not overlap.",
+    "availability_note": "Categorical build exited with failure and no search service exists; all other Python benchmark processes absent at launch. Added a runtime guard aborting if another benchmark is detected."
+  },
+  "raw_sha256": "6c8ecfd484d984ff597c335db02db1ae39569c29e1e94a6c0dd02c8228aa43f5",
+  "validated_query_rows": 4096,
+  "benchmark_service": "fission-residual-ram-10m-20261025.service",
+  "started_local": "2026-10-25 11:58:07 Europe/Paris",
+  "completed_local": "2026-10-25 12:04:50 Europe/Paris",
+  "concurrency_check": "Guard passed before/after phases and every 16 queries. No competing Python bench_ process detected during these checks; not a continuous system-wide trace."
+}

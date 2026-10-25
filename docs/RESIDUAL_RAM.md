@@ -81,7 +81,7 @@ The existing live IO counters and `stats['bytes']` count actual requested IO,
 not cache hits; `entries` includes both RAM and disk records. The rerank reads
 remain visible and still depend on NVMe performance.
 
-## 10M measurement protocol, pending its benchmark slot
+## 10M measurement protocol and result
 
 Use `tests/bench_residual_ram.py` on an isolated copy of the prepared adaptive
 10M collection. Its library must be built from this branch; never overwrite a
@@ -106,7 +106,11 @@ Report recall@10, p50/p95/p99, candidate entries, physical bytes read, code and
 rerank reads, routing/scoring/IO times, cache allocation, RSS/cgroup peak and OOM
 events. Report index-open and cache-load times separately from query latency.
 Read and verify the full report rather than deriving a speedup from code bytes.
-The 10M performance run has not been executed in this worktree.
+The 10M run completed on 2026-10-25: median latency fell 13.85–18.36%, with
+identical IDs, scores and recall. Process RSS during searches was about 1.75 GB
+with the cache, versus 75–86 MB from NVMe; the full cgroup peak including startup
+file cache reached its 2.5 GB cap without OOM or swap.
+See the [complete 10M comparison](validation/residual-ram-10m-20261025.md).
 
 ## Correction checks completed
 
