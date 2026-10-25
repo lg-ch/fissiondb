@@ -10,8 +10,16 @@
 #define FISSION_MAGIC UINT64_C(0x314e4f4953534946)
 typedef struct {uint32_t head,tail,count;} FissionCell;
 typedef struct {uint32_t next,used;} FissionChunk;
+typedef struct {uint64_t offset;uint32_t count,valid;} FissionCachedCell;
+typedef struct {
+    uint64_t budget,allocated,payload;
+    uint32_t cells,reserved;
+    FissionCachedCell ranges[];
+} FissionCodeCache;
+_Static_assert(sizeof(FissionCachedCell)==16,"RAM cache directory layout");
 typedef struct LiveFission {
     AnchorFissionOps ops;
+    FissionCodeCache* code_cache;
     void* user;
     uint32_t cap,maximum,K,J,cell_capacity,chunk_capacity,free_head;
     FissionCell* cells;
@@ -62,10 +70,12 @@ static int fission_chunks(LiveFission*f,uint32_t need){
     uint32_t n=f->chunk_capacity?f->chunk_capacity:32;while(n<need){if(n>UINT32_MAX/2)return -1;n*=2;}
     FissionChunk*p=realloc(f->chunks,(size_t)n*sizeof(*p));if(!p)return -1;f->chunks=p;f->chunk_capacity=n;return 0;
 }
+#include "anchor_live_fission_cache.inc"
 #include "anchor_live_fission_slots.inc"
 static int fission_set_center(AnchorLive*l,uint32_t k,const float*v){
     LiveFission*f=l->fission;int native=f->ops.center_dim;
     float mx=0;for(int d=0;d<native;d++)mx=fmaxf(mx,fabsf(v[d]));if(!isfinite(mx)||mx<=0)return -1;
+    fission_cache_invalidate(f,k);
     int8_t*c=f->centers+(size_t)k*native;double norm=0;
     for(int d=0;d<native;d++){c[d]=(int8_t)lrintf(fmaxf(-127,fminf(127,v[d]*127/mx)));norm+=(int)c[d]*(int)c[d];}
     if(norm<=0)return -1;
@@ -73,6 +83,7 @@ static int fission_set_center(AnchorLive*l,uint32_t k,const float*v){
 }
 static int fission_append(AnchorLive*l,uint32_t k,uint32_t id,uint64_t offset,const float*v){
     LiveFission*f=l->fission;FissionCell*c=f->cells+k;uint8_t code[FISSION_ENTRY]={0};
+    fission_cache_invalidate(f,k);
     memcpy(code,&id,4);memcpy(code+4,&offset,8);
     if(f->ops.encode(f->user,v,f->centers+(size_t)k*f->ops.center_dim,code+12))return -1;
     uint32_t crc=XXH32(code,80,k);memcpy(code+80,&crc,4);
@@ -113,6 +124,7 @@ static int fission_split(AnchorLive*l,uint32_t cell){
     }
     /* Old versions/deletions can make a physical overflow disappear. */
     if(used<=f->cap){
+        fission_cache_invalidate(f,cell);
         f->cells[cell]=(FissionCell){FISSION_NONE,FISSION_NONE,0};
         for(uint32_t i=0;i<used;i++)if(fission_append(l,cell,ids[i],locations[i],raw+(size_t)i*D))goto done;
         rc=0;goto done;
@@ -246,7 +258,7 @@ static int live_fission_rebuild(AnchorLive*l){
        the same arena inode. Invalidate it durably before replacing any bytes. */
     if(unlinkat(l->dir_fd,"fission.state",0)&&errno!=ENOENT)return -1;
     if(fsync(l->dir_fd))return -1;
-    LiveFission*f=l->fission;f->K=f->J=0;fission_runs_reset(f);f->layout_version=2;f->checkpoint_end=0;f->splits=f->rewritten=f->records=0;
+    LiveFission*f=l->fission;free(f->code_cache);f->code_cache=NULL;f->K=f->J=0;fission_runs_reset(f);f->layout_version=2;f->checkpoint_end=0;f->splits=f->rewritten=f->records=0;
     f->queue_head=f->queue_tail=f->active=FISSION_NONE;f->pending=f->pressure=0;
     if(f->queued)memset(f->queued,0,f->cell_capacity);
     f->rebuilding=1;int rc=ftruncate(f->fd,0)||fission_replay(l,sizeof(LiveHeader));f->rebuilding=0;
@@ -291,6 +303,7 @@ done:
 static void live_fission_close(AnchorLive*l){
     LiveFission*f=l->fission;if(!f)return;
     fission_worker_stop(l);
+    free(f->code_cache);f->code_cache=NULL;
     if(!l->poisoned)fission_checkpoint_locked(l);
     if(f->fd>=0)close(f->fd);
     if(f->direct_fd>=0)close(f->direct_fd);
@@ -304,7 +317,7 @@ int anchor_live_fission_stats(AnchorLive*l,uint64_t v[8],double t[3]){
     if(!l||!l->fission||!v||!t||anchor_live_read_lock(l))return -1;
     LiveFission*f=l->fission;uint32_t largest=0;
     for(uint32_t k=0;k<f->K;k++)if(f->cells[k].count>largest)largest=f->cells[k].count;
-    uint64_t a[]={f->K,f->splits,f->rewritten,f->records,largest,(uint64_t)f->cell_capacity*(f->ops.center_dim+sizeof(FissionCell)+9)+(uint64_t)f->chunk_capacity*sizeof(FissionChunk)+sizeof(*f),(uint64_t)f->J*FISSION_CHUNK*FISSION_ENTRY,f->maximum};
+    uint64_t a[]={f->K,f->splits,f->rewritten,f->records,largest,(uint64_t)f->cell_capacity*(f->ops.center_dim+sizeof(FissionCell)+9)+(uint64_t)f->chunk_capacity*sizeof(FissionChunk)+sizeof(*f)+(f->code_cache?f->code_cache->allocated:0),(uint64_t)f->J*FISSION_CHUNK*FISSION_ENTRY,f->maximum};
     memcpy(v,a,sizeof(a));t[0]=f->split_ms;t[1]=f->split_max_ms;t[2]=f->last_split_ms;anchor_live_read_unlock(l);return 0;
 }
 #include "anchor_live_fission_io.inc"

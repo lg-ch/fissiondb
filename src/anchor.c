@@ -1229,6 +1229,17 @@ int anchor_query_unique_stats(AnchorQuery* c,uint64_t out[2]) {
     if(!c||c->failed||!out||!c->trace_unique)return -1;
     out[0]=c->trace_entries;out[1]=roaring_bitmap_get_cardinality(c->trace_unique);return 0;
 }
+int anchor_index_cache_residual_codes(AnchorIndex*idx,uint64_t budget){
+    if(!idx||__atomic_load_n(&idx->contexts,__ATOMIC_SEQ_CST))return -1;
+    return anchor_live_cache_codes(idx->live,budget);
+}
+int anchor_index_residual_cache_stats(AnchorIndex*idx,uint64_t out[7]){
+    return idx?anchor_live_code_cache_stats(idx->live,out):-1;
+}
+int anchor_query_residual_cache_stats(AnchorQuery*c,uint64_t out[2]){
+    if(!c||!out||c->failed)return -1;
+    out[0]=c->live_io.cache_cells;out[1]=c->live_io.cache_bytes;return 0;
+}
 int anchor_query_live_stats(AnchorQuery*c,uint64_t out[8],double timings[5]){
     if(!c||!out||!timings)return -1;
     AnchorLiveIO*io=&c->live_io;
@@ -1247,7 +1258,7 @@ void anchor_index_close(AnchorIndex* idx) {
     free(idx->A); free(idx->A8); free(idx->offs); free(idx->scale); free(idx->sgn); free(idx);
 }
 int anchor_index_dim(const AnchorIndex* idx) { return idx ? idx->meta.input_dim : 0; }
-uint64_t anchor_index_bytes(const AnchorIndex* idx) { return idx ? idx->bytes : 0; }
+uint64_t anchor_index_bytes(const AnchorIndex* idx) { return idx ? idx->bytes+anchor_live_code_cache_bytes(idx->live) : 0; }
 static int anchor_load_file(const char* dir, const char* name, void* dst, size_t bytes) {
     char path[1024]; snprintf(path, sizeof(path), "%s/%s", dir, name);
     FILE* f = fopen(path, "rb");
@@ -1470,7 +1481,7 @@ AnchorQuery* anchor_query_create(const AnchorIndex* idx, int np, int rr, int thr
      * frozen cells. The live reader falls back if its direct fd is unavailable. */
     ctx->res_live_direct=1;
     ctx->ph_stride = rr*4 > 16384 ? (size_t)rr*4 : 16384;
-    uint64_t owned = idx->bytes + sizeof(*ctx);
+    uint64_t owned = anchor_index_bytes(idx) + sizeof(*ctx);
     int dim = idx->meta.dim, reads = np > rr ? np : rr;
 #define ANC_ALLOC(field, count) do { \
     size_t bytes = (size_t)(count) * sizeof(*ctx->field); \

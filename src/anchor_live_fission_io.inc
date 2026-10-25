@@ -3,7 +3,8 @@
  * Caller pins published descriptors with live.lock for this entire operation.
  * Unpublished split writes never modify the used slots copied here. */
 typedef struct {
-    int n;
+    int n,reads;
+    uint8_t cached[256];
     unsigned pending;
     uint64_t offset[256],length[256],expected[256];
     uint8_t* dst[256];
@@ -17,19 +18,22 @@ static int fission_io_fail(AnchorLiveIO*io){
     return -1;
 }
 static int fission_io_submit(AnchorLiveIO*io,FissionReadBatch*b,int fd){
+    b->reads=0;for(int i=0;i<b->n;i++)if(!b->cached[i])b->reads++;
+    if(!b->reads)return 0;
     if(!*io->ring_ok||b->pending||io_uring_sq_ready(io->ring)||io_uring_cq_ready(io->ring)||
-       io_uring_sq_space_left(io->ring)<(unsigned)b->n)return fission_io_fail(io);
+       io_uring_sq_space_left(io->ring)<(unsigned)b->reads)return fission_io_fail(io);
     double t=fission_now();
     for(int i=0;i<b->n;i++){
+        if(b->cached[i])continue;
         struct io_uring_sqe*sqe=io_uring_get_sqe(io->ring);if(!sqe)return fission_io_fail(io);
         io_uring_prep_read(sqe,fd,b->dst[i],(unsigned)b->length[i],b->offset[i]);
         sqe->user_data=b->expected[i];
     }
-    b->pending=b->n;int submitted=0;
-    while(submitted<b->n){int n=io_uring_submit(io->ring);if(n==-EINTR)continue;
-        if(n<=0||n>b->n-submitted)return fission_io_fail(io);
+    b->pending=b->reads;int submitted=0;
+    while(submitted<b->reads){int n=io_uring_submit(io->ring);if(n==-EINTR)continue;
+        if(n<=0||n>b->reads-submitted)return fission_io_fail(io);
         submitted+=n;}
-    io->submits++;io->reads+=b->n;if((unsigned)b->n>io->max_pending)io->max_pending=b->n;
+    io->submits++;io->reads+=b->reads;if((unsigned)b->reads>io->max_pending)io->max_pending=b->reads;
     io->io_ms+=fission_now()-t;return 0;
 }
 static int fission_io_wait(AnchorLiveIO*io,FissionReadBatch*b){
@@ -49,7 +53,7 @@ static int fission_io_wait(AnchorLiveIO*io,FissionReadBatch*b){
  * is split across reads; allocation-chunk boundaries never cause extra IO. */
 static int fission_io_prepare(const LiveFission*f,const PackHit*routes,int rn,int*route,uint32_t*block,
                              AnchorLiveIO*io,FissionReadBatch*b,uint8_t*buffer,uint64_t*bytes,uint64_t*entries){
-    b->n=0;b->pending=0;size_t used=0;uint64_t file_bytes=(uint64_t)f->J*FISSION_CHUNK*FISSION_ENTRY;
+    b->n=0;b->reads=0;b->pending=0;memset(b->cached,0,sizeof(b->cached));size_t used=0;uint64_t file_bytes=(uint64_t)f->J*FISSION_CHUNK*FISSION_ENTRY;
     while(*route<rn&&b->n<io->width){
         uint32_t cell=routes[*route].id;
         if(*block==FISSION_NONE){(*route)++;if(*route<rn)*block=f->cells[routes[*route].id].head;continue;}
@@ -58,6 +62,12 @@ static int fission_io_prepare(const LiveFission*f,const PackHit*routes,int rn,in
         uint64_t skipped=((uint64_t)*block-c->head)*FISSION_CHUNK;
         if(skipped>=c->count){*block=FISSION_NONE;continue;}
         uint32_t count=c->count-(uint32_t)skipped;
+        const uint8_t*cached=skipped?NULL:fission_cache_cell(f,cell);
+        if(cached){
+            int i=b->n++;b->cached[i]=1;b->records[i]=(uint8_t*)cached;b->cell[i]=cell;b->count[i]=count;
+            io->cache_cells++;io->cache_bytes+=(uint64_t)count*FISSION_ENTRY;*entries+=count;
+            *block=FISSION_NONE;continue;
+        }
         uint64_t offset=(uint64_t)*block*FISSION_CHUNK*FISSION_ENTRY,length=(uint64_t)count*FISSION_ENTRY;
         uint64_t aligned=io->direct?offset&~UINT64_C(4095):offset;
         uint64_t read_size=io->direct?(length+(offset-aligned)+4095)&~UINT64_C(4095):length;
@@ -117,12 +127,12 @@ int anchor_live_search_fission(const AnchorLive*l,int probes,const float*q,const
     if(more<0)goto done;
     if(more&&(fission_io_submit(io,&batch[0],fd)||fission_io_wait(io,&batch[0])))goto done;
     while(more){
-        io->code_reads+=batch[current].n;if(io->direct)io->direct_reads+=batch[current].n;
+        io->code_reads+=batch[current].reads;if(io->direct)io->direct_reads+=batch[current].reads;
         int next=1-current;
         if(io->overlap){
             more=fission_io_prepare(f,routes,rn,&route,&block,io,&batch[next],io->buffer[next],bytes,entries);
             if(more<0)goto done;
-            if(more){if(fission_io_submit(io,&batch[next],fd))goto done;io->overlaps++;}
+            if(more){if(fission_io_submit(io,&batch[next],fd))goto done;if(batch[next].pending)io->overlaps++;}
         }
         if(fission_io_score(l,&batch[current],io,allowed,hits,&hn,capacity,score_code,user))goto done;
         if(io->overlap){if(more&&fission_io_wait(io,&batch[next]))goto done;current=next;}
@@ -138,7 +148,7 @@ int anchor_live_search_fission(const AnchorLive*l,int probes,const float*q,const
         if(!dup)selected[ns++]=i;
     }
     for(int first=0;first<ns;){
-        FissionReadBatch*b=&batch[0];b->n=0;b->pending=0;int begin=first;
+        FissionReadBatch*b=&batch[0];b->n=0;b->pending=0;memset(b->cached,0,sizeof(b->cached));int begin=first;
         while(first<ns&&b->n<io->width&&(size_t)(b->n+1)*l->dim*4<=io->capacity){
             int i=b->n++;b->offset[i]=hits[selected[first++]].offset+sizeof(LiveRecord);
             b->length[i]=b->expected[i]=(uint64_t)l->dim*4;b->dst[i]=io->buffer[0]+(size_t)i*l->dim*4;

@@ -218,6 +218,7 @@ static int fission_run_job(AnchorLive*l,uint32_t cell){
         if(f->cells[cell].count>f->cap+256)f->pressure--;
         for(int s=0;s<=j->split;s++){
             uint32_t k=s?j->other:cell;
+            fission_cache_invalidate(f,k);
             f->cells[k]=(FissionCell){j->blocks[s]?j->block_ids[s][0]:FISSION_NONE,j->blocks[s]?j->block_ids[s][j->blocks[s]-1]:FISSION_NONE,j->count[s]};
             memcpy(f->centers+(size_t)k*f->ops.center_dim,j->centers[s],f->ops.center_dim);f->scales[k]=j->scales[s];
             if(j->count[s]>f->cap+256)f->pressure++;

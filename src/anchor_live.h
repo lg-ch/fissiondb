@@ -24,6 +24,7 @@ typedef struct {
     size_t capacity;
     int width,overlap,direct;
     uint64_t reads,code_reads,rerank_reads,submits,overlaps,max_pending,direct_reads;
+    uint64_t cache_cells,cache_bytes;
     double route_ms,io_ms,score_ms,rerank_ms;
 } AnchorLiveIO;
 int anchor_live_enable_fission(AnchorLive*,uint32_t,uint32_t,const AnchorFissionOps*,void*);
@@ -37,6 +38,9 @@ int anchor_live_fission_center_info(AnchorLive*,uint64_t values[3]);
 int anchor_live_fission_progress(AnchorLive*,uint64_t values[8],double timings[3]);
 int anchor_live_search_fission(const AnchorLive*,int,const float*,const roaring_bitmap_t*,uint32_t*,float*,int,int,uint64_t*,uint64_t*,AnchorFissionScore,void*,AnchorLiveIO*);
 int anchor_live_has_fission(const AnchorLive*);
+int anchor_live_cache_codes(AnchorLive*,uint64_t);
+uint64_t anchor_live_code_cache_bytes(const AnchorLive*);
+int anchor_live_code_cache_stats(AnchorLive*,uint64_t out[7]);
 int anchor_live_pack(AnchorLive*,AnchorLiveEncode,void*);
 int anchor_live_snapshot(AnchorLive*,const char*);
 uint64_t anchor_live_unpacked_bytes(AnchorLive*);

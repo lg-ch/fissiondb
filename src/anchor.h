@@ -108,6 +108,16 @@ int anchor_query_unique_stats(AnchorQuery*,uint64_t out[2]);
    reads/buffer bytes; timings: lock wait/routing/IO wait+submit/scoring/rerank.
    IO includes rerank waits, so these timings are not additive. */
 int anchor_query_live_stats(AnchorQuery*,uint64_t out[8],double timings[5]);
+/* Adaptive live indexes only. Budget includes compact used records + directory,
+   excludes allocator overhead and other index state. Zero disables. Configure
+   without open query contexts. -2: insufficient budget/allocation; -1: IO/mode.
+   Mutated cells fall back to NVMe; explicit reload warms them again. */
+int anchor_index_cache_residual_codes(AnchorIndex*,uint64_t budget);
+/* Budget, allocation, payload, valid cells, cached records, required bytes and
+   required records for the current published topology. No cache: first five=0. */
+int anchor_index_residual_cache_stats(AnchorIndex*,uint64_t out[7]);
+/* Last query's cached cells/record bytes. Physical live IO stats exclude hits. */
+int anchor_query_residual_cache_stats(AnchorQuery*,uint64_t out[2]);
 /* Returns result count, -1 on invalid input/IO, -2 on memory limit.
    On failure outputs are invalid and the context must be closed. */
 int anchor_query_search(AnchorQuery* query, const float* vector, int top_k,

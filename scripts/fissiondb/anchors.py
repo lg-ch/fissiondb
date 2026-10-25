@@ -73,6 +73,9 @@ _lib.anchor_query_search.restype = C.c_int
 
 for name, args, result in (
     ('anchor_query_residual_io', [C.c_void_p,C.c_int,C.c_int,C.c_int], C.c_int),
+    ('anchor_index_cache_residual_codes', [C.c_void_p,C.c_uint64], C.c_int),
+    ('anchor_index_residual_cache_stats', [C.c_void_p,C.POINTER(C.c_uint64)], C.c_int),
+    ('anchor_query_residual_cache_stats', [C.c_void_p,C.POINTER(C.c_uint64)], C.c_int),
     ('anchor_query_adapt', [C.c_void_p,C.c_int,C.c_int,C.c_float,C.c_uint64,C.c_double], C.c_int),
     ('anchor_query_adapt_stats', [C.c_void_p,C.POINTER(C.c_double)], C.c_int),
     ('anchor_query_trace', [C.c_void_p,C.POINTER(C.c_uint32),C.c_int], C.c_int),
@@ -266,6 +269,46 @@ class AnchorIndex:
                 raise OSError('Fission center memory unavailable')
             result.update(zip(('center_dim','center_bytes','center_allocated_bytes'),map(int,values[:3])))
             return result
+
+    def _residual_cache_stats(self):
+        values=(C.c_uint64*7)()
+        if _lib.anchor_index_residual_cache_stats(self._handle,values):
+            raise ValueError('RAM code cache requires an adaptive live index')
+        return dict(zip(('budget_bytes','allocated_bytes','payload_bytes','valid_cells',
+                         'cached_records','required_bytes','required_records'),map(int,values)))
+
+    @property
+    def residual_cache_stats(self):
+        """Shared RAM snapshot allocation and validity, not process RSS."""
+        with self._lock:
+            self._require_live()
+            return self._residual_cache_stats()
+
+    def cache_residual_codes(self, memory_bytes):
+        """Load used cell records into shared RAM; zero disables the cache.
+
+        Adaptive live collections only. Close query contexts before configuring.
+        The budget includes payload and directory, excluding allocator overhead,
+        other index allocations, page cache and query buffers. Loading holds the
+        live write lock: use during startup or a quiescent maintenance window.
+        Cells changed by ingestion/fission fall back to the normal NVMe reader;
+        explicit reload refreshes them. Compaction drops the snapshot. Reopening
+        starts with the cache disabled. A reload frees the old allocation first;
+        IO/allocation failure leaves NVMe mode, never two payloads in memory.
+        """
+        memory_bytes=operator.index(memory_bytes)
+        if not 0<=memory_bytes<=2**64-1:
+            raise ValueError('memory_bytes must be a nonnegative uint64 budget')
+        with self._lock:
+            self._require_live()
+            if not self.fission:raise ValueError('RAM code cache requires an adaptive live index')
+            if any(q._handle for q in self._contexts):
+                raise ValueError('Close query contexts before configuring the RAM code cache')
+            rc=_lib.anchor_index_cache_residual_codes(self._handle,memory_bytes)
+            self.memory_bytes=_lib.anchor_index_bytes(self._handle)
+            if rc==-2:raise MemoryError('RAM code cache exceeds its budget or allocation failed')
+            if rc:raise OSError('Cannot load RAM code cache: IO failure or invalid index state')
+            return self._residual_cache_stats()
 
     def flush_fission(self):
         """Wait for pending splits while queries continue on published cells."""
@@ -491,6 +534,7 @@ class AnchorIndex:
                 if _lib.anchor_index_fission_center_info(self._handle,numbers):
                     raise OSError('Fission center memory unavailable')
                 result['fission'].update(zip(('center_dim','center_bytes','center_allocated_bytes'),map(int,numbers[:3])))
+                result['residual_cache']=self._residual_cache_stats()
             return result
 
     @property
@@ -554,6 +598,7 @@ class AnchorIndex:
             before, after = C.c_uint64(), C.c_uint64()
             if _lib.anchor_index_compact(self._handle, C.byref(before), C.byref(after)):
                 raise OSError('Live compaction failed; reopen after an ambiguous IO failure')
+            self.memory_bytes=_lib.anchor_index_bytes(self._handle)
             return {'before_bytes': before.value, 'after_bytes': after.value,
                     'saved_bytes': before.value - after.value}
 
@@ -708,6 +753,9 @@ class AnchorQuery:
                 result_stats['live']=dict(zip(('reads','code_reads','rerank_reads','submits','overlap_batches',
                     'max_pending','direct_reads','buffer_bytes'),map(int,counters)))
                 result_stats['live'].update(zip(('lock_wait_ms','route_ms','io_ms','score_ms','rerank_ms'),map(float,timings)))
+                cached=(C.c_uint64*2)()
+                if _lib.anchor_query_residual_cache_stats(self._handle,cached):raise OSError('RAM cache counters unavailable')
+                result_stats['residual_cache']=dict(zip(('cells','bytes'),map(int,cached)))
             if diagnostic_ids is not None:
                 trace=(C.c_uint64*3)()
                 if _lib.anchor_query_trace_stats(self._handle,trace):raise OSError('Diagnostic counters unavailable')

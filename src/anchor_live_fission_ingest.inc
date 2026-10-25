@@ -140,6 +140,7 @@ static int fission_append_publish(AnchorLive*l,FissionAppend*t){
     for(int i=0;i<t->ncells;i++){
         FissionAppendCell*c=t->cells+i;FissionCell*published=f->cells+c->cell;
         if(published->count<=f->cap+256&&published->count+c->added>f->cap+256)f->pressure++;
+        fission_cache_invalidate(f,c->cell);
         *published=c->replacement;
         fission_slot_count(f,published,c->old.count+c->added);fission_enqueue(f,c->cell);
     }

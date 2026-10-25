@@ -84,6 +84,11 @@ The allocation budget controls owned query memory. It does not bound the entire
 process, metadata postings or the operating-system page cache. Enforce total
 deployment memory with a cgroup and measure concurrent contexts explicitly.
 
+An optional shared RAM snapshot of used adaptive-cell records can remove code
+reads for unchanged cells. Its budget and per-query hits are explicit; changed
+cells fall back to NVMe. Exact reranking remains on disk. See
+[RAM cache sizing and operation](RESIDUAL_RAM.md).
+
 ## Live mutations and persistence
 
 New collections start empty. Their first insertion initializes live
