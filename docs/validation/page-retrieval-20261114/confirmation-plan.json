@@ -1,0 +1,35 @@
+{
+  "frozen_at": "2026-11-14T17:28:33.155291+00:00",
+  "primary": {
+    "bits": 256,
+    "pool": 4000,
+    "prefix_scale": 2,
+    "probes": 1536,
+    "rerank": 400
+  },
+  "secondary_predeclared": {
+    "pool": 8000
+  },
+  "development_queries": [
+    0,
+    63
+  ],
+  "heldout_queries": [
+    64,
+    511
+  ],
+  "repeat_order": [
+    "reference",
+    "cascade4000",
+    "cascade8000",
+    "cascade8000",
+    "cascade4000",
+    "reference"
+  ],
+  "thread_count": 1,
+  "cpu": 17,
+  "memory_limit_bytes": 1073741824,
+  "swap_limit_bytes": 0,
+  "library_sha256": "28560931cda779ada24ed98c3097b29032c60b9bfeb5f099a787806b82b200f3",
+  "notes": "Both configurations fixed before inspecting heldout outputs. Report unchanged/changed IDs and recall honestly. Device caches not flushed."
+}

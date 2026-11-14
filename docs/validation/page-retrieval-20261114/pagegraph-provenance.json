@@ -1,0 +1,37 @@
+{
+  "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+  "checkpoint_sha256": "6839622ae790a13b53b9df31d7be24bdd4205279c2ba2f2e11f6f4f1e8996235",
+  "code_stat": [
+    33200,
+    195188081,
+    66306,
+    1,
+    0,
+    0,
+    8070365184,
+    1794674937,
+    1791026457,
+    1792917595
+  ],
+  "source_files": {
+    "live/fission.state": {
+      "size": 20554120,
+      "mtime_ns": 1791026742205297302,
+      "inode": 195188089
+    },
+    "live/fission.codes": {
+      "size": 8070365184,
+      "mtime_ns": 1791026457932827237,
+      "inode": 195188081
+    },
+    "live/live.log": {
+      "size": 41760000064,
+      "mtime_ns": 1791026632061734978,
+      "inode": 195188079
+    }
+  },
+  "seed": 52,
+  "input_dim": 768,
+  "threads": 16,
+  "code_sha256": "146573d81a2c31d6f38939f4e67511caaa1037ca9b7a973236ceb76c591db38e"
+}

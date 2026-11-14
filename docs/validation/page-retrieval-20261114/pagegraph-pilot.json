@@ -1,0 +1,150 @@
+{
+  "opening_seconds": 0.01707492582499981,
+  "results": [
+    {
+      "budget": 256,
+      "recall": 0.5874999999999999,
+      "p50_ms": 7.0443505,
+      "p95_ms": 9.673836499999998,
+      "mean_physical_bytes": 5368256.0,
+      "mean_codes": 11993.171875,
+      "resources": {
+        "maxrss_bytes": 60071936,
+        "rss_bytes": 60506112,
+        "memory.current": "41713664",
+        "memory.peak": "41725952",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 40685568\nfile 57344\nkernel 364544\nkernel_stack 0\npagetables 229376\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 40574976\ninactive_file 0\nactive_file 57344\nunevictable 0\nslab_reclaimable 2832\nslab_unreclaimable 114648\nslab 117480\nworkingset_refault_anon 0\nworkingset_refault_file 7\nworkingset_activate_anon 0\nworkingset_activate_file 7\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 11272\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    },
+    {
+      "budget": 512,
+      "recall": 0.665625,
+      "p50_ms": 9.633922,
+      "p95_ms": 13.5022966,
+      "mean_physical_bytes": 7465088.0,
+      "mean_codes": 23771.15625,
+      "resources": {
+        "maxrss_bytes": 60399616,
+        "rss_bytes": 60690432,
+        "memory.current": "41951232",
+        "memory.peak": "41967616",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 41037824\nfile 110592\nkernel 385024\nkernel_stack 0\npagetables 233472\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 49152\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 40964096\ninactive_file 53248\nactive_file 57344\nunevictable 0\nslab_reclaimable 13648\nslab_unreclaimable 120368\nslab 134016\nworkingset_refault_anon 0\nworkingset_refault_file 7\nworkingset_activate_anon 0\nworkingset_activate_file 7\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 11361\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    },
+    {
+      "budget": 1024,
+      "recall": 0.7515625,
+      "p50_ms": 17.109591,
+      "p95_ms": 25.209057599999998,
+      "mean_physical_bytes": 11659584.0,
+      "mean_codes": 47182.796875,
+      "resources": {
+        "maxrss_bytes": 60563456,
+        "rss_bytes": 60903424,
+        "memory.current": "42147840",
+        "memory.peak": "42160128",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 41238528\nfile 159744\nkernel 376832\nkernel_stack 0\npagetables 233472\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 41218048\ninactive_file 102400\nactive_file 57344\nunevictable 0\nslab_reclaimable 14992\nslab_unreclaimable 116176\nslab 131168\nworkingset_refault_anon 0\nworkingset_refault_file 7\nworkingset_activate_anon 0\nworkingset_activate_file 7\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 11410\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    },
+    {
+      "budget": 2048,
+      "recall": 0.8265625,
+      "p50_ms": 34.578579000000005,
+      "p95_ms": 50.35710759999999,
+      "mean_physical_bytes": 20048320.0,
+      "mean_codes": 93925.734375,
+      "resources": {
+        "maxrss_bytes": 60727296,
+        "rss_bytes": 61149184,
+        "memory.current": "42553344",
+        "memory.peak": "42561536",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 41476096\nfile 208896\nkernel 376832\nkernel_stack 0\npagetables 233472\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 41459712\ninactive_file 151552\nactive_file 57344\nunevictable 0\nslab_reclaimable 16336\nslab_unreclaimable 116176\nslab 132512\nworkingset_refault_anon 0\nworkingset_refault_file 7\nworkingset_activate_anon 0\nworkingset_activate_file 7\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 11468\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    },
+    {
+      "budget": 4096,
+      "recall": 0.8734375000000001,
+      "p50_ms": 75.5492755,
+      "p95_ms": 105.55862649999999,
+      "mean_physical_bytes": 36825728.0,
+      "mean_codes": 187290.59375,
+      "resources": {
+        "maxrss_bytes": 61054976,
+        "rss_bytes": 61456384,
+        "memory.current": "42909696",
+        "memory.peak": "42917888",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 41783296\nfile 258048\nkernel 376832\nkernel_stack 0\npagetables 233472\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 41766912\ninactive_file 200704\nactive_file 57344\nunevictable 0\nslab_reclaimable 19016\nslab_unreclaimable 116176\nslab 135192\nworkingset_refault_anon 0\nworkingset_refault_file 7\nworkingset_activate_anon 0\nworkingset_activate_file 7\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 11543\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    },
+    {
+      "budget": 8192,
+      "recall": 0.9125000000000001,
+      "p50_ms": 170.5508625,
+      "p95_ms": 221.94310839999997,
+      "mean_physical_bytes": 70380224.0,
+      "mean_codes": 373364.25,
+      "resources": {
+        "maxrss_bytes": 61546496,
+        "rss_bytes": 61845504,
+        "memory.current": "42999808",
+        "memory.peak": "43237376",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 42176512\nfile 307200\nkernel 380928\nkernel_stack 0\npagetables 233472\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 42176512\ninactive_file 249856\nactive_file 57344\nunevictable 0\nslab_reclaimable 19024\nslab_unreclaimable 116176\nslab 135200\nworkingset_refault_anon 0\nworkingset_refault_file 7\nworkingset_activate_anon 0\nworkingset_activate_file 7\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 11639\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    }
+  ],
+  "configuration": {
+    "phase": "query",
+    "output": "/home/chatelet/fission-pagegraph-10m-geometry-20261114",
+    "parent": null,
+    "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+    "queries": "/root/fission-qdrant10m-aws-20261003/queries/queries.npy",
+    "truth": "/root/fission-qdrant10m-aws-20261003/queries/gt-10000000.npz",
+    "threads": 16,
+    "cpu": 17,
+    "count": 64,
+    "start": 0,
+    "budgets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "seeds": 64,
+    "beam": 32,
+    "rerank": 400,
+    "name": "pilot",
+    "mode": "page",
+    "library": null
+  },
+  "library_sha256": "02235822f3362fdc0e484bf1c3ea40b2692dc235a1f9de0e0625ec7599091908",
+  "resources": {
+    "maxrss_bytes": 61546496,
+    "rss_bytes": 42631168,
+    "memory.current": "23900160",
+    "memory.peak": "43237376",
+    "memory.max": "1073741824",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 22986752\nfile 356352\nkernel 376832\nkernel_stack 0\npagetables 233472\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 22945792\ninactive_file 299008\nactive_file 57344\nunevictable 0\nslab_reclaimable 23256\nslab_unreclaimable 98456\nslab 121712\nworkingset_refault_anon 0\nworkingset_refault_file 7\nworkingset_activate_anon 0\nworkingset_activate_file 7\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 11685\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  }
+}
