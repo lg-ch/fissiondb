@@ -1,0 +1,54 @@
+{
+  "frozen_at": "2026-11-14T18:05:13.850692+00:00",
+  "selected": [
+    {
+      "bits": 256,
+      "pools": [
+        4000,
+        8000
+      ]
+    },
+    {
+      "bits": 384,
+      "pools": [
+        3200
+      ]
+    },
+    {
+      "bits": 512,
+      "pools": [
+        800
+      ]
+    }
+  ],
+  "io": "adjacent coalescence, gap0, pipeline, early rejection",
+  "permutations": false,
+  "bonus": false,
+  "development": [
+    0,
+    63
+  ],
+  "revalidation": [
+    64,
+    511
+  ],
+  "revalidation_previously_seen": true,
+  "queries": 512,
+  "repeats": 2,
+  "threads": 1,
+  "cpu": 17,
+  "memory_max": 1073741824,
+  "swap_max": 0,
+  "library_hashes": {
+    "old256": "28560931cda779ada24ed98c3097b29032c60b9bfeb5f099a787806b82b200f3",
+    "optimized256": "8dc36353bea18aa8e9a8b4bb2f93eb6e1f9663299f0d4e3b1c894f92041c1641",
+    "384": "5260c1fda2e47d502d28794bc30f7e03d3475bf2f15b8f83ba2d37a6a3e587ec",
+    "512": "1a00e2913167adad6dffe345172c50cf2ca90fb40f44381ef0bd7c396ad98ea4"
+  },
+  "libraries": {
+    "old256": "/home/chatelet/fission-cascade256-10m-20261114/residual_cascade.so",
+    "optimized256": "/tmp/cascade256-v2.so",
+    "384": "/home/chatelet/fission-cascade384-10m-20261114/residual_cascade.so",
+    "512": "/home/chatelet/fission-cascade512-10m-20261114/residual_cascade.so"
+  }
+}

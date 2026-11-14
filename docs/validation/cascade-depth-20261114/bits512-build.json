@@ -1,0 +1,80 @@
+{
+  "seconds": 9.046178349060938,
+  "resources": {
+    "maxrss_bytes": 75866112,
+    "rss_bytes": 76144640,
+    "memory.current": "1136410624",
+    "memory.peak": "2147483648",
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 7279\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 57368576\nfile 1040236544\nkernel 37388288\nkernel_stack 16384\npagetables 323584\nsec_pagetables 0\npercpu 704\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 73728\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 14680064\nshmem_thp 0\ninactive_anon 0\nactive_anon 57368576\ninactive_file 1039982592\nactive_file 253952\nunevictable 0\nslab_reclaimable 36917528\nslab_unreclaimable 123976\nslab 37041504\nworkingset_refault_anon 0\nworkingset_refault_file 583\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 962266\npgsteal 962215\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 962266\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 962215\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 215319\npgmajfault 0\npgrefill 13\npgactivate 61\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "file_bytes": {
+    "prefix.bin": 1397473280,
+    "suffix.bin": 360480768,
+    "meta.bin": 15433448
+  },
+  "provenance": {
+    "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+    "checkpoint_sha256": "6839622ae790a13b53b9df31d7be24bdd4205279c2ba2f2e11f6f4f1e8996235",
+    "source_files": {
+      "meta.txt": {
+        "size": 29,
+        "mtime_ns": 1791023907031412150,
+        "inode": 195188066
+      },
+      "live/fission.state": {
+        "size": 20554120,
+        "mtime_ns": 1791026742205297302,
+        "inode": 195188089
+      },
+      "live/fission.codes": {
+        "size": 8070365184,
+        "mtime_ns": 1791026457932827237,
+        "inode": 195188081
+      },
+      "live/live.log": {
+        "size": 41760000064,
+        "mtime_ns": 1791026632061734978,
+        "inode": 195188079
+      }
+    },
+    "input_dim": 768,
+    "seed": 52,
+    "bits": 512,
+    "library_sha256": "1a00e2913167adad6dffe345172c50cf2ca90fb40f44381ef0bd7c396ad98ea4",
+    "code_sha256": "9b3e294d41ab634730cdc8a1e51270da5f4e5c99410f0138e62f0a79ade5f701",
+    "configuration": {
+      "phase": "build",
+      "output": "/home/chatelet/fission-cascade512-10m-20261114",
+      "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+      "queries": "/root/fission-qdrant10m-aws-20261003/queries/queries.npy",
+      "truth": "/root/fission-qdrant10m-aws-20261003/queries/gt-10000000.npz",
+      "library": null,
+      "bits": 512,
+      "prefix_scale": null,
+      "suffix_io": "baseline",
+      "max_run_pages": 32,
+      "gap_pages": 0,
+      "early_reject": false,
+      "cpu": 17,
+      "count": 64,
+      "start": 0,
+      "probes": [
+        1536,
+        1024
+      ],
+      "pools": [
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "rerank": 400,
+      "mode": "cascade",
+      "name": "pilot",
+      "reference_results": null
+    }
+  }
+}

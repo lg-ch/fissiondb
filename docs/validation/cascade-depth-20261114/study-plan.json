@@ -1,0 +1,24 @@
+{
+  "created": "2026-11-14T17:49:53.117120+00:00",
+  "development_queries": [
+    0,
+    63
+  ],
+  "validation_queries": [
+    64,
+    511
+  ],
+  "validation_previously_used": true,
+  "warning": "The same 512 independent q-to-d queries have already been measured in the prior study. This is repeat validation, not a new unseen query corpus. No synthetic/doc-to-doc queries substituted.",
+  "source": "10M existing immutable fixture",
+  "threads": 1,
+  "cpu": 17,
+  "memory_limit_bytes": 1073741824,
+  "swap_limit_bytes": 0,
+  "plans": [
+    "exact IO scheduling ablations",
+    "128/256/384/512 code layout comparisons",
+    "intra-cell locality repack preserves paired record bytes"
+  ],
+  "production_edits": false
+}

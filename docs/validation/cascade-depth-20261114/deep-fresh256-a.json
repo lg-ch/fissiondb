@@ -1,0 +1,176 @@
+{
+  "opening_seconds": 0.010850573889911175,
+  "before_open": {
+    "maxrss_bytes": 54943744,
+    "rss_bytes": 42954752,
+    "memory.current": "30216192",
+    "memory.peak": "69586944",
+    "memory.max": "1073741824",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 23932928\nfile 4943872\nkernel 1028096\nkernel_stack 16384\npagetables 307200\nsec_pagetables 0\npercpu 704\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 0\nfile_dirty 602112\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 23760896\ninactive_file 4943872\nactive_file 0\nunevictable 0\nslab_reclaimable 562936\nslab_unreclaimable 125968\nslab 688904\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 74397\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "after_open": {
+    "maxrss_bytes": 75153408,
+    "rss_bytes": 75296768,
+    "memory.current": "62459904",
+    "memory.peak": "69586944",
+    "memory.max": "1073741824",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 56193024\nfile 4943872\nkernel 1073152\nkernel_stack 16384\npagetables 339968\nsec_pagetables 0\npercpu 704\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 602112\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 56115200\ninactive_file 4943872\nactive_file 0\nunevictable 0\nslab_reclaimable 562936\nslab_unreclaimable 131296\nslab 694232\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 82274\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "after_close": {
+    "maxrss_bytes": 84307968,
+    "rss_bytes": 84471808,
+    "memory.current": "71036928",
+    "memory.peak": "71041024",
+    "memory.max": "1073741824",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 63528960\nfile 6094848\nkernel 1126400\nkernel_stack 16384\npagetables 352256\nsec_pagetables 0\npercpu 704\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 73728\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 63520768\ninactive_file 6086656\nactive_file 0\nunevictable 0\nslab_reclaimable 601848\nslab_unreclaimable 144048\nslab 745896\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 84095\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "results": [
+    {
+      "probes": 1536,
+      "pool": 4000,
+      "bits": 256,
+      "prefix_scale": 2.0,
+      "recall": 0.9675781250000001,
+      "p50_ms": 32.115002000000004,
+      "p95_ms": 34.5428871,
+      "mean_physical_read_bytes": 77701744.0,
+      "mean_stats": {
+        "total_ms": 32.09645808394998,
+        "route_ms": 0.6597300828434527,
+        "read_ms": 10.549948488362134,
+        "score_ms": 18.19836063683033,
+        "rerank_ms": 2.67328536324203,
+        "stage1_reads": 1536.0,
+        "stage1_bytes": 64384952.0,
+        "stage1_scored": 1701948.0546875,
+        "stage2_reads": 1573.015625,
+        "stage2_bytes": 10046200.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 3270592.0,
+        "owned_bytes": 34839912.0
+      },
+      "resources": {
+        "maxrss_bytes": 84307968,
+        "rss_bytes": 84430848,
+        "memory.current": "70352896",
+        "memory.peak": "70356992",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 63447040\nfile 5509120\nkernel 1105920\nkernel_stack 16384\npagetables 352256\nsec_pagetables 0\npercpu 704\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 573440\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 63434752\ninactive_file 5509120\nactive_file 0\nunevictable 0\nslab_reclaimable 582232\nslab_unreclaimable 144048\nslab 726280\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 84071\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      },
+      "reference_comparison": {
+        "same_ranked_ids": 0.943359375,
+        "same_id_set": 0.974609375,
+        "same_ranked_scores": 0.974609375,
+        "same_scanned_assignments": 1.0,
+        "recall_delta": -0.0019531249999999996
+      }
+    },
+    {
+      "probes": 1536,
+      "pool": 8000,
+      "bits": 256,
+      "prefix_scale": 2.0,
+      "recall": 0.9693359375,
+      "p50_ms": 36.3846055,
+      "p95_ms": 39.9778169,
+      "mean_physical_read_bytes": 85341808.0,
+      "mean_stats": {
+        "total_ms": 36.39257564302534,
+        "route_ms": 0.6718130763620138,
+        "read_ms": 12.969248664099723,
+        "score_ms": 20.050761273596436,
+        "rerank_ms": 2.683415070641786,
+        "stage1_reads": 1536.0,
+        "stage1_bytes": 64384952.0,
+        "stage1_scored": 1701948.0546875,
+        "stage2_reads": 2449.0234375,
+        "stage2_bytes": 17686288.0,
+        "stage2_scored": 8000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 3270568.0,
+        "owned_bytes": 35351912.0
+      },
+      "resources": {
+        "maxrss_bytes": 84307968,
+        "rss_bytes": 84475904,
+        "memory.current": "71036928",
+        "memory.peak": "71041024",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 63528960\nfile 6094848\nkernel 1126400\nkernel_stack 16384\npagetables 352256\nsec_pagetables 0\npercpu 704\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 73728\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 63520768\ninactive_file 6086656\nactive_file 0\nunevictable 0\nslab_reclaimable 601848\nslab_unreclaimable 144048\nslab 745896\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 84095\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      },
+      "reference_comparison": {
+        "same_ranked_ids": 0.9609375,
+        "same_id_set": 0.994140625,
+        "same_ranked_scores": 0.994140625,
+        "same_scanned_assignments": 1.0,
+        "recall_delta": -0.00019531250000000017
+      }
+    }
+  ],
+  "configuration": {
+    "phase": "query",
+    "output": "/home/chatelet/fission-cascade256-identity-10m-20261114",
+    "parent": null,
+    "tile": 64,
+    "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+    "queries": "/root/fission-qdrant10m-aws-20261003/queries/queries.npy",
+    "truth": "/root/fission-qdrant10m-aws-20261003/queries/gt-10000000.npz",
+    "library": "/tmp/cascade256-v2.so",
+    "bits": 256,
+    "prefix_scale": null,
+    "suffix_io": "pipeline",
+    "max_run_pages": 32,
+    "gap_pages": 0,
+    "early_reject": true,
+    "cpu": 17,
+    "count": 512,
+    "start": 0,
+    "probes": [
+      1536
+    ],
+    "pools": [
+      4000,
+      8000
+    ],
+    "bonus_pool": 0,
+    "rerank": 400,
+    "mode": "cascade",
+    "name": "deep-fresh256-a",
+    "reference_results": "/home/chatelet/fission-cascade512-10m-20261114/deep-native-a.jsonl"
+  },
+  "library_sha256": "8dc36353bea18aa8e9a8b4bb2f93eb6e1f9663299f0d4e3b1c894f92041c1641",
+  "checkpoint_sha256": "6839622ae790a13b53b9df31d7be24bdd4205279c2ba2f2e11f6f4f1e8996235",
+  "source_files": {
+    "meta.txt": {
+      "size": 29,
+      "mtime_ns": 1791023907031412150,
+      "inode": 195188066
+    },
+    "live/fission.state": {
+      "size": 20554120,
+      "mtime_ns": 1791026742205297302,
+      "inode": 195188089
+    },
+    "live/fission.codes": {
+      "size": 8070365184,
+      "mtime_ns": 1791026457932827237,
+      "inode": 195188081
+    },
+    "live/live.log": {
+      "size": 41760000064,
+      "mtime_ns": 1791026632061734978,
+      "inode": 195188079
+    }
+  }
+}

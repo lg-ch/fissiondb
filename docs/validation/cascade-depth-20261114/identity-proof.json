@@ -1,0 +1,14 @@
+{
+  "meta.bin": {
+    "sha256": "d57ca5b6dddc864d27946bb93632a2e597cae33b87971d93a950a8b6dbcc82fa",
+    "size": 16680688
+  },
+  "prefix.bin": {
+    "sha256": "44926a8285a4dd6b715e96f7b968b9834fc3f8fd3439d15a45d5cfc9068f3afd",
+    "size": 757092352
+  },
+  "suffix.bin": {
+    "sha256": "57520bdbd866464e27028e79ecb8e066fea59d074e7d44f11fa5ad1786419fad",
+    "size": 999067648
+  }
+}

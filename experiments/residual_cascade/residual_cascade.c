@@ -1,4 +1,4 @@
-/* Immutable research fixture: same cell routing, 128/256 -> 512 residual cascade.
+/* Immutable research fixture: same cell routing, 128/256/384/512 -> 512 residual cascade.
  * Includes production scorers/reference adapter, never opens a mutable index.
  * The prefix estimate is deliberately not advertised as a recall guarantee.
  */
@@ -7,8 +7,8 @@
 #ifndef RC_BITS
 #define RC_BITS 128u
 #endif
-#if RC_BITS != 128 && RC_BITS != 256
-#error "RC_BITS must be 128 or 256"
+#if RC_BITS != 128 && RC_BITS != 256 && RC_BITS != 384 && RC_BITS != 512
+#error "RC_BITS must be 128, 256, 384 or 512"
 #endif
 #define RC_PREFIX_CODE (RC_BITS/8u)
 #define RC_SUFFIX_CODE (64u-RC_PREFIX_CODE)
@@ -21,7 +21,17 @@ typedef struct {
 } RcMeta;
 typedef struct {uint64_t prefix,suffix,checksum;uint32_t count,reserved;} RcCell;
 typedef struct {uint16_t beta,gain;uint8_t code[RC_PREFIX_CODE];} RcPrefix;
-typedef struct {uint64_t offset;uint32_t id;uint8_t code[RC_SUFFIX_CODE];uint32_t reserved;} RcSecondary;
+typedef struct {
+    uint64_t offset;uint32_t id;
+#if RC_SUFFIX_CODE > 0
+    uint8_t code[RC_SUFFIX_CODE];uint32_t reserved;
+#else
+    /* Full-prefix ablation has no secondary sign bits. This C11 union keeps
+     * the same four reserved bytes and a valid pointer for zero-byte memcpy,
+     * without a nonstandard zero-length array or a larger disk record. */
+    union {uint32_t reserved;uint8_t code[4];};
+#endif
+} RcSecondary;
 typedef struct {
     double total_ms,route_ms,read_ms,score_ms,rerank_ms;
     uint64_t stage1_reads,stage1_bytes,stage1_scored,stage2_reads,stage2_bytes;
@@ -38,7 +48,7 @@ typedef struct {
 } RcBatch;
 typedef struct {
     RcMeta m;RcCell*cells;int8_t*anchors,*signs;float*scales;uint64_t*checksums;
-    int prefix,suffix,log,ring_ok;uint8_t*io[2];struct io_uring ring;uint64_t owned;float prefix_scale;
+    int prefix,suffix,log,ring_ok;uint8_t*io[2];struct io_uring ring;uint64_t owned;float prefix_scale;uint32_t suffix_io_mode,max_run_pages,gap_pages,early_reject;
 } RcIndex;
 _Static_assert(sizeof(RcPrefix)==4+RC_PREFIX_CODE && sizeof(RcSecondary)==16+RC_SUFFIX_CODE &&
                sizeof(RcPrefix)+sizeof(RcSecondary)==84 && sizeof(RcCell)==32,"cascade disk layout");
@@ -151,7 +161,7 @@ void*rc_open(const char*out,const char*log_path){
        fstat(x->suffix,&st)||(uint64_t)st.st_size!=m->suffix_bytes||fstat(x->log,&st)||
        (uint64_t)st.st_size!=m->log_bytes||(uint64_t)st.st_dev!=m->log_device||(uint64_t)st.st_ino!=m->log_inode||
        io_uring_queue_init(RC_WIDTH,&x->ring,0))goto bad;
-    x->ring_ok=1;x->prefix_scale=512.0f/RC_BITS;
+    x->ring_ok=1;x->prefix_scale=512.0f/RC_BITS;x->max_run_pages=32;
     x->owned=sizeof(*x)+m->K*(sizeof(RcCell)+m->input+4)+m->suffix_bytes/4096*8+1024+2*RC_BUFFER;
     return x;
 bad:if(fd>=0)close(fd);free(data);rc_close(x);return NULL;
@@ -160,6 +170,11 @@ bad:if(fd>=0)close(fd);free(data);rc_close(x);return NULL;
  * A handle is single-query/thread; set this only between queries. */
 int rc_set_prefix_scale(void*ptr,float factor){
     RcIndex*x=ptr;if(!x||!isfinite(factor)||factor<0)return -1;x->prefix_scale=factor;return 0;
+}
+
+int rc_configure_io(void*ptr,uint32_t mode,uint32_t max_run_pages,uint32_t gap_pages,uint32_t early_reject){
+    RcIndex*x=ptr;if(!x||mode>2||!max_run_pages||max_run_pages>RC_BUFFER/4096||gap_pages>=max_run_pages||early_reject>1)return -1;
+    x->suffix_io_mode=mode;x->max_run_pages=max_run_pages;x->gap_pages=gap_pages;x->early_reject=early_reject;return 0;
 }
 
 static int rc_abort(RcIndex*x){if(x->ring_ok){io_uring_queue_exit(&x->ring);x->ring_ok=0;}return -1;}
@@ -203,6 +218,8 @@ static void rc_prepare(RcIndex*x,const PgCandidate*routes,uint32_t n,uint32_t*ne
         if(len>RC_BUFFER-used)break;uint32_t i=b->count++;b->route[i]=r;b->offset[i]=c->prefix;b->length[i]=len;b->data[i]=x->io[buffer]+used;used+=len;(*next)++;}
 }
 
+#include "io_optimized.inc"
+
 int rc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st){
     RcIndex*x=ptr;if(!x||!x->ring_ok||!q||!out||!values||!st||!probes||!pool||rr<10||pool<2*rr||pool>10000000||rr>1000000)return -1;
     memset(st,0,sizeof(*st));double begin=now_ms();if(probes>x->m.K)probes=x->m.K;
@@ -231,9 +248,10 @@ int rc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,ui
                 /* Same 512-coordinate quantizer; prefix estimates the full dot.
                  * Scaling by 512/RC_BITS assumes exchangeable rotated coordinates only. */
                 int dot=2*score_tq1(p[j].code,w->weights,64,RC_BITS)-w->prefix_sum;
-                RcCandidate v={.p=p[j],.position=j,.route=r,
-                    .score=x->prefix_scale*dot*w->scale*h2f(p[j].gain)+h2f(p[j].beta)*w->qa};
-                if(!isfinite(v.score)){result=-4;goto done;}rc_offer(hits,&hn,pool,v);
+                float score=x->prefix_scale*dot*w->scale*h2f(p[j].gain)+h2f(p[j].beta)*w->qa;
+                if(!isfinite(score)){result=-4;goto done;}
+                if(x->early_reject&&hn==pool&&score<=hits[0].score)continue;
+                RcCandidate v={.p=p[j],.position=j,.route=r,.score=score};rc_offer(hits,&hn,pool,v);
             }
             st->stage1_reads++;st->stage1_bytes+=b->length[i];st->stage1_scored+=c->count;
         }
@@ -247,6 +265,10 @@ int rc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,ui
         if(at%4096+sizeof(RcSecondary)>4096)needs[nn++]=(RcNeed){at/4096+1,i,1};
     }
     qsort(needs,nn,sizeof(*needs),rc_need_cmp);st->score_ms+=now_ms()-t;
+    if(x->suffix_io_mode){
+        result=rc_fetch_suffix_optimized(x,routes,hits,tails,needs,nn,st,x->max_run_pages,x->gap_pages,x->suffix_io_mode==2);
+        if(result)goto done;
+    } else {
     for(uint32_t first=0;first<nn;){
         RcBatch*b=batch;memset(b,0,sizeof(*b));uint32_t starts[RC_WIDTH],ends[RC_WIDTH];
         while(first<nn&&b->count<RC_WIDTH){uint32_t i=b->count++;starts[i]=first;uint64_t page=needs[first].page;
@@ -262,6 +284,7 @@ int rc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,ui
             }
         }
         st->stage2_reads+=b->count;st->stage2_bytes+=(uint64_t)b->count*4096;st->score_ms+=now_ms()-t;
+    }
     }
     /* Restore original assignment visitation order for score ties, matching the
      * production cell/record scan before its 2*rerank heap is formed. */
@@ -291,3 +314,7 @@ done:
         (uint64_t)pool*(sizeof(*hits)+sizeof(*tails)+2*sizeof(*needs))+(uint64_t)rr*(2*sizeof(*full)+4);
     free(routes);free(weights);free(hits);free(tails);free(needs);free(full);free(selected);return result;
 }
+
+#include "repack.inc"
+
+#include "bonus_query.inc"

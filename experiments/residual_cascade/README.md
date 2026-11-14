@@ -1,17 +1,27 @@
 # Residual cascade experiment
 
-Measured on the 10M/768d GB10 fixture: **256 bits, pool 4,000, 1,536 cells,
+First study, measured on the 10M/768d GB10 fixture: **256 bits, pool 4,000, 1,536 cells,
 400 reranks** gives 35.97 ms median and 96.7578% recall versus 59.32 ms and 96.9531%
 for the current scan, with 77.70 MB versus 149.38 MB read. Pool 8,000 gives 42.74 ms
 and 96.9336% recall. These are two repeats of 512 queries, including 448 held-out
 queries. [Full results and limitations](../../docs/validation/retrieval-cascade-10m-20261114.md).
+The [follow-up study](../../docs/validation/cascade-depth-10m-20261114.md)
+extends this to 384 and 512 bits and improves IO scheduling. On the same original
+files, the 256-bit / 8k median falls from 47.35 to 41.09 ms, with identical
+results and bytes read. Newly written files perform differently even when
+byte-identical: do not attribute that effect to the algorithm or compare
+latencies across studies without a concurrent reference. The follow-up reuses
+the previous study's queries, so its revalidation set is not newly unseen.
 The prototype is not integrated into production ingestion or search.
 
 This prototype tests whether fewer disk bytes can be read while preserving the
 recall of the existing exhaustive cell route. It retains the same anchor route,
 the existing 512-bit residual codes and their coefficients, and the exact rerank.
-Only candidate selection between routing and reranking changes. It is an
-experiment, with no recall or latency guarantee.
+The split representation also uses an immutable specialized search path, with
+different checksum granularity and deferred ID/offset retrieval. It omits native
+live-version, deletion and override checks. Its speedup over production is not
+an isolated measurement of candidate selection. It is an experiment, with no
+recall or latency guarantee.
 
 The source collection is opened read-only and locked against ingestion. Building
 writes a new directory and never replaces or modifies source cells. Querying
@@ -26,6 +36,8 @@ The prefix size is selected at compile time and recorded in the file format:
 | --- | ---: | ---: | ---: |
 | 128 | 20 | 64 | 384 |
 | 256 | 36 | 48 | 256 |
+| 384 | 52 | 32 | 128 |
+| 512 | 68 | 16 | 0 |
 
 The first-stage record contains stored float16 beta/gain and the original prefix
 sign bits. Its secondary record contains the source-vector offset, document ID,
@@ -36,7 +48,7 @@ There are no new vectors, new cells, or new residual quantization during this
 conversion.
 
 For the existing two-assignment 10M collection, payload storage is therefore
-20M × (20 + 64) = 20M × (36 + 48) = 1.68 GB, plus per-cell alignment and metadata. This does not
+20M × 84 = 1.68 GB for every format, plus per-cell alignment and metadata. This does not
 include the original exact-vector log, which is reused for the final rerank.
 
 For query `q`, anchor `a`, rotated query/anchor `qr, ar`, and original signs `s`,
@@ -51,11 +63,14 @@ score512 = beta * qa + gain512 * dot(w, s)
 
 The implementation uses the existing quantized query weights and their scale.
 Multiplication by four for 128 bits, or two for 256 bits, compensates for retaining
-one quarter or one half of the terms. It
+one quarter or one half of the terms; 384 bits uses 4/3. It
 is a statistical estimator under coordinate exchangeability; the fixed prefix
 of a fixed seeded rotation is not an unbiased estimator for every individual
 query or document. In particular, a larger pool may recover candidates lost
 by that estimate, but finite pool sizes do not guarantee identical recall.
+At 512 bits the first stage already uses the full residual score. In this
+two-assignment fixture, a pool of at least twice the rerank count retains enough
+assignments for that many distinct documents, without prefix-score approximation.
 
 `--prefix-scale` overrides that multiplier at query time, without rebuilding.
 For example, compare `--bits 128 --prefix-scale 2` and `--prefix-scale 3` with
@@ -93,8 +108,8 @@ python3 experiments/residual_cascade/run.py query --output /path/to/new-cascade 
 python3 experiments/residual_cascade/run.py query --output /path/to/new-cascade --mode cascade --name cascade --cpu 17 --count 64 --probes 1536 1024 --pools 2000 4000 8000 16000 --reference-results /path/to/new-cascade/reference.jsonl
 ```
 
-Use `--bits 256` on both build and query commands to test the longer prefix in a
-separate output directory. The default is 128. A library reports its compiled
+Use `--bits 256`, `--bits 384` or `--bits 512` on both build and query commands to
+test another prefix in a separate output directory. The default is 128. A library reports its compiled
 prefix length through `rc_bits()`; the driver checks it, and the C opener rejects
 the opposite disk format. Older metadata version 1 and provenance without a
 `bits` field mean the original 128-bit layout and remain readable by its new
@@ -120,3 +135,44 @@ Keep failures and partial outputs for diagnosis. A small pilot is a screening
 test; confirmation requires a larger query set and repeat runs with alternating
 reference/cascade order. Accept the cascade only after checking recall and exact
 result differences, disk bytes, IOPS, latency, and memory together.
+
+## IO scheduling and further experiments
+
+The optimized query settings are `--suffix-io pipeline --max-run-pages 32
+--gap-pages 0 --early-reject`. Adjacent requested suffix pages are coalesced into
+extents, and IO for the next batch overlaps checksum validation and assembly of
+the current batch. The existing two 8 MiB buffers are reused. With zero gaps,
+the requested page set, bytes, full-score candidates and output remain unchanged.
+Early rejection avoids copying candidates already below the prefix heap cutoff.
+`coalesce` enables grouping without overlap; `baseline` retains the original IO
+schedule. Increasing `--gap-pages` reads extra pages and must be measured.
+
+For example, after building a separate 512-bit representation:
+
+```sh
+python3 experiments/residual_cascade/run.py query --output /path/to/cascade512 --bits 512 --mode cascade --name pipeline512 --cpu 17 --count 512 --probes 1536 --pools 800 --suffix-io pipeline --max-run-pages 32 --gap-pages 0 --early-reject
+```
+
+Two optional experiments are retained for reproducibility, not selected for the
+fast-NVMe profile:
+
+- `repack --parent /path/to/cascade256 --output /path/to/new-repack --bits 256
+  --tile 128` groups paired records within each cell by prefix Hamming similarity.
+  Source files remain immutable, and every record's bytes and cell membership are
+  preserved. A tile larger than every cell produces an identical-copy control.
+  The reordered files did not outperform that control in the follow-up study.
+- `query ... --bonus-pool 32000` maintains a second prefix heap. Extra candidates
+  are rescored only when their entire secondary record is already covered by
+  primary-pool reads. This keeps suffix IO unchanged but increases CPU and memory
+  costs; it was slower than simply increasing the primary pool on this NVMe.
+
+Run the targeted tests with:
+
+```sh
+python3 -m pytest -q experiments/residual_cascade/test_*.py
+```
+
+They cover four formats, native full-pool equivalence, IO modes, page-boundary
+assembly, checksums, immutable repacking and bonus-page-set invariants. The
+benchmark report separately checks recall, per-ID scores and measured resource
+use on the 10M fixture.

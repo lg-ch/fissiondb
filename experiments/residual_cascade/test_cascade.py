@@ -29,14 +29,14 @@ def source_hashes(source):
 def libraries(tmp_path_factory):
     path = tmp_path_factory.mktemp('residual-cascade-libraries')
     result = {}
-    for bits in (128, 256):
+    for bits in (128, 256, 384, 512):
         library_path = path / f'cascade-{bits}.so'
         MODULE.compile(library_path, bits)
         result[bits] = library_path, MODULE.library(library_path, bits)
     return result
 
 
-@pytest.fixture(scope='module', params=[128, 256], ids=['128bits', '256bits'])
+@pytest.fixture(scope='module', params=[128, 256, 384, 512], ids=['128bits', '256bits', '384bits', '512bits'])
 def built(request, tmp_path_factory, libraries):
     bits = request.param
     path = tmp_path_factory.mktemp(f'residual-cascade-{bits}')
@@ -106,7 +106,7 @@ def test_full_pool_matches_readonly_reference_and_preserves_source(built):
     assert cascade and reference
     header, cells = disk_cells(path / 'cascade')
     assert header[1] == bits
-    secondary_bytes = 64 if bits == 128 else 48
+    secondary_bytes = 80 - bits // 8
     expected_read_bytes = sum(((cell[3] * secondary_bytes + 4095) // 4096) * 4096
                               for cell in cells)
     cases = [(query, None) for query in np.load(path / 'queries.npy')]
@@ -200,17 +200,18 @@ def test_corrupted_payload_is_rejected_without_changing_source(built, tmp_path, 
 
 def test_library_rejects_the_other_prefix_format(built, libraries):
     path, library, before, bits = built
-    other_bits = 256 if bits == 128 else 128
-    other_path, other_library = libraries[other_bits]
     assert library.rc_bits() == bits
-    assert other_library.rc_bits() == other_bits
-    with pytest.raises(ValueError, match='prefix bits'):
-        MODULE.library(other_path, bits)
-    unexpected = other_library.rc_open(os.fsencode(path / 'cascade'),
-                                       os.fsencode(path / 'source/live/live.log'))
-    if unexpected:
-        other_library.rc_close(unexpected)
-    assert not unexpected
+    for other_bits, (other_path, other_library) in libraries.items():
+        if other_bits == bits:
+            continue
+        assert other_library.rc_bits() == other_bits
+        with pytest.raises(ValueError, match='prefix bits'):
+            MODULE.library(other_path, bits)
+        unexpected = other_library.rc_open(os.fsencode(path / 'cascade'),
+                                           os.fsencode(path / 'source/live/live.log'))
+        if unexpected:
+            other_library.rc_close(unexpected)
+        assert not unexpected
     assert source_hashes(path / 'source') == before
 
 
@@ -245,3 +246,64 @@ def test_prefix_scale_validation_and_full_pool_invariance(built):
         library.rc_close(cascade)
         library.pg_reference_close(reference)
     assert source_hashes(source) == before
+
+
+def test_full_prefix_512_minimal_pool_matches_reference(built):
+    path, library, before, bits = built
+    if bits != 512:
+        pytest.skip('The exact 512-bit first-stage score is specific to this ablation')
+    source = path / 'source'
+    meta = (source / 'meta.txt').read_text().split()
+    cascade = library.rc_open(os.fsencode(path / 'cascade'),
+                              os.fsencode(source / 'live/live.log'))
+    reference = library.pg_reference_open(os.fsencode(source), int(meta[8]), int(meta[6]))
+    assert cascade and reference
+    try:
+        # Two assignments per document: 2*rerank=128 is sufficient when the
+        # first pass already computes the complete original 512-bit score.
+        for query in np.load(path / 'queries.npy'):
+            result, ids, scores, stats = query_cascade(library, cascade, query, 128)
+            expected_ids = np.empty(10, np.uint32)
+            expected_scores = np.empty(10, np.float32)
+            expected_stats = MODULE.ReferenceStats()
+            expected_result = library.pg_reference_query(
+                reference, query.ctypes.data, 256, 64, expected_ids.ctypes.data,
+                expected_scores.ctypes.data, C.byref(expected_stats))
+            assert result == expected_result == 10
+            np.testing.assert_array_equal(ids, expected_ids)
+            np.testing.assert_allclose(scores, expected_scores, atol=2e-6, rtol=0)
+            assert stats.stage1_scored == expected_stats.scored == 4096
+            assert stats.stage2_scored == 128
+            assert stats.rerank_reads == expected_stats.rerank_reads == 64
+    finally:
+        library.rc_close(cascade)
+        library.pg_reference_close(reference)
+    assert source_hashes(source) == before
+
+
+def test_io_scheduling_and_early_rejection_preserve_queries(built):
+    path, library, before, bits = built
+    handle=library.rc_open(os.fsencode(path/'cascade'),os.fsencode(path/'source/live/live.log'))
+    assert handle
+    try:
+        for q in np.load(path/'queries.npy')[:4]:
+            assert library.rc_configure_io(handle,0,32,0,0)==0
+            n,ids,scores,stats=query_cascade(library,handle,q,128)
+            assert n==10
+            for mode,gap,early in [(0,0,1),(1,0,0),(2,0,0),(2,0,1),(2,1,1)]:
+                assert library.rc_configure_io(handle,mode,32,gap,early)==0
+                n2,i2,s2,st2=query_cascade(library,handle,q,128)
+                assert n2==10
+                np.testing.assert_array_equal(i2,ids)
+                np.testing.assert_array_equal(s2,scores)
+                assert st2.stage1_scored==stats.stage1_scored
+                assert st2.stage2_scored==stats.stage2_scored
+                assert st2.rerank_reads==stats.rerank_reads
+                if gap==0: assert st2.stage2_bytes==stats.stage2_bytes
+                else: assert st2.stage2_bytes>=stats.stage2_bytes
+                assert st2.stage2_reads<=stats.stage2_reads
+        assert library.rc_configure_io(handle,3,32,0,0)==-1
+        assert library.rc_configure_io(handle,2,0,0,0)==-1
+        assert library.rc_configure_io(handle,2,32,32,0)==-1
+    finally: library.rc_close(handle)
+    assert source_hashes(path/'source')==before

@@ -1,0 +1,62 @@
+{
+  "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+  "checkpoint_sha256": "6839622ae790a13b53b9df31d7be24bdd4205279c2ba2f2e11f6f4f1e8996235",
+  "source_files": {
+    "meta.txt": {
+      "size": 29,
+      "mtime_ns": 1791023907031412150,
+      "inode": 195188066
+    },
+    "live/fission.state": {
+      "size": 20554120,
+      "mtime_ns": 1791026742205297302,
+      "inode": 195188089
+    },
+    "live/fission.codes": {
+      "size": 8070365184,
+      "mtime_ns": 1791026457932827237,
+      "inode": 195188081
+    },
+    "live/live.log": {
+      "size": 41760000064,
+      "mtime_ns": 1791026632061734978,
+      "inode": 195188079
+    }
+  },
+  "input_dim": 768,
+  "seed": 52,
+  "bits": 384,
+  "library_sha256": "5260c1fda2e47d502d28794bc30f7e03d3475bf2f15b8f83ba2d37a6a3e587ec",
+  "code_sha256": "9b3e294d41ab634730cdc8a1e51270da5f4e5c99410f0138e62f0a79ade5f701",
+  "configuration": {
+    "phase": "build",
+    "output": "/home/chatelet/fission-cascade384-10m-20261114",
+    "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+    "queries": "/root/fission-qdrant10m-aws-20261003/queries/queries.npy",
+    "truth": "/root/fission-qdrant10m-aws-20261003/queries/gt-10000000.npz",
+    "library": null,
+    "bits": 384,
+    "prefix_scale": null,
+    "suffix_io": "baseline",
+    "max_run_pages": 32,
+    "gap_pages": 0,
+    "early_reject": false,
+    "cpu": 17,
+    "count": 64,
+    "start": 0,
+    "probes": [
+      1536,
+      1024
+    ],
+    "pools": [
+      2000,
+      4000,
+      8000,
+      16000
+    ],
+    "rerank": 400,
+    "mode": "cascade",
+    "name": "pilot",
+    "reference_results": null
+  }
+}

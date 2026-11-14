@@ -1,0 +1,67 @@
+{
+  "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+  "checkpoint_sha256": "6839622ae790a13b53b9df31d7be24bdd4205279c2ba2f2e11f6f4f1e8996235",
+  "source_files": {
+    "meta.txt": {
+      "size": 29,
+      "mtime_ns": 1791023907031412150,
+      "inode": 195188066
+    },
+    "live/fission.state": {
+      "size": 20554120,
+      "mtime_ns": 1791026742205297302,
+      "inode": 195188089
+    },
+    "live/fission.codes": {
+      "size": 8070365184,
+      "mtime_ns": 1791026457932827237,
+      "inode": 195188081
+    },
+    "live/live.log": {
+      "size": 41760000064,
+      "mtime_ns": 1791026632061734978,
+      "inode": 195188079
+    }
+  },
+  "input_dim": 768,
+  "seed": 52,
+  "bits": 256,
+  "library_sha256": "439c3d438b8d6a921535cad9f4866bedaa5e32578e55cdde336e162065857d16",
+  "code_sha256": "e621bd9e54f7c9b0edd6264c02376554ee0787d8f53d5caf63609633bffad766",
+  "configuration": {
+    "phase": "repack",
+    "output": "/home/chatelet/fission-cascade256-repack64-10m-20261114",
+    "parent": "/home/chatelet/fission-cascade256-10m-20261114",
+    "tile": 64,
+    "source": "/root/fission-qdrant10m-aws-20261003/benchmark/collection",
+    "queries": "/root/fission-qdrant10m-aws-20261003/queries/queries.npy",
+    "truth": "/root/fission-qdrant10m-aws-20261003/queries/gt-10000000.npz",
+    "library": "/tmp/pytest-of-chatelet/pytest-91/cascade-repack-library0/cascade256.so",
+    "bits": 256,
+    "prefix_scale": null,
+    "suffix_io": "baseline",
+    "max_run_pages": 32,
+    "gap_pages": 0,
+    "early_reject": false,
+    "cpu": 17,
+    "count": 64,
+    "start": 0,
+    "probes": [
+      1536,
+      1024
+    ],
+    "pools": [
+      2000,
+      4000,
+      8000,
+      16000
+    ],
+    "rerank": 400,
+    "mode": "cascade",
+    "name": "pilot",
+    "reference_results": null
+  },
+  "parent": "/home/chatelet/fission-cascade256-10m-20261114",
+  "parent_meta_sha256": "d57ca5b6dddc864d27946bb93632a2e597cae33b87971d93a950a8b6dbcc82fa",
+  "repack_tile": 64
+}

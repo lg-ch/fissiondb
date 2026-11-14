@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Immutable 128/256 -> 512 bit residual cascade; build and query run separately."""
+"""Immutable 128/256/384/512 -> 512 bit residual cascade; build and query run separately."""
 import os
 os.environ.update(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
 
@@ -42,8 +42,8 @@ class ReferenceStats(C.Structure):
 
 
 def compile(out, bits=128):
-    if bits not in (128, 256):
-        raise ValueError('Cascade prefix must have 128 or 256 bits')
+    if bits not in (128, 256, 384, 512):
+        raise ValueError('Cascade prefix must have 128, 256, 384 or 512 bits')
     flags = (['-march=armv8.2-a+dotprod+fp16'] if platform.machine() == 'aarch64'
              else ['-march=x86-64'])
     subprocess.run([
@@ -67,11 +67,17 @@ def library(path, bits=None):
     result.rc_open.restype = C.c_void_p
     result.rc_set_prefix_scale.argtypes = [C.c_void_p, C.c_float]
     result.rc_set_prefix_scale.restype = C.c_int
+    if hasattr(result,'rc_configure_io'):
+        result.rc_configure_io.argtypes=[C.c_void_p]+[C.c_uint32]*4
+        result.rc_configure_io.restype=C.c_int
     result.rc_close.argtypes = [C.c_void_p]
     result.rc_close.restype = None
     result.rc_query.argtypes = [C.c_void_p, C.c_void_p] + [C.c_uint32] * 3 + [
         C.c_void_p, C.c_void_p, C.POINTER(Stats)]
     result.rc_query.restype = C.c_int
+    if hasattr(result,'rc_query_bonus'):
+        result.rc_query_bonus.argtypes=[C.c_void_p,C.c_void_p]+[C.c_uint32]*4+[C.c_void_p,C.c_void_p,C.POINTER(Stats)]
+        result.rc_query_bonus.restype=C.c_int
     result.pg_reference_open.argtypes = [C.c_char_p, C.c_uint32, C.c_uint64]
     result.pg_reference_open.restype = C.c_void_p
     result.pg_reference_close.argtypes = [C.c_void_p]
@@ -141,20 +147,27 @@ def references(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=['build', 'query'])
+    parser.add_argument('phase', choices=['build', 'query', 'repack'])
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--parent',type=Path)
+    parser.add_argument('--tile',type=int,default=64)
     parser.add_argument('--source', type=Path, default=SOURCE)
     parser.add_argument('--queries', type=Path, default=QUERIES / 'queries.npy')
     parser.add_argument('--truth', type=Path, default=QUERIES / 'gt-10000000.npz')
     parser.add_argument('--library', type=Path)
-    parser.add_argument('--bits', type=int, choices=[128, 256], default=128)
+    parser.add_argument('--bits', type=int, choices=[128, 256, 384, 512], default=128)
     parser.add_argument('--prefix-scale', type=float,
                         help='Override first-stage residual multiplier; default 512 / bits')
+    parser.add_argument('--suffix-io',choices=['baseline','coalesce','pipeline'],default='baseline')
+    parser.add_argument('--max-run-pages',type=int,default=32)
+    parser.add_argument('--gap-pages',type=int,default=0)
+    parser.add_argument('--early-reject',action='store_true')
     parser.add_argument('--cpu', type=int, default=17)
     parser.add_argument('--count', type=int, default=64)
     parser.add_argument('--start', type=int, default=0)
     parser.add_argument('--probes', type=int, nargs='+', default=[1536, 1024])
     parser.add_argument('--pools', type=int, nargs='+', default=[2000, 4000, 8000, 16000])
+    parser.add_argument('--bonus-pool',type=int,default=0)
     parser.add_argument('--rerank', type=int, default=400)
     parser.add_argument('--mode', choices=['cascade', 'reference'], default='cascade')
     parser.add_argument('--name', default='pilot')
@@ -171,6 +184,10 @@ def main():
             not math.isfinite(args.prefix_scale) or args.prefix_scale < 0):
         parser.error('--prefix-scale must be finite and nonnegative')
 
+    if not 1<=args.max_run_pages<=2048 or not 0<=args.gap_pages<args.max_run_pages:
+        parser.error('Require 1 <= max-run-pages <= 2048 and 0 <= gap-pages < max-run-pages')
+    if args.bonus_pool and (args.bonus_pool<max(args.pools) or args.bonus_pool+max(args.pools)>1000000):
+        parser.error('Bonus pool must cover the primary pool, with combined capacity <= 1M')
     source = args.source.resolve()
     out = args.output.resolve()
     if out == source or source in out.parents:
@@ -186,6 +203,28 @@ def main():
         input_dim, seed = int(meta[8]), int(meta[6])
         libpath = args.library.resolve() if args.library else out / 'residual_cascade.so'
 
+        if args.phase == 'repack':
+            if args.parent is None or not 1<=args.tile<=65536:
+                parser.error('Repack requires --parent and tile in 1..65536')
+            parent=args.parent.resolve()
+            before_parent={name:{'size':(parent/name).stat().st_size,'mtime_ns':(parent/name).stat().st_mtime_ns,'inode':(parent/name).stat().st_ino} for name in ('meta.bin','prefix.bin','suffix.bin')}
+            provenance=json.loads((parent/'provenance.json').read_text())
+            if provenance['checkpoint_sha256']!=checkpoint or provenance['source_files']!=original or provenance.get('bits',128)!=args.bits:
+                raise RuntimeError('Repack source does not match the collection and bits')
+            out.mkdir(parents=True,exist_ok=False)
+            if not args.library:compile(libpath,args.bits)
+            lib=library(libpath,args.bits)
+            lib.rc_repack.argtypes=[C.c_char_p,C.c_char_p,C.c_uint32];lib.rc_repack.restype=C.c_int
+            started=time.monotonic();result=lib.rc_repack(os.fsencode(parent),os.fsencode(out),args.tile)
+            if result:raise RuntimeError(f'Repack failed: {result}; partial output preserved')
+            assert snapshot(source)==original and hashlib.sha256(state.read_bytes()).hexdigest()==checkpoint
+            after_parent={name:{'size':(parent/name).stat().st_size,'mtime_ns':(parent/name).stat().st_mtime_ns,'inode':(parent/name).stat().st_ino} for name in before_parent}
+            assert before_parent==after_parent
+            provenance.update(parent=str(parent),parent_meta_sha256=hashlib.sha256((parent/'meta.bin').read_bytes()).hexdigest(),repack_tile=args.tile,configuration=configuration(args),library_sha256=hashlib.sha256(libpath.read_bytes()).hexdigest())
+            save(out/'provenance.json',provenance)
+            save(out/'build.json',{'seconds':time.monotonic()-started,'resources':resources(),'file_bytes':{name:(out/name).stat().st_size for name in ('prefix.bin','suffix.bin','meta.bin')},'provenance':provenance})
+            save(out/'progress-build.json',{'phase':'built'})
+            return
         if args.phase == 'build':
             out.mkdir(parents=True, exist_ok=False)
             if not args.library:
@@ -263,6 +302,12 @@ def main():
             if library_handle.rc_set_prefix_scale(handle, effective_prefix_scale) != 0:
                 library_handle.rc_close(handle)
                 raise RuntimeError(f'Invalid prefix scale: {effective_prefix_scale}')
+        if args.mode=='cascade':
+            io_mode={'baseline':0,'coalesce':1,'pipeline':2}[args.suffix_io]
+            if hasattr(library_handle,'rc_configure_io'):
+                assert library_handle.rc_configure_io(handle,io_mode,args.max_run_pages,args.gap_pages,int(args.early_reject))==0
+            elif io_mode or args.early_reject:
+                raise RuntimeError('Selected library does not support IO options')
         opening = time.monotonic() - started
         after_open = resources()
         summaries = []
@@ -278,7 +323,9 @@ def main():
                             stats = Stats() if args.mode == 'cascade' else ReferenceStats()
                             io_before = physical_bytes()
                             began = time.perf_counter_ns()
-                            if args.mode == 'cascade':
+                            if args.mode == 'cascade' and args.bonus_pool:
+                                count = library_handle.rc_query_bonus(handle, queries[qi].ctypes.data,probes,pool,args.bonus_pool,args.rerank,ids.ctypes.data,scores.ctypes.data,C.byref(stats))
+                            elif args.mode == 'cascade':
                                 count = library_handle.rc_query(
                                     handle, queries[qi].ctypes.data, probes, pool, args.rerank,
                                     ids.ctypes.data, scores.ctypes.data, C.byref(stats))
@@ -294,6 +341,7 @@ def main():
                                 'mode': args.mode, 'query': int(qi) + args.start,
                                 'probes': probes, 'pool': pool, 'rerank': args.rerank,
                                 'bits': args.bits,
+                                'bonus_pool':args.bonus_pool, 'suffix_io': args.suffix_io, 'max_run_pages': args.max_run_pages, 'gap_pages': args.gap_pages, 'early_reject':args.early_reject,
                                 'prefix_scale': effective_prefix_scale,
                                 'ms': elapsed_ms,
                                 'recall': len(set(map(int, ids)) & set(map(int, truth[qi]))) / 10,

@@ -80,7 +80,7 @@ selection and exact rerank; Python call timing adds the call overhead.
 The first-pass reference's mean scoring timer is 47.23 ms versus 20.25 ms for 4k.
 This gain includes both reduced 512-bit scoring and a format-level checksum change:
 reference validates XXH32 per 84-byte record; cascade validates whole prefix extents
-and suffix pages using XXH64. It is **not an isolated SIMD kernel comparison**.
+and suffix pages using XXH64. It is **not an isolated SIMD kernel comparison**. A subsequent [512-bit control](cascade-depth-10m-20261114.md) also identifies costs omitted by the immutable prototype: per-record live-version/deletion checks, generic callbacks and the reference rerank bookkeeping. The end-to-end gain is not attributable to reduced precision alone.
 IO can overlap scoring; internal timers should not be blindly added together.
 
 Fixture opening takes 12.0–16.2 ms for the reference and 11.0–12.9 ms for the cascade,
