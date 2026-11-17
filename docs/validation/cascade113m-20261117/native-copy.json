@@ -1,0 +1,101 @@
+{
+  "configuration": {
+    "phase": "copy-native",
+    "index": "/root/mangrove-datasets/msmarco-e78737fe/index-200k",
+    "residual": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k",
+    "base": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+    "workload": "/root/mangrove-robust-calibration/workload.npz",
+    "output": "/home/chatelet/fission-cascade113m-20261117/native-fresh",
+    "data": null,
+    "library": null,
+    "bits": 256,
+    "mode": "cascade",
+    "name": "pilot",
+    "cpu": 17,
+    "split": "validation",
+    "start": 0,
+    "count": 600,
+    "order_seed": 171126,
+    "probes": [
+      1536
+    ],
+    "pools": [
+      4000,
+      8000
+    ],
+    "rerank": 400,
+    "suffix_io": "pipeline",
+    "early_reject": false
+  },
+  "source": {
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt": {
+      "size": 43,
+      "device": 66306,
+      "inode": 196870201,
+      "mtime_ns": 1789509414037921585,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin": {
+      "size": 819200000,
+      "device": 66306,
+      "inode": 196870169,
+      "mtime_ns": 1789509413257085119,
+      "allocated_bytes": 819204096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin": {
+      "size": 1600008,
+      "device": 66306,
+      "inode": 196870180,
+      "mtime_ns": 1789509414034964097,
+      "allocated_bytes": 1601536
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin": {
+      "size": 4096,
+      "device": 66306,
+      "inode": 196870193,
+      "mtime_ns": 1789509414037090389,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin": {
+      "size": 29954363208,
+      "device": 66306,
+      "inode": 196870197,
+      "mtime_ns": 1789509413245014928,
+      "allocated_bytes": 29958533120
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.meta": {
+      "size": 54,
+      "device": 66306,
+      "inode": 196870175,
+      "mtime_ns": 1789511367600019651,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.checkpoint": {
+      "size": 40,
+      "device": 66306,
+      "inode": 196870172,
+      "mtime_ns": 1789511367598019649,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin": {
+      "size": 16338743568,
+      "device": 66306,
+      "inode": 196870207,
+      "mtime_ns": 1789511367583019634,
+      "allocated_bytes": 16338751488
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": {
+      "size": 232490496008,
+      "device": 66306,
+      "inode": 195333294,
+      "mtime_ns": 1789344445675668233,
+      "allocated_bytes": 232490553344
+    }
+  },
+  "bytes": 16338743568,
+  "sha256": "2cb4c2f704996d5424463c5d62c3b87dec421b8bebebb358e3efa18be1174d75",
+  "copy_seconds": 46.78590118396096,
+  "source_unchanged": true,
+  "destination_inode": 19019191,
+  "note": "Fresh residual payload only; index anchors and exact f16 base remain shared."
+}

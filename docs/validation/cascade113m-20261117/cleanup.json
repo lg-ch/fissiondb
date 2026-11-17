@@ -1,0 +1,140 @@
+{
+  "status": "complete",
+  "date": "2026-11-17",
+  "authorization": "User explicitly approved listed195GBcleanup",
+  "free_before_bytes": 358023868416,
+  "deleted": [
+    {
+      "path": "/home/chatelet/fission-residual-ram-10m-20261025/collection/live/live.rows",
+      "allocated_bytes": 40960008192,
+      "bytes": 40960000000,
+      "dev": 66306,
+      "inode": 19299711,
+      "mtime_ns": 1792948626943770079,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-residual-ram-10m-20261025/collection/live/live.log",
+      "allocated_bytes": 42910015488,
+      "bytes": 42910000064,
+      "dev": 66306,
+      "inode": 19300255,
+      "mtime_ns": 1792948683957707085,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-residual-ram-10m-20261025/collection/live/fission.codes",
+      "allocated_bytes": 6722236416,
+      "bytes": 8070365184,
+      "dev": 66306,
+      "inode": 19300111,
+      "mtime_ns": 1792924355364522305,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-ingest-graph-ab-10m-20261025/collection/live/live.rows",
+      "allocated_bytes": 41164808192,
+      "bytes": 41164800000,
+      "dev": 66306,
+      "inode": 19300319,
+      "mtime_ns": 1792961867467349210,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-ingest-graph-ab-10m-20261025/collection/live/live.log",
+      "allocated_bytes": 41968812032,
+      "bytes": 41968800064,
+      "dev": 66306,
+      "inode": 19301382,
+      "mtime_ns": 1792961867467349210,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-ingest-graph-ab-10m-20261025/collection/live/fission.codes",
+      "allocated_bytes": 6730719232,
+      "bytes": 8070365184,
+      "dev": 66306,
+      "inode": 19300541,
+      "mtime_ns": 1792961867484349235,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-pagegraph-10m-20261114/pages.bin",
+      "allocated_bytes": 3720130560,
+      "bytes": 3720126464,
+      "dev": 66306,
+      "inode": 19300853,
+      "mtime_ns": 1794675026172617837,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-pagegraph-10m-valid-20261114/pages.bin",
+      "allocated_bytes": 3720130560,
+      "bytes": 3720126464,
+      "dev": 66306,
+      "inode": 19302238,
+      "mtime_ns": 1794675331801021467,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-pagegraph-10m-portals-20261114/pages.bin",
+      "allocated_bytes": 3720130560,
+      "bytes": 3720126464,
+      "dev": 66306,
+      "inode": 19302240,
+      "mtime_ns": 1794675520218667727,
+      "links": 1
+    },
+    {
+      "path": "/home/chatelet/fission-pagegraph-10m-geometry-20261114/pages.bin",
+      "allocated_bytes": 3720130560,
+      "bytes": 3720126464,
+      "dev": 66306,
+      "inode": 19299574,
+      "mtime_ns": 1794676272948305045,
+      "links": 1
+    }
+  ],
+  "already_missing": [],
+  "unreadable_process_fd_dirs": 366,
+  "protected_before": {
+    "/root/fission-qdrant10m-aws-20261003/benchmark/collection/live/fission.codes": [
+      195188081,
+      8070365184,
+      1791026457932827237
+    ],
+    "/root/fission-qdrant10m-aws-20261003/benchmark/collection/live/live.log": [
+      195188079,
+      41760000064,
+      1791026632061734978
+    ],
+    "/root/fission-qdrant10m-aws-20261003/benchmark/collection/live/fission.state": [
+      195188089,
+      20554120,
+      1791026742205297302
+    ],
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": [
+      195333294,
+      232490496008,
+      1789344445675668233
+    ],
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin": [
+      196870169,
+      819200000,
+      1789509413257085119
+    ],
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin": [
+      196870197,
+      29954363208,
+      1789509413245014928
+    ],
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin": [
+      196870207,
+      16338743568,
+      1789511367583019634
+    ]
+  },
+  "free_after_bytes": 553360945152,
+  "deleted_allocated_bytes": 195337121792,
+  "protected_unchanged": true
+}

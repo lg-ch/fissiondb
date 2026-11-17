@@ -176,3 +176,46 @@ They cover four formats, native full-pool equivalence, IO modes, page-boundary
 assembly, checksums, immutable repacking and bonus-page-set invariants. The
 benchmark report separately checks recall, per-ID scores and measured resource
 use on the 10M fixture.
+
+## Frozen static-index adapter
+
+[113.5M measured results and fresh-copy control](../../docs/validation/cascade113m-20261117.md).
+
+`static_cascade.c` and `static_run.py` support the legacy immutable 1024d/M2
+layout used by the 113,520,750-document MS MARCO index. This is a distinct disk
+format from the live-log experiment above. The adapter retains the production
+global int8 anchor quantization, routes over every anchor including empty cells,
+uses static residual normalization, and reranks from the shared float16 base.
+It does not convert the base to a float32 log or choose new cells.
+
+`copy-native` creates and SHA256-verifies a fresh copy of the native residual
+payload. Anchors, original cell offsets and the exact base stay shared, so the
+original/fresh comparison changes only the residual file's allocation. `build`
+rewrites existing 72-byte residual records into the split experimental format;
+it is not an ingestion or full index build. The current static adapter retains
+the 84-byte experimental record layout, including a redundant explicit base
+offset, so reduced query IO does not mean reduced total index storage.
+
+The runnable entry points are:
+
+```sh
+python3 experiments/residual_cascade/static_run.py --help
+python3 -m pytest -q experiments/residual_cascade/test_static_cascade.py
+```
+
+`launch_static113m.sh` creates the 256/512-bit representations and runs a
+64-query calibration pilot. After its controls pass, `confirm_static113m.sh`
+runs the original native index, its fresh copy and both cascades twice in
+opposite order, using 600 historical validation queries. Both scripts use
+exclusive start markers, preserve partial results and never overwrite an
+existing run. Their paths deliberately name this single research fixture.
+`static_summary.py` checks complete panels, source identities, repeatability,
+exact native-copy/full512 controls, candidates, recall and measured memory.
+
+Base cache eviction and native context allocation are excluded from search
+timing and reported separately. Native exact reranks use the production buffered
+reader; the cascade uses aligned O_DIRECT reads. Residual IO is direct in both.
+Therefore the cascade/native comparison includes code-path differences as well
+as the residual representation; the 256/512 comparison isolates prefix precision
+more closely. Concurrent ingestion, filters, deletions and x86 performance remain
+outside this immutable experiment.

@@ -1,0 +1,224 @@
+Running as unit: fission-cascade113m-20261117-build256.service; invocation ID: e2affbeda9214f6f9728211a52fd6c0b
+static cascade cells 0/200000
+static cascade cells 4096/200000
+static cascade cells 6144/200000
+static cascade cells 8192/200000
+static cascade cells 10240/200000
+static cascade cells 12288/200000
+static cascade cells 14336/200000
+static cascade cells 16384/200000
+static cascade cells 18432/200000
+static cascade cells 20480/200000
+static cascade cells 22528/200000
+static cascade cells 26624/200000
+static cascade cells 30720/200000
+static cascade cells 32768/200000
+static cascade cells 34816/200000
+static cascade cells 36864/200000
+static cascade cells 38912/200000
+static cascade cells 40960/200000
+static cascade cells 45056/200000
+static cascade cells 49152/200000
+static cascade cells 53248/200000
+static cascade cells 57344/200000
+static cascade cells 59392/200000
+static cascade cells 61440/200000
+static cascade cells 63488/200000
+static cascade cells 65536/200000
+static cascade cells 67584/200000
+static cascade cells 69632/200000
+static cascade cells 71680/200000
+static cascade cells 73728/200000
+static cascade cells 75776/200000
+static cascade cells 77824/200000
+static cascade cells 79872/200000
+static cascade cells 81920/200000
+static cascade cells 83968/200000
+static cascade cells 86016/200000
+static cascade cells 88064/200000
+static cascade cells 90112/200000
+static cascade cells 92160/200000
+static cascade cells 94208/200000
+static cascade cells 96256/200000
+static cascade cells 100352/200000
+static cascade cells 102400/200000
+static cascade cells 104448/200000
+static cascade cells 106496/200000
+static cascade cells 108544/200000
+static cascade cells 110592/200000
+static cascade cells 112640/200000
+static cascade cells 114688/200000
+static cascade cells 116736/200000
+static cascade cells 118784/200000
+static cascade cells 120832/200000
+static cascade cells 122880/200000
+static cascade cells 124928/200000
+static cascade cells 126976/200000
+static cascade cells 129024/200000
+static cascade cells 131072/200000
+static cascade cells 133120/200000
+static cascade cells 135168/200000
+static cascade cells 137216/200000
+static cascade cells 139264/200000
+static cascade cells 141312/200000
+static cascade cells 143360/200000
+static cascade cells 145408/200000
+static cascade cells 147456/200000
+static cascade cells 149504/200000
+static cascade cells 151552/200000
+static cascade cells 153600/200000
+static cascade cells 155648/200000
+static cascade cells 157696/200000
+static cascade cells 163840/200000
+static cascade cells 165888/200000
+static cascade cells 167936/200000
+static cascade cells 169984/200000
+static cascade cells 172032/200000
+static cascade cells 174080/200000
+static cascade cells 176128/200000
+static cascade cells 178176/200000
+static cascade cells 180224/200000
+static cascade cells 182272/200000
+static cascade cells 184320/200000
+static cascade cells 186368/200000
+static cascade cells 188416/200000
+static cascade cells 190464/200000
+static cascade cells 192512/200000
+static cascade cells 194560/200000
+static cascade cells 198656/200000
+{"phase": "built", "seconds": 54.68254036386497, "bits": 256}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 59.184s
+CPU time consumed: 15.463s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-build512.service; invocation ID: 0098df2e6bfd44efb62fa6d439962454
+static cascade cells 0/200000
+static cascade cells 4096/200000
+static cascade cells 6144/200000
+static cascade cells 8192/200000
+static cascade cells 10240/200000
+static cascade cells 12288/200000
+static cascade cells 14336/200000
+static cascade cells 16384/200000
+static cascade cells 18432/200000
+static cascade cells 20480/200000
+static cascade cells 22528/200000
+static cascade cells 26624/200000
+static cascade cells 30720/200000
+static cascade cells 32768/200000
+static cascade cells 34816/200000
+static cascade cells 36864/200000
+static cascade cells 38912/200000
+static cascade cells 40960/200000
+static cascade cells 45056/200000
+static cascade cells 49152/200000
+static cascade cells 53248/200000
+static cascade cells 57344/200000
+static cascade cells 59392/200000
+static cascade cells 61440/200000
+static cascade cells 63488/200000
+static cascade cells 65536/200000
+static cascade cells 67584/200000
+static cascade cells 69632/200000
+static cascade cells 71680/200000
+static cascade cells 73728/200000
+static cascade cells 75776/200000
+static cascade cells 77824/200000
+static cascade cells 79872/200000
+static cascade cells 81920/200000
+static cascade cells 83968/200000
+static cascade cells 86016/200000
+static cascade cells 88064/200000
+static cascade cells 90112/200000
+static cascade cells 92160/200000
+static cascade cells 94208/200000
+static cascade cells 96256/200000
+static cascade cells 100352/200000
+static cascade cells 102400/200000
+static cascade cells 104448/200000
+static cascade cells 106496/200000
+static cascade cells 108544/200000
+static cascade cells 110592/200000
+static cascade cells 112640/200000
+static cascade cells 114688/200000
+static cascade cells 116736/200000
+static cascade cells 118784/200000
+static cascade cells 120832/200000
+static cascade cells 122880/200000
+static cascade cells 124928/200000
+static cascade cells 126976/200000
+static cascade cells 129024/200000
+static cascade cells 131072/200000
+static cascade cells 133120/200000
+static cascade cells 135168/200000
+static cascade cells 137216/200000
+static cascade cells 139264/200000
+static cascade cells 141312/200000
+static cascade cells 143360/200000
+static cascade cells 145408/200000
+static cascade cells 147456/200000
+static cascade cells 149504/200000
+static cascade cells 151552/200000
+static cascade cells 153600/200000
+static cascade cells 155648/200000
+static cascade cells 157696/200000
+static cascade cells 163840/200000
+static cascade cells 165888/200000
+static cascade cells 167936/200000
+static cascade cells 169984/200000
+static cascade cells 172032/200000
+static cascade cells 174080/200000
+static cascade cells 176128/200000
+static cascade cells 178176/200000
+static cascade cells 180224/200000
+static cascade cells 182272/200000
+static cascade cells 184320/200000
+static cascade cells 186368/200000
+static cascade cells 188416/200000
+static cascade cells 190464/200000
+static cascade cells 192512/200000
+static cascade cells 194560/200000
+static cascade cells 198656/200000
+{"phase": "built", "seconds": 36.38162110396661, "bits": 512}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 40.832s
+CPU time consumed: 14.194s
+Memory peak: 604.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-pilot-native.service; invocation ID: 120659e2b2e842b687fffe143129aee8
+{"probes": 1536, "pool": null, "queries": 64, "recall": 0.9734375, "p50_ms": 52.090110490098596, "p95_ms": 58.72023239498958, "physical_bytes": 138453440.0, "context_prepare_seconds": 0.0011979660484939814}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.495s
+CPU time consumed: 3.787s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-pilot-fresh.service; invocation ID: 5fc1a2e549c04923a1c8c779ef67037e
+{"probes": 1536, "pool": null, "queries": 64, "recall": 0.9734375, "p50_ms": 51.958849420771, "p95_ms": 59.50392264639957, "physical_bytes": 138451200.0, "context_prepare_seconds": 0.0005011160392314196}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.890s
+CPU time consumed: 3.755s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-pilot512.service; invocation ID: 71317f060b0c429b911854bf7922fcdf
+{"probes": 1536, "pool": 800, "queries": 64, "recall": 0.9734375, "p50_ms": 50.264639081433415, "p95_ms": 61.17843951797113, "physical_bytes": 129898816.0, "context_prepare_seconds": 0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.546s
+CPU time consumed: 3.047s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-pilot256.service; invocation ID: 70cc1d772b3f4ab8883dacf95e14429a
+{"probes": 1536, "pool": 4000, "queries": 64, "recall": 0.9703125, "p50_ms": 39.010353619232774, "p95_ms": 45.306469511706375, "physical_bytes": 77578432.0, "context_prepare_seconds": 0}
+{"probes": 1536, "pool": 8000, "queries": 64, "recall": 0.9734375, "p50_ms": 42.41067101247609, "p95_ms": 46.89404824748635, "physical_bytes": 83021888.0, "context_prepare_seconds": 0}
+{"probes": 1536, "pool": 16000, "queries": 64, "recall": 0.9734375, "p50_ms": 48.19799994584173, "p95_ms": 55.02568427473307, "physical_bytes": 91884352.0, "context_prepare_seconds": 0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.716s
+CPU time consumed: 7.051s
+Memory peak: 256.0K
+Memory swap peak: 0B

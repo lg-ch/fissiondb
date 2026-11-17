@@ -1,0 +1,48 @@
+{
+  "status": "complete_verified",
+  "date": "2026-11-17",
+  "source": "/root/mangrove-datasets/msmarco-e78737fe",
+  "N": 113520750,
+  "dim": 1024,
+  "cells": 200000,
+  "empty_cells": 26511,
+  "assignments": 226926994,
+  "seed": 52,
+  "source_residual_bytes": 16338743568,
+  "query_workload": "/root/mangrove-robust-calibration/workload.npz",
+  "workload_sha256": "cfc717722139d863ff06b7bd65d4e4eb7b83d77ad8ab5252f01c83e652848ce9",
+  "split": "historical600validationqueries; reusednotunseen",
+  "controls": [
+    "native_original",
+    "native_fresh_same_bytes",
+    "cascade512",
+    "cascade256"
+  ],
+  "probes": [
+    1536
+  ],
+  "rerank": 400,
+  "cpu": 17,
+  "threads": 1,
+  "target_memory_max": 1073741824,
+  "swap_max": 0,
+  "preserve": [
+    "sameall200kcellroutingincludingemptycells",
+    "samecellmembershipandcodes",
+    "sharedsourcef16baseandanchors"
+  ],
+  "pending": null,
+  "native_copy": "complete; SHA256 identical tooriginal",
+  "GT_validation": {
+    "checkpoint_rows": 113520750,
+    "queries": 1200,
+    "partitions": {
+      "calibration": 600,
+      "validation": 600
+    },
+    "sample20_stored_GT_cosine_max_abs_error": 1.45e-15,
+    "workload_matches_checkpoint": true
+  },
+  "searches_confirmation": 6000,
+  "tests": "24 passed,1 intentionally skipped"
+}

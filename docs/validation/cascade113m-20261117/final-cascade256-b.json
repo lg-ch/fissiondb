@@ -1,0 +1,216 @@
+{
+  "configuration": {
+    "phase": "query",
+    "index": "/root/mangrove-datasets/msmarco-e78737fe/index-200k",
+    "residual": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k",
+    "base": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+    "workload": "/root/mangrove-robust-calibration/workload.npz",
+    "output": "/home/chatelet/fission-cascade113m-20261117/results",
+    "data": "/home/chatelet/fission-cascade113m-20261117/cascade256",
+    "library": "/home/chatelet/fission-cascade113m-20261117/cascade256/static_cascade.so",
+    "bits": 256,
+    "mode": "cascade",
+    "name": "final-cascade256-b",
+    "cpu": 17,
+    "split": "validation",
+    "start": 0,
+    "count": 600,
+    "order_seed": 171126,
+    "probes": [
+      1536
+    ],
+    "pools": [
+      8000,
+      4000
+    ],
+    "rerank": 400,
+    "suffix_io": "pipeline",
+    "early_reject": true
+  },
+  "library_sha256": "dd816f1103478e0b6c8829bb11c6e7bf1d4c5af5c2e38cca8087ca4ae3bcd0d7",
+  "workload_sha256": "cfc717722139d863ff06b7bd65d4e4eb7b83d77ad8ab5252f01c83e652848ce9",
+  "source": {
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt": {
+      "size": 43,
+      "device": 66306,
+      "inode": 196870201,
+      "mtime_ns": 1789509414037921585,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin": {
+      "size": 819200000,
+      "device": 66306,
+      "inode": 196870169,
+      "mtime_ns": 1789509413257085119,
+      "allocated_bytes": 819204096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin": {
+      "size": 1600008,
+      "device": 66306,
+      "inode": 196870180,
+      "mtime_ns": 1789509414034964097,
+      "allocated_bytes": 1601536
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin": {
+      "size": 4096,
+      "device": 66306,
+      "inode": 196870193,
+      "mtime_ns": 1789509414037090389,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin": {
+      "size": 29954363208,
+      "device": 66306,
+      "inode": 196870197,
+      "mtime_ns": 1789509413245014928,
+      "allocated_bytes": 29958533120
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.meta": {
+      "size": 54,
+      "device": 66306,
+      "inode": 196870175,
+      "mtime_ns": 1789511367600019651,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.checkpoint": {
+      "size": 40,
+      "device": 66306,
+      "inode": 196870172,
+      "mtime_ns": 1789511367598019649,
+      "allocated_bytes": 4096
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin": {
+      "size": 16338743568,
+      "device": 66306,
+      "inode": 196870207,
+      "mtime_ns": 1789511367583019634,
+      "allocated_bytes": 16338751488
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": {
+      "size": 232490496008,
+      "device": 66306,
+      "inode": 195333294,
+      "mtime_ns": 1789344445675668233,
+      "allocated_bytes": 232490553344
+    }
+  },
+  "source_unchanged": true,
+  "affinity": [
+    17
+  ],
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "opening_seconds": 0.20857774908654392,
+  "before_open": {
+    "maxrss_bytes": 44564480,
+    "rss_bytes": 44883968,
+    "memory.current": "26284032",
+    "memory.peak": "26284032",
+    "memory.max": "1073741824",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 25595904\nfile 0\nkernel 331776\nkernel_stack 0\npagetables 221184\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 2097152\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 25473024\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 2152\nslab_unreclaimable 100200\nslab 102352\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 7743\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 1\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "after_open": {
+    "maxrss_bytes": 511836160,
+    "rss_bytes": 278241280,
+    "memory.current": "259969024",
+    "memory.peak": "494473216",
+    "memory.max": "1073741824",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 258895872\nfile 0\nkernel 794624\nkernel_stack 0\npagetables 671744\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 2097152\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 258883584\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 2152\nslab_unreclaimable 101968\nslab 104120\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 121824\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 1\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "after_close": {
+    "maxrss_bytes": 511836160,
+    "rss_bytes": 53633024,
+    "memory.current": "35667968",
+    "memory.peak": "494473216",
+    "memory.max": "1073741824",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 33968128\nfile 1105920\nkernel 454656\nkernel_stack 0\npagetables 307200\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 0\nfile_dirty 430080\nfile_writeback 0\nswapcached 0\nanon_thp 2097152\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 33869824\ninactive_file 1105920\nactive_file 0\nunevictable 0\nslab_reclaimable 40336\nslab_unreclaimable 98136\nslab 138472\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 126929\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 1\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "results": [
+    {
+      "probes": 1536,
+      "pool": 8000,
+      "queries": 600,
+      "recall": 0.9608333333333333,
+      "p50_ms": 43.24339400045574,
+      "p95_ms": 48.48946945276111,
+      "physical_bytes": 84150074.02666667,
+      "stages": {
+        "total_ms": 43.28063760081927,
+        "route_ms": 6.9494083742300665,
+        "read_ms": 12.811176550388335,
+        "score_ms": 20.350257799625396,
+        "rerank_ms": 3.142884205977122,
+        "stage1_reads": 1353.0716666666667,
+        "stage1_bytes": 69207743.14666666,
+        "stage1_scored": 1845177.5033333334,
+        "stage2_reads": 1693.25,
+        "stage2_bytes": 12484928.853333334,
+        "stage2_scored": 8000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457402.026666667,
+        "owned_bytes": 252640296.0
+      },
+      "context_prepare_seconds": 0,
+      "resources": {
+        "maxrss_bytes": 511836160,
+        "rss_bytes": 294707200,
+        "memory.current": "276660224",
+        "memory.peak": "494473216",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 274993152\nfile 536576\nkernel 856064\nkernel_stack 0\npagetables 704512\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 532480\nfile_writeback 0\nswapcached 0\nanon_thp 2097152\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 274993152\ninactive_file 536576\nactive_file 0\nunevictable 0\nslab_reclaimable 26080\nslab_unreclaimable 115072\nslab 141152\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 125756\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 1\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    },
+    {
+      "probes": 1536,
+      "pool": 4000,
+      "queries": 600,
+      "recall": 0.9591666666666666,
+      "p50_ms": 39.64849701151252,
+      "p95_ms": 44.40100903157145,
+      "physical_bytes": 78710633.81333333,
+      "stages": {
+        "total_ms": 39.70796778758367,
+        "route_ms": 6.966175973018011,
+        "read_ms": 10.864447773297627,
+        "score_ms": 18.693632648785908,
+        "rerank_ms": 3.157931574980418,
+        "stage1_reads": 1353.0716666666667,
+        "stage1_bytes": 69207743.14666666,
+        "stage1_scored": 1845177.5033333334,
+        "stage2_reads": 1064.9233333333334,
+        "stage2_bytes": 7045065.386666667,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457825.28,
+        "owned_bytes": 252128296.0
+      },
+      "context_prepare_seconds": 0,
+      "resources": {
+        "maxrss_bytes": 511836160,
+        "rss_bytes": 296185856,
+        "memory.current": "278614016",
+        "memory.peak": "494473216",
+        "memory.max": "1073741824",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.stat": "anon 276434944\nfile 1077248\nkernel 872448\nkernel_stack 0\npagetables 704512\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 401408\nfile_writeback 0\nswapcached 0\nanon_thp 2097152\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 276434944\ninactive_file 1077248\nactive_file 0\nunevictable 0\nslab_reclaimable 40336\nslab_unreclaimable 115072\nslab 155408\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 126111\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 1\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+      }
+    }
+  ],
+  "notes": [
+    "Historical reused query-to-document panel; not previously unseen queries.",
+    "Native residual payload copied for fresh-file control; exact f16 base and anchors shared.",
+    "Base fadvise and context creation excluded from search latency; O_DIRECT residual IO.",
+    "Native owned_bytes=0 means unavailable, not zero RAM. Use RSS and cgroup measurements."
+  ]
+}

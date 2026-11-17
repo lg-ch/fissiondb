@@ -1,0 +1,71 @@
+Running as unit: fission-cascade113m-20261117-final-native-original-a.service; invocation ID: c5b6aec241354e3ea98587b1e601cbca
+{"probes": 1536, "pool": null, "queries": 600, "recall": 0.9625, "p50_ms": 51.406721118837595, "p95_ms": 61.076396401040256, "physical_bytes": 140512044.37333333, "context_prepare_seconds": 0.0009320229291915894}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 31.758s
+CPU time consumed: 29.896s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-final-native-fresh-a.service; invocation ID: 3082c89d7a63417a95725c7ee8c38ba5
+{"probes": 1536, "pool": null, "queries": 600, "recall": 0.9625, "p50_ms": 50.32928998116404, "p95_ms": 59.98807358555496, "physical_bytes": 140516229.12, "context_prepare_seconds": 0.0010958511848002672}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 31.022s
+CPU time consumed: 29.897s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-final-cascade512-a.service; invocation ID: 3e7140f544c94f8dbc57ebe8f87ddda4
+{"probes": 1536, "pool": 800, "queries": 600, "recall": 0.9625, "p50_ms": 50.381497014313936, "p95_ms": 58.584890770725906, "physical_bytes": 131886974.29333334, "context_prepare_seconds": 0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 30.578s
+CPU time consumed: 26.115s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-final-cascade256-a.service; invocation ID: 53caf0fea8244392bb66383e68c39412
+{"probes": 1536, "pool": 4000, "queries": 600, "recall": 0.9591666666666666, "p50_ms": 39.585220511071384, "p95_ms": 44.823292864020914, "physical_bytes": 78710633.81333333, "context_prepare_seconds": 0}
+{"probes": 1536, "pool": 8000, "queries": 600, "recall": 0.9608333333333333, "p50_ms": 43.10301644727588, "p95_ms": 48.51985875284299, "physical_bytes": 84150074.02666667, "context_prepare_seconds": 0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 50.322s
+CPU time consumed: 40.266s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-final-cascade256-b.service; invocation ID: e8e72f4dca2a45a79ffa08eb314069fb
+{"probes": 1536, "pool": 8000, "queries": 600, "recall": 0.9608333333333333, "p50_ms": 43.24339400045574, "p95_ms": 48.48946945276111, "physical_bytes": 84150074.02666667, "context_prepare_seconds": 0}
+{"probes": 1536, "pool": 4000, "queries": 600, "recall": 0.9591666666666666, "p50_ms": 39.64849701151252, "p95_ms": 44.40100903157145, "physical_bytes": 78710633.81333333, "context_prepare_seconds": 0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 50.280s
+CPU time consumed: 40.269s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-final-cascade512-b.service; invocation ID: 6b8904b1fec34042ac9d20ed85fd5879
+{"probes": 1536, "pool": 800, "queries": 600, "recall": 0.9625, "p50_ms": 50.5099919391796, "p95_ms": 58.69730885606259, "physical_bytes": 131886974.29333334, "context_prepare_seconds": 0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 30.613s
+CPU time consumed: 26.178s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-final-native-fresh-b.service; invocation ID: 2c0a75cd6d204ae1993e553db7ce6d2b
+{"probes": 1536, "pool": null, "queries": 600, "recall": 0.9625, "p50_ms": 50.15039793215692, "p95_ms": 60.223648650571704, "physical_bytes": 140515048.10666665, "context_prepare_seconds": 0.0012103330809623003}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 30.995s
+CPU time consumed: 29.854s
+Memory peak: 472.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade113m-20261117-final-native-original-b.service; invocation ID: 0c0f2c135caf474f9bfe9832a98b2c53
+{"probes": 1536, "pool": null, "queries": 600, "recall": 0.9625, "p50_ms": 51.22942244634032, "p95_ms": 60.795570549089454, "physical_bytes": 140514781.86666667, "context_prepare_seconds": 0.001109178876504302}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 31.599s
+CPU time consumed: 29.618s
+Memory peak: 256.0K
+Memory swap peak: 0B
+native-original/probes=1536/pool=None/rerank=400 {"recall_at_10": 0.9625, "p50_ms": 51.32679652888328, "p95_ms": 60.917100461665534, "mean_physical_read_bytes": 140513413.12}
+native-fresh/probes=1536/pool=None/rerank=400 {"recall_at_10": 0.9625, "p50_ms": 50.24243996012956, "p95_ms": 60.17891829833388, "mean_physical_read_bytes": 140515638.61333334}
+cascade512/probes=1536/pool=800/rerank=400 {"recall_at_10": 0.9625, "p50_ms": 50.45042897108942, "p95_ms": 58.62282528541982, "mean_physical_read_bytes": 131886974.29333334}
+cascade256/probes=1536/pool=4000/rerank=400 {"recall_at_10": 0.9591666666666666, "p50_ms": 39.617688045836985, "p95_ms": 44.64761409908533, "mean_physical_read_bytes": 78710633.81333333}
+cascade256/probes=1536/pool=8000/rerank=400 {"recall_at_10": 0.9608333333333333, "p50_ms": 43.1607038481161, "p95_ms": 48.51985875284299, "mean_physical_read_bytes": 84150074.02666667}

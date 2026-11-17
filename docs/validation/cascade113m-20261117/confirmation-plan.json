@@ -1,0 +1,53 @@
+{
+  "frozen_utc": "2026-11-17T21:47:36.706291+00:00",
+  "N": 113520750,
+  "queries": 600,
+  "split": "validation",
+  "revalidation_previously_seen": true,
+  "repeats": 2,
+  "searches": 6000,
+  "cpu": 17,
+  "threads": 1,
+  "probes": 1536,
+  "rerank": 400,
+  "pools": {
+    "256": [
+      4000,
+      8000
+    ],
+    "512": [
+      800
+    ]
+  },
+  "native_controls": [
+    "original",
+    "fresh_same_bytes"
+  ],
+  "memory_max": 1073741824,
+  "memory_swap_max": 0,
+  "query_order_seed": 171126,
+  "sequence_a": [
+    "native_original",
+    "native_fresh",
+    "512/800",
+    "256/4000",
+    "256/8000"
+  ],
+  "sequence_b": [
+    "256/8000",
+    "256/4000",
+    "512/800",
+    "native_fresh",
+    "native_original"
+  ],
+  "sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_cascade.c": "212b4fb19bc090b1dcfc29eb3c186795d98bd75e41a4ac983d500b50ba84c3a3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_run.py": "acc0c9826a1d08deb4fd3c183430cd576ba2e3d1abaf09c00d8c0d827672b4be",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_summary.py": "63c9b7d39f5ef8875d9137ec466237a88d491b09a3c0be23a3415423900fc3d8",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/confirm_static113m.sh": "a03a4500fefb6c2a19263c92915b0fcff04b337944d0eae0611b40f83d4a7415",
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/static_cascade.so": "dd816f1103478e0b6c8829bb11c6e7bf1d4c5af5c2e38cca8087ca4ae3bcd0d7",
+    "/home/chatelet/fission-cascade113m-20261117/cascade512/static_cascade.so": "028c3a3c485dbedcae997c5134655fbd6c6009d52a5ab4e8f933265b4fde2860"
+  },
+  "native_copy_sha256": "2cb4c2f704996d5424463c5d62c3b87dec421b8bebebb358e3efa18be1174d75",
+  "workload_sha256": "cfc717722139d863ff06b7bd65d4e4eb7b83d77ad8ab5252f01c83e652848ce9"
+}
