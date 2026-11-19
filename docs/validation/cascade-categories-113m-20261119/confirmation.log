@@ -1,0 +1,475 @@
+Running as unit: fission-cascade-categories-113m-20261119-final-legacy-a.service; invocation ID: 407c64630b0a43a287e42998fb2a4cff
+{"case": "unfiltered", "queries": 64, "recall": 0.9421875, "p50_ms": 44.36057875864208, "p95_ms": 49.84860494732857, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.192s
+CPU time consumed: 2.389s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-unfiltered-a.service; invocation ID: 19c28a9839884f27979be2a1d4057155
+{"case": "unfiltered", "queries": 64, "recall": 0.9421875, "p50_ms": 43.599071679636836, "p95_ms": 50.46209590509534, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.200s
+CPU time consumed: 2.510s
+Memory peak: 584.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-eq-2-a.service; invocation ID: 011fbb6b0e7741269aa8e6e31892132c
+{"case": "eq-2", "queries": 64, "recall": 0.9484375, "p50_ms": 76.24301942996681, "p95_ms": 84.70651546958834, "physical_bytes": 95579840.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.348s
+CPU time consumed: 3.776s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-eq-100-a.service; invocation ID: 2f18c5ed7cc842debdd72c1da7335dbf
+{"case": "eq-100", "queries": 64, "recall": 0.9484375, "p50_ms": 69.90378838963807, "p95_ms": 75.89364196173847, "physical_bytes": 106651904.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.925s
+CPU time consumed: 3.034s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-eq-10000-a.service; invocation ID: 9584608d6b08462c8b7c784d64b39a69
+{"case": "eq-10000", "queries": 64, "recall": 0.9671875, "p50_ms": 74.13196214474738, "p95_ms": 80.08516386616975, "physical_bytes": 153912448.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.257s
+CPU time consumed: 2.968s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-in-100-2-a.service; invocation ID: a4edc9318b0941c5b0c4846323d83c7c
+{"case": "in-100-2", "queries": 64, "recall": 0.9484375, "p50_ms": 75.21203276701272, "p95_ms": 83.1686647143215, "physical_bytes": 104217344.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.296s
+CPU time consumed: 3.438s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-and-2-100-a.service; invocation ID: 491df5f7b73e46cf83acfff5f4dc0075
+{"case": "and-2-100", "queries": 64, "recall": 0.959375, "p50_ms": 147.50649849884212, "p95_ms": 159.970803395845, "physical_bytes": 205805312.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 10.033s
+CPU time consumed: 6.667s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-and-2-100-b.service; invocation ID: 19921c544b004d759cf17b71d4b1812f
+{"case": "and-2-100", "queries": 64, "recall": 0.959375, "p50_ms": 147.04074803739786, "p95_ms": 158.32121623679996, "physical_bytes": 205805632.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 10.025s
+CPU time consumed: 6.739s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-in-100-2-b.service; invocation ID: dd2099a2d0d24fcd8b523e66aa7f566c
+{"case": "in-100-2", "queries": 64, "recall": 0.9484375, "p50_ms": 74.25852073356509, "p95_ms": 82.45252866763622, "physical_bytes": 104217408.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.285s
+CPU time consumed: 3.446s
+Memory peak: 288.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-eq-10000-b.service; invocation ID: e2b4b21f9721466da5b3dff9f8d9850c
+{"case": "eq-10000", "queries": 64, "recall": 0.9671875, "p50_ms": 74.02234291657805, "p95_ms": 79.57639063242823, "physical_bytes": 153912320.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.281s
+CPU time consumed: 3.050s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-eq-100-b.service; invocation ID: 846dc72b38a248a2bf7b9c0e55f31629
+{"case": "eq-100", "queries": 64, "recall": 0.9484375, "p50_ms": 69.84033738262951, "p95_ms": 75.36847810260952, "physical_bytes": 106652544.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.928s
+CPU time consumed: 3.042s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-eq-2-b.service; invocation ID: c5cbc18bdb864abeb155e7469674f74d
+{"case": "eq-2", "queries": 64, "recall": 0.9484375, "p50_ms": 76.54171343892813, "p95_ms": 84.87573729362339, "physical_bytes": 95579968.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.352s
+CPU time consumed: 3.771s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-unfiltered-b.service; invocation ID: 2c3da2b9e5a646b4897bd40e156371c7
+{"case": "unfiltered", "queries": 64, "recall": 0.9421875, "p50_ms": 44.59057399071753, "p95_ms": 50.013758917339146, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.217s
+CPU time consumed: 2.505s
+Memory peak: 540.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-final-legacy-b.service; invocation ID: 0538627106bd43d4a063e552b6d32013
+{"case": "unfiltered", "queries": 64, "recall": 0.9421875, "p50_ms": 44.35679758898914, "p95_ms": 50.28078698087483, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.193s
+CPU time consumed: 2.415s
+Memory peak: 256.0K
+Memory swap peak: 0B
+{
+  "verified": true,
+  "failures": [],
+  "results": [
+    {
+      "case": "and-2-100",
+      "probes": 3072,
+      "pool": 4000,
+      "rerank": 400,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "runs": [
+        "final-and-2-100-a",
+        "final-and-2-100-b"
+      ],
+      "recall": 0.959375,
+      "p50_ms": 147.38110709004104,
+      "p95_ms": 159.61611345410347,
+      "physical_bytes": 205805472.0,
+      "mean_stats": {
+        "total_ms": 145.86668565496802,
+        "route_ms": 10.390900433063507,
+        "read_ms": 21.350493524223566,
+        "score_ms": 110.77286486327648,
+        "rerank_ms": 3.2860775031149387,
+        "stage1_reads": 3072.0,
+        "stage1_bytes": 160074176.0,
+        "stage1_scored": 21432.8125,
+        "stage2_reads": 3303.21875,
+        "stage2_bytes": 15408064.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457216.0,
+        "owned_bytes": 267196098.609375
+      },
+      "mean_categories": {
+        "directory_bytes": 12801840.0,
+        "scratch_bytes": 1418090.609375,
+        "metadata_reads": 6146.0,
+        "metadata_bytes": 4398496.15625,
+        "eligible_cells": 164591.8125,
+        "matched_assignments": 21432.8125,
+        "decoded_assignments": 4272147.59375,
+        "metadata_ns": 90301003.7109375
+      },
+      "rss_query_end_max": 308428800,
+      "rss_peak_max": 507629568,
+      "cgroup_peak_max": 489828352,
+      "cgroup_query_end_max": 319148032
+    },
+    {
+      "case": "eq-100",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "runs": [
+        "final-eq-100-a",
+        "final-eq-100-b"
+      ],
+      "recall": 0.9484375,
+      "p50_ms": 69.90378838963807,
+      "p95_ms": 75.82978620193899,
+      "physical_bytes": 106652224.0,
+      "mean_stats": {
+        "total_ms": 69.40373560786247,
+        "route_ms": 9.729183997958899,
+        "read_ms": 16.634585078805685,
+        "score_ms": 39.72216774895787,
+        "rerank_ms": 3.277056060731411,
+        "stage1_reads": 1536.0,
+        "stage1_bytes": 81549632.0,
+        "stage1_scored": 21852.875,
+        "stage2_reads": 2800.859375,
+        "stage2_bytes": 14491904.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2456896.0,
+        "owned_bytes": 259945035.921875
+      },
+      "mean_categories": {
+        "directory_bytes": 6401704.0,
+        "scratch_bytes": 1415035.921875,
+        "metadata_reads": 1537.0,
+        "metadata_bytes": 1943934.125,
+        "eligible_cells": 164592.9375,
+        "matched_assignments": 21852.875,
+        "decoded_assignments": 2178252.75,
+        "metadata_ns": 28479964.1953125
+      },
+      "rss_query_end_max": 307499008,
+      "rss_peak_max": 507445248,
+      "cgroup_peak_max": 489828352,
+      "cgroup_query_end_max": 298070016
+    },
+    {
+      "case": "eq-10000",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "runs": [
+        "final-eq-10000-a",
+        "final-eq-10000-b"
+      ],
+      "recall": 0.9671875000000001,
+      "p50_ms": 74.02234291657805,
+      "p95_ms": 80.01320930197835,
+      "physical_bytes": 153912384.0,
+      "mean_stats": {
+        "total_ms": 73.97687443718314,
+        "route_ms": 3.6380995251238346,
+        "read_ms": 13.75955256447196,
+        "score_ms": 53.17749039828777,
+        "rerank_ms": 3.357255294919014,
+        "stage1_reads": 1536.0,
+        "stage1_bytes": 131761600.0,
+        "stage1_scored": 1726.5625,
+        "stage2_reads": 1705.8125,
+        "stage2_bytes": 7099136.0,
+        "stage2_scored": 1726.5625,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457536.0,
+        "owned_bytes": 260383549.171875
+      },
+      "mean_categories": {
+        "directory_bytes": 6560104.0,
+        "scratch_bytes": 1695149.171875,
+        "metadata_reads": 1537.0,
+        "metadata_bytes": 6290730.640625,
+        "eligible_cells": 20152.953125,
+        "matched_assignments": 1726.5625,
+        "decoded_assignments": 3573068.75,
+        "metadata_ns": 40528103.1953125
+      },
+      "rss_query_end_max": 313176064,
+      "rss_peak_max": 507437056,
+      "cgroup_peak_max": 490094592,
+      "cgroup_query_end_max": 308772864
+    },
+    {
+      "case": "eq-2",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "runs": [
+        "final-eq-2-a",
+        "final-eq-2-b"
+      ],
+      "recall": 0.9484375,
+      "p50_ms": 76.26042142510414,
+      "p95_ms": 84.95094545651227,
+      "physical_bytes": 95579904.0,
+      "mean_stats": {
+        "total_ms": 76.66032676026225,
+        "route_ms": 9.262297112494707,
+        "read_ms": 10.85468102619052,
+        "score_ms": 53.348233215510845,
+        "rerank_ms": 3.1537182703614235,
+        "stage1_reads": 1536.0,
+        "stage1_bytes": 78389440.0,
+        "stage1_scored": 1044907.890625,
+        "stage2_reads": 1329.9375,
+        "stage2_bytes": 8568192.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2460928.0,
+        "owned_bytes": 259854424.0625
+      },
+      "mean_categories": {
+        "directory_bytes": 6400136.0,
+        "scratch_bytes": 1325992.0625,
+        "metadata_reads": 1537.0,
+        "metadata_bytes": 311347.0,
+        "eligible_cells": 173449.8125,
+        "matched_assignments": 1044907.890625,
+        "decoded_assignments": 2089969.953125,
+        "metadata_ns": 35551245.3203125
+      },
+      "rss_query_end_max": 306733056,
+      "rss_peak_max": 507543552,
+      "cgroup_peak_max": 490094592,
+      "cgroup_query_end_max": 294932480
+    },
+    {
+      "case": "in-100-2",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "runs": [
+        "final-in-100-2-a",
+        "final-in-100-2-b"
+      ],
+      "recall": 0.9484375,
+      "p50_ms": 74.76160326041281,
+      "p95_ms": 83.0794747453183,
+      "physical_bytes": 104217376.0,
+      "mean_stats": {
+        "total_ms": 74.91094258800149,
+        "route_ms": 9.690686710178852,
+        "read_ms": 15.587150506675243,
+        "score_ms": 46.330654196441174,
+        "rerank_ms": 3.2607627101242542,
+        "stage1_reads": 1536.0,
+        "stage1_bytes": 79791488.0,
+        "stage1_scored": 42596.671875,
+        "stage2_reads": 2528.765625,
+        "stage2_bytes": 13794240.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2456000.0,
+        "owned_bytes": 259942018.84375
+      },
+      "mean_categories": {
+        "directory_bytes": 6401704.0,
+        "scratch_bytes": 1412018.84375,
+        "metadata_reads": 1538.0,
+        "metadata_bytes": 1926180.3125,
+        "eligible_cells": 169467.28125,
+        "matched_assignments": 42596.671875,
+        "decoded_assignments": 2129391.78125,
+        "metadata_ns": 35094746.7890625
+      },
+      "rss_query_end_max": 307326976,
+      "rss_peak_max": 507437056,
+      "cgroup_peak_max": 489897984,
+      "cgroup_query_end_max": 297959424
+    },
+    {
+      "case": "unfiltered",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "runs": [
+        "final-unfiltered-a",
+        "final-unfiltered-b"
+      ],
+      "recall": 0.9421875,
+      "p50_ms": 44.11562462337315,
+      "p95_ms": 50.381647190079086,
+      "physical_bytes": 78897088.0,
+      "mean_stats": {
+        "total_ms": 44.21058104559779,
+        "route_ms": 7.137633241713047,
+        "read_ms": 14.010320227593184,
+        "score_ms": 19.855869695544243,
+        "rerank_ms": 3.181843787431717,
+        "stage1_reads": 1343.609375,
+        "stage1_bytes": 69211264.0,
+        "stage1_scored": 1846061.34375,
+        "stage2_reads": 1096.296875,
+        "stage2_bytes": 7221632.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2464192.0,
+        "owned_bytes": 252128296.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_end_max": 305987584,
+      "rss_peak_max": 507441152,
+      "cgroup_peak_max": 490164224,
+      "cgroup_query_end_max": 287723520
+    },
+    {
+      "case": "unfiltered",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "legacy": true,
+      "split": "validation",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "runs": [
+        "final-legacy-a",
+        "final-legacy-b"
+      ],
+      "recall": 0.9421875,
+      "p50_ms": 44.35679758898914,
+      "p95_ms": 50.24750491138547,
+      "physical_bytes": 78897088.0,
+      "mean_stats": {
+        "total_ms": 44.521483831107616,
+        "route_ms": 7.093281492590904,
+        "read_ms": 15.722763691097498,
+        "score_ms": 18.510054487735033,
+        "rerank_ms": 3.170113120228052,
+        "stage1_reads": 1343.609375,
+        "stage1_bytes": 69211264.0,
+        "stage1_scored": 1846061.34375,
+        "stage2_reads": 1096.296875,
+        "stage2_bytes": 7221632.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2464192.0,
+        "owned_bytes": 252128296.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_end_max": 286580736,
+      "rss_peak_max": 507531264,
+      "cgroup_peak_max": 490090496,
+      "cgroup_query_end_max": 268156928
+    }
+  ],
+  "legacy_control_status": "verified",
+  "legacy_comparisons": 128,
+  "searches": 896,
+  "runs": [
+    "final-legacy-a",
+    "final-unfiltered-a",
+    "final-eq-2-a",
+    "final-eq-100-a",
+    "final-eq-10000-a",
+    "final-in-100-2-a",
+    "final-and-2-100-a",
+    "final-and-2-100-b",
+    "final-in-100-2-b",
+    "final-eq-10000-b",
+    "final-eq-100-b",
+    "final-eq-2-b",
+    "final-unfiltered-b",
+    "final-legacy-b"
+  ],
+  "truth_sha256": "95df493466465a4f73b7595b3cd86f62bd9ea82c6cb0e6c8cf5ce6ef77f7d15c",
+  "verification_scope": "Exact result/counter repeatability, GT recall and recorded resource limits; latency statistics are measurements, not a performance non-regression guarantee."
+}

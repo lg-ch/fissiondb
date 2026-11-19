@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "N": 113520750,
+  "D": 1024,
+  "source": {
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+    "size": 232490496008,
+    "device": 66306,
+    "inode": 195333294,
+    "mtime_ns": 1789344445675668233
+  },
+  "fields": [
+    {
+      "cardinality": 2,
+      "seed": 1418746479442309006,
+      "path": "field-2.u32",
+      "sha256": "7b91dd006c3c0cd8fa40320978078d060797a0bc1fddf61f73c426c606187f59",
+      "bytes": 454083000,
+      "missing_per_million": 0,
+      "missing_count": 0,
+      "minimum_nonmissing_count": 56754841,
+      "maximum_nonmissing_count": 56765909
+    },
+    {
+      "cardinality": 100,
+      "seed": 5015868432351249425,
+      "path": "field-100.u32",
+      "sha256": "8a389f307565a46276bad052087cf97021eee331f64a3931b726445f517d47af",
+      "bytes": 454083000,
+      "missing_per_million": 0,
+      "missing_count": 0,
+      "minimum_nonmissing_count": 1133041,
+      "maximum_nonmissing_count": 1137509
+    },
+    {
+      "cardinality": 10000,
+      "seed": 6915496329574237618,
+      "path": "field-10000.u32",
+      "sha256": "488d29b4ac86c46515edb76931839d8fce27b8864c3683f16017e98e1e9826dc",
+      "bytes": 454083000,
+      "missing_per_million": 0,
+      "missing_count": 0,
+      "minimum_nonmissing_count": 10901,
+      "maximum_nonmissing_count": 11758
+    }
+  ],
+  "seconds": 5.224404466804117,
+  "resources": {
+    "maxrss_bytes": 93949952,
+    "rss_bytes": 70193152,
+    "memory.current": "56844288",
+    "memory.peak": "210681856",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "semantics": "Independent field-seeded SplitMix64(document_id) modulo cardinality; UINT32_MAX is missing."
+}

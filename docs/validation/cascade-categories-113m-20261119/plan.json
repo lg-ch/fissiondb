@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-19",
+  "base_commit": "8b543bf",
+  "corpus_rows": 113520750,
+  "dimension": 1024,
+  "cells": 200000,
+  "bits": 256,
+  "calibration_queries": 16,
+  "validation_queries": 64,
+  "pilot_probes": [
+    1536,
+    3072,
+    6144
+  ],
+  "pool": 4000,
+  "rerank": 400,
+  "selection_rule": "Smallest pilot probe budget with at least 97% calibration recall, or report failure and investigate before validation. This is a heuristic, not a recall guarantee.",
+  "memory_limit_bytes": 1000000000,
+  "swap_limit_bytes": 0,
+  "cpu": 17,
+  "metadata": "Synthetic single-valued categories independent of vectors, cardinalities 2/100/10000, equality/IN/AND.",
+  "source_cascade": "/home/chatelet/fission-cascade113m-20261117/cascade256",
+  "source_unchanged": true,
+  "scope": "Immutable static cascade adapter; no live/public API integration claimed.",
+  "frozen_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_cascade.c": "96076db997b92ad8fe22b34fe47d7860b15bd60d385ceb63079387802a1239e4",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_categories.inc": "8e3631bdb0a695b82d5ec7f7fde576394a3647874e27ad4704028610b5b26f57",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/residual_cascade.c": "f677bcbc71fc9ddab2c897755b363512bf2264d8e77d5c57326d3e679b4621db",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_run.py": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_truth.py": "7de900a794d75fa252722b371ff00aacb27885f6051d8d4690b84ee25cfd7a24",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/launch_categories113m.sh": "e0a88c7373ba1bc50d7aa551eff41c188568e37b60e283d2f2acf52e3bbd8d1c",
+    "/home/chatelet/fission-cascade-categories-113m-20261119/cascade256-categories.so": "e54d224e140241856eef3b0db94d0c7b775214f3e88a29d18811191555fb3cad",
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/static_cascade.so": "dd816f1103478e0b6c8829bb11c6e7bf1d4c5af5c2e38cca8087ca4ae3bcd0d7"
+  }
+}

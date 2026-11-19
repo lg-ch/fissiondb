@@ -1,0 +1,11 @@
+{
+  "reason": "eq-2, eq-100 and in-100-2 reached 94.84375% on the 64 validation queries at 1536 probes, below the requested 95% target.",
+  "scope": "Post-validation sensitivity on the SAME 64 queries; not a new held-out confirmation.",
+  "cases": ["eq-2", "eq-100", "in-100-2"],
+  "probes": 3072,
+  "pool": 4000,
+  "rerank": 400,
+  "cpu": 17,
+  "memory_limit_bytes": 1000000000,
+  "repeats": 2
+}

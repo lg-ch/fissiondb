@@ -1,0 +1,21 @@
+{
+  "state": "complete_verified",
+  "runs": [
+    "final-legacy-a",
+    "final-unfiltered-a",
+    "final-eq-2-a",
+    "final-eq-100-a",
+    "final-eq-10000-a",
+    "final-in-100-2-a",
+    "final-and-2-100-a",
+    "final-and-2-100-b",
+    "final-in-100-2-b",
+    "final-eq-10000-b",
+    "final-eq-100-b",
+    "final-eq-2-b",
+    "final-unfiltered-b",
+    "final-legacy-b"
+  ],
+  "final_services": "fission-cascade-categories-113m-20261119-confirmation.service loaded active running /usr/bin/python3 -u experiments/residual_cascade/confirm_categories113m.py\nfissiondb-console.service                                     loaded active running /usr/bin/python3 -m fissiondb.console --root /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections --root /home/chatelet/FissionDB/work/categorical-10m --state /home/chatelet/.codex/worktrees/e079/FissionDB/work/console.json --load /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections/playground --port 8090\n",
+  "frozen_hashes_unchanged": true
+}

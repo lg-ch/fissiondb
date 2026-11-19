@@ -14,6 +14,8 @@ static int sc_same_stat(const struct stat*a,const struct stat*b){
     return a->st_dev==b->st_dev&&a->st_ino==b->st_ino&&a->st_size==b->st_size&&
            a->st_mtim.tv_sec==b->st_mtim.tv_sec&&a->st_mtim.tv_nsec==b->st_mtim.tv_nsec;
 }
+#include "static_categories.inc"
+
 static AnchorIndex*sc_source_open(const char*index,const char*residual,const char*base){
     AnchorIndex*idx=anchor_index_open(index,base,1);struct stat st;uint32_t h[2];
     if(!idx)return NULL;
@@ -154,7 +156,7 @@ static void sc_prepare(RcIndex*x,const PgCandidate*routes,uint32_t n,uint32_t*ne
     }
 }
 
-int sc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st){
+static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st,ScCatPlan*filter){
     RcIndex*x=ptr;if(!x||x->m.magic!=SC_MAGIC||!x->ring_ok||!q||!out||!values||!st||!probes||!pool||rr<10||pool<2*rr||pool>10000000||rr>1000000)return -1;
     memset(st,0,sizeof(*st));double begin=now_ms();if(probes>x->m.K)probes=x->m.K;
     PgCandidate*routes=malloc((size_t)probes*sizeof(*routes));RcWeights*weights=malloc((size_t)probes*sizeof(*weights));
@@ -162,10 +164,11 @@ int sc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,ui
     PgCandidate*full=malloc((size_t)rr*2*sizeof(*full));uint32_t*selected=malloc((size_t)rr*4);
     RcBatch batch[2]={{0}};int result=-2;uint32_t rn=0,hn=0,nn=0,fn=0;float qn[1024]={0},qr[1024],norm=0,mx=0;int8_t q8[1024];
     if(!routes||!weights||!hits||!tails||!needs||!full||!selected)goto done;
+    if(filter&&scc_plan_begin(filter))goto done;
     for(uint32_t d=0;d<x->m.input;d++)norm+=q[d]*q[d];if(!isfinite(norm)||norm<=0)goto done;
     for(uint32_t d=0;d<1024;d++){qn[d]=d<x->m.input?q[d]/sqrtf(norm):0;mx=fmaxf(mx,fabsf(qn[d]));}
     for(uint32_t d=0;d<1024;d++)q8[d]=lrintf(qn[d]*127/(mx+1e-9f));rot_seeded(qn,qr,x->signs,1024);
-    for(uint32_t k=0;k<x->m.K;k++)
+    for(uint32_t k=0;k<x->m.K;k++)if(!filter||filter->eligible[k])
         pg_offer(routes,&rn,probes,(PgCandidate){k,0,(float)doti8(q8,x->anchors+(size_t)k*x->m.input,x->m.input)});
     qsort(routes,rn,sizeof(*routes),rc_route_cmp);st->route_ms=now_ms()-begin;
     double t=now_ms();for(uint32_t r=0;r<rn;r++)if(x->cells[routes[r].id].count)sc_weights(x,routes[r].id,qn,qr,weights+r);st->score_ms+=now_ms()-t;
@@ -174,11 +177,14 @@ int sc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,ui
     while(batch[current].count){
         int other=1-current;sc_prepare(x,routes,rn,&next,batch+other,other);t=now_ms();
         if(batch[other].count&&rc_submit(x,batch+other,x->prefix))goto done;st->read_ms+=now_ms()-t;t=now_ms();
-        RcBatch*b=batch+current;
+        RcBatch*b=batch+current;uint32_t mask_offsets[RC_WIDTH];
+        if(filter&&scc_batch_masks(filter,routes,b,mask_offsets)){result=-6;goto done;}
         for(uint32_t i=0;i<b->count;i++){
             uint32_t r=b->route[i],k=routes[r].id;RcCell*c=x->cells+k;RcWeights*w=weights+r;const RcPrefix*p=(const RcPrefix*)b->data[i];
             if(XXH64(p,(size_t)c->count*sizeof(RcPrefix),k)!=c->checksum){result=-3;goto done;}
             for(uint32_t j=0;j<c->count;j++){
+                if(filter&&!filter->mask[mask_offsets[i]+j])continue;
+                if(filter)st->stage1_scored++;
                 /* Same 512-coordinate quantizer; prefix estimates the full dot.
                  * Scaling by 512/RC_BITS assumes exchangeable rotated coordinates only. */
                 int dot=2*score_tq1(p[j].code,w->weights,64,RC_BITS)-w->prefix_sum;
@@ -187,7 +193,7 @@ int sc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,ui
                 if(x->early_reject&&hn==pool&&score<=hits[0].score)continue;
                 RcCandidate v={.p=p[j],.position=j,.route=r,.score=score};rc_offer(hits,&hn,pool,v);
             }
-            st->stage1_reads++;st->stage1_bytes+=b->length[i];st->stage1_scored+=c->count;
+            st->stage1_reads++;st->stage1_bytes+=b->length[i];if(!filter)st->stage1_scored+=c->count;
         }
         st->score_ms+=now_ms()-t;t=now_ms();if(batch[other].count&&rc_wait(x,batch+other,0))goto done;st->read_ms+=now_ms()-t;current=other;
     }
@@ -246,7 +252,21 @@ done:
     if(batch[0].pending||batch[1].pending)rc_abort(x);
     st->total_ms=now_ms()-begin;st->owned_bytes=x->owned+(uint64_t)probes*(sizeof(*routes)+sizeof(*weights))+
         (uint64_t)pool*(sizeof(*hits)+sizeof(*tails)+2*sizeof(*needs))+(uint64_t)rr*(2*sizeof(*full)+4);
+    if(filter)st->owned_bytes+=filter->stats->directory_bytes+filter->stats->scratch_bytes;
     free(routes);free(weights);free(hits);free(tails);free(needs);free(full);free(selected);return result;
+}
+
+int sc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st){
+    return sc_query_impl(ptr,q,probes,pool,rr,out,values,st,NULL);
+}
+int sc_query_filtered(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,
+                     void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
+                     uint32_t*out,float*scores,RcStats*stats,ScCategoryStats*cstats){
+    if(!cstats)return -1;memset(cstats,0,sizeof(*cstats));
+    if(!nfields)return sc_query(ptr,q,probes,pool,rr,out,scores,stats);
+    ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,.lengths=lengths,.stats=cstats};
+    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p);scc_plan_clear(&p);
+    if(stats)stats->total_ms=now_ms()-begin;return result;
 }
 
 /* The reference uses the public frozen engine and an explicitly prepared

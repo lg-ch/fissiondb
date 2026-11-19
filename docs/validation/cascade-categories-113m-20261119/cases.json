@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "cases": [
+    {
+      "name": "eq-2",
+      "fields": [
+        2
+      ]
+    },
+    {
+      "name": "eq-100",
+      "fields": [
+        100
+      ]
+    },
+    {
+      "name": "eq-10000",
+      "fields": [
+        10000
+      ]
+    },
+    {
+      "name": "in-100-2",
+      "fields": [
+        100
+      ]
+    },
+    {
+      "name": "and-2-100",
+      "fields": [
+        2,
+        100
+      ]
+    }
+  ],
+  "predicate_layout": "Flat values in case.fields order; use first len(fields) lengths.",
+  "fields": [
+    {
+      "cardinality": 2,
+      "path": "field-2.u32",
+      "seed": 1418746479442309006
+    },
+    {
+      "cardinality": 100,
+      "path": "field-100.u32",
+      "seed": 5015868432351249425
+    },
+    {
+      "cardinality": 10000,
+      "path": "field-10000.u32",
+      "seed": 6915496329574237618
+    }
+  ]
+}

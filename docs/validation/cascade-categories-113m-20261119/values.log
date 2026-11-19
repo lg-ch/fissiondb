@@ -1,0 +1,13 @@
+{"phase": "values", "cardinality": 2, "rows": 1048576, "total": 113520750}
+{"phase": "values", "cardinality": 2, "rows": 34603008, "total": 113520750}
+{"phase": "values", "cardinality": 2, "rows": 68157440, "total": 113520750}
+{"phase": "values", "cardinality": 2, "rows": 101711872, "total": 113520750}
+{"phase": "values", "cardinality": 100, "rows": 1048576, "total": 113520750}
+{"phase": "values", "cardinality": 100, "rows": 34603008, "total": 113520750}
+{"phase": "values", "cardinality": 100, "rows": 68157440, "total": 113520750}
+{"phase": "values", "cardinality": 100, "rows": 101711872, "total": 113520750}
+{"phase": "values", "cardinality": 10000, "rows": 1048576, "total": 113520750}
+{"phase": "values", "cardinality": 10000, "rows": 34603008, "total": 113520750}
+{"phase": "values", "cardinality": 10000, "rows": 68157440, "total": 113520750}
+{"phase": "values", "cardinality": 10000, "rows": 101711872, "total": 113520750}
+{"phase": "values", "complete": true, "seconds": 5.224404466804117, "rows": 113520750}

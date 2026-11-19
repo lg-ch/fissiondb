@@ -1,0 +1,156 @@
+{
+  "verified": true,
+  "failures": [],
+  "results": [
+    {
+      "case": "eq-2",
+      "probes": 9,
+      "pool": 4096,
+      "rerank": 1536,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 2,
+      "distinct_queries": 2,
+      "runs": [
+        "new"
+      ],
+      "recall": 1.0,
+      "p50_ms": 5.34100504592061,
+      "p95_ms": 5.544300563633442,
+      "physical_bytes": 5046272.0,
+      "mean_stats": {
+        "total_ms": 5.3293256759643555,
+        "route_ms": 0.07110285758972168,
+        "read_ms": 0.31176233291625977,
+        "score_ms": 0.5175268650054932,
+        "rerank_ms": 4.41135048866272,
+        "stage1_reads": 8.0,
+        "stage1_bytes": 131072.0,
+        "stage1_scored": 1558.0,
+        "stage2_reads": 2.0,
+        "stage2_bytes": 163840.0,
+        "stage2_scored": 1558.0,
+        "rerank_reads": 779.0,
+        "rerank_bytes": 4747264.0,
+        "owned_bytes": 17402126.0
+      },
+      "mean_categories": {
+        "directory_bytes": 424.0,
+        "scratch_bytes": 4058.0,
+        "metadata_reads": 9.0,
+        "metadata_bytes": 514.0,
+        "eligible_cells": 8.0,
+        "matched_assignments": 1558.0,
+        "decoded_assignments": 3072.0,
+        "metadata_ns": 114004.5
+      },
+      "rss_query_end_max": 40837120,
+      "rss_peak_max": 40390656,
+      "cgroup_peak_max": 21688320,
+      "cgroup_query_end_max": 21676032
+    },
+    {
+      "case": "unfiltered",
+      "probes": 9,
+      "pool": 4096,
+      "rerank": 1536,
+      "legacy": false,
+      "split": "validation",
+      "measurements": 2,
+      "distinct_queries": 2,
+      "runs": [
+        "new"
+      ],
+      "recall": 1.0,
+      "p50_ms": 9.424577932804823,
+      "p95_ms": 10.34310795366764,
+      "physical_bytes": 9732096.0,
+      "mean_stats": {
+        "total_ms": 9.39075517654419,
+        "route_ms": 0.008320093154907227,
+        "read_ms": 0.5302705764770508,
+        "score_ms": 1.2804322242736816,
+        "rerank_ms": 7.5705084800720215,
+        "stage1_reads": 8.0,
+        "stage1_bytes": 131072.0,
+        "stage1_scored": 3072.0,
+        "stage2_reads": 2.0,
+        "stage2_bytes": 163840.0,
+        "stage2_scored": 3072.0,
+        "rerank_reads": 1536.0,
+        "rerank_bytes": 9437184.0,
+        "owned_bytes": 17397644.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_end_max": 40828928,
+      "rss_peak_max": 40390656,
+      "cgroup_peak_max": 21688320,
+      "cgroup_query_end_max": 21688320
+    },
+    {
+      "case": "unfiltered",
+      "probes": 9,
+      "pool": 4096,
+      "rerank": 1536,
+      "legacy": true,
+      "split": "validation",
+      "measurements": 2,
+      "distinct_queries": 2,
+      "runs": [
+        "old"
+      ],
+      "recall": 1.0,
+      "p50_ms": 10.192765155807137,
+      "p95_ms": 10.897668334655464,
+      "physical_bytes": 9732096.0,
+      "mean_stats": {
+        "total_ms": 10.181605100631714,
+        "route_ms": 0.01084756851196289,
+        "read_ms": 0.3978409767150879,
+        "score_ms": 1.3208630084991455,
+        "rerank_ms": 8.450693607330322,
+        "stage1_reads": 8.0,
+        "stage1_bytes": 131072.0,
+        "stage1_scored": 3072.0,
+        "stage2_reads": 2.0,
+        "stage2_bytes": 163840.0,
+        "stage2_scored": 3072.0,
+        "rerank_reads": 1536.0,
+        "rerank_bytes": 9437184.0,
+        "owned_bytes": 17397644.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_end_max": 40783872,
+      "rss_peak_max": 40546304,
+      "cgroup_peak_max": 21909504,
+      "cgroup_query_end_max": 21909504
+    }
+  ],
+  "legacy_control_status": "verified",
+  "legacy_comparisons": 2,
+  "searches": 6,
+  "runs": [
+    "old",
+    "new"
+  ],
+  "truth_sha256": "9a72b69b208f4bcc288a0252b6e545a6186cfb3349ee9c7be8980bbd912e01a3",
+  "verification_scope": "Exact result/counter repeatability, GT recall and recorded resource limits; latency statistics are measurements, not a performance non-regression guarantee."
+}

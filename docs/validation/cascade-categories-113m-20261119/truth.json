@@ -1,0 +1,198 @@
+{
+  "backend": "cuda",
+  "rows": 113520750,
+  "dimension": 1024,
+  "queries": 80,
+  "cases": [
+    {
+      "name": "eq-2",
+      "fields": [
+        2
+      ]
+    },
+    {
+      "name": "eq-100",
+      "fields": [
+        100
+      ]
+    },
+    {
+      "name": "eq-10000",
+      "fields": [
+        10000
+      ]
+    },
+    {
+      "name": "in-100-2",
+      "fields": [
+        100
+      ]
+    },
+    {
+      "name": "and-2-100",
+      "fields": [
+        2,
+        100
+      ]
+    }
+  ],
+  "seconds": 690.9889464639127,
+  "source": {
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+    "size": 232490496008,
+    "device": 66306,
+    "inode": 195333294,
+    "mtime_ns": 1789344445675668233
+  },
+  "source_sha256": "ea524e78f48de11664acc2ae0558fd4f26c397f24700d5984fb389399e9584ea",
+  "value_sha256": {
+    "2": "7b91dd006c3c0cd8fa40320978078d060797a0bc1fddf61f73c426c606187f59",
+    "100": "8a389f307565a46276bad052087cf97021eee331f64a3931b726445f517d47af",
+    "10000": "488d29b4ac86c46515edb76931839d8fce27b8864c3683f16017e98e1e9826dc"
+  },
+  "source_unchanged": true,
+  "max_cosine_error_vs_float64": 4.186850354748195e-07,
+  "math": "FP32 cuBLAS PEDANTIC, TF32 disabled",
+  "ties": "Ascending document ID within reference precision",
+  "caveat": "Exhaustive GT in stated floating-point precision; no ANN candidate set.",
+  "resources": {
+    "maxrss_bytes": 804364288,
+    "rss_bytes": 545443840,
+    "memory.current": "430526464",
+    "memory.peak": "1772511232",
+    "memory.max": "8000000000",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "workload": {
+    "path": "/root/mangrove-robust-calibration/workload.npz",
+    "size": 5180690,
+    "device": 66306,
+    "inode": 196745485,
+    "mtime_ns": 1789388691273470908
+  },
+  "workload_sha256": "cfc717722139d863ff06b7bd65d4e4eb7b83d77ad8ab5252f01c83e652848ce9",
+  "calibration_queries": 16,
+  "validation_queries": 64,
+  "block_rows": 32768,
+  "query_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663
+  ],
+  "fields": [
+    {
+      "cardinality": 2,
+      "seed": 1418746479442309006,
+      "path": "field-2.u32",
+      "sha256": "7b91dd006c3c0cd8fa40320978078d060797a0bc1fddf61f73c426c606187f59",
+      "bytes": 454083000,
+      "missing_per_million": 0,
+      "missing_count": 0,
+      "minimum_nonmissing_count": 56754841,
+      "maximum_nonmissing_count": 56765909
+    },
+    {
+      "cardinality": 100,
+      "seed": 5015868432351249425,
+      "path": "field-100.u32",
+      "sha256": "8a389f307565a46276bad052087cf97021eee331f64a3931b726445f517d47af",
+      "bytes": 454083000,
+      "missing_per_million": 0,
+      "missing_count": 0,
+      "minimum_nonmissing_count": 1133041,
+      "maximum_nonmissing_count": 1137509
+    },
+    {
+      "cardinality": 10000,
+      "seed": 6915496329574237618,
+      "path": "field-10000.u32",
+      "sha256": "488d29b4ac86c46515edb76931839d8fce27b8864c3683f16017e98e1e9826dc",
+      "bytes": 454083000,
+      "missing_per_million": 0,
+      "missing_count": 0,
+      "minimum_nonmissing_count": 10901,
+      "maximum_nonmissing_count": 11758
+    }
+  ],
+  "minimum_match_count": 11076,
+  "unfiltered_truth": "Copied from source workload; not recomputed in this run.",
+  "truth_sha256": "95df493466465a4f73b7595b3cd86f62bd9ea82c6cb0e6c8cf5ce6ef77f7d15c"
+}

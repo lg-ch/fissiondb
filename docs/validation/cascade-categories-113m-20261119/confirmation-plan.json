@@ -1,0 +1,47 @@
+{
+  "chosen": {
+    "eq-2": {
+      "probes": 1536,
+      "pool": 4000,
+      "calibration_recall": 0.98125
+    },
+    "eq-100": {
+      "probes": 1536,
+      "pool": 4000,
+      "calibration_recall": 0.98125
+    },
+    "eq-10000": {
+      "probes": 1536,
+      "pool": 4000,
+      "calibration_recall": 0.9875
+    },
+    "in-100-2": {
+      "probes": 1536,
+      "pool": 4000,
+      "calibration_recall": 0.9875
+    },
+    "and-2-100": {
+      "probes": 3072,
+      "pool": 4000,
+      "calibration_recall": 0.98125
+    }
+  },
+  "frozen_sha256": {
+    "/home/chatelet/fission-cascade-categories-113m-20261119/cascade256-categories.so": "e54d224e140241856eef3b0db94d0c7b775214f3e88a29d18811191555fb3cad",
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/static_cascade.so": "dd816f1103478e0b6c8829bb11c6e7bf1d4c5af5c2e38cca8087ca4ae3bcd0d7",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_cascade.c": "96076db997b92ad8fe22b34fe47d7860b15bd60d385ceb63079387802a1239e4",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_categories.inc": "8e3631bdb0a695b82d5ec7f7fde576394a3647874e27ad4704028610b5b26f57",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_run.py": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_summary.py": "86d82a4017ab3095d9e2f4cef3d560f172226f3c6f2464317129f29b3f4fc480",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/confirm_categories113m.py": "82347e9faa858ceea7e201d54056c97126b96ab8f926ba5a9632b08a5a1d88df",
+    "/home/chatelet/fission-cascade-categories-113m-20261119/truth.npz": "95df493466465a4f73b7595b3cd86f62bd9ea82c6cb0e6c8cf5ce6ef77f7d15c",
+    "/home/chatelet/fission-cascade-categories-113m-20261119/fields.json": "45b47949d1cf1043090e4d7e7adcd9b7c04ebe4dd4d658934660c9b1db2c0fdb",
+    "/home/chatelet/fission-cascade-categories-113m-20261119/cases.json": "a07d3bcc8568831c1058249c4880c09e30b8890ae9bc2adb2ad030585bb95aa6"
+  },
+  "query_split": "validation",
+  "queries": 64,
+  "rerank": 400,
+  "cpu": 17,
+  "memory_limit": 1000000000,
+  "initial_services": "fission-cascade-categories-113m-20261119-confirmation.service loaded active running /usr/bin/python3 -u experiments/residual_cascade/confirm_categories113m.py\nfissiondb-console.service                                     loaded active running /usr/bin/python3 -m fissiondb.console --root /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections --root /home/chatelet/FissionDB/work/categorical-10m --state /home/chatelet/.codex/worktrees/e079/FissionDB/work/console.json --load /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections/playground --port 8090\n"
+}

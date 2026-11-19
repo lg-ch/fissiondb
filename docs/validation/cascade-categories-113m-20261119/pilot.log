@@ -1,0 +1,46 @@
+Running as unit: fission-cascade-categories-113m-20261119-build.service; invocation ID: e42ab5b465d6426197a23825b1e0c7db
+{"cardinality": 2, "seconds": 19.04664798080921, "info": {"documents": 113520750, "cells": 200000, "cardinality": 2, "file_bytes": 37860966, "resident_bytes": 6400136, "direct": 0}}
+{"cardinality": 100, "seconds": 25.20180292520672, "info": {"documents": 113520750, "cells": 200000, "cardinality": 100, "file_bytes": 209138835, "resident_bytes": 6401704, "direct": 0}}
+{"cardinality": 10000, "seconds": 34.79836958833039, "info": {"documents": 113520750, "cells": 200000, "cardinality": 10000, "file_bytes": 655347315, "resident_bytes": 6560104, "direct": 0}}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1min 19.418s
+CPU time consumed: 53.892s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-pilot-1536.service; invocation ID: 37cbd84d35bb48cb8a7fe08f7d78881c
+{"case": "eq-2", "queries": 16, "recall": 0.98125, "p50_ms": 74.30172245949507, "p95_ms": 87.94959064107388, "physical_bytes": 94385664.0}
+{"case": "eq-100", "queries": 16, "recall": 0.98125, "p50_ms": 65.5302400700748, "p95_ms": 68.09986336156726, "physical_bytes": 106088448.0}
+{"case": "eq-10000", "queries": 16, "recall": 0.9875, "p50_ms": 71.172897471115, "p95_ms": 83.97133776452392, "physical_bytes": 151330304.0}
+{"case": "in-100-2", "queries": 16, "recall": 0.9875, "p50_ms": 73.88118305243552, "p95_ms": 82.49642490409315, "physical_bytes": 103624448.0}
+{"case": "and-2-100", "queries": 16, "recall": 0.96875, "p50_ms": 85.643615340814, "p95_ms": 89.72419379279017, "physical_bytes": 112857344.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 6.594s
+CPU time consumed: 4.293s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-pilot-3072.service; invocation ID: 2ffefec0ee2940f8bed2999b561ba432
+{"case": "eq-2", "queries": 16, "recall": 0.9875, "p50_ms": 126.01100816391408, "p95_ms": 134.1059112455696, "physical_bytes": 174732032.0}
+{"case": "eq-100", "queries": 16, "recall": 0.9875, "p50_ms": 108.2013021223247, "p95_ms": 113.59182861633599, "physical_bytes": 192229120.0}
+{"case": "eq-10000", "queries": 16, "recall": 1.0, "p50_ms": 132.55592179484665, "p95_ms": 146.16422378458083, "physical_bytes": 300760832.0}
+{"case": "in-100-2", "queries": 16, "recall": 0.99375, "p50_ms": 119.41080004908144, "p95_ms": 126.51387113146484, "physical_bytes": 187790848.0}
+{"case": "and-2-100", "queries": 16, "recall": 0.98125, "p50_ms": 145.25361359119415, "p95_ms": 152.49308024067432, "physical_bytes": 204565760.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 10.804s
+CPU time consumed: 6.984s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-pilot-6144.service; invocation ID: 182d3de6bef74200b143dbda2d013892
+{"case": "eq-2", "queries": 16, "recall": 1.0, "p50_ms": 226.61096043884754, "p95_ms": 237.19497630372643, "physical_bytes": 329588736.0}
+{"case": "eq-100", "queries": 16, "recall": 1.0, "p50_ms": 183.59991442412138, "p95_ms": 191.86640344560146, "physical_bytes": 359152384.0}
+{"case": "eq-10000", "queries": 16, "recall": 1.0, "p50_ms": 245.81931927241385, "p95_ms": 257.24459963385016, "physical_bytes": 589391360.0}
+{"case": "in-100-2", "queries": 16, "recall": 1.0, "p50_ms": 213.08675431646407, "p95_ms": 221.89746634103358, "physical_bytes": 351134464.0}
+{"case": "and-2-100", "queries": 16, "recall": 0.99375, "p50_ms": 252.93647730723023, "p95_ms": 262.45046546682715, "physical_bytes": 381522688.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 18.724s
+CPU time consumed: 12.029s
+Memory peak: 1.0M
+Memory swap peak: 0B

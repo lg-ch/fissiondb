@@ -1,0 +1,48 @@
+Running as unit: fission-cascade-categories-113m-20261119-posthoc-eq-2-a.service; invocation ID: 54d396170b9544d1ba96e5ecb5d0e931
+{"case": "eq-2", "queries": 64, "recall": 0.965625, "p50_ms": 131.50490750558674, "p95_ms": 146.86993348877877, "physical_bytes": 176697344.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.891s
+CPU time consumed: 6.185s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-posthoc-eq-100-a.service; invocation ID: fc29021d17114a80b63805bc9fb3dddc
+{"case": "eq-100", "queries": 64, "recall": 0.971875, "p50_ms": 112.42755921557546, "p95_ms": 127.32312579173595, "physical_bytes": 193550912.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 7.810s
+CPU time consumed: 4.664s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-posthoc-in-100-2-a.service; invocation ID: c06bf69c768443f1a82a03ee385d88ad
+{"case": "in-100-2", "queries": 64, "recall": 0.9671875, "p50_ms": 123.81849391385913, "p95_ms": 135.53058453835547, "physical_bytes": 189140864.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.404s
+CPU time consumed: 5.366s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-posthoc-in-100-2-b.service; invocation ID: 6c324ecd2740410b9dc486d09a4dac63
+{"case": "in-100-2", "queries": 64, "recall": 0.9671875, "p50_ms": 122.60110140778124, "p95_ms": 145.53361204452813, "physical_bytes": 189141056.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.530s
+CPU time consumed: 5.448s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-posthoc-eq-100-b.service; invocation ID: 5685a9d80d994c8eb1fa93a1584e1353
+{"case": "eq-100", "queries": 64, "recall": 0.971875, "p50_ms": 113.3066969923675, "p95_ms": 123.72393487021327, "physical_bytes": 193551104.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 7.735s
+CPU time consumed: 4.483s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-cascade-categories-113m-20261119-posthoc-eq-2-b.service; invocation ID: ab76294c7cd34daf9d4cbb893e22a5cd
+{"case": "eq-2", "queries": 64, "recall": 0.965625, "p50_ms": 130.63511904329062, "p95_ms": 145.9221495082602, "physical_bytes": 176697664.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.864s
+CPU time consumed: 6.167s
+Memory peak: 292.0K
+Memory swap peak: 0B

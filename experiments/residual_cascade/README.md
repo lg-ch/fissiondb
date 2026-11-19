@@ -188,6 +188,67 @@ global int8 anchor quantization, routes over every anchor including empty cells,
 uses static residual normalization, and reranks from the shared float16 base.
 It does not convert the base to a float32 log or choose new cells.
 
+### Cell-aligned categorical metadata
+
+[113.5M measurements, memory peaks and calibration limitations](../../docs/validation/cascade-categories-113m-20261119.md).
+
+The static adapter also exposes `sc_category_build`, `sc_category_open`,
+`sc_category_info`, `sc_category_close` and `sc_query_filtered`. A column imports
+one little-endian uint32 category code per document; `UINT32_MAX` means missing.
+The application supplies the string-to-code dictionary. Cardinality is at most
+1,000,000, with up to eight fields and 65,536 requested values per query.
+Values within one field are ORed (`IN`); fields are ANDed. Empty predicates and
+unknown category codes match no documents. Missing values do not match a code.
+
+The separate immutable column contains a 32-byte entry per cell and a 16-byte
+entry per category in RAM, plus packed slot values and category-to-cell postings
+on NVMe. There is no resident per-document value array. The builder temporarily
+maps the raw input; this mapping is released before constructing postings and is
+never retained by searches. Output publication cannot overwrite an existing
+file. Checksums and a fingerprint bind the column to the exact cascade layout.
+Columns built for a 256-bit cascade do not attach to its 512-bit control.
+
+Search first selects the best eligible cells, then computes exact category masks
+for their slot positions **before the first cascade candidate heap**. This works
+without pulling document IDs out of every secondary record. Prefix cells remain
+contiguous, read with O_DIRECT and the existing overlap. A separate bounded
+metadata queue reads one batch of column payloads at a time. Whole prefix cells
+are still read when only some slots match; filtering saves scoring but does not
+yet select individual matching prefix pages. `FISSIONDB_CATEGORY_DIRECT=1`
+enables direct payload reads; category-to-cell postings still use bounded
+buffered reads. The default metadata payload path uses buffered asynchronous IO.
+
+`ScCategoryStats` reports directory and scratch allocations, metadata read calls
+and submitted bytes, eligible cells, decoded/matching assignments and metadata
+time in nanoseconds. Decoded assignments are counted once per batch, rather than
+once per field. `stage1_scored` counts only admitted eligible assignments.
+Metadata time overlaps vector IO and is included in other phase timings; it is
+not an additional additive stage. RSS and cgroup usage must be measured separately
+and include all open fields, not merely those selected by the query.
+
+Category handles must be closed before their parent index. An index owns its
+query buffers/IO queue and supports one caller at a time. This adapter remains
+immutable: it does not expose live insertion, fission, updates, dates/ranges,
+free text, multivalued categories or the production Python `where` API. The
+existing live categorical engine is separate; no live compatibility is implied.
+
+`category_truth.py` creates explicitly synthetic metadata independent of vector
+similarity and computes exhaustive filtered GT from the original vectors. GPU
+GT uses FP32 cuBLAS PEDANTIC without TF32, with a float64 spot check; its RAM
+budget is separate from retrieval. `category_run.py` imports columns and runs
+queries under a decimal 1 GB cgroup with zero swap. It separates opening and
+cache eviction from timed search and checks returned predicates outside that
+timer. `category_summary.py` verifies panels, truth and repeatability. Run
+`--help` on these scripts for their arguments; existing outputs are protected.
+
+```sh
+python3 -m pytest -q experiments/residual_cascade/test_static_categories.py experiments/residual_cascade/test_category_truth.py
+```
+
+Filter selectivity can require more probes. Neither a fixed probe budget nor
+compression guarantees 95% filtered recall or the unfiltered latency. Validation
+must compare against the filtered top-10, not the unfiltered workload truth.
+
 `copy-native` creates and SHA256-verifies a fresh copy of the native residual
 payload. Anchors, original cell offsets and the exact base stay shared, so the
 original/fresh comparison changes only the residual file's allocation. `build`

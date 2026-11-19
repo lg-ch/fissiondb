@@ -1,0 +1,22 @@
+{
+  "archive_reaggregation_exact": true,
+  "queries_verified": 1280,
+  "unfiltered_legacy_comparisons": 128,
+  "targeted_tests": {
+    "static_cascade_categories_truth": {
+      "passed": 75,
+      "skipped": 1
+    },
+    "category_io": {
+      "passed": 23
+    },
+    "driver_verifier": {
+      "passed": 20
+    }
+  },
+  "suite_note": "Suites run separately; no full production suite claimed.",
+  "independent_audit": "All 1280 returned predicates checked again against raw uint32 values; 0 violations; GT recall recomputed; all frozen hashes and source identities unchanged.",
+  "heavy_services_at_completion": [
+    "fissiondb-console.service (idle HTTP console)"
+  ]
+}
