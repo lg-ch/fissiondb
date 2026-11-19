@@ -1,0 +1,1 @@
+cc -O3 -march=armv8.2-a+dotprod+fp16 -DRC_BITS=256 -DSC_CATEGORY_PROFILE=1 -Wall -Wextra -Wno-unused-parameter -Wno-misleading-indentation -std=c11 -fopenmp -shared -fPIC experiments/residual_cascade/static_cascade.c experiments/page_graph/readonly_live.c -o /tmp/fission-category-profile-baseline.so -lm -fopenmp -luring -lroaring -lxxhash -lpthread -lcurl

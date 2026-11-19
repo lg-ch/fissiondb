@@ -15,6 +15,7 @@ static int sc_same_stat(const struct stat*a,const struct stat*b){
            a->st_mtim.tv_sec==b->st_mtim.tv_sec&&a->st_mtim.tv_nsec==b->st_mtim.tv_nsec;
 }
 #include "static_categories.inc"
+#include "static_prefix_pages.inc"
 
 static AnchorIndex*sc_source_open(const char*index,const char*residual,const char*base){
     AnchorIndex*idx=anchor_index_open(index,base,1);struct stat st;uint32_t h[2];
@@ -156,8 +157,11 @@ static void sc_prepare(RcIndex*x,const PgCandidate*routes,uint32_t n,uint32_t*ne
     }
 }
 
-static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st,ScCatPlan*filter){
+#include "static_cascade_pages.inc"
+
+static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st,ScCatPlan*filter,ScPrefixPages*pages){
     RcIndex*x=ptr;if(!x||x->m.magic!=SC_MAGIC||!x->ring_ok||!q||!out||!values||!st||!probes||!pool||rr<10||pool<2*rr||pool>10000000||rr>1000000)return -1;
+    if(pages&&(!filter||pages->owner!=x))return -1;
     memset(st,0,sizeof(*st));double begin=now_ms();if(probes>x->m.K)probes=x->m.K;
     PgCandidate*routes=malloc((size_t)probes*sizeof(*routes));RcWeights*weights=malloc((size_t)probes*sizeof(*weights));
     RcCandidate*hits=malloc((size_t)pool*sizeof(*hits));RcSecondary*tails=malloc((size_t)pool*sizeof(*tails));RcNeed*needs=malloc((size_t)pool*2*sizeof(*needs));
@@ -172,6 +176,11 @@ static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,ui
         pg_offer(routes,&rn,probes,(PgCandidate){k,0,(float)doti8(q8,x->anchors+(size_t)k*x->m.input,x->m.input)});
     qsort(routes,rn,sizeof(*routes),rc_route_cmp);st->route_ms=now_ms()-begin;
     double t=now_ms();for(uint32_t r=0;r<rn;r++)if(x->cells[routes[r].id].count)sc_weights(x,routes[r].id,qn,qr,weights+r);st->score_ms+=now_ms()-t;
+    if(pages){
+        int error=sc_score_prefix_pages(x,pages,filter,routes,rn,weights,hits,&hn,pool,st);
+        if(error){result=error;goto done;}
+        goto suffix_stage;
+    }
     uint32_t next=0;int current=0;sc_prepare(x,routes,rn,&next,batch,0);
     t=now_ms();if(rc_submit(x,batch,x->prefix)||rc_wait(x,batch,0))goto done;st->read_ms+=now_ms()-t;
     while(batch[current].count){
@@ -197,6 +206,7 @@ static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,ui
         }
         st->score_ms+=now_ms()-t;t=now_ms();if(batch[other].count&&rc_wait(x,batch+other,0))goto done;st->read_ms+=now_ms()-t;current=other;
     }
+suffix_stage:
     /* Each shortlisted assignment requests one or two suffix pages; pages are sorted
      * and deduplicated across candidates before any physical read is issued. */
     t=now_ms();qsort(hits,hn,sizeof(*hits),rc_visit_cmp);for(uint32_t i=0;i<hn;i++){
@@ -206,8 +216,8 @@ static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,ui
     }
     qsort(needs,nn,sizeof(*needs),rc_need_cmp);st->score_ms+=now_ms()-t;
     if(x->suffix_io_mode){
-        result=rc_fetch_suffix_optimized(x,routes,hits,tails,needs,nn,st,x->max_run_pages,x->gap_pages,x->suffix_io_mode==2);
-        if(result)goto done;
+        int error=rc_fetch_suffix_optimized(x,routes,hits,tails,needs,nn,st,x->max_run_pages,x->gap_pages,x->suffix_io_mode==2);
+        if(error){result=error;goto done;}
     } else {
     for(uint32_t first=0;first<nn;){
         RcBatch*b=batch;memset(b,0,sizeof(*b));uint32_t starts[RC_WIDTH],ends[RC_WIDTH];
@@ -253,11 +263,12 @@ done:
     st->total_ms=now_ms()-begin;st->owned_bytes=x->owned+(uint64_t)probes*(sizeof(*routes)+sizeof(*weights))+
         (uint64_t)pool*(sizeof(*hits)+sizeof(*tails)+2*sizeof(*needs))+(uint64_t)rr*(2*sizeof(*full)+4);
     if(filter)st->owned_bytes+=filter->stats->directory_bytes+filter->stats->scratch_bytes;
+    if(pages)st->owned_bytes+=sizeof(*pages)+pages->h.page_count*sizeof(uint64_t);
     free(routes);free(weights);free(hits);free(tails);free(needs);free(full);free(selected);return result;
 }
 
 int sc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st){
-    return sc_query_impl(ptr,q,probes,pool,rr,out,values,st,NULL);
+    return sc_query_impl(ptr,q,probes,pool,rr,out,values,st,NULL,NULL);
 }
 int sc_query_filtered(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,
                      void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
@@ -265,7 +276,18 @@ int sc_query_filtered(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint3
     if(!cstats)return -1;memset(cstats,0,sizeof(*cstats));
     if(!nfields)return sc_query(ptr,q,probes,pool,rr,out,scores,stats);
     ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,.lengths=lengths,.stats=cstats};
-    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p);scc_plan_clear(&p);
+    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p,NULL);scc_plan_clear(&p);
+    if(stats)stats->total_ms=now_ms()-begin;return result;
+}
+
+int sc_query_filtered_paged(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,
+                     void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
+                     uint32_t*out,float*scores,RcStats*stats,ScCategoryStats*cstats,void*pages){
+    if(!pages)return -1;
+    if(!nfields)return sc_query_filtered(ptr,q,probes,pool,rr,columns,values,lengths,nfields,out,scores,stats,cstats);
+    if(!cstats)return -1;memset(cstats,0,sizeof(*cstats));
+    ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,.lengths=lengths,.stats=cstats};
+    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p,pages);scc_plan_clear(&p);
     if(stats)stats->total_ms=now_ms()-begin;return result;
 }
 

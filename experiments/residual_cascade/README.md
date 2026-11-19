@@ -191,6 +191,7 @@ It does not convert the base to a float32 log or choose new cells.
 ### Cell-aligned categorical metadata
 
 [113.5M measurements, memory peaks and calibration limitations](../../docs/validation/cascade-categories-113m-20261119.md).
+[Lossless decoder and selected-page latency comparison](../../docs/validation/cascade-category-speed-113m-20261119.md).
 
 The static adapter also exposes `sc_category_build`, `sc_category_open`,
 `sc_category_info`, `sc_category_close` and `sc_query_filtered`. A column imports
@@ -212,9 +213,9 @@ Search first selects the best eligible cells, then computes exact category masks
 for their slot positions **before the first cascade candidate heap**. This works
 without pulling document IDs out of every secondary record. Prefix cells remain
 contiguous, read with O_DIRECT and the existing overlap. A separate bounded
-metadata queue reads one batch of column payloads at a time. Whole prefix cells
-are still read when only some slots match; filtering saves scoring but does not
-yet select individual matching prefix pages. `FISSIONDB_CATEGORY_DIRECT=1`
+metadata queue reads one batch of column payloads at a time. The original
+`sc_query_filtered` entry point still reads whole prefix cells.
+`FISSIONDB_CATEGORY_DIRECT=1`
 enables direct payload reads; category-to-cell postings still use bounded
 buffered reads. The default metadata payload path uses buffered asynchronous IO.
 
@@ -231,6 +232,41 @@ query buffers/IO queue and supports one caller at a time. This adapter remains
 immutable: it does not expose live insertion, fission, updates, dates/ranges,
 free text, multivalued categories or the production Python `where` API. The
 existing live categorical engine is separate; no live compatibility is implied.
+
+The decoder now expands common packed widths in groups and translates a
+predicate to local palette ordinals once per cell. It preserves validation of
+every encoded value, including slots rejected by another field. Setting
+`FISSIONDB_CATEGORY_SCALAR=1` restores the scalar decoder for diagnostic
+ablation; it does not revert the other plan/count optimizations.
+
+An optional `sc_query_filtered_paged` entry point has the same arguments as
+`sc_query_filtered`, followed by a `void *` prefix-page checksum handle. Build
+that separate immutable file with `sc_prefix_pages_build(index, path)`, open it
+with `sc_prefix_pages_open`, inspect its allocation with `sc_prefix_pages_info`
+and close it with `sc_prefix_pages_close` before closing the index. The builder
+reads the original prefix once, verifies all existing cell checksums and never
+rewrites the source. It refuses an existing output and binds the new file to the
+exact prefix inode/size/mtime and index fingerprint. This sidecar adds eight
+bytes per 4 KiB prefix page in RAM and on disk; no per-document array is loaded.
+
+The paged path prepares the next metadata batch while current prefix IO is in
+flight. It retains two bounded slot masks. When matching records touch at most
+one quarter of a cell's pages, it coalesces adjacent needed pages; otherwise it
+keeps the cell's contiguous read. A record crossing a page boundary reads both
+pages. Read pages are checksummed before scoring, while **unread pages are not
+validated during that query**. Dense fallback additionally verifies the original
+cell checksum. Slots and scoring order, candidate limits, suffix refinement and
+exact rerank are unchanged. Vector reads remain O_DIRECT with at most 64 reads
+in flight. More scattered requests can outweigh byte savings on other devices;
+this optional path needs workload-specific measurement.
+
+`build_prefix_pages.py` constructs the sidecar in a 1 GB no-swap cgroup.
+`category_speed.py` compares frozen libraries without rebuilding the vectors or
+GT. `measure_category_speed.py` runs calibration and then ABCCBA validation
+(ABBA for the unfiltered control), freezing input hashes and recording interval
+CPU/IO activity. Timings exclude opening, sidecar preload and file-cache eviction.
+`SC_CATEGORY_PROFILE=1` enables diagnostic wall/thread-CPU stage counters via
+`sc_category_profile`; final latency runs must use a build without that flag.
 
 `category_truth.py` creates explicitly synthetic metadata independent of vector
 similarity and computes exhaustive filtered GT from the original vectors. GPU

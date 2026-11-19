@@ -1,0 +1,9 @@
+{
+  "base_commit": "e3509a013d97f657111bfb189ab7d41dbd3b5d41",
+  "source_recovered_from": "original tool invocation, transcript line353",
+  "timestamp_utc": "2026-11-19T20:44:17.359Z",
+  "baseline_binary_sha256": "513b86884be3b873b4c8d9df69a6dfdc6d8d91e5629389f2389c4548d7b57474",
+  "recovered_inc_sha256": "773adcc507757ec3185ca389822f20c8d00a64f3e27d66961df1d2c52bbc0663",
+  "patch_sha256": "76e0e6317857b354b6eba96c3b65d7feb466554e3a0dcac38489a85170b4a48a",
+  "reconstruction": "Applied original instrumentation-only patch to clean e3509a0 source. Exact original patch and compilation command recovered from transcript; no recompilation or binary identity verification performed."
+}

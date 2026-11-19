@@ -5,6 +5,27 @@
  * This format has its own fingerprint and cannot be opened on the live engine.
  */
 #include <sys/mman.h>
+#ifndef SC_CATEGORY_PROFILE
+#define SC_CATEGORY_PROFILE 0
+#endif
+/* Diagnostic builds only: wall/thread-CPU nanoseconds for plan, IO,
+ * checksum/palette validation, predicate decoding, and final mask counting.
+ * Production builds compile all timing calls away. Same-thread getter. */
+#if SC_CATEGORY_PROFILE
+typedef struct {uint64_t wall,cpu;} ScCatStamp;
+static _Thread_local uint64_t scc_profile_values[10];
+static ScCatStamp scc_profile_stamp(void){struct timespec w,c;clock_gettime(CLOCK_MONOTONIC,&w);clock_gettime(CLOCK_THREAD_CPUTIME_ID,&c);return(ScCatStamp){(uint64_t)w.tv_sec*1000000000+w.tv_nsec,(uint64_t)c.tv_sec*1000000000+c.tv_nsec};}
+static void scc_profile_add(unsigned slot,ScCatStamp start){ScCatStamp end=scc_profile_stamp();scc_profile_values[slot*2]+=end.wall-start.wall;scc_profile_values[slot*2+1]+=end.cpu-start.cpu;}
+#define SCC_PROFILE_BEGIN(name) ScCatStamp name=scc_profile_stamp()
+#define SCC_PROFILE_END(slot,name) scc_profile_add(slot,name)
+#define SCC_PROFILE_RESET() memset(scc_profile_values,0,sizeof(scc_profile_values))
+void sc_category_profile(uint64_t out[10]){if(out)memcpy(out,scc_profile_values,sizeof(scc_profile_values));}
+#else
+#define SCC_PROFILE_BEGIN(name) ((void)0)
+#define SCC_PROFILE_END(slot,name) ((void)0)
+#define SCC_PROFILE_RESET() ((void)0)
+void sc_category_profile(uint64_t out[10]){if(out)memset(out,0,10*sizeof(*out));}
+#endif
 #define SC_CAT_MAGIC UINT64_C(0x3154414353434946)
 #define SC_CAT_DENSE UINT32_C(0x80000000)
 typedef struct {uint64_t magic,version,fingerprint,N,K,C,bytes,checksum,reserved;} ScCatHeader;
@@ -17,8 +38,8 @@ typedef struct {
 } ScCategoryStats;
 typedef struct {
     RcIndex*x;uint32_t n;ScCategory*const*columns;const uint32_t*values,*lengths;
-    uint32_t*sorted,*posting,starts[8],counts[8];uint8_t*eligible,*field,*mask,*payload;
-    size_t mask_capacity,payload_capacity;struct io_uring ring;int ring_ready;
+    uint32_t*sorted,*posting,starts[8],counts[8];uint8_t*eligible,*field,*mask,*payload,*lookup;
+    size_t mask_capacity,payload_capacity,lookup_capacity;struct io_uring ring;int ring_ready,scalar;
     ScCategoryStats*stats;uint64_t initial_scratch;
 } ScCatPlan;
 _Static_assert(sizeof(ScCatHeader)==72&&sizeof(ScCatCell)==32&&sizeof(ScCatValue)==16,"static categorical layout");
@@ -38,6 +59,7 @@ static int scc_decode(const ScCategory*c,uint32_t k,const uint8_t*p,uint32_t j,u
     const ScCatCell*d=c->cells+k;uint32_t v=scc_unpack(p+d->palette*4,j,d->bits);
     if(d->palette){if(v>=d->palette)return -1;memcpy(&v,p+(size_t)v*4,4);}if(v>c->h.C)return -1;*out=v;return 0;
 }
+#include "static_category_decode.inc"
 void sc_category_close(void*ptr){ScCategory*c=ptr;if(!c)return;if(c->fd>=0)close(c->fd);if(c->direct_fd>=0)close(c->direct_fd);free(c->cells);free(c->values);free(c);}
 int sc_category_info(void*ptr,uint64_t out[6]){ScCategory*c=ptr;if(!c||!out)return -1;out[0]=c->h.N;out[1]=c->h.K;out[2]=c->h.C;out[3]=c->h.bytes;out[4]=scc_resident(c);out[5]=c->direct_fd>=0;return 0;}
 void*sc_category_open(void*index,const char*path){
@@ -144,9 +166,11 @@ done:
     free(dirs);free(values);free(cursor);free(codes);free(sorted);free(records);free(payload);return rc;
 }
 
-static void scc_plan_clear(ScCatPlan*p){if(!p)return;if(p->ring_ready)io_uring_queue_exit(&p->ring);free(p->sorted);free(p->posting);free(p->eligible);free(p->field);free(p->mask);free(p->payload);}
+static void scc_plan_clear(ScCatPlan*p){if(!p)return;if(p->ring_ready)io_uring_queue_exit(&p->ring);free(p->sorted);free(p->posting);free(p->eligible);free(p->field);free(p->mask);free(p->payload);free(p->lookup);}
 static int scc_plan_begin(ScCatPlan*p){
+    SCC_PROFILE_RESET();SCC_PROFILE_BEGIN(profile_plan);
     double begin=now_ms();RcIndex*x=p->x;uint32_t K=x->m.K,total=0;
+    const char*scalar=getenv("FISSIONDB_CATEGORY_SCALAR");p->scalar=scalar&&strcmp(scalar,"0")!=0;
     if(!p->n||p->n>8||!p->columns||!p->lengths||!p->stats)return -1;
     for(uint32_t f=0;f<p->n;f++){
         ScCategory*c=p->columns[f];if(!c||c->owner!=x||p->lengths[f]>65536||total>65536-p->lengths[f])return -1;
@@ -166,13 +190,18 @@ static int scc_plan_begin(ScCatPlan*p){
             uint32_t v=p->sorted[start+j];ScCatValue*d=c->values+v;uint64_t bytes=scc_post_bytes(d,K);
             if(bytes){if(pg_read(c->fd,p->posting,bytes,d->offset))return -1;p->stats->metadata_reads++;p->stats->metadata_bytes+=bytes;}
             if(XXH32(p->posting,bytes,v)!=d->checksum)return -1;
-            if(d->count&SC_CAT_DENSE){const uint8_t*b=(const uint8_t*)p->posting;uint32_t count=0;for(uint32_t k=0;k<K;k++){uint8_t bit=(b[k>>3]>>(k&7))&1;p->field[k]|=bit;count+=bit;}if(count!=(d->count&~SC_CAT_DENSE))return -1;}
+            if(d->count&SC_CAT_DENSE){
+                const uint8_t*b=(const uint8_t*)p->posting;uint32_t count=0,k=0;
+                for(;k+8<=K;k+=8){uint64_t current;memcpy(&current,p->field+k,8);current|=scc_expand_bits(b[k/8]);memcpy(p->field+k,&current,8);count+=(uint32_t)__builtin_popcount(b[k/8]);}
+                for(;k<K;k++){uint8_t bit=(b[k>>3]>>(k&7))&1;p->field[k]|=bit;count+=bit;}
+                if(count!=(d->count&~SC_CAT_DENSE))return -1;
+            }
             else for(uint32_t z=0;z<d->count;z++){if(p->posting[z]>=K||(z&&p->posting[z]<=p->posting[z-1]))return -1;p->field[p->posting[z]]=1;}
         }
         for(uint32_t k=0;k<K;k++)p->eligible[k]&=p->field[k];
     }
-    for(uint32_t k=0;k<K;k++)p->stats->eligible_cells+=p->eligible[k];
-    p->stats->metadata_ns+=(uint64_t)((now_ms()-begin)*1e6);return 0;
+    uint64_t eligible=0;for(uint32_t k=0;k<K;k++)eligible+=p->eligible[k];p->stats->eligible_cells+=eligible;
+    p->stats->metadata_ns+=(uint64_t)((now_ms()-begin)*1e6);SCC_PROFILE_END(0,profile_plan);return 0;
 }
 /* One metadata queue per query, drained before mask access or buffer release.
  * The next vector-code batch can remain in flight while metadata is decoded. */
@@ -192,6 +221,7 @@ static int scc_batch_masks(ScCatPlan*p,const PgCandidate*routes,const RcBatch*b,
         }
         if(bytes>p->payload_capacity){uint8_t*m=NULL;if(posix_memalign((void**)&m,4096,bytes?bytes:4096))return -1;free(p->payload);p->payload=m;p->payload_capacity=bytes;}
         p->stats->scratch_bytes=p->initial_scratch+p->mask_capacity+p->payload_capacity;
+        SCC_PROFILE_BEGIN(profile_io);
         for(uint32_t i=0;i<b->count;i++){
             struct io_uring_sqe*sqe=io_uring_get_sqe(&p->ring);if(!sqe)return -1;
             io_uring_prep_read(sqe,direct?c->direct_fd:c->fd,p->payload+offsets[i],lengths[i],file_offsets[i]);io_uring_sqe_set_data64(sqe,i);
@@ -204,17 +234,20 @@ static int scc_batch_masks(ScCatPlan*p,const PgCandidate*routes,const RcBatch*b,
             io_uring_cqe_seen(&p->ring,cqe);
         }
         p->stats->metadata_reads+=b->count;p->stats->metadata_bytes+=bytes;if(failed)return -1;
+        SCC_PROFILE_END(1,profile_io);
         for(uint32_t i=0;i<b->count;i++){
             uint32_t k=routes[b->route[i]].id;ScCatCell*d=c->cells+k;const uint8_t*data=p->payload+offsets[i]+inner[i];
+            SCC_PROFILE_BEGIN(profile_check);
             if(XXH64(data,d->bytes,k)!=d->checksum)return -1;
-            for(uint32_t v=0;v<d->palette;v++){uint32_t value;memcpy(&value,data+(size_t)v*4,4);if(value>c->h.C||(v&&value<=pg_u32(data+(size_t)(v-1)*4)))return -1;}
-            for(uint32_t j=0;j<d->count;j++){
-                uint32_t v;if(scc_decode(c,k,data,j,&v))return -1;
-                int match=p->counts[f]==1?v==p->sorted[p->starts[f]]:bsearch(&v,p->sorted+p->starts[f],p->counts[f],4,scc_u32_cmp)!=NULL;
-                if(!match)p->mask[mask_offsets[i]+j]=0;
-            }
+            SCC_PROFILE_END(2,profile_check);SCC_PROFILE_BEGIN(profile_decode);
+            if(scc_apply_mask(p,c,k,data,p->mask+mask_offsets[i],f))return -1;
+            p->stats->scratch_bytes=p->initial_scratch+p->mask_capacity+p->payload_capacity+p->lookup_capacity;
+            SCC_PROFILE_END(3,profile_decode);
         }
     }
-    p->stats->decoded_assignments+=total;for(size_t j=0;j<total;j++)p->stats->matched_assignments+=p->mask[j];
+    SCC_PROFILE_BEGIN(profile_count);
+    uint64_t matched=0;for(size_t j=0;j<total;j++)matched+=p->mask[j];
+    p->stats->decoded_assignments+=total;p->stats->matched_assignments+=matched;
+    SCC_PROFILE_END(4,profile_count);
     p->stats->metadata_ns+=(uint64_t)((now_ms()-begin)*1e6);return 0;
 }
