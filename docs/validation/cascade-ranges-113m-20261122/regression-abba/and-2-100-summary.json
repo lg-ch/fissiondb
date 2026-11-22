@@ -1,0 +1,147 @@
+{
+  "verified": true,
+  "failures": [],
+  "searches": 256,
+  "comparisons": 128,
+  "baseline_variant": "baseline",
+  "results": [
+    {
+      "case": "and-2-100",
+      "split": "validation",
+      "probes": 3072,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "baseline",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.959375,
+      "p50_ms": 116.72666645608842,
+      "p95_ms": 124.43794177379459,
+      "median_reduction_percent": 0.0,
+      "mean_user_cpu_ms": 44.85525781250002,
+      "mean_system_cpu_ms": 30.571976562500016,
+      "physical_read_bytes": 192599264.0,
+      "mean_stats": {
+        "total_ms": 116.15155005455017,
+        "route_ms": 9.985505305230618,
+        "read_ms": 25.1167842335999,
+        "score_ms": 77.66162142902613,
+        "rerank_ms": 3.3037916123867035,
+        "stage1_reads": 3124.03125,
+        "stage1_bytes": 146867904.0,
+        "stage1_scored": 21432.8125,
+        "stage2_reads": 3303.21875,
+        "stage2_bytes": 15408064.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457216.0,
+        "owned_bytes": 284057251.6875
+      },
+      "mean_categories": {
+        "directory_bytes": 12801840.0,
+        "scratch_bytes": 1625875.6875,
+        "metadata_reads": 6146.0,
+        "metadata_bytes": 4398496.15625,
+        "eligible_cells": 164591.8125,
+        "matched_assignments": 21432.8125,
+        "decoded_assignments": 4272147.59375,
+        "metadata_ns": 47053211.8359375
+      },
+      "rss_query_max": 325730304,
+      "rss_peak_max": 507973632,
+      "cgroup_peak_max": 490713088,
+      "cgroup_query_max": 336871424,
+      "runs": [
+        "and-2-100-0-baseline",
+        "and-2-100-3-baseline"
+      ],
+      "mean_profile": {
+        "plan_wall_ns": 0.0,
+        "plan_thread_cpu_ns": 0.0,
+        "io_wall_ns": 0.0,
+        "io_thread_cpu_ns": 0.0,
+        "validation_wall_ns": 0.0,
+        "validation_thread_cpu_ns": 0.0,
+        "decode_wall_ns": 0.0,
+        "decode_thread_cpu_ns": 0.0,
+        "count_wall_ns": 0.0,
+        "count_thread_cpu_ns": 0.0
+      }
+    },
+    {
+      "case": "and-2-100",
+      "split": "validation",
+      "probes": 3072,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "current",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.959375,
+      "p50_ms": 119.1571238450706,
+      "p95_ms": 127.55121542140841,
+      "median_reduction_percent": -2.082178359729392,
+      "mean_user_cpu_ms": 46.275828125,
+      "mean_system_cpu_ms": 31.550726562499996,
+      "physical_read_bytes": 192599552.0,
+      "mean_stats": {
+        "total_ms": 118.10145616531372,
+        "route_ms": 10.011556532233953,
+        "read_ms": 25.421170588582754,
+        "score_ms": 79.28490978106856,
+        "rerank_ms": 3.2962262965738773,
+        "stage1_reads": 3124.03125,
+        "stage1_bytes": 146867904.0,
+        "stage1_scored": 21432.8125,
+        "stage2_reads": 3303.21875,
+        "stage2_bytes": 15408064.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457216.0,
+        "owned_bytes": 284057259.6875
+      },
+      "mean_categories": {
+        "directory_bytes": 12801840.0,
+        "scratch_bytes": 1625883.6875,
+        "metadata_reads": 6146.0,
+        "metadata_bytes": 4398496.15625,
+        "eligible_cells": 164591.8125,
+        "matched_assignments": 21432.8125,
+        "decoded_assignments": 4272147.59375,
+        "metadata_ns": 47168255.3359375
+      },
+      "rss_query_max": 325836800,
+      "rss_peak_max": 507932672,
+      "cgroup_peak_max": 490446848,
+      "cgroup_query_max": 336814080,
+      "runs": [
+        "and-2-100-1-current",
+        "and-2-100-2-current"
+      ],
+      "mean_profile": {
+        "plan_wall_ns": 0.0,
+        "plan_thread_cpu_ns": 0.0,
+        "io_wall_ns": 0.0,
+        "io_thread_cpu_ns": 0.0,
+        "validation_wall_ns": 0.0,
+        "validation_thread_cpu_ns": 0.0,
+        "decode_wall_ns": 0.0,
+        "decode_thread_cpu_ns": 0.0,
+        "count_wall_ns": 0.0,
+        "count_thread_cpu_ns": 0.0
+      }
+    }
+  ],
+  "runs": [
+    "and-2-100-0-baseline",
+    "and-2-100-1-current",
+    "and-2-100-2-current",
+    "and-2-100-3-baseline"
+  ],
+  "notes": [
+    "Repeated historical queries and existing filtered GT; no independent new validation.",
+    "IDs, scores and candidate counts must be exactly equal at the same search settings.",
+    "Only paged variants may change prefix IO; suffix and rerank IO remain identical.",
+    "Stage1/stage2 scored counts and rerank counts must remain identical."
+  ]
+}

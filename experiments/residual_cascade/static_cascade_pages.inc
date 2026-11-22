@@ -71,7 +71,7 @@ static int sc_page_wait(RcIndex*x,ScPageBatch*b){
 static int sc_page_masks(ScCatPlan*filter,const PgCandidate*routes,const RcBatch*b,
                          ScPageBatch*p,ScPageBatch*other){
     filter->mask=p->mask;filter->mask_capacity=p->mask_capacity;
-    int e=scc_batch_masks(filter,routes,b,p->mask_offsets);
+    int e=scf_batch_masks(filter,routes,b,p->mask_offsets);
     p->mask=filter->mask;p->mask_capacity=filter->mask_capacity;
     filter->stats->scratch_bytes=filter->initial_scratch+filter->payload_capacity+filter->lookup_capacity+
         p->mask_capacity+other->mask_capacity+2*sizeof(ScPageBatch);

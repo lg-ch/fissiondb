@@ -1,0 +1,63 @@
+{
+  "root": "/tmp/fission-range-cli-smoke-5g768997",
+  "steps": [
+    {
+      "name": "prepare",
+      "returncode": 0
+    },
+    {
+      "name": "old-build",
+      "returncode": 0
+    },
+    {
+      "name": "old-truth",
+      "returncode": 0
+    },
+    {
+      "name": "values",
+      "returncode": 0
+    },
+    {
+      "name": "truth",
+      "returncode": 0
+    },
+    {
+      "name": "build",
+      "returncode": 0
+    },
+    {
+      "name": "pages",
+      "returncode": 0
+    },
+    {
+      "name": "price-0-dense",
+      "returncode": 0
+    },
+    {
+      "name": "price-1-paged",
+      "returncode": 0
+    },
+    {
+      "name": "price-2-paged",
+      "returncode": 0
+    },
+    {
+      "name": "price-3-dense",
+      "returncode": 0
+    },
+    {
+      "name": "summary",
+      "returncode": 0
+    }
+  ],
+  "verified": true,
+  "failures": [],
+  "source_unchanged": true,
+  "comparisons": 128,
+  "searches": 256,
+  "recalls": [
+    1.0,
+    1.0
+  ],
+  "note": "Disposable fixture smoke only; concurrent GT, these are not latency benchmark results."
+}

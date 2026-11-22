@@ -40,6 +40,7 @@ typedef struct {
     RcIndex*x;uint32_t n;ScCategory*const*columns;const uint32_t*values,*lengths;
     uint32_t*sorted,*posting,starts[8],counts[8];uint8_t*eligible,*field,*mask,*payload,*lookup;
     size_t mask_capacity,payload_capacity,lookup_capacity;struct io_uring ring;int ring_ready,scalar;
+    void*range_plan; /* Optional bounded ordered predicates; no document bitmap. */
     ScCategoryStats*stats;uint64_t initial_scratch;
 } ScCatPlan;
 _Static_assert(sizeof(ScCatHeader)==72&&sizeof(ScCatCell)==32&&sizeof(ScCatValue)==16,"static categorical layout");
@@ -61,7 +62,7 @@ static int scc_decode(const ScCategory*c,uint32_t k,const uint8_t*p,uint32_t j,u
 }
 #include "static_category_decode.inc"
 void sc_category_close(void*ptr){ScCategory*c=ptr;if(!c)return;if(c->fd>=0)close(c->fd);if(c->direct_fd>=0)close(c->direct_fd);free(c->cells);free(c->values);free(c);}
-int sc_category_info(void*ptr,uint64_t out[6]){ScCategory*c=ptr;if(!c||!out)return -1;out[0]=c->h.N;out[1]=c->h.K;out[2]=c->h.C;out[3]=c->h.bytes;out[4]=scc_resident(c);out[5]=c->direct_fd>=0;return 0;}
+int sc_category_info(void*ptr,uint64_t out[6]){ScCategory*c=ptr;if(!c||!out||c->h.magic!=SC_CAT_MAGIC)return -1;out[0]=c->h.N;out[1]=c->h.K;out[2]=c->h.C;out[3]=c->h.bytes;out[4]=scc_resident(c);out[5]=c->direct_fd>=0;return 0;}
 void*sc_category_open(void*index,const char*path){
     RcIndex*x=index;if(!x||x->m.magic!=SC_MAGIC||!path)return NULL;
     ScCategory*c=calloc(1,sizeof(*c));if(!c)return NULL;c->fd=c->direct_fd=-1;c->owner=x;
@@ -171,9 +172,9 @@ static int scc_plan_begin(ScCatPlan*p){
     SCC_PROFILE_RESET();SCC_PROFILE_BEGIN(profile_plan);
     double begin=now_ms();RcIndex*x=p->x;uint32_t K=x->m.K,total=0;
     const char*scalar=getenv("FISSIONDB_CATEGORY_SCALAR");p->scalar=scalar&&strcmp(scalar,"0")!=0;
-    if(!p->n||p->n>8||!p->columns||!p->lengths||!p->stats)return -1;
+    if((!p->n&&!p->range_plan)||p->n>8||(p->n&&(!p->columns||!p->lengths))||!p->stats)return -1;
     for(uint32_t f=0;f<p->n;f++){
-        ScCategory*c=p->columns[f];if(!c||c->owner!=x||p->lengths[f]>65536||total>65536-p->lengths[f])return -1;
+        ScCategory*c=p->columns[f];if(!c||c->owner!=x||c->h.magic!=SC_CAT_MAGIC||p->lengths[f]>65536||total>65536-p->lengths[f])return -1;
         p->stats->directory_bytes+=scc_resident(c);p->starts[f]=total;total+=p->lengths[f];
     }
     if(total&&!p->values)return -1;

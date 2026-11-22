@@ -1,0 +1,8 @@
+Running as unit: fission-ranges-113m-truth-20261122.service; invocation ID: 05013cdbe37944f4b0c4fef4e0a9d462
+{"complete": true, "seconds": 791.6550312158652, "minimum_match_count": 10984}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 13min 12.261s
+CPU time consumed: 11min 3.500s
+Memory peak: 420.0K
+Memory swap peak: 0B

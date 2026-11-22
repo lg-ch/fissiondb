@@ -1,0 +1,113 @@
+{
+  "verified": true,
+  "failures": [],
+  "comparisons": 128,
+  "searches": 256,
+  "results": [
+    {
+      "case": "price-lt",
+      "split": "validation",
+      "probes": 9,
+      "pool": 8192,
+      "rerank": 1536,
+      "mode": "dense",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 1.0,
+      "p50_ms": 4.116385942324996,
+      "p95_ms": 5.588860088028014,
+      "median_reduction_percent": 0.0,
+      "mean_user_cpu_ms": 1.4086015624999997,
+      "mean_system_cpu_ms": 0.9674687499999994,
+      "mean_physical_read_bytes": 4820928.0,
+      "mean_stats": {
+        "total_ms": 4.441802151501179,
+        "route_ms": 0.007020227611064911,
+        "read_ms": 0.2579377703368664,
+        "score_ms": 0.576994277536869,
+        "rerank_ms": 3.5913406275212765,
+        "stage1_reads": 8.0,
+        "stage1_bytes": 131072.0,
+        "stage1_scored": 1494.40625,
+        "stage2_reads": 2.0,
+        "stage2_bytes": 163840.0,
+        "stage2_scored": 1494.40625,
+        "rerank_reads": 747.203125,
+        "rerank_bytes": 4497344.0,
+        "owned_bytes": 17951262.0
+      },
+      "mean_categories": {
+        "directory_bytes": 528.0,
+        "scratch_bytes": 28802.0,
+        "metadata_reads": 8.0,
+        "metadata_bytes": 24960.0,
+        "eligible_cells": 8.0,
+        "matched_assignments": 1494.40625,
+        "decoded_assignments": 3072.0,
+        "metadata_ns": 118880.2734375
+      },
+      "rss_query_max": 43225088,
+      "rss_peak_max": 43356160,
+      "cgroup_peak_max": 25251840,
+      "runs": [
+        "price-0-dense",
+        "price-3-dense"
+      ]
+    },
+    {
+      "case": "price-lt",
+      "split": "validation",
+      "probes": 9,
+      "pool": 8192,
+      "rerank": 1536,
+      "mode": "paged",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 1.0,
+      "p50_ms": 4.048570524901152,
+      "p95_ms": 5.604244279675184,
+      "median_reduction_percent": 1.6474504182555139,
+      "mean_user_cpu_ms": 1.30496875,
+      "mean_system_cpu_ms": 1.0627656250000004,
+      "mean_physical_read_bytes": 4820928.0,
+      "mean_stats": {
+        "total_ms": 4.293297998607159,
+        "route_ms": 0.006969582289457321,
+        "read_ms": 0.2823460102081299,
+        "score_ms": 0.581506859511137,
+        "rerank_ms": 3.412663884460926,
+        "stage1_reads": 8.0,
+        "stage1_bytes": 131072.0,
+        "stage1_scored": 1494.40625,
+        "stage2_reads": 2.0,
+        "stage2_bytes": 163840.0,
+        "stage2_scored": 1494.40625,
+        "rerank_reads": 747.203125,
+        "rerank_bytes": 4497344.0,
+        "owned_bytes": 18050630.0
+      },
+      "mean_categories": {
+        "directory_bytes": 528.0,
+        "scratch_bytes": 127810.0,
+        "metadata_reads": 8.0,
+        "metadata_bytes": 24960.0,
+        "eligible_cells": 8.0,
+        "matched_assignments": 1494.40625,
+        "decoded_assignments": 3072.0,
+        "metadata_ns": 114303.609375
+      },
+      "rss_query_max": 43282432,
+      "rss_peak_max": 43053056,
+      "cgroup_peak_max": 24961024,
+      "runs": [
+        "price-1-paged",
+        "price-2-paged"
+      ]
+    }
+  ],
+  "notes": [
+    "Recall is recomputed from exhaustive range GT, with no enforced minimum hiding failures.",
+    "Exact equality covers final IDs/scores and exposed candidate counts; internal candidate IDs are not exposed.",
+    "Historical query panel reused; not a new independent holdout."
+  ]
+}

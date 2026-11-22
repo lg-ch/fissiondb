@@ -15,7 +15,30 @@ static int sc_same_stat(const struct stat*a,const struct stat*b){
            a->st_mtim.tv_sec==b->st_mtim.tv_sec&&a->st_mtim.tv_nsec==b->st_mtim.tv_nsec;
 }
 #include "static_categories.inc"
+#include "static_ranges.inc"
 #include "static_prefix_pages.inc"
+
+/* Both predicate families share the original bounded slot masks and IO ring.
+ * Numeric ranges refine the category mask before the prefix candidate heap. */
+static int scf_plan_begin(ScCatPlan*p){
+    if(scc_plan_begin(p))return -1;
+    return p->range_plan?sr_plan_begin(p):0;
+}
+static int scf_batch_masks(ScCatPlan*p,const PgCandidate*routes,const RcBatch*b,uint32_t*offsets){
+    uint64_t before=p->stats->matched_assignments;
+    if(scc_batch_masks(p,routes,b,offsets))return -1;
+    if(!p->range_plan)return 0;
+    p->stats->matched_assignments=before;
+    if(sr_batch_masks(p,routes,b,offsets))return -1;
+    double start=now_ms();uint64_t matched=0;
+    for(uint32_t i=0;i<b->count;i++){
+        uint32_t count=p->x->cells[routes[b->route[i]].id].count;
+        for(uint32_t j=0;j<count;j++)matched+=p->mask[offsets[i]+j];
+    }
+    p->stats->matched_assignments+=matched;
+    p->stats->metadata_ns+=(uint64_t)((now_ms()-start)*1e6);
+    return 0;
+}
 
 static AnchorIndex*sc_source_open(const char*index,const char*residual,const char*base){
     AnchorIndex*idx=anchor_index_open(index,base,1);struct stat st;uint32_t h[2];
@@ -168,7 +191,7 @@ static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,ui
     PgCandidate*full=malloc((size_t)rr*2*sizeof(*full));uint32_t*selected=malloc((size_t)rr*4);
     RcBatch batch[2]={{0}};int result=-2;uint32_t rn=0,hn=0,nn=0,fn=0;float qn[1024]={0},qr[1024],norm=0,mx=0;int8_t q8[1024];
     if(!routes||!weights||!hits||!tails||!needs||!full||!selected)goto done;
-    if(filter&&scc_plan_begin(filter))goto done;
+    if(filter&&scf_plan_begin(filter))goto done;
     for(uint32_t d=0;d<x->m.input;d++)norm+=q[d]*q[d];if(!isfinite(norm)||norm<=0)goto done;
     for(uint32_t d=0;d<1024;d++){qn[d]=d<x->m.input?q[d]/sqrtf(norm):0;mx=fmaxf(mx,fabsf(qn[d]));}
     for(uint32_t d=0;d<1024;d++)q8[d]=lrintf(qn[d]*127/(mx+1e-9f));rot_seeded(qn,qr,x->signs,1024);
@@ -187,7 +210,7 @@ static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,ui
         int other=1-current;sc_prepare(x,routes,rn,&next,batch+other,other);t=now_ms();
         if(batch[other].count&&rc_submit(x,batch+other,x->prefix))goto done;st->read_ms+=now_ms()-t;t=now_ms();
         RcBatch*b=batch+current;uint32_t mask_offsets[RC_WIDTH];
-        if(filter&&scc_batch_masks(filter,routes,b,mask_offsets)){result=-6;goto done;}
+        if(filter&&scf_batch_masks(filter,routes,b,mask_offsets)){result=-6;goto done;}
         for(uint32_t i=0;i<b->count;i++){
             uint32_t r=b->route[i],k=routes[r].id;RcCell*c=x->cells+k;RcWeights*w=weights+r;const RcPrefix*p=(const RcPrefix*)b->data[i];
             if(XXH64(p,(size_t)c->count*sizeof(RcPrefix),k)!=c->checksum){result=-3;goto done;}
@@ -288,6 +311,23 @@ int sc_query_filtered_paged(void*ptr,const float*q,uint32_t probes,uint32_t pool
     if(!cstats)return -1;memset(cstats,0,sizeof(*cstats));
     ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,.lengths=lengths,.stats=cstats};
     double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p,pages);scc_plan_clear(&p);
+    if(stats)stats->total_ms=now_ms()-begin;return result;
+}
+
+/* Category IN groups and exact ordered ranges are all intersected. Existing
+ * categorical entry points and persisted categorical files remain compatible. */
+int sc_query_where(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,
+                   void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
+                   const ScRangePredicate*ranges,uint32_t nranges,
+                   uint32_t*out,float*scores,RcStats*stats,ScCategoryStats*cstats,void*pages){
+    if(!cstats||nfields>8||nranges>8||nfields+nranges>8||(nranges&&!ranges))return -1;
+    memset(cstats,0,sizeof(*cstats));
+    if(!nfields&&!nranges)return sc_query(ptr,q,probes,pool,rr,out,scores,stats);
+    ScRangePlan ordered={.predicates=ranges,.count=nranges};
+    ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,
+        .lengths=lengths,.stats=cstats,.range_plan=nranges?&ordered:NULL};
+    double begin=now_ms();
+    int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p,pages);scc_plan_clear(&p);
     if(stats)stats->total_ms=now_ms()-begin;return result;
 }
 

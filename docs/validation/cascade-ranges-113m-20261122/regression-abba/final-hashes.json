@@ -1,0 +1,58 @@
+{
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/measure_range_regression.py": {
+    "expected": "8303612aa8c1a112d1201b79ca64e7613e6cbd44501ff7f4afa6bd9b8f757201",
+    "actual": "8303612aa8c1a112d1201b79ca64e7613e6cbd44501ff7f4afa6bd9b8f757201"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_speed.py": {
+    "expected": "962dd553bf895d0a41650cd075d66e48228007b83b9b418e098a23d42c24e876",
+    "actual": "962dd553bf895d0a41650cd075d66e48228007b83b9b418e098a23d42c24e876"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/measure_category_speed.py": {
+    "expected": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9",
+    "actual": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_run.py": {
+    "expected": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d",
+    "actual": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/run.py": {
+    "expected": "e3a5c8cd6f8d86fe4c0a0be2a7bd47b5ad7576b24f31ae8e5c613ad1a88e8776",
+    "actual": "e3a5c8cd6f8d86fe4c0a0be2a7bd47b5ad7576b24f31ae8e5c613ad1a88e8776"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_run.py": {
+    "expected": "acc0c9826a1d08deb4fd3c183430cd576ba2e3d1abaf09c00d8c0d827672b4be",
+    "actual": "acc0c9826a1d08deb4fd3c183430cd576ba2e3d1abaf09c00d8c0d827672b4be"
+  },
+  "/home/chatelet/fission-cascade-category-speed-20261119/cascade256-fast-v2.so": {
+    "expected": "f22feb88e072b93ff3f95b97f0f07de51f9e2752130079c9f86f94c469f6d137",
+    "actual": "f22feb88e072b93ff3f95b97f0f07de51f9e2752130079c9f86f94c469f6d137"
+  },
+  "/home/chatelet/fission-cascade-ranges-113m-20261122/cascade256-ranges-v3.so": {
+    "expected": "301ef8a798d118286dd1394045bd8584811c81be84814c6a33c23fad6bb212ce",
+    "actual": "301ef8a798d118286dd1394045bd8584811c81be84814c6a33c23fad6bb212ce"
+  },
+  "/home/chatelet/fission-cascade-category-speed-20261119/prefix-pages.bin": {
+    "expected": "dbf35e25bd15cd4b3111bd18a98c70f352035ecfe8ad7c4f9aa7cc2c2749233f",
+    "actual": "dbf35e25bd15cd4b3111bd18a98c70f352035ecfe8ad7c4f9aa7cc2c2749233f"
+  },
+  "/home/chatelet/fission-cascade-categories-113m-20261119/truth.npz": {
+    "expected": "95df493466465a4f73b7595b3cd86f62bd9ea82c6cb0e6c8cf5ce6ef77f7d15c",
+    "actual": "95df493466465a4f73b7595b3cd86f62bd9ea82c6cb0e6c8cf5ce6ef77f7d15c"
+  },
+  "/home/chatelet/fission-cascade-categories-113m-20261119/truth.json": {
+    "expected": "297545f6792360e6f4110c29a5e2efd10471919d2f8bd351f35682e0cc62e580",
+    "actual": "297545f6792360e6f4110c29a5e2efd10471919d2f8bd351f35682e0cc62e580"
+  },
+  "/home/chatelet/fission-cascade-categories-113m-20261119/cases.json": {
+    "expected": "a07d3bcc8568831c1058249c4880c09e30b8890ae9bc2adb2ad030585bb95aa6",
+    "actual": "a07d3bcc8568831c1058249c4880c09e30b8890ae9bc2adb2ad030585bb95aa6"
+  },
+  "/home/chatelet/fission-cascade-categories-113m-20261119/fields.json": {
+    "expected": "45b47949d1cf1043090e4d7e7adcd9b7c04ebe4dd4d658934660c9b1db2c0fdb",
+    "actual": "45b47949d1cf1043090e4d7e7adcd9b7c04ebe4dd4d658934660c9b1db2c0fdb"
+  },
+  "/home/chatelet/fission-cascade-categories-113m-20261119/columns/build.json": {
+    "expected": "91b42b3a117cab5305d235ebc678c710eac2ae344f692e5a3ff367c44b70fa10",
+    "actual": "91b42b3a117cab5305d235ebc678c710eac2ae344f692e5a3ff367c44b70fa10"
+  }
+}

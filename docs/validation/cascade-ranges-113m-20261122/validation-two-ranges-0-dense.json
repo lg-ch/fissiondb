@@ -1,0 +1,195 @@
+{
+  "configuration": {
+    "action": "run",
+    "source_study": "/home/chatelet/fission-cascade-categories-113m-20261119",
+    "output": "/home/chatelet/fission-cascade-ranges-113m-20261122",
+    "base": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+    "data": "/home/chatelet/fission-cascade113m-20261117/cascade256",
+    "block_rows": null,
+    "backend": "cuda",
+    "cases": [
+      "date-ge",
+      "date-interval",
+      "date-strict",
+      "price-lt",
+      "category-date",
+      "two-ranges"
+    ],
+    "library": "/home/chatelet/fission-cascade-ranges-113m-20261122/cascade256-ranges-v3.so",
+    "prefix_pages": "/home/chatelet/fission-cascade-category-speed-20261119/prefix-pages.bin",
+    "cpu": 17,
+    "name": "validation-two-ranges-0-dense",
+    "case": "two-ranges",
+    "mode": "dense",
+    "probes": 3072,
+    "pool": 4000,
+    "rerank": 400,
+    "split": "validation",
+    "count": 64,
+    "order_seed": 221126,
+    "names": null,
+    "report": null
+  },
+  "results": {
+    "queries": 64,
+    "recall": 0.9593750000000001,
+    "p50_ms": 163.77837001346052,
+    "p95_ms": 176.37327478732914
+  },
+  "library_sha256": "301ef8a798d118286dd1394045bd8584811c81be84814c6a33c23fad6bb212ce",
+  "manifest_sha256": {
+    "fields.json": "b1a59b18233a69962793e41daea02c2dbab8d670384b867ea8f2302936518a25",
+    "cases.json": "3fbffb191a6bd42beacd38f92ad944a855f0c0727efe885f62b377dd3135c6a4",
+    "truth.json": "b366ce70b37e04b66929ef20b19740afed9b3853e8ce000349e7373a883c294c",
+    "truth.npz": "4967a1e6c13f8ae4168a23d4ab5eb6eecd8f7e4c49f8d56112ccf8349adae34d"
+  },
+  "source": {
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": {
+      "device": 66306,
+      "inode": 195333294,
+      "size": 232490496008,
+      "mtime_ns": 1789344445675668233
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/meta.bin": {
+      "device": 66306,
+      "inode": 19019215,
+      "size": 233969072,
+      "mtime_ns": 1794951880369098293
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/prefix.bin": {
+      "device": 66306,
+      "inode": 19019226,
+      "size": 8526471168,
+      "mtime_ns": 1794951879657080105
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/suffix.bin": {
+      "device": 66306,
+      "inode": 19019230,
+      "size": 11248111616,
+      "mtime_ns": 1794951879657080105
+    }
+  },
+  "raw_source": {
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64": {
+      "device": 66306,
+      "inode": 19171212,
+      "size": 908166000,
+      "mtime_ns": 1795333906597770676
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.valid8": {
+      "device": 66306,
+      "inode": 19171213,
+      "size": 113520750,
+      "mtime_ns": 1795333906598770666
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/price.f64": {
+      "device": 66306,
+      "inode": 19171214,
+      "size": 908166000,
+      "mtime_ns": 1795333906598770666
+    },
+    "/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32": {
+      "device": 66306,
+      "inode": 19170784,
+      "size": 454083000,
+      "mtime_ns": 1795119416199671358
+    }
+  },
+  "columns_source": {
+    "/home/chatelet/fission-cascade-categories-113m-20261119/columns/field-2.cat": {
+      "device": 66306,
+      "inode": 19170804,
+      "size": 37860966,
+      "mtime_ns": 1795120231995162076
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/columns/published_at.range": {
+      "device": 66306,
+      "inode": 19171237,
+      "size": 1854067672,
+      "mtime_ns": 1795335157576572580
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/columns/price.range": {
+      "device": 66306,
+      "inode": 19171239,
+      "size": 1854067672,
+      "mtime_ns": 1795335203417166209
+    }
+  },
+  "source_unchanged": true,
+  "prefix_pages_sha256": null,
+  "prefix_pages_info": null,
+  "range_infos": {
+    "published_at": {
+      "documents": 113520750,
+      "cells": 200000,
+      "kind": 3,
+      "file_bytes": 1854067672,
+      "resident_bytes": 9600096,
+      "direct": 0
+    },
+    "price": {
+      "documents": 113520750,
+      "cells": 200000,
+      "kind": 2,
+      "file_bytes": 1854067672,
+      "resident_bytes": 9600096,
+      "direct": 0
+    }
+  },
+  "opening_seconds": 0.19988892134279013,
+  "metadata_opening_seconds": 0.056604512967169285,
+  "prefix_pages_opening_seconds": 1.487787812948227e-06,
+  "before_open": {
+    "maxrss_bytes": 36225024,
+    "rss_bytes": 36335616,
+    "memory.current": "21856256",
+    "memory.peak": "21856256",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 20901888\nfile 0\nkernel 225280\nkernel_stack 0\npagetables 155648\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 0\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 20824064\ninactive_file 0\nactive_file 0\nunevictable 0\nslab_reclaimable 1752\nslab_unreclaimable 56272\nslab 58024\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 5722\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "after_open": {
+    "maxrss_bytes": 509976576,
+    "rss_bytes": 301854720,
+    "memory.current": "310308864",
+    "memory.peak": "492646400",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 282525696\nfile 26132480\nkernel 909312\nkernel_stack 0\npagetables 716800\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 282398720\ninactive_file 26132480\nactive_file 0\nunevictable 0\nslab_reclaimable 71464\nslab_unreclaimable 101824\nslab 173288\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 126826\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "after_query": {
+    "maxrss_bytes": 509976576,
+    "rss_bytes": 319741952,
+    "memory.current": "406179840",
+    "memory.peak": "492646400",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 300261376\nfile 100831232\nkernel 4116480\nkernel_stack 0\npagetables 761856\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 8192\nfile_dirty 81920\nfile_writeback 4096\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 300261376\ninactive_file 100831232\nactive_file 0\nunevictable 0\nslab_reclaimable 3208824\nslab_unreclaimable 117024\nslab 3325848\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 131158\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "after_close": {
+    "maxrss_bytes": 509976576,
+    "rss_bytes": 62840832,
+    "memory.current": "149000192",
+    "memory.peak": "492646400",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 43368448\nfile 100831232\nkernel 4005888\nkernel_stack 0\npagetables 729088\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 0\nfile_dirty 81920\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 43364352\ninactive_file 100831232\nactive_file 0\nunevictable 0\nslab_reclaimable 3166712\nslab_unreclaimable 95592\nslab 3262304\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 131159\npgmajfault 0\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0"
+  },
+  "affinity": [
+    17
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "FISSIONDB_CATEGORY_BUFFERED": "1"
+  },
+  "notes": [
+    "Native search timing only; eviction, API predicate encoding, and returned-value checks excluded.",
+    "Both range fields and category 2 are open for every case.",
+    "Same historical panel; exact GT computed independently over all source vectors."
+  ]
+}

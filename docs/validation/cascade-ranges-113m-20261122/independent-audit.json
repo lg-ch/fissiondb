@@ -1,0 +1,856 @@
+{
+  "status": "complete",
+  "verified_so_far": true,
+  "failures": [],
+  "checks": {
+    "GT manifest SHA-256": 3,
+    "historical query source SHA-256": 1,
+    "same exhaustive corpus SHA-256": 1,
+    "unchanged source identity": 12,
+    "build field provenance": 1,
+    "build raw provenance": 1,
+    "source unchanged attestations": 1,
+    "build library SHA-256": 1,
+    "GT corpus and panel": 1,
+    "GT stated precision": 1,
+    "GT shapes": 1,
+    "GT scores finite sorted": 1,
+    "finite query norms": 1,
+    "historical query IDs": 1,
+    "16 calibration 64 validation": 1,
+    "GT valid unique IDs": 480,
+    "GT IDs satisfy independent synthetic predicate": 4800,
+    "GT cap": 1,
+    "GT peak": 1,
+    "GT no swap or OOM": 1,
+    "raw generation cap": 1,
+    "raw generation peak": 1,
+    "raw generation no swap or OOM": 1,
+    "build before_open cap": 1,
+    "build before_open peak": 1,
+    "build before_open no swap or OOM": 1,
+    "build after_open cap": 1,
+    "build after_open peak": 1,
+    "build after_open no swap or OOM": 1,
+    "build published_at cap": 1,
+    "build published_at peak": 1,
+    "build published_at no swap or OOM": 1,
+    "build price cap": 1,
+    "build price peak": 1,
+    "build price no swap or OOM": 1,
+    "build after_close cap": 1,
+    "build after_close peak": 1,
+    "build after_close no swap or OOM": 1,
+    "measurement panel matches GT": 1,
+    "measurement fixed budgets": 1,
+    "controller completed verified": 1,
+    "frozen manifest SHA-256 after measurements": 21,
+    "calibration budget sequence": 6,
+    "run source identity": 33,
+    "run exact columns": 33,
+    "all range fields open and buffered": 33,
+    "run explicit environment": 33,
+    "run frozen prefix page sidecar": 33,
+    "run library unchanged": 33,
+    "run CPU and candidate budget": 33,
+    "run GT manifests": 33,
+    "query before_open cap": 33,
+    "query before_open peak": 33,
+    "query before_open no swap or OOM": 33,
+    "query after_open cap": 33,
+    "query after_open peak": 33,
+    "query after_open no swap or OOM": 33,
+    "query after_query cap": 33,
+    "query after_query peak": 33,
+    "query after_query no swap or OOM": 33,
+    "query after_close cap": 33,
+    "query after_close peak": 33,
+    "query after_close no swap or OOM": 33,
+    "run exact query order": 33,
+    "row configuration": 1680,
+    "row valid outputs": 1680,
+    "row finite timing CPU IO and sorted scores": 1680,
+    "row recall recomputed": 1680,
+    "row global match count": 1680,
+    "row admitted candidates": 1680,
+    "report recall equals raw rows": 33,
+    "calibration trial matches raw": 9,
+    "calibration choice correct": 6,
+    "frozen validation choice": 24,
+    "choices saved before validation artifact": 6,
+    "validation ABBA order": 1,
+    "exact dense/paged final outputs": 1536,
+    "same-mode repeated exact outputs and IO": 1536,
+    "candidate suffix and rerank invariance": 1536,
+    "summary raw recomputation": 12,
+    "no other observed Fission service": 1,
+    "no second observed heavy reader per run": 1,
+    "regression hash proof expected equals actual": 1,
+    "regression controller completed verified": 1,
+    "regression final hashes equal frozen hashes": 1,
+    "regression current frozen SHA-256": 14,
+    "regression library assignment": 8,
+    "regression source provenance": 8,
+    "regression settings": 8,
+    "regression same pages setting": 8,
+    "regression before_open cap": 8,
+    "regression before_open peak": 8,
+    "regression before_open no swap or OOM": 8,
+    "regression after_open cap": 8,
+    "regression after_open peak": 8,
+    "regression after_open no swap or OOM": 8,
+    "regression after_query cap": 8,
+    "regression after_query peak": 8,
+    "regression after_query no swap or OOM": 8,
+    "regression after_close cap": 8,
+    "regression after_close peak": 8,
+    "regression after_close no swap or OOM": 8,
+    "regression exact 64 query order": 8,
+    "regression recall recomputed": 512,
+    "regression pages SHA-256": 4,
+    "regression ABBA order": 2,
+    "regression exact IDs scores": 512,
+    "regression all logical counters exact": 512,
+    "regression summary independently recomputed": 4,
+    "regression no other observed Fission service": 1,
+    "regression no second observed heavy reader": 1
+  },
+  "updated_utc": "2026-11-22T08:24:25.294620+00:00",
+  "study": "/home/chatelet/fission-cascade-ranges-113m-20261122",
+  "gt": {
+    "seconds": 791.6550312158652,
+    "math": "FP32 cuBLAS PEDANTIC; TF32 disabled",
+    "max_cosine_error_vs_float64": 4.186850354748195e-07,
+    "cgroup_peak": 1778589696,
+    "selectivities": [
+      {
+        "case": "date-ge",
+        "minimum_matches": 50589817,
+        "maximum_matches": 61762217,
+        "mean_fraction": 0.5018869618549913
+      },
+      {
+        "case": "date-interval",
+        "minimum_matches": 1121199,
+        "maximum_matches": 1126993,
+        "mean_fraction": 0.009901621840060078
+      },
+      {
+        "case": "date-strict",
+        "minimum_matches": 10984,
+        "maximum_matches": 11505,
+        "mean_fraction": 9.904940286247228e-05
+      },
+      {
+        "case": "price-lt",
+        "minimum_matches": 54502027,
+        "maximum_matches": 59042928,
+        "mean_fraction": 0.4998516580669173
+      },
+      {
+        "case": "category-date",
+        "minimum_matches": 560456,
+        "maximum_matches": 563772,
+        "mean_fraction": 0.004951653552324135
+      },
+      {
+        "case": "two-ranges",
+        "minimum_matches": 1076523,
+        "maximum_matches": 1170254,
+        "mean_fraction": 0.009897739950625766
+      }
+    ]
+  },
+  "build": {
+    "fields": [
+      {
+        "name": "published_at",
+        "seconds": 46.09173640795052,
+        "info": {
+          "documents": 113520750,
+          "cells": 200000,
+          "kind": 3,
+          "file_bytes": 1854067672,
+          "resident_bytes": 9600096,
+          "direct": 0
+        },
+        "sha256": "e7b3fa3866f8a22a2dee9f699f91810b8276a36590393f17c19c8e390bab3597"
+      },
+      {
+        "name": "price",
+        "seconds": 44.11052529886365,
+        "info": {
+          "documents": 113520750,
+          "cells": 200000,
+          "kind": 2,
+          "file_bytes": 1854067672,
+          "resident_bytes": 9600096,
+          "direct": 0
+        },
+        "sha256": "04ef74c90f6c2ec548bf5021830a2efc07551b5fad9fd09b9490ef118aff2269"
+      }
+    ],
+    "opening_seconds": 0.18218381702899933,
+    "rss_peak": 528101376,
+    "cgroup_peak": 999997440,
+    "events": "low 0\nhigh 0\nmax 34188\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "protocol": {
+    "probe_budgets": [
+      3072,
+      6144,
+      12288,
+      24576
+    ],
+    "calibration_target": 0.98,
+    "validation_order": [
+      "dense",
+      "paged",
+      "paged",
+      "dense"
+    ]
+  },
+  "limits": [
+    "Synthetic ordered values independent of embedding geometry; not a real timestamp/price distribution.",
+    "Same historical 16/64 query panel. New exact filtered GT does not make this a new independent holdout.",
+    "Ground truth is exhaustive in FP32 cuBLAS PEDANTIC arithmetic, with sampled float64 checks; no ANN candidates used.",
+    "Audit verifies recorded exhaustive corpus hash, file identities and small manifests; it does not repeat a 232GB vector scan or rehash 3.7GB column payloads.",
+    "Build reaches the 1GB cgroup cap through mapped/file-cache pages; RSS alone understates its total memory.",
+    "Single immutable index, CPU17, one query at a time. No live-ingestion, concurrency or other-hardware claim.",
+    "O_DIRECT vectors/residuals, buffered metadata evicted outside query timing; device cache is not flushed.",
+    "Exact equality covers final IDs/scores and exposed candidate counts; internal candidate ID lists are not exposed.",
+    "Recall can miss the 98% calibration target or drop on validation; the audit does not hide this or alter budgets after validation.",
+    "Once-per-second activity sampling sees accessible /proc counters and can miss short-lived/inaccessible processes; observed idleness is not proof of zero interference."
+  ],
+  "verified": true,
+  "results": [
+    {
+      "case": "date-ge",
+      "probes": 3072,
+      "modes": {
+        "dense": {
+          "p50_ms": 130.65131241455674,
+          "p95_ms": 143.90837650280446,
+          "recall": 0.9703125,
+          "mean_user_cpu_ms": 62.4110625,
+          "mean_system_cpu_ms": 31.890671875000006,
+          "mean_physical_read_bytes": 210827968,
+          "mean_prefix_bytes": 153372352,
+          "mean_metadata_bytes": 33202481.125,
+          "run_medians": [
+            130.2341448608786,
+            130.81270502880216
+          ],
+          "rss_query_max": 319266816,
+          "rss_peak": 510083072,
+          "cgroup_peak": 492380160
+        },
+        "paged": {
+          "p50_ms": 122.91063414886594,
+          "p95_ms": 134.26375789567828,
+          "recall": 0.9703125,
+          "mean_user_cpu_ms": 76.46753124999998,
+          "mean_system_cpu_ms": 33.10692187499998,
+          "mean_physical_read_bytes": 210827520,
+          "mean_prefix_bytes": 153372352,
+          "mean_metadata_bytes": 33202481.125,
+          "run_medians": [
+            123.62235551699996,
+            121.83323292993009
+          ],
+          "rss_query_max": 336367616,
+          "rss_peak": 510107648,
+          "cgroup_peak": 492367872
+        }
+      },
+      "median_reduction_percent": 5.924684660747703
+    },
+    {
+      "case": "date-interval",
+      "probes": 3072,
+      "modes": {
+        "dense": {
+          "p50_ms": 121.23410450294614,
+          "p95_ms": 133.02092973608524,
+          "recall": 0.9546875,
+          "mean_user_cpu_ms": 46.450179687499976,
+          "mean_system_cpu_ms": 33.98207812499998,
+          "mean_physical_read_bytes": 217015776,
+          "mean_prefix_bytes": 153643008,
+          "mean_metadata_bytes": 33265366.125,
+          "run_medians": [
+            120.73949677869678,
+            121.44052563235164
+          ],
+          "rss_query_max": 319307776,
+          "rss_peak": 510001152,
+          "cgroup_peak": 492380160
+        },
+        "paged": {
+          "p50_ms": 113.97070158272982,
+          "p95_ms": 124.08198874909431,
+          "recall": 0.9546875,
+          "mean_user_cpu_ms": 55.42508593749999,
+          "mean_system_cpu_ms": 34.40221093750001,
+          "mean_physical_read_bytes": 215197888,
+          "mean_prefix_bytes": 151825728,
+          "mean_metadata_bytes": 33265366.125,
+          "run_medians": [
+            113.38231898844242,
+            114.07961486838758
+          ],
+          "rss_query_max": 337608704,
+          "rss_peak": 509964288,
+          "cgroup_peak": 492630016
+        }
+      },
+      "median_reduction_percent": 5.99122082849205
+    },
+    {
+      "case": "date-strict",
+      "probes": 12288,
+      "modes": {
+        "dense": {
+          "p50_ms": 376.64992990903556,
+          "p95_ms": 457.5172094628213,
+          "recall": 0.965625,
+          "mean_user_cpu_ms": 142.2143203125,
+          "mean_system_cpu_ms": 113.80294531249999,
+          "mean_physical_read_bytes": 781455936,
+          "mean_prefix_bytes": 592358208,
+          "mean_metadata_bytes": 128036741.25,
+          "run_medians": [
+            384.8159748595208,
+            371.44487141631544
+          ],
+          "rss_query_max": 324407296,
+          "rss_peak": 509988864,
+          "cgroup_peak": 510754816
+        },
+        "paged": {
+          "p50_ms": 225.4568173084408,
+          "p95_ms": 539.2274930141865,
+          "recall": 0.965625,
+          "mean_user_cpu_ms": 116.95178124999998,
+          "mean_system_cpu_ms": 86.56559375000002,
+          "mean_physical_read_bytes": 195829344,
+          "mean_prefix_bytes": 6733440,
+          "mean_metadata_bytes": 128036741.25,
+          "run_medians": [
+            236.40397819690406,
+            222.6772636640817
+          ],
+          "rss_query_max": 340598784,
+          "rss_peak": 509710336,
+          "cgroup_peak": 526192640
+        }
+      },
+      "median_reduction_percent": 40.141548051557926
+    },
+    {
+      "case": "price-lt",
+      "probes": 3072,
+      "modes": {
+        "dense": {
+          "p50_ms": 131.5127145498991,
+          "p95_ms": 143.64995385985821,
+          "recall": 0.9671875,
+          "mean_user_cpu_ms": 63.228867187499986,
+          "mean_system_cpu_ms": 31.68358593749999,
+          "mean_physical_read_bytes": 210825792,
+          "mean_prefix_bytes": 153377408,
+          "mean_metadata_bytes": 33203689.375,
+          "run_medians": [
+            131.99337269179523,
+            131.30669901147485
+          ],
+          "rss_query_max": 319234048,
+          "rss_peak": 510001152,
+          "cgroup_peak": 492642304
+        },
+        "paged": {
+          "p50_ms": 126.01624405942857,
+          "p95_ms": 136.57473539933562,
+          "recall": 0.9671875,
+          "mean_user_cpu_ms": 77.45692187499999,
+          "mean_system_cpu_ms": 35.839171874999984,
+          "mean_physical_read_bytes": 210825664,
+          "mean_prefix_bytes": 153377408,
+          "mean_metadata_bytes": 33203689.375,
+          "run_medians": [
+            126.02337403222919,
+            125.11860975064337
+          ],
+          "rss_query_max": 336932864,
+          "rss_peak": 510095360,
+          "cgroup_peak": 492634112
+        }
+      },
+      "median_reduction_percent": 4.179421365669578
+    },
+    {
+      "case": "category-date",
+      "probes": 6144,
+      "modes": {
+        "dense": {
+          "p50_ms": 245.51596608944237,
+          "p95_ms": 266.1921968916431,
+          "recall": 0.98125,
+          "mean_user_cpu_ms": 80.2930625,
+          "mean_system_cpu_ms": 76.69053124999998,
+          "mean_physical_read_bytes": 430993792,
+          "mean_prefix_bytes": 300396416,
+          "mean_metadata_bytes": 66099804.765625,
+          "run_medians": [
+            243.16745437681675,
+            247.49924219213426
+          ],
+          "rss_query_max": 321445888,
+          "rss_peak": 509997056,
+          "cgroup_peak": 492376064
+        },
+        "paged": {
+          "p50_ms": 231.32837540470064,
+          "p95_ms": 250.1582867698744,
+          "recall": 0.98125,
+          "mean_user_cpu_ms": 95.5325546875,
+          "mean_system_cpu_ms": 79.81029687500002,
+          "mean_physical_read_bytes": 403107776,
+          "mean_prefix_bytes": 272509632,
+          "mean_metadata_bytes": 66099804.765625,
+          "run_medians": [
+            230.00771435908973,
+            232.59608051739633
+          ],
+          "rss_query_max": 339546112,
+          "rss_peak": 510017536,
+          "cgroup_peak": 492634112
+        }
+      },
+      "median_reduction_percent": 5.778683525442552
+    },
+    {
+      "case": "two-ranges",
+      "probes": 3072,
+      "modes": {
+        "dense": {
+          "p50_ms": 163.77837001346052,
+          "p95_ms": 185.4949414730072,
+          "recall": 0.959375,
+          "mean_user_cpu_ms": 62.6487734375,
+          "mean_system_cpu_ms": 53.694531250000004,
+          "mean_physical_read_bytes": 262955136,
+          "mean_prefix_bytes": 153611392,
+          "mean_metadata_bytes": 66516568.25,
+          "run_medians": [
+            163.77837001346052,
+            163.22140442207456
+          ],
+          "rss_query_max": 320004096,
+          "rss_peak": 509976576,
+          "cgroup_peak": 492646400
+        },
+        "paged": {
+          "p50_ms": 155.16024199314415,
+          "p95_ms": 168.03723382763565,
+          "recall": 0.959375,
+          "mean_user_cpu_ms": 70.8234765625,
+          "mean_system_cpu_ms": 56.84078125000002,
+          "mean_physical_read_bytes": 261146048,
+          "mean_prefix_bytes": 151802880,
+          "mean_metadata_bytes": 66516568.25,
+          "run_medians": [
+            157.49369515106082,
+            153.46063347533345
+          ],
+          "rss_query_max": 336523264,
+          "rss_peak": 509956096,
+          "cgroup_peak": 492634112
+        }
+      },
+      "median_reduction_percent": 5.262067280073712
+    }
+  ],
+  "choices": {
+    "date-ge": {
+      "chosen": {
+        "name": "pilot-date-ge-3072",
+        "probes": 3072,
+        "recall": 0.99375,
+        "p50_ms": 118.41446557082236
+      },
+      "trials": [
+        {
+          "name": "pilot-date-ge-3072",
+          "probes": 3072,
+          "recall": 0.99375,
+          "p50_ms": 118.41446557082236
+        }
+      ],
+      "reached_target": true
+    },
+    "date-interval": {
+      "chosen": {
+        "name": "pilot-date-interval-3072",
+        "probes": 3072,
+        "recall": 0.98125,
+        "p50_ms": 109.87959266640246
+      },
+      "trials": [
+        {
+          "name": "pilot-date-interval-3072",
+          "probes": 3072,
+          "recall": 0.98125,
+          "p50_ms": 109.87959266640246
+        }
+      ],
+      "reached_target": true
+    },
+    "date-strict": {
+      "chosen": {
+        "name": "pilot-date-strict-12288",
+        "probes": 12288,
+        "recall": 0.98125,
+        "p50_ms": 236.14009656012058
+      },
+      "trials": [
+        {
+          "name": "pilot-date-strict-3072",
+          "probes": 3072,
+          "recall": 0.90625,
+          "p50_ms": 65.74653764255345
+        },
+        {
+          "name": "pilot-date-strict-6144",
+          "probes": 6144,
+          "recall": 0.9624999999999999,
+          "p50_ms": 115.02600111998618
+        },
+        {
+          "name": "pilot-date-strict-12288",
+          "probes": 12288,
+          "recall": 0.98125,
+          "p50_ms": 236.14009656012058
+        }
+      ],
+      "reached_target": true
+    },
+    "price-lt": {
+      "chosen": {
+        "name": "pilot-price-lt-3072",
+        "probes": 3072,
+        "recall": 0.9875,
+        "p50_ms": 121.49451998993754
+      },
+      "trials": [
+        {
+          "name": "pilot-price-lt-3072",
+          "probes": 3072,
+          "recall": 0.9875,
+          "p50_ms": 121.49451998993754
+        }
+      ],
+      "reached_target": true
+    },
+    "category-date": {
+      "chosen": {
+        "name": "pilot-category-date-6144",
+        "probes": 6144,
+        "recall": 0.9875,
+        "p50_ms": 222.08934114314616
+      },
+      "trials": [
+        {
+          "name": "pilot-category-date-3072",
+          "probes": 3072,
+          "recall": 0.975,
+          "p50_ms": 130.72068197652698
+        },
+        {
+          "name": "pilot-category-date-6144",
+          "probes": 6144,
+          "recall": 0.9875,
+          "p50_ms": 222.08934114314616
+        }
+      ],
+      "reached_target": true
+    },
+    "two-ranges": {
+      "chosen": {
+        "name": "pilot-two-ranges-3072",
+        "probes": 3072,
+        "recall": 0.98125,
+        "p50_ms": 150.76187788508832
+      },
+      "trials": [
+        {
+          "name": "pilot-two-ranges-3072",
+          "probes": 3072,
+          "recall": 0.98125,
+          "p50_ms": 150.76187788508832
+        }
+      ],
+      "reached_target": true
+    }
+  },
+  "validation_searches": 1536,
+  "exact_comparisons_including_baseline": 1536,
+  "activity": {
+    "samples": 353,
+    "snapshots": 66,
+    "services": [
+      "fissiondb-console.service"
+    ],
+    "heavy_readers": 32,
+    "background_io": [
+      {
+        "pid": "2947693",
+        "name": "codex",
+        "runs": 28,
+        "read_bytes": 0,
+        "write_bytes": 27705344,
+        "max_cores": 0.7748143973631665
+      },
+      {
+        "pid": "2949246",
+        "name": "firefox",
+        "runs": 11,
+        "read_bytes": 0,
+        "write_bytes": 6107136,
+        "max_cores": 0.2219124670536271
+      },
+      {
+        "pid": "2947316",
+        "name": "ChatGPT",
+        "runs": 27,
+        "read_bytes": 0,
+        "write_bytes": 12251136,
+        "max_cores": 0.20145174331442328
+      }
+    ],
+    "min_nvme_c": 50.85,
+    "max_nvme_c": 56.85,
+    "background_cpu_top": [
+      {
+        "pid": "2947558",
+        "name": "ChatGPT",
+        "maximum_cores": 1.6673116905558611
+      },
+      {
+        "pid": "4204",
+        "name": "python3",
+        "maximum_cores": 0.9857351288349175
+      },
+      {
+        "pid": "2947693",
+        "name": "codex",
+        "maximum_cores": 0.7748143973631665
+      },
+      {
+        "pid": "3335864",
+        "name": "ChatGPT",
+        "maximum_cores": 0.4648886384178999
+      },
+      {
+        "pid": "2947362",
+        "name": "ChatGPT",
+        "maximum_cores": 0.34931309038123337
+      },
+      {
+        "pid": "4667",
+        "name": "gnome-shell",
+        "maximum_cores": 0.34371202951486873
+      },
+      {
+        "pid": "3335707",
+        "name": "ChatGPT",
+        "maximum_cores": 0.2458372332764364
+      },
+      {
+        "pid": "2949246",
+        "name": "firefox",
+        "maximum_cores": 0.2219124670536271
+      }
+    ],
+    "max_background_cores_sampled": 2.062201301476986
+  },
+  "summary_sha256": "f09df4ced28a5f621ae1413a5782eab7afe13fd37a24c0401b54dbfc2d87c4d7",
+  "outlier_policy": "All 64 queries in both repeats retained; pooled 128-observation percentiles, no outlier removal.",
+  "rare_tail_runs": [
+    {
+      "name": "validation-date-strict-0-dense",
+      "queries": 64,
+      "recall": 0.9656250000000001,
+      "p50_ms": 384.8159748595208,
+      "p95_ms": 615.3517577331513
+    },
+    {
+      "name": "validation-date-strict-1-paged",
+      "queries": 64,
+      "recall": 0.9656250000000001,
+      "p50_ms": 236.40397819690406,
+      "p95_ms": 549.0465709473938
+    },
+    {
+      "name": "validation-date-strict-2-paged",
+      "queries": 64,
+      "recall": 0.9656250000000001,
+      "p50_ms": 222.6772636640817,
+      "p95_ms": 251.23637828510252
+    },
+    {
+      "name": "validation-date-strict-3-dense",
+      "queries": 64,
+      "recall": 0.9656250000000001,
+      "p50_ms": 371.44487141631544,
+      "p95_ms": 409.7227468620986
+    }
+  ],
+  "regression": {
+    "verified": true,
+    "searches": 512,
+    "exact_new_vs_old_comparisons": 256,
+    "results": [
+      {
+        "case": "unfiltered",
+        "variants": {
+          "baseline": {
+            "p50_ms": 43.773388024419546,
+            "p95_ms": 49.56436131615192,
+            "recall": 0.9421875,
+            "mean_user_cpu_ms": 25.746523437500006,
+            "mean_system_cpu_ms": 6.770031249999995,
+            "cgroup_peak": 490848256,
+            "run_medians_ms": [
+              44.24634436145425,
+              43.37203153409064
+            ]
+          },
+          "current": {
+            "p50_ms": 43.44591242261231,
+            "p95_ms": 49.71996005624533,
+            "recall": 0.9421875,
+            "mean_user_cpu_ms": 26.235101562500006,
+            "mean_system_cpu_ms": 6.649804687500002,
+            "cgroup_peak": 490586112,
+            "run_medians_ms": [
+              43.2646251283586,
+              43.688010424375534
+            ]
+          }
+        },
+        "median_change_percent": -0.7481157310111564
+      },
+      {
+        "case": "and-2-100",
+        "variants": {
+          "baseline": {
+            "p50_ms": 116.72666645608842,
+            "p95_ms": 124.43794177379459,
+            "recall": 0.959375,
+            "mean_user_cpu_ms": 44.85525781250002,
+            "mean_system_cpu_ms": 30.571976562500016,
+            "cgroup_peak": 490713088,
+            "run_medians_ms": [
+              116.84077209793031,
+              116.49267538450658
+            ]
+          },
+          "current": {
+            "p50_ms": 119.1571238450706,
+            "p95_ms": 127.55121542140841,
+            "recall": 0.959375,
+            "mean_user_cpu_ms": 46.275828125,
+            "mean_system_cpu_ms": 31.550726562499996,
+            "cgroup_peak": 490446848,
+            "run_medians_ms": [
+              118.66245791316032,
+              119.2066848743707
+            ]
+          }
+        },
+        "median_change_percent": 2.082178359729392
+      }
+    ],
+    "summary_sha256": "c63713491317ba7998569f253e3823a59980494017c9053869e1af8638002a0f",
+    "activity": {
+      "samples": 52,
+      "snapshots": 16,
+      "services": [
+        "fissiondb-console.service"
+      ],
+      "heavy_readers": 8,
+      "min_nvme_c": 52.85,
+      "max_nvme_c": 54.85,
+      "background_io": [
+        {
+          "pid": "2947693",
+          "name": "codex",
+          "read_bytes": 0,
+          "write_bytes": 1953792,
+          "max_cores": 0.07723081136880725
+        },
+        {
+          "pid": "2949246",
+          "name": "firefox",
+          "read_bytes": 0,
+          "write_bytes": 1445888,
+          "max_cores": 0.09718357053229063
+        }
+      ],
+      "background_cpu_top": [
+        {
+          "pid": "2947558",
+          "name": "ChatGPT",
+          "max_cores": 1.0337088620750203
+        },
+        {
+          "pid": "2947362",
+          "name": "ChatGPT",
+          "max_cores": 0.24612115763690962
+        },
+        {
+          "pid": "6127",
+          "name": "python3",
+          "max_cores": 0.2092993279583752
+        },
+        {
+          "pid": "2949246",
+          "name": "firefox",
+          "max_cores": 0.09718357053229063
+        },
+        {
+          "pid": "2947693",
+          "name": "codex",
+          "max_cores": 0.07723081136880725
+        },
+        {
+          "pid": "2947316",
+          "name": "ChatGPT",
+          "max_cores": 0.058265255830982604
+        },
+        {
+          "pid": "4414",
+          "name": "dbus-daemon",
+          "max_cores": 0.055610133262160105
+        },
+        {
+          "pid": "4530",
+          "name": "Xorg",
+          "max_cores": 0.035737349908997705
+        }
+      ],
+      "max_background_cores_sampled": 1.358588790155741
+    },
+    "limits": [
+      "The categorical AND case is about 2% slower in this control; exact output equality is not a zero-latency-regression claim.",
+      "Unfiltered and categorical AND use their historical categorical GT, not the new numeric/date GT."
+    ]
+  },
+  "documentation_review": {
+    "path": "docs/validation/cascade-ranges-113m-20261122.md",
+    "tables_match_measured_results": true,
+    "blocking_findings": [],
+    "minor_wording_suggestion": "Use latency tails rather than IO tails: root cause has not been established."
+  }
+}

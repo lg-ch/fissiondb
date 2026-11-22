@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "action": "values",
+    "source_study": "/home/chatelet/fission-cascade-categories-113m-20261119",
+    "output": "/home/chatelet/fission-cascade-ranges-113m-20261122",
+    "base": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+    "data": "/home/chatelet/fission-cascade113m-20261117/cascade256",
+    "block_rows": null,
+    "backend": "cuda",
+    "cases": [
+      "date-ge",
+      "date-interval",
+      "date-strict",
+      "price-lt",
+      "category-date",
+      "two-ranges"
+    ]
+  },
+  "source": {
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": {
+      "device": 66306,
+      "inode": 195333294,
+      "size": 232490496008,
+      "mtime_ns": 1789344445675668233
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/meta.bin": {
+      "device": 66306,
+      "inode": 19019215,
+      "size": 233969072,
+      "mtime_ns": 1794951880369098293
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/prefix.bin": {
+      "device": 66306,
+      "inode": 19019226,
+      "size": 8526471168,
+      "mtime_ns": 1794951879657080105
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/suffix.bin": {
+      "device": 66306,
+      "inode": 19019230,
+      "size": 11248111616,
+      "mtime_ns": 1794951879657080105
+    }
+  }
+}

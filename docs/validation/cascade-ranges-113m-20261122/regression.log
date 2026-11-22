@@ -1,0 +1,326 @@
+Running as unit: fission-range-regression-c20c967632b2-unfiltered-0-baseline.service; invocation ID: 11bdb82fb0084fd1b7e19c5608361d31
+{"case": "unfiltered", "variant": "baseline", "queries": 64, "recall": 0.9421875, "p50_ms": 44.24634436145425, "p95_ms": 49.62245833594352, "user_cpu_ms": 25.86196875000001, "system_cpu_ms": 7.107015624999997, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.250s
+CPU time consumed: 2.502s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-regression-c20c967632b2-unfiltered-1-current.service; invocation ID: bd4639a25ead4df18dc97045a6ef6d2f
+{"case": "unfiltered", "variant": "current", "queries": 64, "recall": 0.9421875, "p50_ms": 43.2646251283586, "p95_ms": 49.66393182985484, "user_cpu_ms": 26.21973437500001, "system_cpu_ms": 6.316421875000002, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.170s
+CPU time consumed: 2.442s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-range-regression-c20c967632b2-unfiltered-2-current.service; invocation ID: cee26ab671994485b8ecf7738802d4e9
+{"case": "unfiltered", "variant": "current", "queries": 64, "recall": 0.9421875, "p50_ms": 43.688010424375534, "p95_ms": 49.63464892935008, "user_cpu_ms": 26.250468750000007, "system_cpu_ms": 6.983187500000001, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.195s
+CPU time consumed: 2.487s
+Memory peak: 764.0K
+Memory swap peak: 0B
+Running as unit: fission-range-regression-c20c967632b2-unfiltered-3-baseline.service; invocation ID: 0042ee01b1ae466c8f00517de8967ed3
+{"case": "unfiltered", "variant": "baseline", "queries": 64, "recall": 0.9421875, "p50_ms": 43.37203153409064, "p95_ms": 49.335521226748824, "user_cpu_ms": 25.631078125000002, "system_cpu_ms": 6.433046874999993, "physical_bytes": 78897088.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.155s
+CPU time consumed: 2.403s
+Memory peak: 764.0K
+Memory swap peak: 0B
+Running as unit: fission-range-regression-c20c967632b2-and-2-100-0-baseline.service; invocation ID: c02de8e528e84c84ac1471d14068e15f
+{"case": "and-2-100", "variant": "baseline", "queries": 64, "recall": 0.959375, "p50_ms": 116.84077209793031, "p95_ms": 126.3787809992209, "user_cpu_ms": 45.20409375000003, "system_cpu_ms": 29.533843750000017, "physical_bytes": 192599168.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.185s
+CPU time consumed: 5.463s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-regression-c20c967632b2-and-2-100-1-current.service; invocation ID: 4d85f3ae89c7482584cfbfbc54cd1204
+{"case": "and-2-100", "variant": "current", "queries": 64, "recall": 0.959375, "p50_ms": 118.66245791316032, "p95_ms": 127.27695743087679, "user_cpu_ms": 45.972953125, "system_cpu_ms": 31.115312499999987, "physical_bytes": 192599552.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.284s
+CPU time consumed: 5.595s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-regression-c20c967632b2-and-2-100-2-current.service; invocation ID: fefab00f5d1c473fbc2f9a8ef0a3bf4c
+{"case": "and-2-100", "variant": "current", "queries": 64, "recall": 0.959375, "p50_ms": 119.2066848743707, "p95_ms": 127.59200325235724, "user_cpu_ms": 46.57870312499999, "system_cpu_ms": 31.986140625000004, "physical_bytes": 192599552.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.371s
+CPU time consumed: 5.734s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-regression-c20c967632b2-and-2-100-3-baseline.service; invocation ID: 0e3c1d889c3b438b82ad1c92d86fed8b
+{"case": "and-2-100", "variant": "baseline", "queries": 64, "recall": 0.959375, "p50_ms": 116.49267538450658, "p95_ms": 124.21054495498538, "user_cpu_ms": 44.506421875000015, "system_cpu_ms": 31.61010937500001, "physical_bytes": 192599360.0}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.179s
+CPU time consumed: 5.518s
+Memory peak: 256.0K
+Memory swap peak: 0B
+{
+  "verified": true,
+  "failures": [],
+  "searches": 512,
+  "comparisons": 256,
+  "results": [
+    {
+      "case": "unfiltered",
+      "split": "validation",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "baseline",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.9421875,
+      "p50_ms": 43.773388024419546,
+      "p95_ms": 49.56436131615192,
+      "median_reduction_percent": 0.0,
+      "mean_user_cpu_ms": 25.746523437500002,
+      "mean_system_cpu_ms": 6.770031249999995,
+      "physical_read_bytes": 78897088.0,
+      "mean_stats": {
+        "total_ms": 43.97602242976427,
+        "route_ms": 6.845291011035442,
+        "read_ms": 14.3897644020617,
+        "score_ms": 19.543909952044487,
+        "rerank_ms": 3.172102838754654,
+        "stage1_reads": 1343.609375,
+        "stage1_bytes": 69211264.0,
+        "stage1_scored": 1846061.34375,
+        "stage2_reads": 1096.296875,
+        "stage2_bytes": 7221632.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2464192.0,
+        "owned_bytes": 252128296.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_max": 306425856,
+      "rss_peak_max": 508104704,
+      "cgroup_peak_max": 490848256,
+      "cgroup_query_max": 288440320,
+      "runs": [
+        "unfiltered-0-baseline",
+        "unfiltered-3-baseline"
+      ],
+      "mean_profile": null
+    },
+    {
+      "case": "unfiltered",
+      "split": "validation",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "current",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.9421875,
+      "p50_ms": 43.44591242261231,
+      "p95_ms": 49.71996005624533,
+      "median_reduction_percent": 0.7481157310111564,
+      "mean_user_cpu_ms": 26.235101562500006,
+      "mean_system_cpu_ms": 6.649804687500001,
+      "physical_read_bytes": 78897088.0,
+      "mean_stats": {
+        "total_ms": 43.84482756629586,
+        "route_ms": 6.862954393029213,
+        "read_ms": 13.779953487217426,
+        "score_ms": 20.00314322859049,
+        "rerank_ms": 3.173965021967888,
+        "stage1_reads": 1343.609375,
+        "stage1_bytes": 69211264.0,
+        "stage1_scored": 1846061.34375,
+        "stage2_reads": 1096.296875,
+        "stage2_bytes": 7221632.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2464192.0,
+        "owned_bytes": 252128296.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_max": 306356224,
+      "rss_peak_max": 508162048,
+      "cgroup_peak_max": 490586112,
+      "cgroup_query_max": 288305152,
+      "runs": [
+        "unfiltered-1-current",
+        "unfiltered-2-current"
+      ],
+      "mean_profile": null
+    },
+    {
+      "case": "and-2-100",
+      "split": "validation",
+      "probes": 3072,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "baseline",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.959375,
+      "p50_ms": 116.72666645608842,
+      "p95_ms": 124.43794177379459,
+      "median_reduction_percent": 0.0,
+      "mean_user_cpu_ms": 44.85525781250002,
+      "mean_system_cpu_ms": 30.571976562500016,
+      "physical_read_bytes": 192599264.0,
+      "mean_stats": {
+        "total_ms": 116.15155005455017,
+        "route_ms": 9.985505305230618,
+        "read_ms": 25.1167842335999,
+        "score_ms": 77.66162142902613,
+        "rerank_ms": 3.3037916123867035,
+        "stage1_reads": 3124.03125,
+        "stage1_bytes": 146867904.0,
+        "stage1_scored": 21432.8125,
+        "stage2_reads": 3303.21875,
+        "stage2_bytes": 15408064.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457216.0,
+        "owned_bytes": 284057251.6875
+      },
+      "mean_categories": {
+        "directory_bytes": 12801840.0,
+        "scratch_bytes": 1625875.6875,
+        "metadata_reads": 6146.0,
+        "metadata_bytes": 4398496.15625,
+        "eligible_cells": 164591.8125,
+        "matched_assignments": 21432.8125,
+        "decoded_assignments": 4272147.59375,
+        "metadata_ns": 47053211.8359375
+      },
+      "rss_query_max": 325730304,
+      "rss_peak_max": 507973632,
+      "cgroup_peak_max": 490713088,
+      "cgroup_query_max": 336871424,
+      "runs": [
+        "and-2-100-0-baseline",
+        "and-2-100-3-baseline"
+      ],
+      "mean_profile": {
+        "plan_wall_ns": 0.0,
+        "plan_thread_cpu_ns": 0.0,
+        "io_wall_ns": 0.0,
+        "io_thread_cpu_ns": 0.0,
+        "validation_wall_ns": 0.0,
+        "validation_thread_cpu_ns": 0.0,
+        "decode_wall_ns": 0.0,
+        "decode_thread_cpu_ns": 0.0,
+        "count_wall_ns": 0.0,
+        "count_thread_cpu_ns": 0.0
+      }
+    },
+    {
+      "case": "and-2-100",
+      "split": "validation",
+      "probes": 3072,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "current",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.959375,
+      "p50_ms": 119.1571238450706,
+      "p95_ms": 127.55121542140841,
+      "median_reduction_percent": -2.082178359729392,
+      "mean_user_cpu_ms": 46.275828125,
+      "mean_system_cpu_ms": 31.550726562499996,
+      "physical_read_bytes": 192599552.0,
+      "mean_stats": {
+        "total_ms": 118.10145616531372,
+        "route_ms": 10.011556532233953,
+        "read_ms": 25.421170588582754,
+        "score_ms": 79.28490978106856,
+        "rerank_ms": 3.2962262965738773,
+        "stage1_reads": 3124.03125,
+        "stage1_bytes": 146867904.0,
+        "stage1_scored": 21432.8125,
+        "stage2_reads": 3303.21875,
+        "stage2_bytes": 15408064.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2457216.0,
+        "owned_bytes": 284057259.6875
+      },
+      "mean_categories": {
+        "directory_bytes": 12801840.0,
+        "scratch_bytes": 1625883.6875,
+        "metadata_reads": 6146.0,
+        "metadata_bytes": 4398496.15625,
+        "eligible_cells": 164591.8125,
+        "matched_assignments": 21432.8125,
+        "decoded_assignments": 4272147.59375,
+        "metadata_ns": 47168255.3359375
+      },
+      "rss_query_max": 325836800,
+      "rss_peak_max": 507932672,
+      "cgroup_peak_max": 490446848,
+      "cgroup_query_max": 336814080,
+      "runs": [
+        "and-2-100-1-current",
+        "and-2-100-2-current"
+      ],
+      "mean_profile": {
+        "plan_wall_ns": 0.0,
+        "plan_thread_cpu_ns": 0.0,
+        "io_wall_ns": 0.0,
+        "io_thread_cpu_ns": 0.0,
+        "validation_wall_ns": 0.0,
+        "validation_thread_cpu_ns": 0.0,
+        "decode_wall_ns": 0.0,
+        "decode_thread_cpu_ns": 0.0,
+        "count_wall_ns": 0.0,
+        "count_thread_cpu_ns": 0.0
+      }
+    }
+  ],
+  "strict_prefix_comparison": {
+    "verified": true,
+    "failures": [],
+    "comparisons": 256,
+    "counters": [
+      "stage1_reads",
+      "stage1_bytes"
+    ]
+  },
+  "runs": [
+    "unfiltered-0-baseline",
+    "unfiltered-1-current",
+    "unfiltered-2-current",
+    "unfiltered-3-baseline",
+    "and-2-100-0-baseline",
+    "and-2-100-1-current",
+    "and-2-100-2-current",
+    "and-2-100-3-baseline"
+  ],
+  "notes": [
+    "ABBA, same 64 validation queries per run, same query order.",
+    "IDs, scores, candidate counts, and ALL logical IO counters must remain identical.",
+    "Timing, process RSS and total cgroup memory are measured by category_speed."
+  ]
+}

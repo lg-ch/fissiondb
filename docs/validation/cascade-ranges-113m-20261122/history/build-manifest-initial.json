@@ -1,0 +1,12 @@
+{
+  "source_sha256": {
+    "experiments/residual_cascade/static_cascade.c": "92b216ec4fbebfab427f0a951f9b09a44f675094ce114e8088c006002484d1f2",
+    "experiments/residual_cascade/static_categories.inc": "dba86fe55c9ecb166e579032cf93dda13ffb52d307601fdaef5eff8b909fecdf",
+    "experiments/residual_cascade/static_ranges.inc": "7a321303dbe4d0adbaacec998ba43617b59edff4b92a9a911358e25c59e858be",
+    "experiments/residual_cascade/static_cascade_pages.inc": "e3f4cf38cfebde3a9b124140a7bc6e168f01985021b807ab65b17d096057eb07",
+    "experiments/residual_cascade/range_api.py": "e4cf1b82bcdbb57a9bd30093613fd7a65fa4d7d5248a1a2c7064fcebecf0ac0f",
+    "experiments/residual_cascade/range_study.py": "d2c37cb9ffb8c5a71edeaaa6f077257a8c7dc538774370b4b97c7859d90fe4a7",
+    "experiments/residual_cascade/measure_ranges.py": "e30912f4fc2dfc9b4fe7dfb31bd6fea062fdf91bf2179df1e24e79c198b96f23"
+  },
+  "binary_sha256": "bffa865b76675d7606de8f874f86d161f039ee0a4e1ed0cb8f2b2cef1728dd92"
+}

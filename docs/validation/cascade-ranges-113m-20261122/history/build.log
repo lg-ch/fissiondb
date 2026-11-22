@@ -1,0 +1,7 @@
+Running as unit: fission-ranges-113m-build-20261122.service; invocation ID: a61ad80c3fac431c83c380ca221f1ac6
+Finished with result: success
+Main processes terminated with: code=killed/status=TERM
+Service runtime: 2min 22.545s
+CPU time consumed: 37.945s
+Memory peak: 953.6M
+Memory swap peak: 0B

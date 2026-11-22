@@ -1,0 +1,125 @@
+{
+  "verified": true,
+  "failures": [],
+  "searches": 256,
+  "comparisons": 128,
+  "baseline_variant": "baseline",
+  "results": [
+    {
+      "case": "unfiltered",
+      "split": "validation",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "baseline",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.9421875,
+      "p50_ms": 43.773388024419546,
+      "p95_ms": 49.56436131615192,
+      "median_reduction_percent": 0.0,
+      "mean_user_cpu_ms": 25.746523437500002,
+      "mean_system_cpu_ms": 6.770031249999995,
+      "physical_read_bytes": 78897088.0,
+      "mean_stats": {
+        "total_ms": 43.97602242976427,
+        "route_ms": 6.845291011035442,
+        "read_ms": 14.3897644020617,
+        "score_ms": 19.543909952044487,
+        "rerank_ms": 3.172102838754654,
+        "stage1_reads": 1343.609375,
+        "stage1_bytes": 69211264.0,
+        "stage1_scored": 1846061.34375,
+        "stage2_reads": 1096.296875,
+        "stage2_bytes": 7221632.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2464192.0,
+        "owned_bytes": 252128296.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_max": 306425856,
+      "rss_peak_max": 508104704,
+      "cgroup_peak_max": 490848256,
+      "cgroup_query_max": 288440320,
+      "runs": [
+        "unfiltered-0-baseline",
+        "unfiltered-3-baseline"
+      ],
+      "mean_profile": null
+    },
+    {
+      "case": "unfiltered",
+      "split": "validation",
+      "probes": 1536,
+      "pool": 4000,
+      "rerank": 400,
+      "variant": "current",
+      "measurements": 128,
+      "distinct_queries": 64,
+      "recall": 0.9421875,
+      "p50_ms": 43.44591242261231,
+      "p95_ms": 49.71996005624533,
+      "median_reduction_percent": 0.7481157310111564,
+      "mean_user_cpu_ms": 26.235101562500006,
+      "mean_system_cpu_ms": 6.649804687500001,
+      "physical_read_bytes": 78897088.0,
+      "mean_stats": {
+        "total_ms": 43.84482756629586,
+        "route_ms": 6.862954393029213,
+        "read_ms": 13.779953487217426,
+        "score_ms": 20.00314322859049,
+        "rerank_ms": 3.173965021967888,
+        "stage1_reads": 1343.609375,
+        "stage1_bytes": 69211264.0,
+        "stage1_scored": 1846061.34375,
+        "stage2_reads": 1096.296875,
+        "stage2_bytes": 7221632.0,
+        "stage2_scored": 4000.0,
+        "rerank_reads": 400.0,
+        "rerank_bytes": 2464192.0,
+        "owned_bytes": 252128296.0
+      },
+      "mean_categories": {
+        "directory_bytes": 0.0,
+        "scratch_bytes": 0.0,
+        "metadata_reads": 0.0,
+        "metadata_bytes": 0.0,
+        "eligible_cells": 0.0,
+        "matched_assignments": 0.0,
+        "decoded_assignments": 0.0,
+        "metadata_ns": 0.0
+      },
+      "rss_query_max": 306356224,
+      "rss_peak_max": 508162048,
+      "cgroup_peak_max": 490586112,
+      "cgroup_query_max": 288305152,
+      "runs": [
+        "unfiltered-1-current",
+        "unfiltered-2-current"
+      ],
+      "mean_profile": null
+    }
+  ],
+  "runs": [
+    "unfiltered-0-baseline",
+    "unfiltered-1-current",
+    "unfiltered-2-current",
+    "unfiltered-3-baseline"
+  ],
+  "notes": [
+    "Repeated historical queries and existing filtered GT; no independent new validation.",
+    "IDs, scores and candidate counts must be exactly equal at the same search settings.",
+    "Only paged variants may change prefix IO; suffix and rerank IO remain identical.",
+    "Stage1/stage2 scored counts and rerank counts must remain identical."
+  ]
+}

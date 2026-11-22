@@ -229,7 +229,7 @@ and include all open fields, not merely those selected by the query.
 
 Category handles must be closed before their parent index. An index owns its
 query buffers/IO queue and supports one caller at a time. This adapter remains
-immutable: it does not expose live insertion, fission, updates, dates/ranges,
+immutable: it does not expose live insertion, fission, updates,
 free text, multivalued categories or the production Python `where` API. The
 existing live categorical engine is separate; no live compatibility is implied.
 
@@ -284,6 +284,100 @@ python3 -m pytest -q experiments/residual_cascade/test_static_categories.py expe
 Filter selectivity can require more probes. Neither a fixed probe budget nor
 compression guarantees 95% filtered recall or the unfiltered latency. Validation
 must compare against the filtered top-10, not the unfiltered workload truth.
+
+### Dates and ordered scalar comparisons
+
+`static_ranges.inc` adds exact **int64**, finite **float64**, and **UTC timestamp**
+columns to the same immutable adapter. `sc_query_where` intersects up to eight
+combined category and range clauses before the prefix candidate heap, and can
+use the same optional selected-page reader. No database or resident per-document
+bitmap is used. All previous categorical entry points remain supported.
+
+Each ordered field has a separate file: a 48-byte cell directory in RAM and
+presence bits plus exact 64-bit values in original slot order on disk. Min/max
+summaries reject impossible cells before routing; exact values produce slot
+masks afterwards. These summaries are conservative: overlap does not prove that
+a cell contains a matching value. Very narrow ranges may consequently need more
+probes than category postings that identify eligible cells exactly.
+
+The V1 scalar format stores full-width values without numeric quantization.
+Missingness uses an independent bitmap, so `INT64_MIN`, `INT64_MAX`, signed
+zero and subnormal finite floats remain valid values. Present NaN/infinities
+are rejected on import, and missing values never satisfy a comparison.
+
+Native entry points:
+
+- `sc_range_build(index, values_path, validity_path_or_NULL, output_path, kind)`
+  imports one little-endian eight-byte value per document. Kind1 is int64,
+  kind2 IEEE float64, and kind3 a signed UTC microsecond timestamp. Optional
+  validity has one byte per document, exactly0 or1; NULL means all present.
+- `sc_range_open`, `sc_range_info`, `sc_range_close` manage the immutable column.
+  The info array is `{N, K, kind, file_bytes, resident_bytes, direct_payload_IO}`.
+  Build refuses overwrite, verifies source checksums and publishes exclusively.
+- `ScRangePredicate` is `{void *column; uint64_t lower, upper; uint32_t flags,
+  reserved;}`. Endpoints carry the original int64/f64 bit patterns. Flag1/2
+  marks lower/upper present; flag4/8 makes that bound inclusive. No arithmetic
+  increment/decrement of endpoints is used. Reversed or strictly equal bounds
+  match nothing. Zero flags means any present value. Reserved must be zero.
+- `sc_query_where(index, query, probes, pool, rerank, cat_columns, cat_values,
+  cat_lengths, cat_count, range_predicates, range_count, ids, scores, stats,
+  metadata_stats, prefix_pages_or_NULL)` uses the existing statistics layouts.
+  It retains vector IO overlap, O_DIRECT and exact slot/scoring order.
+
+`range_api.py` provides typed bounds and a Python `search_where` convenience
+wrapper for this adapter. It accepts `lt/lte/gt/gte/eq`, their symbolic aliases,
+and inclusive `range: [lower, upper]`. Multiple operators on a field are ANDed;
+conflicting intervals are not silently reordered. An empty dictionary matches
+any present value. Use an omitted bound, not `None`, for an open interval.
+
+```python
+from range_api import search_where
+
+# Handles below are opened from this same static index.
+fields = {"published_at": (date_column, "timestamp"),
+          "price": (price_column, "float64"),
+          "category": (category_column, "category")}
+ids, scores, stats, metadata = search_where(lib, index, query, fields, {
+    "published_at": {"gte": "2026-01-01T00:00:00Z",
+                     "lt": "2027-01-01T00:00:00Z"},
+    "price": {"lt": 100},
+    "category": {"in": [2, 5]},
+}, pages=page_checksums, probes=3072, pool=4000, rerank=400)
+```
+
+Timestamp strings/datetimes require an explicit timezone and at most six
+fractional digits. Offsets normalize to UTC through integer arithmetic; int64
+timestamp inputs already mean microseconds since Unix epoch. Naive timestamps,
+booleans, overflow and int→float64 conversions losing integer precision fail.
+Dates and integers never pass through a float. Field handle/type mismatches are
+rejected. The adapter currently requires the frozen 1024-dimensional corpus;
+this wrapper is separate from the production/live collection `where` API.
+An index handle still owns shared IO buffers and a ring: it must not execute
+concurrent queries. Separate search handles require additional memory. Column
+directories also accumulate with the number of open fields; a measured 1 GB
+configuration is not a guarantee for arbitrary cell and field counts.
+
+The range builder uses bounded cell buffers. When a two-byte document ordinal
+map fits within 256 MiB and the field has at most 65,535 distinct present values,
+it first builds a temporary exact dictionary. This avoids gathering eight-byte
+values from an input larger than the available file cache. The temporary map is
+file-backed and unlinked immediately; the final column still contains the same
+exact 64-bit values, byte-identical to a raw import. More distinct values, larger
+document counts or unavailable temporary resources use the bounded raw path,
+which periodically releases input mappings. `FISSIONDB_RANGE_RAW_BUILD=1`
+forces that path. Its random reads can make construction substantially slower.
+
+Query masks/payloads stay batch-bounded. `range_study.py` prepares synthetic
+date/price columns, computes independent exhaustive filtered GT, builds and
+measures columns, and verifies dense/paged identity. Preparation GT uses a
+separate 8 GB budget; build and query checks require 1 GB/no swap.
+`measure_ranges.py` selects probes on 16 calibration queries before freezing
+64-query dense/paged/paged/dense validation. It reports misses rather than
+enforcing a recall threshold by discarding results.
+
+The [113.5M date/range study](../../docs/validation/cascade-ranges-113m-20261122.md)
+records measured quality, latency, memory, preparation costs and narrow-range
+limitations, plus old-library non-regression controls.
 
 `copy-native` creates and SHA256-verifies a fresh copy of the native residual
 payload. Anchors, original cell offsets and the exact base stay shared, so the

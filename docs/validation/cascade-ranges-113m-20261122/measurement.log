@@ -1,0 +1,264 @@
+Running as unit: fission-range-pilot-date-ge-3072.service; invocation ID: 29814e156a1e4bf6a3d39117580a01fe
+{"queries": 16, "recall": 0.99375, "p50_ms": 118.41446557082236, "p95_ms": 132.43988284375519}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.498s
+CPU time consumed: 2.239s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-date-interval-3072.service; invocation ID: 010e1f8139924198afda1006375ac126
+{"queries": 16, "recall": 0.98125, "p50_ms": 109.87959266640246, "p95_ms": 123.92714840825647}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.314s
+CPU time consumed: 1.908s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-date-strict-3072.service; invocation ID: eb7dd65fd6784fff98acdb4d2364dcda
+{"queries": 16, "recall": 0.90625, "p50_ms": 65.74653764255345, "p95_ms": 72.5044934079051}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1.616s
+CPU time consumed: 1.457s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-date-strict-6144.service; invocation ID: b55f7b5df68345ffba98e6da67b723bc
+{"queries": 16, "recall": 0.9624999999999999, "p50_ms": 115.02600111998618, "p95_ms": 122.53185617737472}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.459s
+CPU time consumed: 2.216s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-date-strict-12288.service; invocation ID: d6e33a9d3a5145d0b266d5d9438ecf2c
+{"queries": 16, "recall": 0.98125, "p50_ms": 236.14009656012058, "p95_ms": 257.61047075502574}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.748s
+CPU time consumed: 4.049s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-price-lt-3072.service; invocation ID: 772b2f3ba3774954bf92d7b88c33733e
+{"queries": 16, "recall": 0.9875, "p50_ms": 121.49451998993754, "p95_ms": 127.21185886766762}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.486s
+CPU time consumed: 2.269s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-category-date-3072.service; invocation ID: 790c4a93d0b34c478bdc5186a37d0c64
+{"queries": 16, "recall": 0.975, "p50_ms": 130.72068197652698, "p95_ms": 135.9592293156311}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.662s
+CPU time consumed: 2.078s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-category-date-6144.service; invocation ID: 2a98211319bb4d1c9721232304140e4d
+{"queries": 16, "recall": 0.9875, "p50_ms": 222.08934114314616, "p95_ms": 232.00762388296425}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.257s
+CPU time consumed: 3.375s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-range-pilot-two-ranges-3072.service; invocation ID: 94283f54bb5049b5963c20da474529e3
+{"queries": 16, "recall": 0.98125, "p50_ms": 150.76187788508832, "p95_ms": 157.12616278324276}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.098s
+CPU time consumed: 2.668s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-ge-0-dense.service; invocation ID: db6f713797d14bbf88010a8c34f901f5
+{"queries": 64, "recall": 0.9703125, "p50_ms": 130.2341448608786, "p95_ms": 141.74191770143807}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9.204s
+CPU time consumed: 6.899s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-ge-1-paged.service; invocation ID: 41992ede08d048748dd12f7dbdec74a9
+{"queries": 64, "recall": 0.9703125, "p50_ms": 123.62235551699996, "p95_ms": 137.15168400667605}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9.009s
+CPU time consumed: 7.904s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-ge-2-paged.service; invocation ID: f710e0668a814e51835ca648f931f3eb
+{"queries": 64, "recall": 0.9703125, "p50_ms": 121.83323292993009, "p95_ms": 132.01525050681084}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.615s
+CPU time consumed: 7.723s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-ge-3-dense.service; invocation ID: 82843ac56ea14c9c84af5778ecea57c1
+{"queries": 64, "recall": 0.9703125, "p50_ms": 130.81270502880216, "p95_ms": 144.0869034966454}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9.382s
+CPU time consumed: 6.781s
+Memory peak: 288.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-interval-0-dense.service; invocation ID: 4a1b06625413497ba0830c00c1b56049
+{"queries": 64, "recall": 0.9546875, "p50_ms": 120.73949677869678, "p95_ms": 133.02228881511837}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.652s
+CPU time consumed: 5.957s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-interval-1-paged.service; invocation ID: b115feb660df43c5ab0f186f3ad11970
+{"queries": 64, "recall": 0.9546875, "p50_ms": 113.38231898844242, "p95_ms": 124.13186333142221}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.227s
+CPU time consumed: 6.637s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-interval-2-paged.service; invocation ID: 143c8952518741b596c05f95d299154e
+{"queries": 64, "recall": 0.9546875, "p50_ms": 114.07961486838758, "p95_ms": 123.75939567573369}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.262s
+CPU time consumed: 6.613s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-interval-3-dense.service; invocation ID: fbb7c5e1928a497f9b24b6727d40917b
+{"queries": 64, "recall": 0.9546875, "p50_ms": 121.44052563235164, "p95_ms": 131.34820994455367}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.656s
+CPU time consumed: 5.968s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-strict-0-dense.service; invocation ID: 89b556389b4e4d3eb52d069dcf10c5db
+{"queries": 64, "recall": 0.9656250000000001, "p50_ms": 384.8159748595208, "p95_ms": 615.3517577331513}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 28.166s
+CPU time consumed: 18.417s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-strict-1-paged.service; invocation ID: b5daee3624de4133bab5c506283eaa31
+{"queries": 64, "recall": 0.9656250000000001, "p50_ms": 236.40397819690406, "p95_ms": 549.0465709473938}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 23.683s
+CPU time consumed: 15.003s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-strict-2-paged.service; invocation ID: bbd1741932aa42d2a155703fb38d62e9
+{"queries": 64, "recall": 0.9656250000000001, "p50_ms": 222.6772636640817, "p95_ms": 251.23637828510252}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 16.906s
+CPU time consumed: 15.442s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-date-strict-3-dense.service; invocation ID: 0a6d4bc00e7c4479a0dfc638f657a0f4
+{"queries": 64, "recall": 0.9656250000000001, "p50_ms": 371.44487141631544, "p95_ms": 409.7227468620986}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 25.860s
+CPU time consumed: 18.297s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-price-lt-0-dense.service; invocation ID: 4e424752a6ca4ea7a2821df14b808fc3
+{"queries": 64, "recall": 0.9671875, "p50_ms": 131.99337269179523, "p95_ms": 143.27347450889644}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9.251s
+CPU time consumed: 6.915s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-price-lt-1-paged.service; invocation ID: 6e82c55434d24fe0af744e7d1201aa50
+{"queries": 64, "recall": 0.9671875, "p50_ms": 126.02337403222919, "p95_ms": 136.34552855510265}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9.011s
+CPU time consumed: 8.174s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-price-lt-2-paged.service; invocation ID: 11a30f5dd8d14d6b93c5535576004ded
+{"queries": 64, "recall": 0.9671875, "p50_ms": 125.11860975064337, "p95_ms": 136.62305800244212}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.993s
+CPU time consumed: 8.149s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-price-lt-3-dense.service; invocation ID: 595d1e0e3e7747069c58f07a3c8011fe
+{"queries": 64, "recall": 0.9671875, "p50_ms": 131.30669901147485, "p95_ms": 143.38481444865465}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9.232s
+CPU time consumed: 6.845s
+Memory peak: 764.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-category-date-0-dense.service; invocation ID: f48ddf46e0d940c289a440cb2820dbc5
+{"queries": 64, "recall": 0.98125, "p50_ms": 243.16745437681675, "p95_ms": 262.53306653816253}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 16.911s
+CPU time consumed: 11.161s
+Memory peak: 764.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-category-date-1-paged.service; invocation ID: 3eb7c2503f4644f5bbfe36bcf71a2761
+{"queries": 64, "recall": 0.98125, "p50_ms": 230.00771435908973, "p95_ms": 248.80743804387748}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 16.249s
+CPU time consumed: 12.632s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-category-date-2-paged.service; invocation ID: c813874c89444facbdda4354afbe2280
+{"queries": 64, "recall": 0.98125, "p50_ms": 232.59608051739633, "p95_ms": 251.15888793952763}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 16.451s
+CPU time consumed: 12.845s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-category-date-3-dense.service; invocation ID: 16e31934729c4c8e8f81b0960e3f8ea4
+{"queries": 64, "recall": 0.98125, "p50_ms": 247.49924219213426, "p95_ms": 268.8904535956681}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 17.440s
+CPU time consumed: 11.788s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-two-ranges-0-dense.service; invocation ID: 5884b3c40f994b8a814472d9eeedf39f
+{"queries": 64, "recall": 0.9593750000000001, "p50_ms": 163.77837001346052, "p95_ms": 176.37327478732914}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 11.805s
+CPU time consumed: 8.937s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-two-ranges-1-paged.service; invocation ID: 8185e13889c0420dbe23db21efb4a2e0
+{"queries": 64, "recall": 0.9593750000000001, "p50_ms": 157.49369515106082, "p95_ms": 168.42333094682544}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 11.516s
+CPU time consumed: 9.779s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-two-ranges-2-paged.service; invocation ID: e120613fbcb44c87880750403f3e106e
+{"queries": 64, "recall": 0.9593750000000001, "p50_ms": 153.46063347533345, "p95_ms": 166.78047883324325}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 11.225s
+CPU time consumed: 9.321s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-range-validation-two-ranges-3-dense.service; invocation ID: 927b326e473d426bb55c4c529c6342f4
+{"queries": 64, "recall": 0.9593750000000001, "p50_ms": 163.22140442207456, "p95_ms": 286.77882733754814}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 12.324s
+CPU time consumed: 8.382s
+Memory peak: 512.0K
+Memory swap peak: 0B

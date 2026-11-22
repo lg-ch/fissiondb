@@ -1,0 +1,122 @@
+{
+  "date-ge": {
+    "chosen": {
+      "name": "pilot-date-ge-3072",
+      "probes": 3072,
+      "recall": 0.99375,
+      "p50_ms": 118.41446557082236
+    },
+    "trials": [
+      {
+        "name": "pilot-date-ge-3072",
+        "probes": 3072,
+        "recall": 0.99375,
+        "p50_ms": 118.41446557082236
+      }
+    ],
+    "reached_target": true
+  },
+  "date-interval": {
+    "chosen": {
+      "name": "pilot-date-interval-3072",
+      "probes": 3072,
+      "recall": 0.98125,
+      "p50_ms": 109.87959266640246
+    },
+    "trials": [
+      {
+        "name": "pilot-date-interval-3072",
+        "probes": 3072,
+        "recall": 0.98125,
+        "p50_ms": 109.87959266640246
+      }
+    ],
+    "reached_target": true
+  },
+  "date-strict": {
+    "chosen": {
+      "name": "pilot-date-strict-12288",
+      "probes": 12288,
+      "recall": 0.98125,
+      "p50_ms": 236.14009656012058
+    },
+    "trials": [
+      {
+        "name": "pilot-date-strict-3072",
+        "probes": 3072,
+        "recall": 0.90625,
+        "p50_ms": 65.74653764255345
+      },
+      {
+        "name": "pilot-date-strict-6144",
+        "probes": 6144,
+        "recall": 0.9624999999999999,
+        "p50_ms": 115.02600111998618
+      },
+      {
+        "name": "pilot-date-strict-12288",
+        "probes": 12288,
+        "recall": 0.98125,
+        "p50_ms": 236.14009656012058
+      }
+    ],
+    "reached_target": true
+  },
+  "price-lt": {
+    "chosen": {
+      "name": "pilot-price-lt-3072",
+      "probes": 3072,
+      "recall": 0.9875,
+      "p50_ms": 121.49451998993754
+    },
+    "trials": [
+      {
+        "name": "pilot-price-lt-3072",
+        "probes": 3072,
+        "recall": 0.9875,
+        "p50_ms": 121.49451998993754
+      }
+    ],
+    "reached_target": true
+  },
+  "category-date": {
+    "chosen": {
+      "name": "pilot-category-date-6144",
+      "probes": 6144,
+      "recall": 0.9875,
+      "p50_ms": 222.08934114314616
+    },
+    "trials": [
+      {
+        "name": "pilot-category-date-3072",
+        "probes": 3072,
+        "recall": 0.975,
+        "p50_ms": 130.72068197652698
+      },
+      {
+        "name": "pilot-category-date-6144",
+        "probes": 6144,
+        "recall": 0.9875,
+        "p50_ms": 222.08934114314616
+      }
+    ],
+    "reached_target": true
+  },
+  "two-ranges": {
+    "chosen": {
+      "name": "pilot-two-ranges-3072",
+      "probes": 3072,
+      "recall": 0.98125,
+      "p50_ms": 150.76187788508832
+    },
+    "trials": [
+      {
+        "name": "pilot-two-ranges-3072",
+        "probes": 3072,
+        "recall": 0.98125,
+        "p50_ms": 150.76187788508832
+      }
+    ],
+    "reached_target": true
+  }
+}

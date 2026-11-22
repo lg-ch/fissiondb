@@ -1,0 +1,6838 @@
+{
+  "cases": [
+    {
+      "name": "date-ge",
+      "predicates": [
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1367020800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1391126400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1356566400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1368230400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1421539200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1421107200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1372723200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1342137600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1342051200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1344556800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1391990400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1344124800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1406937600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1347494400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1386633600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1343347200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1365724800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1368230400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1346630400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1401580800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1404604800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1335916800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1349481600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1416096000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1413417600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1403654400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1391731200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1337990400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1347926400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1357084800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1361491200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1360195200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1357776000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1350259200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1421798400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1377993600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1377302400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1348185600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1376611200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1347494400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1338768000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1416009600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1388275200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1389830400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1403654400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1346112000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1344988800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1399334400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1348963200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1400803200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1353369600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1365638400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1368316800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1384732800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1370563200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1407456000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1338163200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1365984000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1353369600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1378425600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1400889600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1383436800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1349740800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1349395200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1349481600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1366675200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1351641600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1382054400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1336348800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1340755200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1421712000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1387584000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1407801600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1406592000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1351296000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1381190400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1352678400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1391299200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1393286400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1383177600000000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "date-interval",
+      "predicates": [
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1697760000000000,
+                "lt": 1706400000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1429574400000000,
+                "lt": 1438214400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1444003200000000,
+                "lt": 1452643200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1593475200000000,
+                "lt": 1602115200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1097971200000000,
+                "lt": 1106611200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1749772800000000,
+                "lt": 1758412800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1704499200000000,
+                "lt": 1713139200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1436572800000000,
+                "lt": 1445212800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 965606400000000,
+                "lt": 974246400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1276128000000000,
+                "lt": 1284768000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1223510400000000,
+                "lt": 1232150400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1413158400000000,
+                "lt": 1421798400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1670025600000000,
+                "lt": 1678665600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1239148800000000,
+                "lt": 1247788800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1637193600000000,
+                "lt": 1645833600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1728086400000000,
+                "lt": 1736726400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1641945600000000,
+                "lt": 1650585600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1255305600000000,
+                "lt": 1263945600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1429056000000000,
+                "lt": 1437696000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1394409600000000,
+                "lt": 1403049600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1506816000000000,
+                "lt": 1515456000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1674000000000000,
+                "lt": 1682640000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1187395200000000,
+                "lt": 1196035200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1108339200000000,
+                "lt": 1116979200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1704240000000000,
+                "lt": 1712880000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1753574400000000,
+                "lt": 1762214400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1697068800000000,
+                "lt": 1705708800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1701561600000000,
+                "lt": 1710201600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 972000000000000,
+                "lt": 980640000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1028419200000000,
+                "lt": 1037059200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1583971200000000,
+                "lt": 1592611200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 961459200000000,
+                "lt": 970099200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1525046400000000,
+                "lt": 1533686400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1260144000000000,
+                "lt": 1268784000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1221696000000000,
+                "lt": 1230336000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1738800000000000,
+                "lt": 1747440000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1048982400000000,
+                "lt": 1057622400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1601769600000000,
+                "lt": 1610409600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1355702400000000,
+                "lt": 1364342400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1354752000000000,
+                "lt": 1363392000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1313712000000000,
+                "lt": 1322352000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1766534400000000,
+                "lt": 1775174400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1459641600000000,
+                "lt": 1468281600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1450396800000000,
+                "lt": 1459036800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1676332800000000,
+                "lt": 1684972800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1679270400000000,
+                "lt": 1687910400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1671148800000000,
+                "lt": 1679788800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1369180800000000,
+                "lt": 1377820800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1596672000000000,
+                "lt": 1605312000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1773878400000000,
+                "lt": 1782518400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1428364800000000,
+                "lt": 1437004800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1673308800000000,
+                "lt": 1681948800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1199664000000000,
+                "lt": 1208304000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1519257600000000,
+                "lt": 1527897600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1341705600000000,
+                "lt": 1350345600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1483747200000000,
+                "lt": 1492387200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1293494400000000,
+                "lt": 1302134400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1524441600000000,
+                "lt": 1533081600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1743292800000000,
+                "lt": 1751932800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1441238400000000,
+                "lt": 1449878400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1699315200000000,
+                "lt": 1707955200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1264636800000000,
+                "lt": 1273276800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1126137600000000,
+                "lt": 1134777600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1186185600000000,
+                "lt": 1194825600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1045008000000000,
+                "lt": 1053648000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1019001600000000,
+                "lt": 1027641600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1354060800000000,
+                "lt": 1362700800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1743120000000000,
+                "lt": 1751760000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1311206400000000,
+                "lt": 1319846400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1584230400000000,
+                "lt": 1592870400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1186185600000000,
+                "lt": 1194825600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1686787200000000,
+                "lt": 1695427200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1575849600000000,
+                "lt": 1584489600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1721174400000000,
+                "lt": 1729814400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1770076800000000,
+                "lt": 1778716800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1571702400000000,
+                "lt": 1580342400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1682985600000000,
+                "lt": 1691625600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 959558400000000,
+                "lt": 968198400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1294358400000000,
+                "lt": 1302998400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1363651200000000,
+                "lt": 1372291200000000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "date-strict",
+      "predicates": [
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1699488000000000,
+                "lt": 1699660800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1791763200000000,
+                "lt": 1791936000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1687651200000000,
+                "lt": 1687824000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1700784000000000,
+                "lt": 1700956800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1531440000000000,
+                "lt": 1531612800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1394064000000000,
+                "lt": 1394236800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1601596800000000,
+                "lt": 1601769600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1306540800000000,
+                "lt": 1306713600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1247616000000000,
+                "lt": 1247788800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1394323200000000,
+                "lt": 1394496000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1015718400000000,
+                "lt": 1015891200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1003708800000000,
+                "lt": 1003881600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1570924800000000,
+                "lt": 1571097600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1510790400000000,
+                "lt": 1510963200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1319155200000000,
+                "lt": 1319328000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1527724800000000,
+                "lt": 1527897600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 973987200000000,
+                "lt": 974160000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1083110400000000,
+                "lt": 1083283200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1670371200000000,
+                "lt": 1670544000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1358467200000000,
+                "lt": 1358640000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1746230400000000,
+                "lt": 1746403200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 993600000000000,
+                "lt": 993772800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1243900800000000,
+                "lt": 1244073600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1712188800000000,
+                "lt": 1712361600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1104364800000000,
+                "lt": 1104537600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 985046400000000,
+                "lt": 985219200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1374969600000000,
+                "lt": 1375142400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1448841600000000,
+                "lt": 1449014400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1354233600000000,
+                "lt": 1354406400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1181692800000000,
+                "lt": 1181865600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1741564800000000,
+                "lt": 1741737600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 975196800000000,
+                "lt": 975369600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1143504000000000,
+                "lt": 1143676800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1151366400000000,
+                "lt": 1151539200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1763251200000000,
+                "lt": 1763424000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1757548800000000,
+                "lt": 1757721600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1520812800000000,
+                "lt": 1520985600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1397779200000000,
+                "lt": 1397952000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1406764800000000,
+                "lt": 1406937600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1660953600000000,
+                "lt": 1661126400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1085184000000000,
+                "lt": 1085356800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1428883200000000,
+                "lt": 1429056000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1407888000000000,
+                "lt": 1408060800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1438905600000000,
+                "lt": 1439078400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1354060800000000,
+                "lt": 1354233600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1689811200000000,
+                "lt": 1689984000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1519776000000000,
+                "lt": 1519948800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1601510400000000,
+                "lt": 1601683200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1626739200000000,
+                "lt": 1626912000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1626220800000000,
+                "lt": 1626393600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1786752000000000,
+                "lt": 1786924800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1327795200000000,
+                "lt": 1327968000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 982368000000000,
+                "lt": 982540800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1642464000000000,
+                "lt": 1642636800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1323302400000000,
+                "lt": 1323475200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1241827200000000,
+                "lt": 1242000000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1270425600000000,
+                "lt": 1270598400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1496620800000000,
+                "lt": 1496793600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1279756800000000,
+                "lt": 1279929600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1301443200000000,
+                "lt": 1301616000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1595289600000000,
+                "lt": 1595462400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1206316800000000,
+                "lt": 1206489600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1262217600000000,
+                "lt": 1262390400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1374969600000000,
+                "lt": 1375142400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1625443200000000,
+                "lt": 1625616000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1687132800000000,
+                "lt": 1687305600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1565654400000000,
+                "lt": 1565827200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1383955200000000,
+                "lt": 1384128000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1669161600000000,
+                "lt": 1669334400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1539302400000000,
+                "lt": 1539475200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1504396800000000,
+                "lt": 1504569600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1057881600000000,
+                "lt": 1058054400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1150243200000000,
+                "lt": 1150416000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1270339200000000,
+                "lt": 1270512000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1364169600000000,
+                "lt": 1364342400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 958262400000000,
+                "lt": 958435200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1241136000000000,
+                "lt": 1241308800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1084492800000000,
+                "lt": 1084665600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1296172800000000,
+                "lt": 1296345600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gt": 1407369600000000,
+                "lt": 1407542400000000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "price-lt",
+      "predicates": [
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "category-date",
+      "predicates": [
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1697760000000000,
+                "lt": 1706400000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1429574400000000,
+                "lt": 1438214400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1444003200000000,
+                "lt": 1452643200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1593475200000000,
+                "lt": 1602115200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1097971200000000,
+                "lt": 1106611200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1749772800000000,
+                "lt": 1758412800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1704499200000000,
+                "lt": 1713139200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1436572800000000,
+                "lt": 1445212800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 965606400000000,
+                "lt": 974246400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1276128000000000,
+                "lt": 1284768000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1223510400000000,
+                "lt": 1232150400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1413158400000000,
+                "lt": 1421798400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1670025600000000,
+                "lt": 1678665600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1239148800000000,
+                "lt": 1247788800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1637193600000000,
+                "lt": 1645833600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1728086400000000,
+                "lt": 1736726400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1641945600000000,
+                "lt": 1650585600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1255305600000000,
+                "lt": 1263945600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1429056000000000,
+                "lt": 1437696000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1394409600000000,
+                "lt": 1403049600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1506816000000000,
+                "lt": 1515456000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1674000000000000,
+                "lt": 1682640000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1187395200000000,
+                "lt": 1196035200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1108339200000000,
+                "lt": 1116979200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1704240000000000,
+                "lt": 1712880000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1753574400000000,
+                "lt": 1762214400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1697068800000000,
+                "lt": 1705708800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1701561600000000,
+                "lt": 1710201600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 972000000000000,
+                "lt": 980640000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1028419200000000,
+                "lt": 1037059200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1583971200000000,
+                "lt": 1592611200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 961459200000000,
+                "lt": 970099200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1525046400000000,
+                "lt": 1533686400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1260144000000000,
+                "lt": 1268784000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1221696000000000,
+                "lt": 1230336000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1738800000000000,
+                "lt": 1747440000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1048982400000000,
+                "lt": 1057622400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1601769600000000,
+                "lt": 1610409600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1355702400000000,
+                "lt": 1364342400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1354752000000000,
+                "lt": 1363392000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1313712000000000,
+                "lt": 1322352000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1766534400000000,
+                "lt": 1775174400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1459641600000000,
+                "lt": 1468281600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1450396800000000,
+                "lt": 1459036800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1676332800000000,
+                "lt": 1684972800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1679270400000000,
+                "lt": 1687910400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1671148800000000,
+                "lt": 1679788800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1369180800000000,
+                "lt": 1377820800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1596672000000000,
+                "lt": 1605312000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1773878400000000,
+                "lt": 1782518400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1428364800000000,
+                "lt": 1437004800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1673308800000000,
+                "lt": 1681948800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1199664000000000,
+                "lt": 1208304000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1519257600000000,
+                "lt": 1527897600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1341705600000000,
+                "lt": 1350345600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1483747200000000,
+                "lt": 1492387200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1293494400000000,
+                "lt": 1302134400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1524441600000000,
+                "lt": 1533081600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1743292800000000,
+                "lt": 1751932800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1441238400000000,
+                "lt": 1449878400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1699315200000000,
+                "lt": 1707955200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1264636800000000,
+                "lt": 1273276800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1126137600000000,
+                "lt": 1134777600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1186185600000000,
+                "lt": 1194825600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1045008000000000,
+                "lt": 1053648000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1019001600000000,
+                "lt": 1027641600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1354060800000000,
+                "lt": 1362700800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1743120000000000,
+                "lt": 1751760000000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1311206400000000,
+                "lt": 1319846400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1584230400000000,
+                "lt": 1592870400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1186185600000000,
+                "lt": 1194825600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1686787200000000,
+                "lt": 1695427200000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1575849600000000,
+                "lt": 1584489600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1721174400000000,
+                "lt": 1729814400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1770076800000000,
+                "lt": 1778716800000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1571702400000000,
+                "lt": 1580342400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1682985600000000,
+                "lt": 1691625600000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 959558400000000,
+                "lt": 968198400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                0
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1294358400000000,
+                "lt": 1302998400000000
+              }
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "field": 2,
+              "values": [
+                1
+              ]
+            }
+          ],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1363651200000000,
+                "lt": 1372291200000000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two-ranges",
+      "predicates": [
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1697760000000000,
+                "lte": 1714953600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1429574400000000,
+                "lte": 1446768000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1444003200000000,
+                "lte": 1461196800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1593475200000000,
+                "lte": 1610668800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1097971200000000,
+                "lte": 1115164800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1749772800000000,
+                "lte": 1766966400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1704499200000000,
+                "lte": 1721692800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1436572800000000,
+                "lte": 1453766400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 965606400000000,
+                "lte": 982800000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1276128000000000,
+                "lte": 1293321600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1223510400000000,
+                "lte": 1240704000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1413158400000000,
+                "lte": 1430352000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1670025600000000,
+                "lte": 1687219200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1239148800000000,
+                "lte": 1256342400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1637193600000000,
+                "lte": 1654387200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1728086400000000,
+                "lte": 1745280000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1641945600000000,
+                "lte": 1659139200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1255305600000000,
+                "lte": 1272499200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1429056000000000,
+                "lte": 1446249600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1394409600000000,
+                "lte": 1411603200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1506816000000000,
+                "lte": 1524009600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1674000000000000,
+                "lte": 1691193600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1187395200000000,
+                "lte": 1204588800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1108339200000000,
+                "lte": 1125532800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1704240000000000,
+                "lte": 1721433600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1753574400000000,
+                "lte": 1770768000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1697068800000000,
+                "lte": 1714262400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1701561600000000,
+                "lte": 1718755200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 972000000000000,
+                "lte": 989193600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1028419200000000,
+                "lte": 1045612800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1583971200000000,
+                "lte": 1601164800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 961459200000000,
+                "lte": 978652800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1525046400000000,
+                "lte": 1542240000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1260144000000000,
+                "lte": 1277337600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1221696000000000,
+                "lte": 1238889600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1738800000000000,
+                "lte": 1755993600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1048982400000000,
+                "lte": 1066176000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1601769600000000,
+                "lte": 1618963200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1355702400000000,
+                "lte": 1372896000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1354752000000000,
+                "lte": 1371945600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1313712000000000,
+                "lte": 1330905600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1766534400000000,
+                "lte": 1783728000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1459641600000000,
+                "lte": 1476835200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1450396800000000,
+                "lte": 1467590400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1676332800000000,
+                "lte": 1693526400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1679270400000000,
+                "lte": 1696464000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1671148800000000,
+                "lte": 1688342400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1369180800000000,
+                "lte": 1386374400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1596672000000000,
+                "lte": 1613865600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1773878400000000,
+                "lte": 1791072000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1428364800000000,
+                "lte": 1445558400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1673308800000000,
+                "lte": 1690502400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1199664000000000,
+                "lte": 1216857600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1519257600000000,
+                "lte": 1536451200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1341705600000000,
+                "lte": 1358899200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1483747200000000,
+                "lte": 1500940800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1293494400000000,
+                "lte": 1310688000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1524441600000000,
+                "lte": 1541635200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1743292800000000,
+                "lte": 1760486400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1441238400000000,
+                "lte": 1458432000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1699315200000000,
+                "lte": 1716508800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1264636800000000,
+                "lte": 1281830400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1126137600000000,
+                "lte": 1143331200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1186185600000000,
+                "lte": 1203379200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1045008000000000,
+                "lte": 1062201600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1019001600000000,
+                "lte": 1036195200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1354060800000000,
+                "lte": 1371254400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1743120000000000,
+                "lte": 1760313600000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1311206400000000,
+                "lte": 1328400000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1584230400000000,
+                "lte": 1601424000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1186185600000000,
+                "lte": 1203379200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.25
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1686787200000000,
+                "lte": 1703980800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1575849600000000,
+                "lte": 1593043200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1721174400000000,
+                "lte": 1738368000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1770076800000000,
+                "lte": 1787270400000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1571702400000000,
+                "lte": 1588896000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1682985600000000,
+                "lte": 1700179200000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 959558400000000,
+                "lte": 976752000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1294358400000000,
+                "lte": 1311552000000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "categories": [],
+          "ranges": [
+            {
+              "field": "published_at",
+              "condition": {
+                "gte": 1363651200000000,
+                "lte": 1380844800000000
+              }
+            },
+            {
+              "field": "price",
+              "condition": {
+                "lt": -0.5
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "query_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663
+  ],
+  "partitions": [
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "calibration",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation",
+    "validation"
+  ]
+}
