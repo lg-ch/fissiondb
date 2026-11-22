@@ -1,0 +1,86 @@
+import json,hashlib,statistics
+from collections import defaultdict
+from pathlib import Path
+S=Path('/home/chatelet/fission-hybrid-filters-1m-20261122');P=S/'results'
+O=Path('/home/chatelet/.codex/worktrees/0e30/FissionDB/docs/validation/hybrid-filters-1m-20261122/quality-audit.json')
+def read(p):return json.loads(p.read_text())
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def unchanged_stats(v):
+ if isinstance(v,dict):return {k:unchanged_stats(x) for k,x in v.items() if not k.endswith(('_ms','_ns'))}
+ return v
+def recall(got,want):return len(set(got)&set(want))/len(want) if want else 1.0
+def fused(lex,dense):
+ scores={}
+ for ids in (lex,dense):
+  for rank,doc in enumerate(ids,1):scores[doc]=scores.get(doc,0.0)+1/(60+rank)
+ ids=sorted(scores,key=lambda d:(-scores[d],d))[:10]
+ return {'ids':ids,'scores':[scores[d] for d in ids]}
+reference=read(S/'truth/reference.json');config=read(P/'configuration.json');panel=read(S/'panel.json')
+truth={(r['case'],str(r['query_id'])):r for r in reference['queries']}
+val_ids={str(q['id']) for q in panel['queries'] if q['split']=='validation'}
+errors=[];by=defaultdict(list);source_hashes={};matches=defaultdict(int)
+for f in sorted(P.glob('validation-*.jsonl')):
+ rows=[json.loads(l) for l in f.open()];rp=read(f.with_suffix('.json'));source_hashes[str(f)]=sha(f);source_hashes[str(f.with_suffix('.json'))]=sha(f.with_suffix('.json'))
+ if len(rows)!=64 or {str(r['query_id']) for r in rows}!=val_ids:errors.append([f.name,'panel_mismatch'])
+ if not rp['source_unchanged'] or rp['reference_sha256']!=sha(S/'truth/reference.json'):errors.append([f.name,'provenance_mismatch'])
+ for r in rows:
+  key=(r['case'],str(r['query_id']));t=truth[key];by[key].append((f.name,r))
+  if r['status']!='ok':errors.append([f.name,r['query_id'],'query_not_success']);continue
+  if r['where']!=t['where'] or r['eligible_count']!=t['eligible_count']:errors.append([f.name,r['query_id'],'predicate_changed'])
+  for flag in ('lexical_exact','fusion_exact','filter_exact'):
+   if r[flag] is not True:errors.append([f.name,r['query_id'],flag])
+  for k in ('ids','scores'):
+   if r['lexical'][k]!=t['lexical'][k]:errors.append([f.name,r['query_id'],'lexical_'+k+'_diff_GT'])
+  matches['exact_lexical_vs_filtered_FTS']+=1
+  expected=fused(r['lexical']['ids'],r['dense']['ids'])
+  if any(r['rrf'][k]!=expected[k] for k in ('ids','scores')):errors.append([f.name,r['query_id'],'independent_RRF_disagrees'])
+  matches['independent_RRF_recomputed']+=1
+  for metric,got,want in [('rrf_recall_at_10',r['rrf']['ids'],t['rrf']['ids']),('dense_recall_at_10',r['dense']['ids'][:10],t['dense']['ids'][:10]),('dense_recall_at_100',r['dense']['ids'],t['dense']['ids'])]:
+   if r[metric]!=recall(got,want):errors.append([f.name,r['query_id'],metric+'_diff'])
+  if len(r['dense']['ids'])!=min(100,t['eligible_count']):errors.append([f.name,r['query_id'],'dense_window_short'])
+for key,passes in by.items():
+ if len(passes)!=4 or sorted(r['regime'] for _,r in passes)!=['evicted','evicted','retained','retained']:errors.append([key,'four_pass_coverage'])
+ baseline=passes[0][1]
+ for f,r in passes[1:]:
+  for mode in ('lexical','dense','rrf'):
+   for k in ('ids','scores'):
+    if r[mode][k]!=baseline[mode][k]:errors.append([f,key,mode+'_'+k+'_unstable'])
+  if unchanged_stats(r['stats'])!=unchanged_stats(baseline['stats']):errors.append([f,key,'non_timing_counters_unstable'])
+  matches['repeat_ranked_ids_scores_all_branches']+=1;matches['repeat_non_timing_algorithm_counters']+=1
+cal_ids={str(q['id']) for q in panel['queries'] if q['split']=='calibration'}
+if len(cal_ids)!=16 or cal_ids&val_ids:errors.append(['calibration_validation_panel_overlap'])
+calibration_checks=[]
+for case,attempts in config['attempts'].items():
+ selected=config['selections'][case]
+ for i,attempt in enumerate(attempts):
+  path=Path(attempt['report']);rows=[json.loads(l) for l in path.with_suffix('.jsonl').open()]
+  source_hashes[str(path)]=sha(path);source_hashes[str(path.with_suffix('.jsonl'))]=sha(path.with_suffix('.jsonl'))
+  quality=statistics.mean(recall(r['rrf']['ids'],truth[case,str(r['query_id'])]['rrf']['ids']) if r['status']=='ok' else 0 for r in rows)
+  if len(rows)!=16 or {str(r['query_id']) for r in rows}!=cal_ids:errors.append([case,attempt['probes'],'calibration_panel_mismatch'])
+  if sha(path)!=attempt['report_sha256'] or quality!=attempt['quality']:errors.append([case,attempt['probes'],'calibration_provenance_or_quality_mismatch'])
+  if i<len(attempts)-1 and quality>=.98:errors.append([case,'ignored_first_success'])
+  calibration_checks.append(dict(case=case,probes=attempt['probes'],queries=len(rows),recomputed_quality=quality))
+ if attempts[-1]['probes']!=selected['probes'] or attempts[-1]['quality']!=selected['calibration_quality']:errors.append([case,'selection_differs_final_calibration'])
+cases={}
+for case,selection in config['selections'].items():
+ rows=[v[0][1] for k,v in by.items() if k[0]==case]
+ q={metric:dict(mean=statistics.mean(r[metric] for r in rows),minimum=min(r[metric] for r in rows),queries_below_95=sum(r[metric]<.95 for r in rows),queries_below_100=sum(r[metric]<1 for r in rows)) for metric in ('rrf_recall_at_10','dense_recall_at_10','dense_recall_at_100')}
+ worst=[]
+ for r in sorted(rows,key=lambda r:(r['rrf_recall_at_10'],r['dense_recall_at_100'],r['query_id']))[:3]:
+  t=truth[case,str(r['query_id'])];got=set(r['rrf']['ids'])
+  worst.append(dict(query_id=r['query_id'],text=t['text'],rrf_recall_at_10=r['rrf_recall_at_10'],dense_recall_at_10=r['dense_recall_at_10'],dense_recall_at_100=r['dense_recall_at_100'],missing_GT_RRF=[dict(rank=i+1,id=d) for i,d in enumerate(t['rrf']['ids']) if d not in got]))
+ short=[dict(query_id=r['query_id'],count=len(r['lexical']['ids']),reference_count=len(truth[case,str(r['query_id'])]['lexical']['ids'])) for r in rows if len(r['lexical']['ids'])<100]
+ cases[case]=dict(distinct_queries=len(rows),probes=selection['probes'],calibration_mean=selection['calibration_quality'],calibration_target_met=selection['target_met'],validation_target_met=q['rrf_recall_at_10']['mean']>=selection['target'],quality=q,worst_rrf=worst,short_lexical_windows=short,dense_windows_all_full=True)
+final=read(P/'final-hashes.json');bad_final=[p for p,v in final.items() if v['expected']!=v['actual']]
+small_verified=0
+for p,v in final.items():
+ path=Path(p)
+ if path.suffix in ('.py','.c','.inc','.json') and path.stat().st_size<5_000_000:
+  if sha(path)!=v['expected']:errors.append([p,'current_source_hash_changed'])
+  small_verified+=1
+if bad_final:errors.append(['final_hash_mismatches',bad_final])
+result=dict(verified=not errors,scope='Read-only audit of completed 24 validation passes; no query replay, corpus scan or engine modification.',validation_passes=len(list(P.glob('validation-*.jsonl'))),calibration_queries=sum(x['queries'] for x in calibration_checks),calibration_attempts=calibration_checks,calibration_validation_ids_disjoint=not bool(cal_ids&val_ids),validation_queries=sum(len(x) for x in by.values()),distinct_case_query_pairs=len(by),matches=dict(matches),errors=errors,cases=cases,all_reported_frozen_hashes_match=not bad_final,current_small_source_hashes_verified=small_verified,source_sha256={**source_hashes,str(S/'truth/reference.json'):sha(S/'truth/reference.json'),str(P/'configuration.json'):sha(P/'configuration.json'),str(P/'final-hashes.json'):sha(P/'final-hashes.json')},limitations=['Recall is agreement with filtered exhaustive dense top100 and exact global-statistics BM25 RRF60, not human relevance.','16 calibration and64 validation query IDs are reused from the preceding unfiltered study; metadata are synthetic.','Dense scores are checked for exact equality across the four measured passes; the GPU float32 reference uses different accumulation and is used for recall, not bitwise score identity.','Filter exactness uses recorded independent raw-metadata checks; this audit does not remap the corpus.','Physical read_bytes, wall/CPU timings and memory observations are intentionally excluded from algorithmic invariance.','The fixed unfiltered control misses the98% validation target despite passing calibration; no postvalidation tuning was applied.'])
+O.parent.mkdir(parents=True,exist_ok=True);O.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+print('AUDIT',O,'verified',result['verified'],'errors',len(errors),'comparisons',dict(matches),'bytes',O.stat().st_size)
+for e in errors[:12]:print(e)
+for case,c in cases.items():print(case,c['calibration_mean'],c['quality']['rrf_recall_at_10'],c['validation_target_met'])

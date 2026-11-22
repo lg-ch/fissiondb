@@ -1,0 +1,2949 @@
+{
+  "verified": true,
+  "failures": [],
+  "scope": "Independent resources/protocol audit; quality reviewed separately; no benchmark or test rerun",
+  "runtime": "/home/chatelet/fission-hybrid-filters-1m-20261122/results",
+  "audited_utc": "2026-11-22T15:17:46.868013+00:00",
+  "counts": {
+    "passes": 32,
+    "validation_passes": 24,
+    "calibration_passes": 8,
+    "validation_queries": 1536,
+    "calibration_queries": 128,
+    "resource_snapshots": 1792,
+    "activity_samples": 1805,
+    "idle_snapshots": 64
+  },
+  "input_json_sha256": {
+    "summary.json": "4ce5a4df2853a421fa59855c7ff01a35580c7ebd05705102d72ad971ecc497d2",
+    "activity.json": "cbac27bdc3c9558ed9a9fd1cf6c9498d48e75cc4ae5631c214ea9d009b674eb9",
+    "snapshots.json": "faaf333ee5e2f3b49feff72a1c193032ea73de7aa9f43812772c6ff67a83b694",
+    "plan.json": "32d37008b8f89736d1634b8a2b2ae87e1790000afb5e3ca5d6dd261517d7ca99",
+    "configuration.json": "634333fd21f06bb4ef360c32ab92962582d37d840c9d29ab3bc0dfb0493499ac",
+    "validation-plan.json": "e2f3c84c2273d4245270cabf9292781d570a4be5bfea0d655f4d32e5075f07ff"
+  },
+  "validation_resources": {
+    "cgroup_limit_bytes": [
+      999997440
+    ],
+    "cgroup_peak_bytes": 999997440,
+    "sampled_cgroup_current_max_bytes": 999997440,
+    "process_lifetime_maxrss_bytes": 484405248,
+    "sampled_query_rss_max_bytes": 374149120,
+    "sampled_query_anon_max_bytes": 333795328,
+    "sampled_query_file_cache_max_bytes": 709554176,
+    "cgroup_anon_max_bytes": 333795328,
+    "cgroup_file_cache_max_bytes": 709554176,
+    "cgroup_kernel_max_bytes": 7999488,
+    "events_maxima": {
+      "low": 0,
+      "high": 0,
+      "max": 1123,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "swap_max_values": [
+      "0"
+    ],
+    "swap_counters_max": {
+      "pswpin": 0,
+      "pswpout": 0,
+      "swapcached": 0,
+      "zswap": 0,
+      "zswapped": 0
+    }
+  },
+  "all_calibration_validation_resources": {
+    "cgroup_limit_bytes": [
+      999997440
+    ],
+    "cgroup_peak_bytes": 999997440,
+    "sampled_cgroup_current_max_bytes": 999997440,
+    "process_lifetime_maxrss_bytes": 484405248,
+    "sampled_query_rss_max_bytes": 383643648,
+    "sampled_query_anon_max_bytes": 343359488,
+    "sampled_query_file_cache_max_bytes": 709554176,
+    "cgroup_anon_max_bytes": 343359488,
+    "cgroup_file_cache_max_bytes": 709554176,
+    "cgroup_kernel_max_bytes": 7999488,
+    "events_maxima": {
+      "low": 0,
+      "high": 0,
+      "max": 1123,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "swap_max_values": [
+      "0"
+    ],
+    "swap_counters_max": {
+      "pswpin": 0,
+      "pswpout": 0,
+      "swapcached": 0,
+      "zswap": 0,
+      "zswapped": 0
+    }
+  },
+  "protocol": {
+    "cpu": [
+      17
+    ],
+    "requested_memory_limit_bytes": 1000000000,
+    "effective_memory_limit_bytes": 999997440,
+    "no_swap_and_no_oom_all_snapshots": true,
+    "vector_fd_mode": "read-only O_DIRECT verified in every pass",
+    "metadata_mode": "buffered asynchronous; three columns report direct=false; environment checked",
+    "initial_eviction_seconds": {
+      "min": 0.005413911771029234,
+      "max": 0.074548349250108,
+      "median": 0.025807008612900972
+    },
+    "per_query_eviction": "Only SQLite connections/text.db in evicted regime; metadata cache retained and included in total cgroup; retained eviction_ms=0 in every row",
+    "warmup_and_opening_excluded_from_query_latency": true,
+    "four_pass_order": "retained, evicted, evicted, retained, alternating case order",
+    "source_unchanged_all_passes": true
+  },
+  "activity": {
+    "sampled_seconds": 1829.2550124377012,
+    "services_in_all_idle_snapshots": [
+      "fissiondb-console.service loaded active running /usr/bin/python3 -m fissiondb.console --root /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections --root /home/chatelet/FissionDB/work/categorical-10m --state /home/chatelet/.codex/worktrees/e079/FissionDB/work/console.json --load /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections/playground --port 8090"
+    ],
+    "observed_python_controller_pids": [
+      "51993"
+    ],
+    "one_observed_python_worker_per_pass": true,
+    "other_benchmark_observed": false,
+    "claim_limit": "No additional benchmark identified in sampled services/processes. Desktop and console remained active; this is not proof of absolute machine exclusivity. Activity is thresholded at CPU>0.02 cores or I/O>1MB per interval and misses short-lived/unreadable processes. Worker attribution uses one per-run Python PID versus persistent controller, not recorded command lines.",
+    "desktop_observed_cpu_core_mean_lower_bound": 0.27492066255421926,
+    "desktop_observed_cpu_core_peak": 2.0021315760989475,
+    "desktop_observed_read_bytes": 0,
+    "desktop_observed_write_bytes": 96423936,
+    "nvme_temperature_celsius": {
+      "min": 50.85,
+      "max": 57.85,
+      "median": 53.85
+    },
+    "system_io_pressure_avg10": {
+      "some": {
+        "min": 2.54,
+        "max": 59.84,
+        "median": 52.21
+      },
+      "full": {
+        "min": 2.52,
+        "max": 59.82,
+        "median": 52.12
+      }
+    },
+    "processes": [
+      {
+        "pid": "2947362",
+        "name": "ChatGPT",
+        "runs": [
+          "calibration-cat1-24576",
+          "calibration-cat50-24576",
+          "calibration-cat_and_date-24576",
+          "calibration-cat_and_date-49152",
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "calibration-unfiltered-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat50-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-0-unfiltered-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-1-unfiltered-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-2-unfiltered-evicted",
+          "validation-3-cat1-retained",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 257.0499999999991,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.21663391707012963
+      },
+      {
+        "pid": "2947558",
+        "name": "ChatGPT",
+        "runs": [
+          "calibration-cat1-24576",
+          "calibration-cat50-24576",
+          "calibration-cat_and_date-24576",
+          "calibration-cat_and_date-49152",
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "calibration-unfiltered-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat50-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-0-unfiltered-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-1-unfiltered-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-2-unfiltered-evicted",
+          "validation-3-cat1-retained",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 137.46000000000046,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 1.360671944921615
+      },
+      {
+        "pid": "4667",
+        "name": "gnome-shell",
+        "runs": [
+          "calibration-cat1-24576",
+          "calibration-cat50-24576",
+          "calibration-cat_and_date-24576",
+          "calibration-cat_and_date-49152",
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "calibration-unfiltered-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat50-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-0-unfiltered-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-1-unfiltered-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-2-unfiltered-evicted",
+          "validation-3-cat1-retained",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 75.55999999999992,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.103649242654677
+      },
+      {
+        "pid": "53373",
+        "name": "python3",
+        "runs": [
+          "validation-1-cat_and_date-evicted"
+        ],
+        "cpu_seconds": 57.46999999999997,
+        "read_bytes": 31816208384,
+        "write_bytes": 876544,
+        "max_cpu_cores": 0.5634989285381354
+      },
+      {
+        "pid": "56055",
+        "name": "python3",
+        "runs": [
+          "validation-2-cat_and_date-evicted"
+        ],
+        "cpu_seconds": 56.86999999999998,
+        "read_bytes": 31739781120,
+        "write_bytes": 876544,
+        "max_cpu_cores": 0.4427463144842668
+      },
+      {
+        "pid": "56466",
+        "name": "python3",
+        "runs": [
+          "validation-3-cat_and_date-retained"
+        ],
+        "cpu_seconds": 41.559999999999995,
+        "read_bytes": 4525293568,
+        "write_bytes": 856064,
+        "max_cpu_cores": 0.9649357301463908
+      },
+      {
+        "pid": "53199",
+        "name": "python3",
+        "runs": [
+          "validation-0-cat_and_date-retained"
+        ],
+        "cpu_seconds": 41.25,
+        "read_bytes": 4515377152,
+        "write_bytes": 856064,
+        "max_cpu_cores": 0.9617869585255454
+      },
+      {
+        "pid": "54284",
+        "name": "python3",
+        "runs": [
+          "validation-1-cat1-evicted"
+        ],
+        "cpu_seconds": 39.769999999999975,
+        "read_bytes": 32961150976,
+        "write_bytes": 868352,
+        "max_cpu_cores": 0.41347004149827254
+      },
+      {
+        "pid": "55353",
+        "name": "python3",
+        "runs": [
+          "validation-2-cat1-evicted"
+        ],
+        "cpu_seconds": 39.29000000000003,
+        "read_bytes": 33101115392,
+        "write_bytes": 868352,
+        "max_cpu_cores": 0.33472165492993444
+      },
+      {
+        "pid": "53957",
+        "name": "python3",
+        "runs": [
+          "validation-1-date01-evicted"
+        ],
+        "cpu_seconds": 34.86000000000001,
+        "read_bytes": 4248158208,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.6794222059969809
+      },
+      {
+        "pid": "55867",
+        "name": "python3",
+        "runs": [
+          "validation-2-date01-evicted"
+        ],
+        "cpu_seconds": 34.73,
+        "read_bytes": 4250017792,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.7088306331774573
+      },
+      {
+        "pid": "53039",
+        "name": "python3",
+        "runs": [
+          "validation-0-date01-retained"
+        ],
+        "cpu_seconds": 32.89,
+        "read_bytes": 1120550912,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.9843108691519422
+      },
+      {
+        "pid": "56586",
+        "name": "python3",
+        "runs": [
+          "validation-3-date01-retained"
+        ],
+        "cpu_seconds": 32.83,
+        "read_bytes": 1121972224,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.974989126987875
+      },
+      {
+        "pid": "55084",
+        "name": "python3",
+        "runs": [
+          "validation-2-cat50-evicted"
+        ],
+        "cpu_seconds": 27.070000000000007,
+        "read_bytes": 20585742336,
+        "write_bytes": 860160,
+        "max_cpu_cores": 0.4726712015368901
+      },
+      {
+        "pid": "54647",
+        "name": "python3",
+        "runs": [
+          "validation-1-cat50-evicted"
+        ],
+        "cpu_seconds": 26.949999999999996,
+        "read_bytes": 20632109056,
+        "write_bytes": 860160,
+        "max_cpu_cores": 0.47256647451422557
+      },
+      {
+        "pid": "52715",
+        "name": "python3",
+        "runs": [
+          "validation-0-cat1-retained"
+        ],
+        "cpu_seconds": 25.849999999999998,
+        "read_bytes": 9657753600,
+        "write_bytes": 860160,
+        "max_cpu_cores": 0.9227102884665999
+      },
+      {
+        "pid": "56886",
+        "name": "python3",
+        "runs": [
+          "validation-3-cat1-retained"
+        ],
+        "cpu_seconds": 25.46,
+        "read_bytes": 9510825984,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.8958795796207102
+      },
+      {
+        "pid": "55703",
+        "name": "python3",
+        "runs": [
+          "validation-2-date1-evicted"
+        ],
+        "cpu_seconds": 24.94,
+        "read_bytes": 7025946624,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.5612747349840395
+      },
+      {
+        "pid": "54108",
+        "name": "python3",
+        "runs": [
+          "validation-1-date1-evicted"
+        ],
+        "cpu_seconds": 24.370000000000005,
+        "read_bytes": 6936752128,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.5637735021334912
+      },
+      {
+        "pid": "52848",
+        "name": "python3",
+        "runs": [
+          "validation-0-date1-retained"
+        ],
+        "cpu_seconds": 22.33,
+        "read_bytes": 3901886464,
+        "write_bytes": 835584,
+        "max_cpu_cores": 0.9249273704467393
+      },
+      {
+        "pid": "56780",
+        "name": "python3",
+        "runs": [
+          "validation-3-date1-retained"
+        ],
+        "cpu_seconds": 22.249999999999996,
+        "read_bytes": 3899269120,
+        "write_bytes": 835584,
+        "max_cpu_cores": 0.9158620365143395
+      },
+      {
+        "pid": "56990",
+        "name": "python3",
+        "runs": [
+          "validation-3-cat50-retained"
+        ],
+        "cpu_seconds": 19.9,
+        "read_bytes": 9564045312,
+        "write_bytes": 851968,
+        "max_cpu_cores": 0.8470305310479237
+      },
+      {
+        "pid": "52536",
+        "name": "python3",
+        "runs": [
+          "validation-0-cat50-retained"
+        ],
+        "cpu_seconds": 19.340000000000003,
+        "read_bytes": 9356578816,
+        "write_bytes": 823296,
+        "max_cpu_cores": 0.8647698955128804
+      },
+      {
+        "pid": "51993",
+        "name": "python3",
+        "runs": [
+          "calibration-cat1-24576",
+          "calibration-cat50-24576",
+          "calibration-cat_and_date-24576",
+          "calibration-cat_and_date-49152",
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "calibration-unfiltered-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat50-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-0-unfiltered-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-1-unfiltered-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-2-unfiltered-evicted",
+          "validation-3-cat1-retained",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 15.589999999999856,
+        "read_bytes": 0,
+        "write_bytes": 90112,
+        "max_cpu_cores": 0.32113940940634633
+      },
+      {
+        "pid": "52382",
+        "name": "python3",
+        "runs": [
+          "calibration-cat_and_date-49152"
+        ],
+        "cpu_seconds": 11.340000000000002,
+        "read_bytes": 1451671552,
+        "write_bytes": 204800,
+        "max_cpu_cores": 0.9526017724846776
+      },
+      {
+        "pid": "2947316",
+        "name": "ChatGPT",
+        "runs": [
+          "calibration-cat1-24576",
+          "calibration-cat_and_date-24576",
+          "calibration-cat_and_date-49152",
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "calibration-unfiltered-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat50-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-0-unfiltered-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-2-unfiltered-evicted",
+          "validation-3-cat1-retained",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 11.2,
+        "read_bytes": 0,
+        "write_bytes": 27168768,
+        "max_cpu_cores": 0.17726577084740627
+      },
+      {
+        "pid": "54997",
+        "name": "python3",
+        "runs": [
+          "validation-2-unfiltered-evicted"
+        ],
+        "cpu_seconds": 8.85,
+        "read_bytes": 6632587264,
+        "write_bytes": 802816,
+        "max_cpu_cores": 0.6893076331170302
+      },
+      {
+        "pid": "54865",
+        "name": "python3",
+        "runs": [
+          "validation-1-unfiltered-evicted"
+        ],
+        "cpu_seconds": 8.83,
+        "read_bytes": 6666227712,
+        "write_bytes": 802816,
+        "max_cpu_cores": 0.6891577472749868
+      },
+      {
+        "pid": "52290",
+        "name": "python3",
+        "runs": [
+          "calibration-date01-49152"
+        ],
+        "cpu_seconds": 8.639999999999999,
+        "read_bytes": 320663552,
+        "write_bytes": 204800,
+        "max_cpu_cores": 0.9692793670816714
+      },
+      {
+        "pid": "52337",
+        "name": "python3",
+        "runs": [
+          "calibration-cat_and_date-24576"
+        ],
+        "cpu_seconds": 8.61,
+        "read_bytes": 1040281600,
+        "write_bytes": 192512,
+        "max_cpu_cores": 0.974602493984793
+      },
+      {
+        "pid": "57148",
+        "name": "python3",
+        "runs": [
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 8.579999999999998,
+        "read_bytes": 6171582464,
+        "write_bytes": 786432,
+        "max_cpu_cores": 0.7188502610167729
+      },
+      {
+        "pid": "52432",
+        "name": "python3",
+        "runs": [
+          "validation-0-unfiltered-retained"
+        ],
+        "cpu_seconds": 8.490000000000002,
+        "read_bytes": 6117744640,
+        "write_bytes": 774144,
+        "max_cpu_cores": 0.728109542263962
+      },
+      {
+        "pid": "52074",
+        "name": "python3",
+        "runs": [
+          "calibration-cat1-24576"
+        ],
+        "cpu_seconds": 6.97,
+        "read_bytes": 2804293632,
+        "write_bytes": 204800,
+        "max_cpu_cores": 0.893730431142118
+      },
+      {
+        "pid": "52234",
+        "name": "python3",
+        "runs": [
+          "calibration-date01-24576"
+        ],
+        "cpu_seconds": 6.75,
+        "read_bytes": 220246016,
+        "write_bytes": 204800,
+        "max_cpu_cores": 0.9742028276996016
+      },
+      {
+        "pid": "4530",
+        "name": "Xorg",
+        "runs": [
+          "calibration-cat1-24576",
+          "calibration-cat50-24576",
+          "calibration-cat_and_date-24576",
+          "calibration-cat_and_date-49152",
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-0-unfiltered-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-1-unfiltered-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-2-unfiltered-evicted",
+          "validation-3-cat1-retained",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 6.5700000000000065,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.0772472211660825
+      },
+      {
+        "pid": "52171",
+        "name": "python3",
+        "runs": [
+          "calibration-date1-24576"
+        ],
+        "cpu_seconds": 5.460000000000001,
+        "read_bytes": 792739840,
+        "write_bytes": 188416,
+        "max_cpu_cores": 0.9227308928146335
+      },
+      {
+        "pid": "52037",
+        "name": "python3",
+        "runs": [
+          "calibration-cat50-24576"
+        ],
+        "cpu_seconds": 4.7700000000000005,
+        "read_bytes": 2531725312,
+        "write_bytes": 204800,
+        "max_cpu_cores": 0.7480208897806438
+      },
+      {
+        "pid": "2949246",
+        "name": "firefox",
+        "runs": [
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat50-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-1-unfiltered-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 4.439999999999998,
+        "read_bytes": 0,
+        "write_bytes": 31096832,
+        "max_cpu_cores": 0.18277343224309606
+      },
+      {
+        "pid": "2947693",
+        "name": "codex",
+        "runs": [
+          "calibration-cat1-24576",
+          "calibration-cat50-24576",
+          "calibration-cat_and_date-24576",
+          "calibration-cat_and_date-49152",
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "calibration-date1-24576",
+          "validation-0-cat1-retained",
+          "validation-0-cat_and_date-retained",
+          "validation-0-date01-retained",
+          "validation-0-date1-retained",
+          "validation-0-unfiltered-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat50-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted",
+          "validation-2-date1-evicted",
+          "validation-3-cat50-retained",
+          "validation-3-cat_and_date-retained",
+          "validation-3-date01-retained",
+          "validation-3-date1-retained",
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 4.359999999999997,
+        "read_bytes": 0,
+        "write_bytes": 38158336,
+        "max_cpu_cores": 0.11811373573278679
+      },
+      {
+        "pid": "3335864",
+        "name": "ChatGPT",
+        "runs": [
+          "calibration-cat_and_date-24576",
+          "validation-0-date01-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date1-evicted",
+          "validation-2-unfiltered-evicted",
+          "validation-3-date1-retained"
+        ],
+        "cpu_seconds": 2.9400000000000004,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.29007325800713946
+      },
+      {
+        "pid": "3764799",
+        "name": "Isolated Web Co",
+        "runs": [
+          "calibration-date01-24576",
+          "calibration-date01-49152",
+          "validation-0-cat50-retained",
+          "validation-1-cat1-evicted",
+          "validation-1-cat50-evicted",
+          "validation-1-cat_and_date-evicted",
+          "validation-1-date01-evicted",
+          "validation-1-date1-evicted",
+          "validation-2-cat1-evicted",
+          "validation-2-cat_and_date-evicted",
+          "validation-2-date01-evicted"
+        ],
+        "cpu_seconds": 2.4400000000000004,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.1378172984028849
+      },
+      {
+        "pid": "52001",
+        "name": "python3",
+        "runs": [
+          "calibration-unfiltered-24576"
+        ],
+        "cpu_seconds": 2.09,
+        "read_bytes": 1480011776,
+        "write_bytes": 184320,
+        "max_cpu_cores": 0.6892302961634886
+      },
+      {
+        "pid": "3335521",
+        "name": "Isolated Web Co",
+        "runs": [
+          "calibration-date01-24576",
+          "validation-1-cat_and_date-evicted"
+        ],
+        "cpu_seconds": 0.57,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.2658882040446123
+      },
+      {
+        "pid": "2950208",
+        "name": "Privileged Cont",
+        "runs": [
+          "validation-1-cat1-evicted"
+        ],
+        "cpu_seconds": 0.07,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.06887581737924806
+      },
+      {
+        "pid": "3325325",
+        "name": "ChatGPT",
+        "runs": [
+          "validation-1-cat1-evicted"
+        ],
+        "cpu_seconds": 0.04,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.03938030729755031
+      },
+      {
+        "pid": "50781",
+        "name": "Isolated Servic",
+        "runs": [
+          "calibration-cat1-24576"
+        ],
+        "cpu_seconds": 0.03,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.02952867859133394
+      },
+      {
+        "pid": "53898",
+        "name": "Isolated Servic",
+        "runs": [
+          "validation-1-cat1-evicted"
+        ],
+        "cpu_seconds": 0.03,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.029526008833366417
+      },
+      {
+        "pid": "54893",
+        "name": "Isolated Servic",
+        "runs": [
+          "validation-2-cat1-evicted"
+        ],
+        "cpu_seconds": 0.03,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.02951458245237112
+      },
+      {
+        "pid": "56012",
+        "name": "Isolated Servic",
+        "runs": [
+          "validation-2-cat_and_date-evicted"
+        ],
+        "cpu_seconds": 0.03,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.029140501613220952
+      },
+      {
+        "pid": "56652",
+        "name": "Isolated Servic",
+        "runs": [
+          "validation-3-unfiltered-retained"
+        ],
+        "cpu_seconds": 0.03,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.029541791548634504
+      },
+      {
+        "pid": "2950178",
+        "name": "Isolated Web Co",
+        "runs": [
+          "calibration-date01-49152",
+          "calibration-unfiltered-24576"
+        ],
+        "cpu_seconds": 0.02,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.07723230207243123
+      },
+      {
+        "pid": "2950177",
+        "name": "Isolated Web Co",
+        "runs": [
+          "calibration-date01-49152"
+        ],
+        "cpu_seconds": 0.01,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.03558562842167951
+      },
+      {
+        "pid": "5191",
+        "name": "xdg-desktop-por",
+        "runs": [
+          "calibration-cat_and_date-49152"
+        ],
+        "cpu_seconds": 0.01,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.0518246213273385
+      },
+      {
+        "pid": "3328424",
+        "name": "Isolated Web Co",
+        "runs": [
+          "validation-3-cat_and_date-retained"
+        ],
+        "cpu_seconds": 0.01,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "max_cpu_cores": 0.03761423935207129
+      }
+    ]
+  },
+  "passes": [
+    {
+      "name": "calibration-cat1-24576",
+      "case": "cat1",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.003824091050773859,
+        "cascade_seconds": 0.38166400603950024,
+        "initial_eviction_seconds": 0.07163352333009243,
+        "warmup_seconds": 0.0045304130762815475
+      },
+      "after_open_rss_bytes": 291643392,
+      "opening_peak_rss_bytes": 481366016,
+      "opening_cgroup_peak_bytes": 676675584,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999989248,
+        "process_lifetime_maxrss_bytes": 481366016,
+        "sampled_query_rss_max_bytes": 353198080,
+        "sampled_query_anon_max_bytes": 312778752,
+        "sampled_query_file_cache_max_bytes": 686546944,
+        "cgroup_anon_max_bytes": 312778752,
+        "cgroup_file_cache_max_bytes": 686546944,
+        "cgroup_kernel_max_bytes": 7671808,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 613,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 2848858112,
+        "mean": 178053632
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "calibration-cat50-24576",
+      "case": "cat50",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.0035455790348351,
+        "cascade_seconds": 0.36614943062886596,
+        "initial_eviction_seconds": 0.014944811817258596,
+        "warmup_seconds": 0.004321708809584379
+      },
+      "after_open_rss_bytes": 289505280,
+      "opening_peak_rss_bytes": 479535104,
+      "opening_cgroup_peak_bytes": 674545664,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999993344,
+        "process_lifetime_maxrss_bytes": 479535104,
+        "sampled_query_rss_max_bytes": 354877440,
+        "sampled_query_anon_max_bytes": 314609664,
+        "sampled_query_file_cache_max_bytes": 677498880,
+        "cgroup_anon_max_bytes": 314609664,
+        "cgroup_file_cache_max_bytes": 677498880,
+        "cgroup_kernel_max_bytes": 7655424,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 555,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 2841374720,
+        "mean": 177585920
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "calibration-cat_and_date-24576",
+      "case": "cat_and_date",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.003657515160739422,
+        "cascade_seconds": 0.3734708181582391,
+        "initial_eviction_seconds": 0.019989674910902977,
+        "warmup_seconds": 0.004601486027240753
+      },
+      "after_open_rss_bytes": 291610624,
+      "opening_peak_rss_bytes": 481632256,
+      "opening_cgroup_peak_bytes": 676376576,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999993344,
+        "process_lifetime_maxrss_bytes": 481632256,
+        "sampled_query_rss_max_bytes": 356212736,
+        "sampled_query_anon_max_bytes": 315777024,
+        "sampled_query_file_cache_max_bytes": 690896896,
+        "cgroup_anon_max_bytes": 315777024,
+        "cgroup_file_cache_max_bytes": 690896896,
+        "cgroup_kernel_max_bytes": 7737344,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 834,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 1162870784,
+        "mean": 72679424
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "calibration-cat_and_date-49152",
+      "case": "cat_and_date",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.0036309873685240746,
+        "cascade_seconds": 0.3707018359564245,
+        "initial_eviction_seconds": 0.07348592998459935,
+        "warmup_seconds": 0.004401868674904108
+      },
+      "after_open_rss_bytes": 292741120,
+      "opening_peak_rss_bytes": 482889728,
+      "opening_cgroup_peak_bytes": 677441536,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999997440,
+        "process_lifetime_maxrss_bytes": 482889728,
+        "sampled_query_rss_max_bytes": 371535872,
+        "sampled_query_anon_max_bytes": 331132928,
+        "sampled_query_file_cache_max_bytes": 675864576,
+        "cgroup_anon_max_bytes": 331132928,
+        "cgroup_file_cache_max_bytes": 675864576,
+        "cgroup_kernel_max_bytes": 7770112,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 893,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 1535057920,
+        "mean": 95941120
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "calibration-date01-24576",
+      "case": "date01",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.0035362830385565758,
+        "cascade_seconds": 0.3578320019878447,
+        "initial_eviction_seconds": 0.020696253050118685,
+        "warmup_seconds": 0.004344940185546875
+      },
+      "after_open_rss_bytes": 294494208,
+      "opening_peak_rss_bytes": 483577856,
+      "opening_cgroup_peak_bytes": 678739968,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 697016320,
+        "sampled_cgroup_current_max_bytes": 697008128,
+        "process_lifetime_maxrss_bytes": 483577856,
+        "sampled_query_rss_max_bytes": 357744640,
+        "sampled_query_anon_max_bytes": 317374464,
+        "sampled_query_file_cache_max_bytes": 374562816,
+        "cgroup_anon_max_bytes": 317374464,
+        "cgroup_file_cache_max_bytes": 375611392,
+        "cgroup_kernel_max_bytes": 3158016,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 243421184,
+        "mean": 15213824
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "calibration-date01-49152",
+      "case": "date01",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.0035340432077646255,
+        "cascade_seconds": 0.39071609964594245,
+        "initial_eviction_seconds": 0.01950621698051691,
+        "warmup_seconds": 0.004285004921257496
+      },
+      "after_open_rss_bytes": 293441536,
+      "opening_peak_rss_bytes": 482656256,
+      "opening_cgroup_peak_bytes": 677531648,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 722599936,
+        "sampled_cgroup_current_max_bytes": 722591744,
+        "process_lifetime_maxrss_bytes": 482656256,
+        "sampled_query_rss_max_bytes": 383643648,
+        "sampled_query_anon_max_bytes": 343359488,
+        "sampled_query_file_cache_max_bytes": 374972416,
+        "cgroup_anon_max_bytes": 343359488,
+        "cgroup_file_cache_max_bytes": 375611392,
+        "cgroup_kernel_max_bytes": 3186688,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 348348416,
+        "mean": 21771776
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "calibration-date1-24576",
+      "case": "date1",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.003565210849046707,
+        "cascade_seconds": 0.36736986925825477,
+        "initial_eviction_seconds": 0.06567352218553424,
+        "warmup_seconds": 0.004544269759207964
+      },
+      "after_open_rss_bytes": 293687296,
+      "opening_peak_rss_bytes": 483553280,
+      "opening_cgroup_peak_bytes": 678473728,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 698646528,
+        "sampled_cgroup_current_max_bytes": 698638336,
+        "process_lifetime_maxrss_bytes": 483553280,
+        "sampled_query_rss_max_bytes": 358010880,
+        "sampled_query_anon_max_bytes": 317775872,
+        "sampled_query_file_cache_max_bytes": 376639488,
+        "cgroup_anon_max_bytes": 317775872,
+        "cgroup_file_cache_max_bytes": 377278464,
+        "cgroup_kernel_max_bytes": 3141632,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 922083328,
+        "mean": 57630208
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "calibration-unfiltered-24576",
+      "case": "unfiltered",
+      "split": "calibration",
+      "regime": "retained",
+      "queries": 16,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 16
+      },
+      "opening": {
+        "text_seconds": 0.0036340109072625637,
+        "cascade_seconds": 0.36738434713333845,
+        "initial_eviction_seconds": 0.06475879903882742,
+        "warmup_seconds": 0.004692909773439169
+      },
+      "after_open_rss_bytes": 288464896,
+      "opening_peak_rss_bytes": 478199808,
+      "opening_cgroup_peak_bytes": 673570816,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 673570816,
+        "sampled_cgroup_current_max_bytes": 631447552,
+        "process_lifetime_maxrss_bytes": 478199808,
+        "sampled_query_rss_max_bytes": 352833536,
+        "sampled_query_anon_max_bytes": 312807424,
+        "sampled_query_file_cache_max_bytes": 315248640,
+        "cgroup_anon_max_bytes": 312807424,
+        "cgroup_file_cache_max_bytes": 315260928,
+        "cgroup_kernel_max_bytes": 2498560,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 1703743488,
+        "mean": 106483968
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-0-cat1-retained",
+      "case": "cat1",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0036509069614112377,
+        "cascade_seconds": 0.37090697698295116,
+        "initial_eviction_seconds": 0.07081691501662135,
+        "warmup_seconds": 0.004406941123306751
+      },
+      "after_open_rss_bytes": 292712448,
+      "opening_peak_rss_bytes": 482037760,
+      "opening_cgroup_peak_bytes": 676671488,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999993344,
+        "process_lifetime_maxrss_bytes": 482037760,
+        "sampled_query_rss_max_bytes": 354811904,
+        "sampled_query_anon_max_bytes": 314335232,
+        "sampled_query_file_cache_max_bytes": 709275648,
+        "cgroup_anon_max_bytes": 314335232,
+        "cgroup_file_cache_max_bytes": 709275648,
+        "cgroup_kernel_max_bytes": 7921664,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 859,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 9695629312,
+        "mean": 151494208
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-0-cat50-retained",
+      "case": "cat50",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0036336909979581833,
+        "cascade_seconds": 0.38048487482592463,
+        "initial_eviction_seconds": 0.014655867125838995,
+        "warmup_seconds": 0.004495758097618818
+      },
+      "after_open_rss_bytes": 291643392,
+      "opening_peak_rss_bytes": 480923648,
+      "opening_cgroup_peak_bytes": 675856384,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999997440,
+        "process_lifetime_maxrss_bytes": 480923648,
+        "sampled_query_rss_max_bytes": 357314560,
+        "sampled_query_anon_max_bytes": 316850176,
+        "sampled_query_file_cache_max_bytes": 689799168,
+        "cgroup_anon_max_bytes": 316850176,
+        "cgroup_file_cache_max_bytes": 689799168,
+        "cgroup_kernel_max_bytes": 7933952,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 873,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 9743106048,
+        "mean": 152236032
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-0-cat_and_date-retained",
+      "case": "cat_and_date",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035194018855690956,
+        "cascade_seconds": 0.37143384385854006,
+        "initial_eviction_seconds": 0.021993255242705345,
+        "warmup_seconds": 0.004568471107631922
+      },
+      "after_open_rss_bytes": 293732352,
+      "opening_peak_rss_bytes": 483008512,
+      "opening_cgroup_peak_bytes": 677687296,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999997440,
+        "process_lifetime_maxrss_bytes": 483008512,
+        "sampled_query_rss_max_bytes": 373866496,
+        "sampled_query_anon_max_bytes": 333393920,
+        "sampled_query_file_cache_max_bytes": 702337024,
+        "cgroup_anon_max_bytes": 333393920,
+        "cgroup_file_cache_max_bytes": 702337024,
+        "cgroup_kernel_max_bytes": 7999488,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 1117,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 4643897344,
+        "mean": 72560896
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-0-date01-retained",
+      "case": "date01",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035251621156930923,
+        "cascade_seconds": 0.39072219282388687,
+        "initial_eviction_seconds": 0.021453056018799543,
+        "warmup_seconds": 0.004435278009623289
+      },
+      "after_open_rss_bytes": 294772736,
+      "opening_peak_rss_bytes": 483999744,
+      "opening_cgroup_peak_bytes": 678690816,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 773152768,
+        "sampled_cgroup_current_max_bytes": 773132288,
+        "process_lifetime_maxrss_bytes": 483999744,
+        "sampled_query_rss_max_bytes": 373747712,
+        "sampled_query_anon_max_bytes": 333393920,
+        "sampled_query_file_cache_max_bytes": 434626560,
+        "cgroup_anon_max_bytes": 333393920,
+        "cgroup_file_cache_max_bytes": 435466240,
+        "cgroup_kernel_max_bytes": 3899392,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 1144188928,
+        "mean": 17877952
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-0-date1-retained",
+      "case": "date1",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.003552426118403673,
+        "cascade_seconds": 0.38681699614971876,
+        "initial_eviction_seconds": 0.058690047822892666,
+        "warmup_seconds": 0.004411342088133097
+      },
+      "after_open_rss_bytes": 294785024,
+      "opening_peak_rss_bytes": 484405248,
+      "opening_cgroup_peak_bytes": 678473728,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 758673408,
+        "sampled_cgroup_current_max_bytes": 758669312,
+        "process_lifetime_maxrss_bytes": 484405248,
+        "sampled_query_rss_max_bytes": 360357888,
+        "sampled_query_anon_max_bytes": 320008192,
+        "sampled_query_file_cache_max_bytes": 433393664,
+        "cgroup_anon_max_bytes": 320008192,
+        "cgroup_file_cache_max_bytes": 434417664,
+        "cgroup_kernel_max_bytes": 3862528,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 4034682880,
+        "mean": 63041920
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-0-unfiltered-retained",
+      "case": "unfiltered",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0038983640260994434,
+        "cascade_seconds": 0.368960184045136,
+        "initial_eviction_seconds": 0.074548349250108,
+        "warmup_seconds": 0.004452461376786232
+      },
+      "after_open_rss_bytes": 290574336,
+      "opening_peak_rss_bytes": 479768576,
+      "opening_cgroup_peak_bytes": 674807808,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 693358592,
+        "sampled_cgroup_current_max_bytes": 693338112,
+        "process_lifetime_maxrss_bytes": 479768576,
+        "sampled_query_rss_max_bytes": 355430400,
+        "sampled_query_anon_max_bytes": 315097088,
+        "sampled_query_file_cache_max_bytes": 374403072,
+        "cgroup_anon_max_bytes": 315097088,
+        "cgroup_file_cache_max_bytes": 374411264,
+        "cgroup_kernel_max_bytes": 3284992,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 6710317056,
+        "mean": 104848704
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-1-cat1-evicted",
+      "case": "cat1",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.003517602104693651,
+        "cascade_seconds": 0.3808502280153334,
+        "initial_eviction_seconds": 0.015515048988163471,
+        "warmup_seconds": 0.004525425843894482
+      },
+      "after_open_rss_bytes": 292712448,
+      "opening_peak_rss_bytes": 481996800,
+      "opening_cgroup_peak_bytes": 676933632,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999989248,
+        "process_lifetime_maxrss_bytes": 481996800,
+        "sampled_query_rss_max_bytes": 333684736,
+        "sampled_query_anon_max_bytes": 293208064,
+        "sampled_query_file_cache_max_bytes": 709292032,
+        "cgroup_anon_max_bytes": 293208064,
+        "cgroup_file_cache_max_bytes": 709292032,
+        "cgroup_kernel_max_bytes": 7442432,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 569,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 33188782080,
+        "mean": 518574720
+      },
+      "query_eviction_ms": {
+        "min": 0.0331047922372818,
+        "max": 58.089479338377714,
+        "median": 40.96163995563984
+      }
+    },
+    {
+      "name": "validation-1-cat50-evicted",
+      "case": "cat50",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035802610218524933,
+        "cascade_seconds": 0.3675135769881308,
+        "initial_eviction_seconds": 0.05608622683212161,
+        "warmup_seconds": 0.004442470148205757
+      },
+      "after_open_rss_bytes": 291635200,
+      "opening_peak_rss_bytes": 480624640,
+      "opening_cgroup_peak_bytes": 675856384,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 950411264,
+        "sampled_cgroup_current_max_bytes": 950149120,
+        "process_lifetime_maxrss_bytes": 480624640,
+        "sampled_query_rss_max_bytes": 336429056,
+        "sampled_query_anon_max_bytes": 295960576,
+        "sampled_query_file_cache_max_bytes": 647815168,
+        "cgroup_anon_max_bytes": 295960576,
+        "cgroup_file_cache_max_bytes": 647815168,
+        "cgroup_kernel_max_bytes": 7245824,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 20811218944,
+        "mean": 325175296
+      },
+      "query_eviction_ms": {
+        "min": 0.030992086976766586,
+        "max": 44.72440714016557,
+        "median": 24.004657054319978
+      }
+    },
+    {
+      "name": "validation-1-cat_and_date-evicted",
+      "case": "cat_and_date",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.003574795089662075,
+        "cascade_seconds": 0.38019295781850815,
+        "initial_eviction_seconds": 0.07243403978645802,
+        "warmup_seconds": 0.004337704740464687
+      },
+      "after_open_rss_bytes": 293728256,
+      "opening_peak_rss_bytes": 482811904,
+      "opening_cgroup_peak_bytes": 677724160,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999931904,
+        "process_lifetime_maxrss_bytes": 482811904,
+        "sampled_query_rss_max_bytes": 353546240,
+        "sampled_query_anon_max_bytes": 313065472,
+        "sampled_query_file_cache_max_bytes": 702894080,
+        "cgroup_anon_max_bytes": 313065472,
+        "cgroup_file_cache_max_bytes": 702894080,
+        "cgroup_kernel_max_bytes": 7540736,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 815,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 31930417152,
+        "mean": 498912768
+      },
+      "query_eviction_ms": {
+        "min": 0.024767592549324036,
+        "max": 64.90307720378041,
+        "median": 40.686678141355515
+      }
+    },
+    {
+      "name": "validation-1-date01-evicted",
+      "case": "date01",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0018178238533437252,
+        "cascade_seconds": 0.38136008800938725,
+        "initial_eviction_seconds": 0.055798147805035114,
+        "warmup_seconds": 0.004515776876360178
+      },
+      "after_open_rss_bytes": 294772736,
+      "opening_peak_rss_bytes": 484048896,
+      "opening_cgroup_peak_bytes": 678735872,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 678735872,
+        "sampled_cgroup_current_max_bytes": 656158720,
+        "process_lifetime_maxrss_bytes": 484048896,
+        "sampled_query_rss_max_bytes": 352985088,
+        "sampled_query_anon_max_bytes": 312631296,
+        "sampled_query_file_cache_max_bytes": 341716992,
+        "cgroup_anon_max_bytes": 312631296,
+        "cgroup_file_cache_max_bytes": 341716992,
+        "cgroup_kernel_max_bytes": 2732032,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 4313632768,
+        "mean": 67400512
+      },
+      "query_eviction_ms": {
+        "min": 0.030559953302145004,
+        "max": 10.561488568782806,
+        "median": 7.2274659760296345
+      }
+    },
+    {
+      "name": "validation-1-date1-evicted",
+      "case": "date1",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0037068487145006657,
+        "cascade_seconds": 0.3692689440213144,
+        "initial_eviction_seconds": 0.015031157061457634,
+        "warmup_seconds": 0.004510626196861267
+      },
+      "after_open_rss_bytes": 294780928,
+      "opening_peak_rss_bytes": 484196352,
+      "opening_cgroup_peak_bytes": 678735872,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 678735872,
+        "sampled_cgroup_current_max_bytes": 642539520,
+        "process_lifetime_maxrss_bytes": 484196352,
+        "sampled_query_rss_max_bytes": 339329024,
+        "sampled_query_anon_max_bytes": 298975232,
+        "sampled_query_file_cache_max_bytes": 340729856,
+        "cgroup_anon_max_bytes": 298975232,
+        "cgroup_file_cache_max_bytes": 340729856,
+        "cgroup_kernel_max_bytes": 2707456,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 7052177408,
+        "mean": 110190272
+      },
+      "query_eviction_ms": {
+        "min": 0.032576266676187515,
+        "max": 9.354500100016594,
+        "median": 6.845195312052965
+      }
+    },
+    {
+      "name": "validation-1-unfiltered-evicted",
+      "case": "unfiltered",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0036613652482628822,
+        "cascade_seconds": 0.39020842406898737,
+        "initial_eviction_seconds": 0.0250448202714324,
+        "warmup_seconds": 0.004465990234166384
+      },
+      "after_open_rss_bytes": 290574336,
+      "opening_peak_rss_bytes": 479850496,
+      "opening_cgroup_peak_bytes": 674570240,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 674570240,
+        "sampled_cgroup_current_max_bytes": 576798720,
+        "process_lifetime_maxrss_bytes": 479850496,
+        "sampled_query_rss_max_bytes": 334168064,
+        "sampled_query_anon_max_bytes": 293834752,
+        "sampled_query_file_cache_max_bytes": 280854528,
+        "cgroup_anon_max_bytes": 293834752,
+        "cgroup_file_cache_max_bytes": 280854528,
+        "cgroup_kernel_max_bytes": 1990656,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 7179808768,
+        "mean": 112184512
+      },
+      "query_eviction_ms": {
+        "min": 0.033535994589328766,
+        "max": 5.782792344689369,
+        "median": 0.9107855148613453
+      }
+    },
+    {
+      "name": "validation-2-cat1-evicted",
+      "case": "cat1",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0037587592378258705,
+        "cascade_seconds": 0.34855051478371024,
+        "initial_eviction_seconds": 0.026569196954369545,
+        "warmup_seconds": 0.00434936722740531
+      },
+      "after_open_rss_bytes": 292720640,
+      "opening_peak_rss_bytes": 482009088,
+      "opening_cgroup_peak_bytes": 676671488,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999952384,
+        "process_lifetime_maxrss_bytes": 482009088,
+        "sampled_query_rss_max_bytes": 333684736,
+        "sampled_query_anon_max_bytes": 293216256,
+        "sampled_query_file_cache_max_bytes": 709554176,
+        "cgroup_anon_max_bytes": 293216256,
+        "cgroup_file_cache_max_bytes": 709554176,
+        "cgroup_kernel_max_bytes": 7458816,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 569,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 33188782080,
+        "mean": 518574720
+      },
+      "query_eviction_ms": {
+        "min": 0.03172829747200012,
+        "max": 58.93961014226079,
+        "median": 40.29673454351723
+      }
+    },
+    {
+      "name": "validation-2-cat50-evicted",
+      "case": "cat50",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.003502180799841881,
+        "cascade_seconds": 0.38958732690662146,
+        "initial_eviction_seconds": 0.005506375804543495,
+        "warmup_seconds": 0.0044495421461761
+      },
+      "after_open_rss_bytes": 291684352,
+      "opening_peak_rss_bytes": 480972800,
+      "opening_cgroup_peak_bytes": 675905536,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 950640640,
+        "sampled_cgroup_current_max_bytes": 950636544,
+        "process_lifetime_maxrss_bytes": 480972800,
+        "sampled_query_rss_max_bytes": 336486400,
+        "sampled_query_anon_max_bytes": 296017920,
+        "sampled_query_file_cache_max_bytes": 647815168,
+        "cgroup_anon_max_bytes": 296017920,
+        "cgroup_file_cache_max_bytes": 647815168,
+        "cgroup_kernel_max_bytes": 7241728,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 20811218944,
+        "mean": 325175296
+      },
+      "query_eviction_ms": {
+        "min": 0.030096154659986496,
+        "max": 51.72412609681487,
+        "median": 27.74444525130093
+      }
+    },
+    {
+      "name": "validation-2-cat_and_date-evicted",
+      "case": "cat_and_date",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.001796468161046505,
+        "cascade_seconds": 0.3677435340359807,
+        "initial_eviction_seconds": 0.015701265074312687,
+        "warmup_seconds": 0.004250216763466597
+      },
+      "after_open_rss_bytes": 293715968,
+      "opening_peak_rss_bytes": 482910208,
+      "opening_cgroup_peak_bytes": 677949440,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999993344,
+        "process_lifetime_maxrss_bytes": 482910208,
+        "sampled_query_rss_max_bytes": 352972800,
+        "sampled_query_anon_max_bytes": 312512512,
+        "sampled_query_file_cache_max_bytes": 702894080,
+        "cgroup_anon_max_bytes": 312512512,
+        "cgroup_file_cache_max_bytes": 702894080,
+        "cgroup_kernel_max_bytes": 7540736,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 814,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 31930417152,
+        "mean": 498912768
+      },
+      "query_eviction_ms": {
+        "min": 0.026720110327005386,
+        "max": 63.298565335571766,
+        "median": 46.11509549431503
+      }
+    },
+    {
+      "name": "validation-2-date01-evicted",
+      "case": "date01",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035903751850128174,
+        "cascade_seconds": 0.36689351219683886,
+        "initial_eviction_seconds": 0.014970079064369202,
+        "warmup_seconds": 0.004501305054873228
+      },
+      "after_open_rss_bytes": 294768640,
+      "opening_peak_rss_bytes": 484188160,
+      "opening_cgroup_peak_bytes": 678735872,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 678735872,
+        "sampled_cgroup_current_max_bytes": 656257024,
+        "process_lifetime_maxrss_bytes": 484188160,
+        "sampled_query_rss_max_bytes": 353062912,
+        "sampled_query_anon_max_bytes": 312705024,
+        "sampled_query_file_cache_max_bytes": 341716992,
+        "cgroup_anon_max_bytes": 312705024,
+        "cgroup_file_cache_max_bytes": 341716992,
+        "cgroup_kernel_max_bytes": 2744320,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 4313632768,
+        "mean": 67400512
+      },
+      "query_eviction_ms": {
+        "min": 0.029407907277345657,
+        "max": 9.87554108723998,
+        "median": 7.177319144830108
+      }
+    },
+    {
+      "name": "validation-2-date1-evicted",
+      "case": "date1",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0036033671349287033,
+        "cascade_seconds": 0.3722408120520413,
+        "initial_eviction_seconds": 0.04844575934112072,
+        "warmup_seconds": 0.004341673105955124
+      },
+      "after_open_rss_bytes": 294776832,
+      "opening_peak_rss_bytes": 484126720,
+      "opening_cgroup_peak_bytes": 678735872,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 678735872,
+        "sampled_cgroup_current_max_bytes": 642437120,
+        "process_lifetime_maxrss_bytes": 484126720,
+        "sampled_query_rss_max_bytes": 339300352,
+        "sampled_query_anon_max_bytes": 298946560,
+        "sampled_query_file_cache_max_bytes": 340729856,
+        "cgroup_anon_max_bytes": 298946560,
+        "cgroup_file_cache_max_bytes": 340729856,
+        "cgroup_kernel_max_bytes": 2711552,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 7052177408,
+        "mean": 110190272
+      },
+      "query_eviction_ms": {
+        "min": 0.02859160304069519,
+        "max": 11.213798075914383,
+        "median": 6.8993414752185345
+      }
+    },
+    {
+      "name": "validation-2-unfiltered-evicted",
+      "case": "unfiltered",
+      "split": "validation",
+      "regime": "evicted",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035859569907188416,
+        "cascade_seconds": 0.37655988708138466,
+        "initial_eviction_seconds": 0.005413911771029234,
+        "warmup_seconds": 0.004492294974625111
+      },
+      "after_open_rss_bytes": 290578432,
+      "opening_peak_rss_bytes": 479858688,
+      "opening_cgroup_peak_bytes": 674541568,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 674541568,
+        "sampled_cgroup_current_max_bytes": 576757760,
+        "process_lifetime_maxrss_bytes": 479858688,
+        "sampled_query_rss_max_bytes": 334155776,
+        "sampled_query_anon_max_bytes": 293822464,
+        "sampled_query_file_cache_max_bytes": 280854528,
+        "cgroup_anon_max_bytes": 293822464,
+        "cgroup_file_cache_max_bytes": 280854528,
+        "cgroup_kernel_max_bytes": 1994752,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 7179808768,
+        "mean": 112184512
+      },
+      "query_eviction_ms": {
+        "min": 0.03384007140994072,
+        "max": 5.94447273761034,
+        "median": 0.951345544308424
+      }
+    },
+    {
+      "name": "validation-3-cat1-retained",
+      "case": "cat1",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035238321870565414,
+        "cascade_seconds": 0.3828328191302717,
+        "initial_eviction_seconds": 0.02209561876952648,
+        "warmup_seconds": 0.00444997800514102
+      },
+      "after_open_rss_bytes": 292683776,
+      "opening_peak_rss_bytes": 481968128,
+      "opening_cgroup_peak_bytes": 676638720,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999997440,
+        "process_lifetime_maxrss_bytes": 481968128,
+        "sampled_query_rss_max_bytes": 354746368,
+        "sampled_query_anon_max_bytes": 314290176,
+        "sampled_query_file_cache_max_bytes": 708984832,
+        "cgroup_anon_max_bytes": 314290176,
+        "cgroup_file_cache_max_bytes": 708984832,
+        "cgroup_kernel_max_bytes": 7917568,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 858,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 9695629312,
+        "mean": 151494208
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-3-cat50-retained",
+      "case": "cat50",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.003627592232078314,
+        "cascade_seconds": 0.3799117631278932,
+        "initial_eviction_seconds": 0.05916714575141668,
+        "warmup_seconds": 0.004446698352694511
+      },
+      "after_open_rss_bytes": 291635200,
+      "opening_peak_rss_bytes": 480919552,
+      "opening_cgroup_peak_bytes": 675590144,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999993344,
+        "process_lifetime_maxrss_bytes": 480919552,
+        "sampled_query_rss_max_bytes": 357314560,
+        "sampled_query_anon_max_bytes": 316846080,
+        "sampled_query_file_cache_max_bytes": 690061312,
+        "cgroup_anon_max_bytes": 316846080,
+        "cgroup_file_cache_max_bytes": 690061312,
+        "cgroup_kernel_max_bytes": 7921664,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 873,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 9743106048,
+        "mean": 152236032
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-3-cat_and_date-retained",
+      "case": "cat_and_date",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035777203738689423,
+        "cascade_seconds": 0.3644689489156008,
+        "initial_eviction_seconds": 0.06460947310552001,
+        "warmup_seconds": 0.004311225842684507
+      },
+      "after_open_rss_bytes": 293728256,
+      "opening_peak_rss_bytes": 482660352,
+      "opening_cgroup_peak_bytes": 677658624,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 999997440,
+        "sampled_cgroup_current_max_bytes": 999997440,
+        "process_lifetime_maxrss_bytes": 482660352,
+        "sampled_query_rss_max_bytes": 374005760,
+        "sampled_query_anon_max_bytes": 333529088,
+        "sampled_query_file_cache_max_bytes": 702337024,
+        "cgroup_anon_max_bytes": 333529088,
+        "cgroup_file_cache_max_bytes": 702337024,
+        "cgroup_kernel_max_bytes": 7995392,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 1123,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 4643901440,
+        "mean": 72560960
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-3-date01-retained",
+      "case": "date01",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 49152,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.003595511894673109,
+        "cascade_seconds": 0.37970307283103466,
+        "initial_eviction_seconds": 0.06066607404500246,
+        "warmup_seconds": 0.00429261801764369
+      },
+      "after_open_rss_bytes": 294764544,
+      "opening_peak_rss_bytes": 484179968,
+      "opening_cgroup_peak_bytes": 678735872,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 773763072,
+        "sampled_cgroup_current_max_bytes": 773742592,
+        "process_lifetime_maxrss_bytes": 484179968,
+        "sampled_query_rss_max_bytes": 374149120,
+        "sampled_query_anon_max_bytes": 333795328,
+        "sampled_query_file_cache_max_bytes": 435179520,
+        "cgroup_anon_max_bytes": 333795328,
+        "cgroup_file_cache_max_bytes": 435466240,
+        "cgroup_kernel_max_bytes": 3911680,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 1144188928,
+        "mean": 17877952
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-3-date1-retained",
+      "case": "date1",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.003606008365750313,
+        "cascade_seconds": 0.3837899211794138,
+        "initial_eviction_seconds": 0.02208579471334815,
+        "warmup_seconds": 0.004420425742864609
+      },
+      "after_open_rss_bytes": 294772736,
+      "opening_peak_rss_bytes": 484032512,
+      "opening_cgroup_peak_bytes": 679002112,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 759410688,
+        "sampled_cgroup_current_max_bytes": 759390208,
+        "process_lifetime_maxrss_bytes": 484032512,
+        "sampled_query_rss_max_bytes": 360529920,
+        "sampled_query_anon_max_bytes": 320155648,
+        "sampled_query_file_cache_max_bytes": 434061312,
+        "cgroup_anon_max_bytes": 320155648,
+        "cgroup_file_cache_max_bytes": 434417664,
+        "cgroup_kernel_max_bytes": 3854336,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 4034682880,
+        "mean": 63041920
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    },
+    {
+      "name": "validation-3-unfiltered-retained",
+      "case": "unfiltered",
+      "split": "validation",
+      "regime": "retained",
+      "queries": 64,
+      "probes": 24576,
+      "status_counts": {
+        "ok": 64
+      },
+      "opening": {
+        "text_seconds": 0.0035836081951856613,
+        "cascade_seconds": 0.38981438195332885,
+        "initial_eviction_seconds": 0.07190018426626921,
+        "warmup_seconds": 0.004446810577064753
+      },
+      "after_open_rss_bytes": 290578432,
+      "opening_peak_rss_bytes": 479571968,
+      "opening_cgroup_peak_bytes": 674541568,
+      "resources": {
+        "cgroup_limit_bytes": [
+          999997440
+        ],
+        "cgroup_peak_bytes": 693067776,
+        "sampled_cgroup_current_max_bytes": 693047296,
+        "process_lifetime_maxrss_bytes": 479571968,
+        "sampled_query_rss_max_bytes": 355434496,
+        "sampled_query_anon_max_bytes": 315105280,
+        "sampled_query_file_cache_max_bytes": 373391360,
+        "cgroup_anon_max_bytes": 315105280,
+        "cgroup_file_cache_max_bytes": 374411264,
+        "cgroup_kernel_max_bytes": 3276800,
+        "events_maxima": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "swap_max_values": [
+          "0"
+        ],
+        "swap_counters_max": {
+          "pswpin": 0,
+          "pswpout": 0,
+          "swapcached": 0,
+          "zswap": 0,
+          "zswapped": 0
+        }
+      },
+      "physical_read_bytes": {
+        "sum": 6710317056,
+        "mean": 104848704
+      },
+      "query_eviction_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "median": 0.0
+      }
+    }
+  ],
+  "interpretation": [
+    "memory.events.max counts cap/reclaim events, not OOM; report file cache separately from RSS.",
+    "Process lifetime maxrss includes transient opening allocation; sampled query RSS is a different measure.",
+    "Independent maxima of anon/file/kernel cannot be added to reconstruct a simultaneous peak.",
+    "System I/O pressure includes this benchmark and cannot be attributed to competing work.",
+    "Preparation and oracle memory are excluded from these search-only worker statistics."
+  ]
+}

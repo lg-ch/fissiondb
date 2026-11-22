@@ -1,0 +1,3849 @@
+{
+  "verified": true,
+  "failures": [],
+  "all_cases_validated": true,
+  "not_validated": {},
+  "configurations": {
+    "unfiltered": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.99375,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-unfiltered-24576.json",
+      "calibration_report_sha256": "ae46ba034a247e00c42c58f38fdf77fe7d41e8d52137550b0536d18b1406f078",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-unfiltered-24576.json"
+    },
+    "cat50": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.9875,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat50-24576.json",
+      "calibration_report_sha256": "93aae847f6810770a5313a5917db8654addacd76e31e9ac11b351662431b20b0",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat50-24576.json"
+    },
+    "cat1": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 1.0,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat1-24576.json",
+      "calibration_report_sha256": "1c8b5866205bd4f7a8a8c568ee724f13487877949cd8823a19757c9db781ef28",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat1-24576.json"
+    },
+    "date1": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.9875,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date1-24576.json",
+      "calibration_report_sha256": "7a985edbec2a3b546c32b452205bf8aa770970c4cb34c96d5775bb0d67d8ece2",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date1-24576.json"
+    },
+    "date01": {
+      "probes": 49152,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.9875,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-49152.json",
+      "calibration_report_sha256": "9e626e3ee7e79342af8a95d7c6b3a7d4756b3e912034b6858460555ac097edff",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-49152.json"
+    },
+    "cat_and_date": {
+      "probes": 49152,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 1.0,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-49152.json",
+      "calibration_report_sha256": "f51fab963cfb3b733ea73ccb0bc25649e0dc4aea16046a259665b7c59b93299e",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-49152.json"
+    }
+  },
+  "validation": {
+    "unfiltered/retained": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 1000000.0,
+        "p95": 1000000.0,
+        "mean": 1000000
+      },
+      "selectivity": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 1.0
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9765625
+      },
+      "completed_latency_ms": {
+        "p50": 206.48843608796597,
+        "p95": 260.4388045845553,
+        "mean": 208.77875682344893
+      },
+      "latency_ms": {
+        "p50": 206.48843608796597,
+        "p95": 260.4388045845553,
+        "mean": 208.77875682344893
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 355434496,
+      "rss_highwater_max": 479768576,
+      "cgroup_peak": 693358592,
+      "cgroup_file_cache_max": 374403072,
+      "cgroup_anon_max": 315105280,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.990625
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.98078125
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9765625
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.5319376979023218,
+        "p95": 0.6704297009855509,
+        "mean": 0.5612577442079782
+      },
+      "physical_read_bytes": {
+        "p50": 105127936.0,
+        "p95": 112242688.0,
+        "mean": 104848704
+      },
+      "user_cpu_ms": {
+        "p50": 113.87049999999999,
+        "p95": 155.9273,
+        "mean": 115.77396874999998
+      },
+      "system_cpu_ms": {
+        "p50": 29.644500000000185,
+        "p95": 35.61114999999999,
+        "mean": 29.81071875
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 25.9962051641196,
+        "p95": 83.94093932583928,
+        "mean": 29.444580832205247
+      },
+      "vector_ms": {
+        "p50": 177.96613597869873,
+        "p95": 187.91224114894865,
+        "mean": 178.76112445816398
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "cascade_read_bytes": {
+        "p50": 103284736.0,
+        "p95": 109522944.0,
+        "mean": 103012352
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 10124.5,
+          "p95": 29973.0,
+          "mean": 11383.140625
+        },
+        "posting_bytes": {
+          "p50": 4949691.0,
+          "p95": 14595698.0,
+          "mean": 5561293.5
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.984375
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 100
+        },
+        "header_seeks": {
+          "p50": 10134.5,
+          "p95": 30024.0,
+          "mean": 11438.484375
+        },
+        "candidates_scored": {
+          "p50": 11743.5,
+          "p95": 28146.0,
+          "mean": 13317.640625
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 32.0,
+          "mean": 58.015625
+        },
+        "wand_seeks": {
+          "p50": 71808.5,
+          "p95": 305915.0,
+          "mean": 102952.25
+        },
+        "filter_blocks": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "text_ms": {
+          "p50": 25.9962051641196,
+          "p95": 83.94093932583928,
+          "mean": 29.444580832205247
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 16772.5,
+          "p95": 18047.0,
+          "mean": 16800.0625
+        },
+        "stage2_reads": {
+          "p50": 4865.5,
+          "p95": 5605.0,
+          "mean": 4685.84375
+        },
+        "score_ms": {
+          "p50": 68.28728747367859,
+          "p95": 73.14175496101379,
+          "mean": 68.40912717208266
+        },
+        "stage2_scored": {
+          "p50": 16000.0,
+          "p95": 16000.0,
+          "mean": 16000
+        },
+        "total_ms": {
+          "p50": 177.96613597869873,
+          "p95": 187.91224114894865,
+          "mean": 178.76112445816398
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 235071.5,
+          "p95": 298090.0,
+          "mean": 240803.203125
+        },
+        "read_ms": {
+          "p50": 85.68967843055725,
+          "p95": 92.26256625652313,
+          "mean": 86.73202500864863
+        },
+        "owned_bytes": {
+          "p50": 245625904.0,
+          "p95": 245625904.0,
+          "mean": 245625904
+        },
+        "stage2_bytes": {
+          "p50": 21647360.0,
+          "p95": 24510464.0,
+          "mean": 20792704
+        },
+        "rerank_ms": {
+          "p50": 11.537786960601807,
+          "p95": 12.618586230278014,
+          "mean": 11.590194649994373
+        },
+        "route_ms": {
+          "p50": 11.748743534088135,
+          "p95": 11.953416061401366,
+          "mean": 11.734077636152506
+        },
+        "stage1_bytes": {
+          "p50": 69611520.0,
+          "p95": 75001856.0,
+          "mean": 69914752
+        },
+        "rerank_bytes": {
+          "p50": 12308480.0,
+          "p95": 12382208.0,
+          "mean": 12304896
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "decoded_assignments": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "metadata_reads": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "directory_bytes": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "scratch_bytes": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "matched_assignments": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "metadata_bytes": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "metadata_ns": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        }
+      }
+    },
+    "cat50/retained": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 500272.0,
+        "p95": 500272.0,
+        "mean": 500042.5
+      },
+      "selectivity": {
+        "p50": 0.500272,
+        "p95": 0.500272,
+        "mean": 0.5000425000000001
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9875
+      },
+      "completed_latency_ms": {
+        "p50": 383.8678947649896,
+        "p95": 604.4572276296094,
+        "mean": 437.965266424726
+      },
+      "latency_ms": {
+        "p50": 383.8678947649896,
+        "p95": 604.4572276296094,
+        "mean": 437.965266424726
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 357314560,
+      "rss_highwater_max": 480923648,
+      "cgroup_peak": 999997440,
+      "cgroup_file_cache_max": 690061312,
+      "cgroup_anon_max": 316850176,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.996875
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9865625
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9875
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6227614264935255,
+        "p95": 0.7556946596130726,
+        "mean": 0.6368863479001448
+      },
+      "physical_read_bytes": {
+        "p50": 144805888.0,
+        "p95": 167792640.0,
+        "mean": 152236032
+      },
+      "user_cpu_ms": {
+        "p50": 232.5454999999996,
+        "p95": 374.4809499999999,
+        "mean": 236.05808593750004
+      },
+      "system_cpu_ms": {
+        "p50": 72.91550000000012,
+        "p95": 108.10254999999997,
+        "mean": 77.2988515625
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 137.18045596033335,
+        "p95": 357.36232572235167,
+        "mean": 189.40045603449107
+      },
+      "vector_ms": {
+        "p50": 248.21644258499146,
+        "p95": 252.60335915088652,
+        "mean": 247.91556577011943
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "cascade_read_bytes": {
+        "p50": 142911488.0,
+        "p95": 146583552.0,
+        "mean": 142135232
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 10141.0,
+          "p95": 30135.0,
+          "mean": 11770.078125
+        },
+        "posting_bytes": {
+          "p50": 4957725.5,
+          "p95": 14674700.0,
+          "mean": 5749744.703125
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.984375
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 100
+        },
+        "header_seeks": {
+          "p50": 10150.5,
+          "p95": 30190.0,
+          "mean": 11807.265625
+        },
+        "candidates_scored": {
+          "p50": 8854.5,
+          "p95": 18990.0,
+          "mean": 10425.75
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 15.0,
+          "mean": 29.390625
+        },
+        "wand_seeks": {
+          "p50": 84273.0,
+          "p95": 334045.0,
+          "mean": 116546.328125
+        },
+        "filter_blocks": {
+          "p50": 1887.0,
+          "p95": 4628.0,
+          "mean": 1952.328125
+        },
+        "text_ms": {
+          "p50": 137.18045596033335,
+          "p95": 357.36232572235167,
+          "mean": 189.40045603449107
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 24576.0,
+          "p95": 24576.0,
+          "mean": 24576
+        },
+        "stage2_reads": {
+          "p50": 6263.0,
+          "p95": 7054.0,
+          "mean": 6085.359375
+        },
+        "score_ms": {
+          "p50": 117.73890256881714,
+          "p95": 119.91089684963227,
+          "mean": 117.69099496677518
+        },
+        "stage2_scored": {
+          "p50": 16000.0,
+          "p95": 16000.0,
+          "mean": 16000
+        },
+        "total_ms": {
+          "p50": 248.21644258499146,
+          "p95": 252.60335915088652,
+          "mean": 247.91556577011943
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 196671.5,
+          "p95": 225563.0,
+          "mean": 198510.421875
+        },
+        "read_ms": {
+          "p50": 105.04648900032043,
+          "p95": 108.4859766960144,
+          "mean": 104.89373188465834
+        },
+        "owned_bytes": {
+          "p50": 254444372.5,
+          "p95": 254445980.0,
+          "mean": 254444478.796875
+        },
+        "stage2_bytes": {
+          "p50": 28065792.0,
+          "p95": 31924224.0,
+          "mean": 27360448
+        },
+        "rerank_ms": {
+          "p50": 11.234025478363037,
+          "p95": 11.901408076286316,
+          "mean": 11.23030760139227
+        },
+        "route_ms": {
+          "p50": 13.584995746612549,
+          "p95": 13.88535816669464,
+          "mean": 13.62122117727995
+        },
+        "stage1_bytes": {
+          "p50": 102330368.0,
+          "p95": 103759872.0,
+          "mean": 102484672
+        },
+        "rerank_bytes": {
+          "p50": 12290048.0,
+          "p95": 12394496.0,
+          "mean": 12290112
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 120657.0,
+          "p95": 120836.0,
+          "mean": 120732.515625
+        },
+        "decoded_assignments": {
+          "p50": 388110.0,
+          "p95": 445581.0,
+          "mean": 391609.453125
+        },
+        "metadata_reads": {
+          "p50": 24577.0,
+          "p95": 24577.0,
+          "mean": 24577
+        },
+        "directory_bytes": {
+          "p50": 6400136.0,
+          "p95": 6400136.0,
+          "mean": 6400136
+        },
+        "scratch_bytes": {
+          "p50": 1304940.5,
+          "p95": 1306548.0,
+          "mean": 1305046.796875
+        },
+        "matched_assignments": {
+          "p50": 196671.5,
+          "p95": 225563.0,
+          "mean": 198510.421875
+        },
+        "metadata_bytes": {
+          "p50": 321995.0,
+          "p95": 333174.0,
+          "mean": 322554.125
+        },
+        "metadata_ns": {
+          "p50": 12519763.0,
+          "p95": 13086017.85,
+          "mean": 12501640.6328125
+        }
+      }
+    },
+    "cat1/retained": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 9993.0,
+        "p95": 10158.0,
+        "mean": 10012.78125
+      },
+      "selectivity": {
+        "p50": 0.009992999999999998,
+        "p95": 0.010158,
+        "mean": 0.01001278125
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "completed_latency_ms": {
+        "p50": 489.0419284347445,
+        "p95": 871.8845475465058,
+        "mean": 546.7123956768773
+      },
+      "latency_ms": {
+        "p50": 489.0419284347445,
+        "p95": 871.8845475465058,
+        "mean": 546.7123956768773
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 354811904,
+      "rss_highwater_max": 482037760,
+      "cgroup_peak": 999997440,
+      "cgroup_file_cache_max": 709275648,
+      "cgroup_anon_max": 314335232,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 1.0
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9996875
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6192903518676758,
+        "p95": 0.7897842181846498,
+        "mean": 0.6368728768429719
+      },
+      "physical_read_bytes": {
+        "p50": 142514176.0,
+        "p95": 153808896.0,
+        "mean": 151494208
+      },
+      "user_cpu_ms": {
+        "p50": 315.3534999999996,
+        "p95": 499.1826500000003,
+        "mean": 308.44628125
+      },
+      "system_cpu_ms": {
+        "p50": 92.88650000000032,
+        "p95": 116.76415,
+        "mean": 95.11025000000001
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 291.0169137176126,
+        "p95": 515.6219857046381,
+        "mean": 332.25881181351724
+      },
+      "vector_ms": {
+        "p50": 188.04002475738525,
+        "p95": 587.5851223707199,
+        "mean": 213.80440947040915
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 98.5
+      },
+      "cascade_read_bytes": {
+        "p50": 141463552.0,
+        "p95": 142221312.0,
+        "mean": 141410624
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13135.0,
+          "p95": 32796.0,
+          "mean": 14401.359375
+        },
+        "posting_bytes": {
+          "p50": 6431205.5,
+          "p95": 15969667.0,
+          "mean": 7029676.0625
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.8125
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 98.5
+        },
+        "header_seeks": {
+          "p50": 13143.5,
+          "p95": 32819.0,
+          "mean": 14410.875
+        },
+        "candidates_scored": {
+          "p50": 1523.5,
+          "p95": 3546.0,
+          "mean": 1872.359375
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 14.0,
+          "mean": 2.1875
+        },
+        "wand_seeks": {
+          "p50": 142365.0,
+          "p95": 477467.0,
+          "mean": 194383.296875
+        },
+        "filter_blocks": {
+          "p50": 5051.0,
+          "p95": 10210.0,
+          "mean": 5465.21875
+        },
+        "text_ms": {
+          "p50": 291.0169137176126,
+          "p95": 515.6219857046381,
+          "mean": 332.25881181351724
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 15661.5,
+          "p95": 15823.0,
+          "mean": 15648.203125
+        },
+        "stage2_reads": {
+          "p50": 12079.5,
+          "p95": 12205.0,
+          "mean": 12082.5
+        },
+        "score_ms": {
+          "p50": 78.71006989479065,
+          "p95": 80.38004672527313,
+          "mean": 78.63546869531274
+        },
+        "stage2_scored": {
+          "p50": 16000.0,
+          "p95": 16000.0,
+          "mean": 16000
+        },
+        "total_ms": {
+          "p50": 188.04002475738525,
+          "p95": 587.5851223707199,
+          "mean": 213.80440947040915
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 19977.0,
+          "p95": 20306.0,
+          "mean": 20016.234375
+        },
+        "read_ms": {
+          "p50": 93.83283686637878,
+          "p95": 472.11042468547816,
+          "mean": 118.40436498075724
+        },
+        "owned_bytes": {
+          "p50": 254456738.0,
+          "p95": 254460471.0,
+          "mean": 254457166.203125
+        },
+        "stage2_bytes": {
+          "p50": 56592384.0,
+          "p95": 56938496.0,
+          "mean": 56580800
+        },
+        "rerank_ms": {
+          "p50": 10.953004598617554,
+          "p95": 28.35305013656596,
+          "mean": 12.44756393507123
+        },
+        "route_ms": {
+          "p50": 4.069610357284546,
+          "p95": 4.238983774185181,
+          "mean": 4.013282764703035
+        },
+        "stage1_bytes": {
+          "p50": 72605696.0,
+          "p95": 73367552.0,
+          "mean": 72534592
+        },
+        "rerank_bytes": {
+          "p50": 12292096.0,
+          "p95": 12484608.0,
+          "mean": 12295232
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 15661.0,
+          "p95": 15823.0,
+          "mean": 15648.09375
+        },
+        "decoded_assignments": {
+          "p50": 726796.5,
+          "p95": 736019.0,
+          "mean": 727600.875
+        },
+        "metadata_reads": {
+          "p50": 15662.0,
+          "p95": 15824.0,
+          "mean": 15649.09375
+        },
+        "directory_bytes": {
+          "p50": 6401704.0,
+          "p95": 6401704.0,
+          "mean": 6401704
+        },
+        "scratch_bytes": {
+          "p50": 1315738.0,
+          "p95": 1319471.0,
+          "mean": 1316166.203125
+        },
+        "matched_assignments": {
+          "p50": 19977.0,
+          "p95": 20306.0,
+          "mean": 20016.234375
+        },
+        "metadata_bytes": {
+          "p50": 792643.5,
+          "p95": 802721.0,
+          "mean": 793702.75
+        },
+        "metadata_ns": {
+          "p50": 9315601.5,
+          "p95": 9714899.3,
+          "mean": 9225665.0703125
+        }
+      }
+    },
+    "date1/retained": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 9908.5,
+        "p95": 10044.0,
+        "mean": 9915.578125
+      },
+      "selectivity": {
+        "p50": 0.0099085,
+        "p95": 0.010044,
+        "mean": 0.009915578125
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9859375
+      },
+      "completed_latency_ms": {
+        "p50": 413.9731824398041,
+        "p95": 626.7207683296874,
+        "mean": 413.1308331488981
+      },
+      "latency_ms": {
+        "p50": 413.9731824398041,
+        "p95": 626.7207683296874,
+        "mean": 413.1308331488981
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 360529920,
+      "rss_highwater_max": 484405248,
+      "cgroup_peak": 759410688,
+      "cgroup_file_cache_max": 434061312,
+      "cgroup_anon_max": 320155648,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.99375
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9890625
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9859375
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.622352996841073,
+        "p95": 0.7706915080547333,
+        "mean": 0.634137621615082
+      },
+      "physical_read_bytes": {
+        "p50": 49545216.0,
+        "p95": 141193216.0,
+        "mean": 63041920
+      },
+      "user_cpu_ms": {
+        "p50": 336.2514999999995,
+        "p95": 506.65364999999974,
+        "mean": 322.28018750000007
+      },
+      "system_cpu_ms": {
+        "p50": 33.709500000000006,
+        "p95": 53.927449999999965,
+        "mean": 35.79736718750001
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 233.95221936516464,
+        "p95": 419.26563105080277,
+        "mean": 227.84585351109854
+      },
+      "vector_ms": {
+        "p50": 176.78264904022217,
+        "p95": 225.51601903438566,
+        "mean": 184.63807737082243
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 98.515625
+      },
+      "cascade_read_bytes": {
+        "p50": 48480256.0,
+        "p95": 117649408.0,
+        "mean": 60268032
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13229.5,
+          "p95": 32782.0,
+          "mean": 14415.796875
+        },
+        "posting_bytes": {
+          "p50": 6476371.0,
+          "p95": 15962430.0,
+          "mean": 7036655.328125
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.8125
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 98.515625
+        },
+        "header_seeks": {
+          "p50": 13235.5,
+          "p95": 32805.0,
+          "mean": 14425.3125
+        },
+        "candidates_scored": {
+          "p50": 1606.0,
+          "p95": 3376.0,
+          "mean": 1868.8125
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 14.0,
+          "mean": 1.90625
+        },
+        "wand_seeks": {
+          "p50": 144493.5,
+          "p95": 507549.0,
+          "mean": 194698.375
+        },
+        "filter_blocks": {
+          "p50": 5086.0,
+          "p95": 10273.0,
+          "mean": 5489.390625
+        },
+        "text_ms": {
+          "p50": 233.95221936516464,
+          "p95": 419.26563105080277,
+          "mean": 227.84585351109854
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 3951.0,
+          "p95": 11642.0,
+          "mean": 5397.3125
+        },
+        "stage2_reads": {
+          "p50": 3940.5,
+          "p95": 10897.0,
+          "mean": 5120.9375
+        },
+        "score_ms": {
+          "p50": 104.45849776268005,
+          "p95": 113.7528436422348,
+          "mean": 105.58530169352889
+        },
+        "stage2_scored": {
+          "p50": 5099.5,
+          "p95": 14929.0,
+          "mean": 6675.171875
+        },
+        "total_ms": {
+          "p50": 176.78264904022217,
+          "p95": 225.51601903438566,
+          "mean": 184.63807737082243
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 5099.5,
+          "p95": 14929.0,
+          "mean": 6850.578125
+        },
+        "read_ms": {
+          "p50": 47.78158521652222,
+          "p95": 93.33297283649445,
+          "mean": 55.434467766433954
+        },
+        "owned_bytes": {
+          "p50": 257668193.0,
+          "p95": 257689582.0,
+          "mean": 257670995.71875
+        },
+        "stage2_bytes": {
+          "p50": 17700864.0,
+          "p95": 51253248.0,
+          "mean": 23111872
+        },
+        "rerank_ms": {
+          "p50": 11.11495327949524,
+          "p95": 11.821581172943116,
+          "mean": 11.100757114589214
+        },
+        "route_ms": {
+          "p50": 13.2868070602417,
+          "p95": 13.87552077770233,
+          "mean": 12.136340029537678
+        },
+        "stage1_bytes": {
+          "p50": 18567168.0,
+          "p95": 54165504.0,
+          "mean": 24867328
+        },
+        "rerank_bytes": {
+          "p50": 12281856.0,
+          "p95": 12468224.0,
+          "mean": 12288832
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 95108.0,
+          "p95": 104974.0,
+          "mean": 82488
+        },
+        "decoded_assignments": {
+          "p50": 488470.5,
+          "p95": 835506.0,
+          "mean": 546147.46875
+        },
+        "metadata_reads": {
+          "p50": 24576.0,
+          "p95": 24576.0,
+          "mean": 24320.375
+        },
+        "directory_bytes": {
+          "p50": 9600096.0,
+          "p95": 9600096.0,
+          "mean": 9600096
+        },
+        "scratch_bytes": {
+          "p50": 1328801.0,
+          "p95": 1350190.0,
+          "mean": 1331603.71875
+        },
+        "matched_assignments": {
+          "p50": 5099.5,
+          "p95": 14929.0,
+          "mean": 6850.578125
+        },
+        "metadata_bytes": {
+          "p50": 4121352.0,
+          "p95": 6919688.0,
+          "mean": 4582941.375
+        },
+        "metadata_ns": {
+          "p50": 13599546.5,
+          "p95": 16748975.199999996,
+          "mean": 14173331.5
+        }
+      }
+    },
+    "date01/retained": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 984.5,
+        "p95": 1035.0,
+        "mean": 987.125
+      },
+      "selectivity": {
+        "p50": 0.0009845000000000001,
+        "p95": 0.001035,
+        "mean": 0.000987125
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.990625
+      },
+      "completed_latency_ms": {
+        "p50": 545.340318698436,
+        "p95": 809.4507937785238,
+        "mean": 556.0283559716481
+      },
+      "latency_ms": {
+        "p50": 545.340318698436,
+        "p95": 809.4507937785238,
+        "mean": 556.0283559716481
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 374149120,
+      "rss_highwater_max": 484179968,
+      "cgroup_peak": 773763072,
+      "cgroup_file_cache_max": 435179520,
+      "cgroup_anon_max": 333795328,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 1.0
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.991875
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.990625
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6248154398053885,
+        "p95": 0.7873280329629778,
+        "mean": 0.6370852906256914
+      },
+      "physical_read_bytes": {
+        "p50": 15616000.0,
+        "p95": 26517504.0,
+        "mean": 17877952
+      },
+      "user_cpu_ms": {
+        "p50": 488.79050000000035,
+        "p95": 702.9636500000003,
+        "mean": 490.47338281250006
+      },
+      "system_cpu_ms": {
+        "p50": 31.433000000000042,
+        "p95": 43.45970000000016,
+        "mean": 32.250023437500005
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 323.9083345979452,
+        "p95": 594.3518860498443,
+        "mean": 330.1890951661335
+      },
+      "vector_ms": {
+        "p50": 238.15960025787354,
+        "p95": 258.1736175060272,
+        "mean": 225.18913413211703
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 96.734375
+      },
+      "cascade_read_bytes": {
+        "p50": 13492224.0,
+        "p95": 23486464.0,
+        "mean": 15087680
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13276.0,
+          "p95": 33600.0,
+          "mean": 14802.421875
+        },
+        "posting_bytes": {
+          "p50": 6498705.0,
+          "p95": 16356320.0,
+          "mean": 7223968.203125
+        },
+        "global_terminations": {
+          "p50": 0.5,
+          "p95": 1.0,
+          "mean": 0.5
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 96.734375
+        },
+        "header_seeks": {
+          "p50": 13281.0,
+          "p95": 33608.0,
+          "mean": 14809.25
+        },
+        "candidates_scored": {
+          "p50": 455.5,
+          "p95": 840.0,
+          "mean": 469.6875
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 3.0,
+          "mean": 0.453125
+        },
+        "wand_seeks": {
+          "p50": 130076.5,
+          "p95": 427528.0,
+          "mean": 154750.8125
+        },
+        "filter_blocks": {
+          "p50": 8607.5,
+          "p95": 14501.0,
+          "mean": 8657.203125
+        },
+        "text_ms": {
+          "p50": 323.9083345979452,
+          "p95": 594.3518860498443,
+          "mean": 330.1890951661335
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 1038.0,
+          "p95": 1947.0,
+          "mean": 1188.6875
+        },
+        "stage2_reads": {
+          "p50": 1041.0,
+          "p95": 1928.0,
+          "mean": 1187.25
+        },
+        "score_ms": {
+          "p50": 196.6311571598053,
+          "p95": 198.62260365486145,
+          "mean": 182.3426736332476
+        },
+        "stage2_scored": {
+          "p50": 1079.5,
+          "p95": 2012.0,
+          "mean": 1229.28125
+        },
+        "total_ms": {
+          "p50": 238.15960025787354,
+          "p95": 258.1736175060272,
+          "mean": 225.18913413211703
+        },
+        "rerank_reads": {
+          "p50": 686.0,
+          "p95": 1006.0,
+          "mean": 726.484375
+        },
+        "stage1_scored": {
+          "p50": 1079.5,
+          "p95": 2012.0,
+          "mean": 1229.28125
+        },
+        "read_ms": {
+          "p50": 21.90273094177246,
+          "p95": 36.18079872131347,
+          "mean": 24.672538742423058
+        },
+        "owned_bytes": {
+          "p50": 271237334.5,
+          "p95": 271269037.0,
+          "mean": 271240986.671875
+        },
+        "stage2_bytes": {
+          "p50": 4323328.0,
+          "p95": 8118272.0,
+          "mean": 4946816
+        },
+        "rerank_ms": {
+          "p50": 3.7660977840423584,
+          "p95": 5.560397815704346,
+          "mean": 4.036306846886873
+        },
+        "route_ms": {
+          "p50": 15.068785905838013,
+          "p95": 16.159943842887877,
+          "mean": 13.443912841379642
+        },
+        "stage1_bytes": {
+          "p50": 4972544.0,
+          "p95": 9134080.0,
+          "mean": 5681664
+        },
+        "rerank_bytes": {
+          "p50": 4179968.0,
+          "p95": 6205440.0,
+          "mean": 4459200
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 89464.5,
+          "p95": 104117.0,
+          "mean": 79577.390625
+        },
+        "decoded_assignments": {
+          "p50": 959370.0,
+          "p95": 1373472.0,
+          "mean": 994560.546875
+        },
+        "metadata_reads": {
+          "p50": 49152.0,
+          "p95": 49152.0,
+          "mean": 45268.984375
+        },
+        "directory_bytes": {
+          "p50": 9600096.0,
+          "p95": 9600096.0,
+          "mean": 9600096
+        },
+        "scratch_bytes": {
+          "p50": 1331990.5,
+          "p95": 1363693.0,
+          "mean": 1335642.671875
+        },
+        "matched_assignments": {
+          "p50": 1079.5,
+          "p95": 2012.0,
+          "mean": 1229.28125
+        },
+        "metadata_bytes": {
+          "p50": 8100588.0,
+          "p95": 11433352.0,
+          "mean": 8352770.125
+        },
+        "metadata_ns": {
+          "p50": 24036419.0,
+          "p95": 24621441.1,
+          "mean": 22751717.3359375
+        }
+      }
+    },
+    "cat_and_date/retained": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 4962.5,
+        "p95": 5057.0,
+        "mean": 4958.6875
+      },
+      "selectivity": {
+        "p50": 0.0049625,
+        "p95": 0.005057,
+        "mean": 0.0049586875
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "completed_latency_ms": {
+        "p50": 686.2087931949645,
+        "p95": 994.7739090770482,
+        "mean": 757.8696421078348
+      },
+      "latency_ms": {
+        "p50": 686.2087931949645,
+        "p95": 994.7739090770482,
+        "mean": 757.8696421078348
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 374005760,
+      "rss_highwater_max": 483008512,
+      "cgroup_peak": 999997440,
+      "cgroup_file_cache_max": 702337024,
+      "cgroup_anon_max": 333529088,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.998125
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6630220487713814,
+        "p95": 0.8197434976696967,
+        "mean": 0.6823881313612219
+      },
+      "physical_read_bytes": {
+        "p50": 55744512.0,
+        "p95": 98394112.0,
+        "mean": 72560928
+      },
+      "user_cpu_ms": {
+        "p50": 520.8469999999999,
+        "p95": 802.0400500000007,
+        "mean": 540.4810859375001
+      },
+      "system_cpu_ms": {
+        "p50": 108.94200000000009,
+        "p95": 137.322,
+        "mean": 111.362484375
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 413.3894687984139,
+        "p95": 701.5962971607223,
+        "mean": 468.583724614291
+      },
+      "vector_ms": {
+        "p50": 291.1494495868683,
+        "p95": 323.8622847557068,
+        "mean": 288.5912058763206
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 98.515625
+      },
+      "cascade_read_bytes": {
+        "p50": 54155264.0,
+        "p95": 90558464.0,
+        "mean": 61798592
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13235.5,
+          "p95": 32929.0,
+          "mean": 14555.828125
+        },
+        "posting_bytes": {
+          "p50": 6479259.0,
+          "p95": 16033053.0,
+          "mean": 7104572.171875
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.8125
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 98.515625
+        },
+        "header_seeks": {
+          "p50": 13241.5,
+          "p95": 32949.0,
+          "mean": 14564.140625
+        },
+        "candidates_scored": {
+          "p50": 1137.0,
+          "p95": 3000.0,
+          "mean": 1259.421875
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 8.0,
+          "mean": 1.453125
+        },
+        "wand_seeks": {
+          "p50": 155107.0,
+          "p95": 486516.0,
+          "mean": 188974.703125
+        },
+        "filter_blocks": {
+          "p50": 5800.5,
+          "p95": 11354.0,
+          "mean": 6271.0625
+        },
+        "text_ms": {
+          "p50": 413.3894687984139,
+          "p95": 701.5962971607223,
+          "mean": 468.583724614291
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 4537.5,
+          "p95": 8547.0,
+          "mean": 5440.46875
+        },
+        "stage2_reads": {
+          "p50": 4513.5,
+          "p95": 8247.0,
+          "mean": 5331.328125
+        },
+        "score_ms": {
+          "p50": 216.77388763427734,
+          "p95": 223.60986430644988,
+          "mean": 208.6349105425179
+        },
+        "stage2_scored": {
+          "p50": 5281.5,
+          "p95": 9925.0,
+          "mean": 6274.390625
+        },
+        "total_ms": {
+          "p50": 291.1494495868683,
+          "p95": 323.8622847557068,
+          "mean": 288.5912058763206
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 5281.5,
+          "p95": 9925.0,
+          "mean": 6274.390625
+        },
+        "read_ms": {
+          "p50": 50.6715726852417,
+          "p95": 77.19478354454039,
+          "mean": 54.30661220103502
+        },
+        "owned_bytes": {
+          "p50": 277639053.0,
+          "p95": 277659256.0,
+          "mean": 277641332.765625
+        },
+        "stage2_bytes": {
+          "p50": 19791872.0,
+          "p95": 36970496.0,
+          "mean": 23486400
+        },
+        "rerank_ms": {
+          "p50": 11.112136840820312,
+          "p95": 11.803718972206116,
+          "mean": 11.126499451696873
+        },
+        "route_ms": {
+          "p50": 15.362926006317139,
+          "p95": 15.997678518295288,
+          "mean": 13.790035158395767
+        },
+        "stage1_bytes": {
+          "p50": 22093824.0,
+          "p95": 41160704.0,
+          "mean": 26016960
+        },
+        "rerank_bytes": {
+          "p50": 12300288.0,
+          "p95": 12427264.0,
+          "mean": 12295232
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 92084.0,
+          "p95": 101059.0,
+          "mean": 79918.890625
+        },
+        "decoded_assignments": {
+          "p50": 986013.0,
+          "p95": 1404542.0,
+          "mean": 1050631.71875
+        },
+        "metadata_reads": {
+          "p50": 98305.0,
+          "p95": 98305.0,
+          "mean": 93286.625
+        },
+        "directory_bytes": {
+          "p50": 16000232.0,
+          "p95": 16000232.0,
+          "mean": 16000232
+        },
+        "scratch_bytes": {
+          "p50": 1333573.0,
+          "p95": 1353776.0,
+          "mean": 1335852.765625
+        },
+        "matched_assignments": {
+          "p50": 5281.5,
+          "p95": 9925.0,
+          "mean": 6274.390625
+        },
+        "metadata_bytes": {
+          "p50": 8976120.5,
+          "p95": 12372558.0,
+          "mean": 9470139.875
+        },
+        "metadata_ns": {
+          "p50": 38673322.5,
+          "p95": 40788573.05,
+          "mean": 37960274.1640625
+        }
+      }
+    },
+    "cat_and_date/evicted": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 4962.5,
+        "p95": 5057.0,
+        "mean": 4958.6875
+      },
+      "selectivity": {
+        "p50": 0.0049625,
+        "p95": 0.005057,
+        "mean": 0.0049586875
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "completed_latency_ms": {
+        "p50": 3830.964097985998,
+        "p95": 4677.373560820706,
+        "mean": 3741.9500239557237
+      },
+      "latency_ms": {
+        "p50": 3830.964097985998,
+        "p95": 4677.373560820706,
+        "mean": 3741.9500239557237
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 353546240,
+      "rss_highwater_max": 482910208,
+      "cgroup_peak": 999997440,
+      "cgroup_file_cache_max": 702894080,
+      "cgroup_anon_max": 313065472,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.998125
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6813840325921774,
+        "p95": 0.8930739222094415,
+        "mean": 0.7118208225583658
+      },
+      "physical_read_bytes": {
+        "p50": 519878656.0,
+        "p95": 629153792.0,
+        "mean": 498912768
+      },
+      "user_cpu_ms": {
+        "p50": 582.0295000000009,
+        "p95": 881.7469500000009,
+        "mean": 592.551546875
+      },
+      "system_cpu_ms": {
+        "p50": 268.48500000000075,
+        "p95": 321.5915000000003,
+        "mean": 263.8245078125
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 3548.9491580519825,
+        "p95": 4374.81390053872,
+        "mean": 3453.564530464064
+      },
+      "vector_ms": {
+        "p50": 290.9987325668335,
+        "p95": 319.9495449066162,
+        "mean": 287.65411926060915
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 98.515625
+      },
+      "cascade_read_bytes": {
+        "p50": 54155264.0,
+        "p95": 90558464.0,
+        "mean": 61798592
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13235.5,
+          "p95": 32929.0,
+          "mean": 14555.828125
+        },
+        "posting_bytes": {
+          "p50": 6479259.0,
+          "p95": 16033053.0,
+          "mean": 7104572.171875
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.8125
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 98.515625
+        },
+        "header_seeks": {
+          "p50": 13241.5,
+          "p95": 32949.0,
+          "mean": 14564.140625
+        },
+        "candidates_scored": {
+          "p50": 1137.0,
+          "p95": 3000.0,
+          "mean": 1259.421875
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 8.0,
+          "mean": 1.453125
+        },
+        "wand_seeks": {
+          "p50": 155107.0,
+          "p95": 486516.0,
+          "mean": 188974.703125
+        },
+        "filter_blocks": {
+          "p50": 5800.5,
+          "p95": 11354.0,
+          "mean": 6271.0625
+        },
+        "text_ms": {
+          "p50": 3548.9491580519825,
+          "p95": 4374.81390053872,
+          "mean": 3453.564530464064
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 4537.5,
+          "p95": 8547.0,
+          "mean": 5440.46875
+        },
+        "stage2_reads": {
+          "p50": 4513.5,
+          "p95": 8247.0,
+          "mean": 5331.328125
+        },
+        "score_ms": {
+          "p50": 216.53630781173706,
+          "p95": 222.6632356405258,
+          "mean": 208.5237319841981
+        },
+        "stage2_scored": {
+          "p50": 5281.5,
+          "p95": 9925.0,
+          "mean": 6274.390625
+        },
+        "total_ms": {
+          "p50": 290.9987325668335,
+          "p95": 319.9495449066162,
+          "mean": 287.65411926060915
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 5281.5,
+          "p95": 9925.0,
+          "mean": 6274.390625
+        },
+        "read_ms": {
+          "p50": 50.03352355957031,
+          "p95": 72.3781677007675,
+          "mean": 53.526480946689844
+        },
+        "owned_bytes": {
+          "p50": 277639053.0,
+          "p95": 277659256.0,
+          "mean": 277641332.765625
+        },
+        "stage2_bytes": {
+          "p50": 19791872.0,
+          "p95": 36970496.0,
+          "mean": 23486400
+        },
+        "rerank_ms": {
+          "p50": 11.120687484741211,
+          "p95": 11.811135959625243,
+          "mean": 11.124489072710276
+        },
+        "route_ms": {
+          "p50": 15.26644515991211,
+          "p95": 15.979290771484376,
+          "mean": 13.752734009176493
+        },
+        "stage1_bytes": {
+          "p50": 22093824.0,
+          "p95": 41160704.0,
+          "mean": 26016960
+        },
+        "rerank_bytes": {
+          "p50": 12300288.0,
+          "p95": 12427264.0,
+          "mean": 12295232
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 92084.0,
+          "p95": 101059.0,
+          "mean": 79918.890625
+        },
+        "decoded_assignments": {
+          "p50": 986013.0,
+          "p95": 1404542.0,
+          "mean": 1050631.71875
+        },
+        "metadata_reads": {
+          "p50": 98305.0,
+          "p95": 98305.0,
+          "mean": 93286.625
+        },
+        "directory_bytes": {
+          "p50": 16000232.0,
+          "p95": 16000232.0,
+          "mean": 16000232
+        },
+        "scratch_bytes": {
+          "p50": 1333573.0,
+          "p95": 1353776.0,
+          "mean": 1335852.765625
+        },
+        "matched_assignments": {
+          "p50": 5281.5,
+          "p95": 9925.0,
+          "mean": 6274.390625
+        },
+        "metadata_bytes": {
+          "p50": 8976120.5,
+          "p95": 12372558.0,
+          "mean": 9470139.875
+        },
+        "metadata_ns": {
+          "p50": 38715944.0,
+          "p95": 40775874.1,
+          "mean": 38205386.1875
+        }
+      }
+    },
+    "date01/evicted": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 984.5,
+        "p95": 1035.0,
+        "mean": 987.125
+      },
+      "selectivity": {
+        "p50": 0.0009845000000000001,
+        "p95": 0.001035,
+        "mean": 0.000987125
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.990625
+      },
+      "completed_latency_ms": {
+        "p50": 954.5947695150971,
+        "p95": 1207.9191139200702,
+        "mean": 953.3656489293207
+      },
+      "latency_ms": {
+        "p50": 954.5947695150971,
+        "p95": 1207.9191139200702,
+        "mean": 953.3656489293207
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 353062912,
+      "rss_highwater_max": 484188160,
+      "cgroup_peak": 678735872,
+      "cgroup_file_cache_max": 341716992,
+      "cgroup_anon_max": 312705024,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 1.0
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.991875
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.990625
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6371362432837486,
+        "p95": 0.804845293238759,
+        "mean": 0.6496633482456673
+      },
+      "physical_read_bytes": {
+        "p50": 68198400.0,
+        "p95": 84402176.0,
+        "mean": 67400512
+      },
+      "user_cpu_ms": {
+        "p50": 495.78250000000156,
+        "p95": 710.2978500000006,
+        "mean": 497.69105468750007
+      },
+      "system_cpu_ms": {
+        "p50": 49.797500000000056,
+        "p95": 62.31369999999987,
+        "mean": 49.25420312499998
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 738.3384259883314,
+        "p95": 976.3988357735798,
+        "mean": 727.9646328133822
+      },
+      "vector_ms": {
+        "p50": 238.11521816253662,
+        "p95": 255.2786952495575,
+        "mean": 224.7366606593132
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 96.734375
+      },
+      "cascade_read_bytes": {
+        "p50": 13492224.0,
+        "p95": 23486464.0,
+        "mean": 15087680
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13276.0,
+          "p95": 33600.0,
+          "mean": 14802.421875
+        },
+        "posting_bytes": {
+          "p50": 6498705.0,
+          "p95": 16356320.0,
+          "mean": 7223968.203125
+        },
+        "global_terminations": {
+          "p50": 0.5,
+          "p95": 1.0,
+          "mean": 0.5
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 96.734375
+        },
+        "header_seeks": {
+          "p50": 13281.0,
+          "p95": 33608.0,
+          "mean": 14809.25
+        },
+        "candidates_scored": {
+          "p50": 455.5,
+          "p95": 840.0,
+          "mean": 469.6875
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 3.0,
+          "mean": 0.453125
+        },
+        "wand_seeks": {
+          "p50": 130076.5,
+          "p95": 427528.0,
+          "mean": 154750.8125
+        },
+        "filter_blocks": {
+          "p50": 8607.5,
+          "p95": 14501.0,
+          "mean": 8657.203125
+        },
+        "text_ms": {
+          "p50": 738.3384259883314,
+          "p95": 976.3988357735798,
+          "mean": 727.9646328133822
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 1038.0,
+          "p95": 1947.0,
+          "mean": 1188.6875
+        },
+        "stage2_reads": {
+          "p50": 1041.0,
+          "p95": 1928.0,
+          "mean": 1187.25
+        },
+        "score_ms": {
+          "p50": 196.47184419631958,
+          "p95": 198.2124225616455,
+          "mean": 182.22464628517628
+        },
+        "stage2_scored": {
+          "p50": 1079.5,
+          "p95": 2012.0,
+          "mean": 1229.28125
+        },
+        "total_ms": {
+          "p50": 238.11521816253662,
+          "p95": 255.2786952495575,
+          "mean": 224.7366606593132
+        },
+        "rerank_reads": {
+          "p50": 686.0,
+          "p95": 1006.0,
+          "mean": 726.484375
+        },
+        "stage1_scored": {
+          "p50": 1079.5,
+          "p95": 2012.0,
+          "mean": 1229.28125
+        },
+        "read_ms": {
+          "p50": 21.926515102386475,
+          "p95": 37.1598447561264,
+          "mean": 24.372596215456724
+        },
+        "owned_bytes": {
+          "p50": 271237334.5,
+          "p95": 271269037.0,
+          "mean": 271240986.671875
+        },
+        "stage2_bytes": {
+          "p50": 4323328.0,
+          "p95": 8118272.0,
+          "mean": 4946816
+        },
+        "rerank_ms": {
+          "p50": 3.769887924194336,
+          "p95": 5.498503184318542,
+          "mean": 4.024019792675972
+        },
+        "route_ms": {
+          "p50": 14.978620529174805,
+          "p95": 16.095006108283997,
+          "mean": 13.40305944159627
+        },
+        "stage1_bytes": {
+          "p50": 4972544.0,
+          "p95": 9134080.0,
+          "mean": 5681664
+        },
+        "rerank_bytes": {
+          "p50": 4179968.0,
+          "p95": 6205440.0,
+          "mean": 4459200
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 89464.5,
+          "p95": 104117.0,
+          "mean": 79577.390625
+        },
+        "decoded_assignments": {
+          "p50": 959370.0,
+          "p95": 1373472.0,
+          "mean": 994560.546875
+        },
+        "metadata_reads": {
+          "p50": 49152.0,
+          "p95": 49152.0,
+          "mean": 45268.984375
+        },
+        "directory_bytes": {
+          "p50": 9600096.0,
+          "p95": 9600096.0,
+          "mean": 9600096
+        },
+        "scratch_bytes": {
+          "p50": 1331990.5,
+          "p95": 1363693.0,
+          "mean": 1335642.671875
+        },
+        "matched_assignments": {
+          "p50": 1079.5,
+          "p95": 2012.0,
+          "mean": 1229.28125
+        },
+        "metadata_bytes": {
+          "p50": 8100588.0,
+          "p95": 11433352.0,
+          "mean": 8352770.125
+        },
+        "metadata_ns": {
+          "p50": 23989256.5,
+          "p95": 24446906.85,
+          "mean": 22701846.75
+        }
+      }
+    },
+    "date1/evicted": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 9908.5,
+        "p95": 10044.0,
+        "mean": 9915.578125
+      },
+      "selectivity": {
+        "p50": 0.0099085,
+        "p95": 0.010044,
+        "mean": 0.009915578125
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9859375
+      },
+      "completed_latency_ms": {
+        "p50": 820.8264950662851,
+        "p95": 1040.631581004709,
+        "mean": 826.6541072516702
+      },
+      "latency_ms": {
+        "p50": 820.8264950662851,
+        "p95": 1040.631581004709,
+        "mean": 826.6541072516702
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 339329024,
+      "rss_highwater_max": 484196352,
+      "cgroup_peak": 678735872,
+      "cgroup_file_cache_max": 340729856,
+      "cgroup_anon_max": 298975232,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.99375
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9890625
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9859375
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6401047836989164,
+        "p95": 0.8008006256073713,
+        "mean": 0.6520958963083103
+      },
+      "physical_read_bytes": {
+        "p50": 103849984.0,
+        "p95": 177033216.0,
+        "mean": 110190272
+      },
+      "user_cpu_ms": {
+        "p50": 336.08300000000037,
+        "p95": 513.8943499999989,
+        "mean": 329.75519531249995
+      },
+      "system_cpu_ms": {
+        "p50": 51.02850000000014,
+        "p95": 78.79930000000002,
+        "mean": 53.25146093750003
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 644.5248480886221,
+        "p95": 846.5548574691638,
+        "mean": 635.4052041278919
+      },
+      "vector_ms": {
+        "p50": 176.42454957962036,
+        "p95": 229.49487545490263,
+        "mean": 190.58190734684467
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 98.515625
+      },
+      "cascade_read_bytes": {
+        "p50": 48480256.0,
+        "p95": 117649408.0,
+        "mean": 60268032
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13229.5,
+          "p95": 32782.0,
+          "mean": 14415.796875
+        },
+        "posting_bytes": {
+          "p50": 6476371.0,
+          "p95": 15962430.0,
+          "mean": 7036655.328125
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.8125
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 98.515625
+        },
+        "header_seeks": {
+          "p50": 13235.5,
+          "p95": 32805.0,
+          "mean": 14425.3125
+        },
+        "candidates_scored": {
+          "p50": 1606.0,
+          "p95": 3376.0,
+          "mean": 1868.8125
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 14.0,
+          "mean": 1.90625
+        },
+        "wand_seeks": {
+          "p50": 144493.5,
+          "p95": 507549.0,
+          "mean": 194698.375
+        },
+        "filter_blocks": {
+          "p50": 5086.0,
+          "p95": 10273.0,
+          "mean": 5489.390625
+        },
+        "text_ms": {
+          "p50": 644.5248480886221,
+          "p95": 846.5548574691638,
+          "mean": 635.4052041278919
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 3951.0,
+          "p95": 11642.0,
+          "mean": 5397.3125
+        },
+        "stage2_reads": {
+          "p50": 3940.5,
+          "p95": 10897.0,
+          "mean": 5120.9375
+        },
+        "score_ms": {
+          "p50": 104.54000282287598,
+          "p95": 114.75047578811645,
+          "mean": 105.80644488334656
+        },
+        "stage2_scored": {
+          "p50": 5099.5,
+          "p95": 14929.0,
+          "mean": 6675.171875
+        },
+        "total_ms": {
+          "p50": 176.42454957962036,
+          "p95": 229.49487545490263,
+          "mean": 190.58190734684467
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 5099.5,
+          "p95": 14929.0,
+          "mean": 6850.578125
+        },
+        "read_ms": {
+          "p50": 47.727455377578735,
+          "p95": 97.27138130664824,
+          "mean": 60.972449131309986
+        },
+        "owned_bytes": {
+          "p50": 257668193.0,
+          "p95": 257689582.0,
+          "mean": 257670995.71875
+        },
+        "stage2_bytes": {
+          "p50": 17700864.0,
+          "p95": 51253248.0,
+          "mean": 23111872
+        },
+        "rerank_ms": {
+          "p50": 10.832605123519897,
+          "p95": 11.425697088241577,
+          "mean": 11.314224530011415
+        },
+        "route_ms": {
+          "p50": 13.282776117324829,
+          "p95": 13.862474083900452,
+          "mean": 12.107761725783348
+        },
+        "stage1_bytes": {
+          "p50": 18567168.0,
+          "p95": 54165504.0,
+          "mean": 24867328
+        },
+        "rerank_bytes": {
+          "p50": 12281856.0,
+          "p95": 12468224.0,
+          "mean": 12288832
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 95108.0,
+          "p95": 104974.0,
+          "mean": 82488
+        },
+        "decoded_assignments": {
+          "p50": 488470.5,
+          "p95": 835506.0,
+          "mean": 546147.46875
+        },
+        "metadata_reads": {
+          "p50": 24576.0,
+          "p95": 24576.0,
+          "mean": 24320.375
+        },
+        "directory_bytes": {
+          "p50": 9600096.0,
+          "p95": 9600096.0,
+          "mean": 9600096
+        },
+        "scratch_bytes": {
+          "p50": 1328801.0,
+          "p95": 1350190.0,
+          "mean": 1331603.71875
+        },
+        "matched_assignments": {
+          "p50": 5099.5,
+          "p95": 14929.0,
+          "mean": 6850.578125
+        },
+        "metadata_bytes": {
+          "p50": 4121352.0,
+          "p95": 6919688.0,
+          "mean": 4582941.375
+        },
+        "metadata_ns": {
+          "p50": 13582135.0,
+          "p95": 17332231.199999996,
+          "mean": 14336016.421875
+        }
+      }
+    },
+    "cat1/evicted": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 9993.0,
+        "p95": 10158.0,
+        "mean": 10012.78125
+      },
+      "selectivity": {
+        "p50": 0.009992999999999998,
+        "p95": 0.010158,
+        "mean": 0.01001278125
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "completed_latency_ms": {
+        "p50": 3151.696211658418,
+        "p95": 3958.682794659398,
+        "mean": 3056.460738494934
+      },
+      "latency_ms": {
+        "p50": 3151.696211658418,
+        "p95": 3958.682794659398,
+        "mean": 3056.460738494934
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 333684736,
+      "rss_highwater_max": 482009088,
+      "cgroup_peak": 999997440,
+      "cgroup_file_cache_max": 709554176,
+      "cgroup_anon_max": 293216256,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 1.0
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9996875
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9984375
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6395459268242121,
+        "p95": 0.8451025569811461,
+        "mean": 0.6648225874232594
+      },
+      "physical_read_bytes": {
+        "p50": 535865344.0,
+        "p95": 640020480.0,
+        "mean": 518574720
+      },
+      "user_cpu_ms": {
+        "p50": 356.6039999999999,
+        "p95": 559.3423499999997,
+        "mean": 347.6792499999999
+      },
+      "system_cpu_ms": {
+        "p50": 237.58499999999992,
+        "p95": 299.8993999999999,
+        "mean": 233.77235156250006
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 2963.2117992732674,
+        "p95": 3770.9926626877855,
+        "mean": 2865.1544896019914
+      },
+      "vector_ms": {
+        "p50": 187.7089340686798,
+        "p95": 190.16859631538392,
+        "mean": 190.62113787978888
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 98.5
+      },
+      "cascade_read_bytes": {
+        "p50": 141463552.0,
+        "p95": 142221312.0,
+        "mean": 141410624
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 13135.0,
+          "p95": 32796.0,
+          "mean": 14401.359375
+        },
+        "posting_bytes": {
+          "p50": 6431205.5,
+          "p95": 15969667.0,
+          "mean": 7029676.0625
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.8125
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 98.5
+        },
+        "header_seeks": {
+          "p50": 13143.5,
+          "p95": 32819.0,
+          "mean": 14410.875
+        },
+        "candidates_scored": {
+          "p50": 1523.5,
+          "p95": 3546.0,
+          "mean": 1872.359375
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 14.0,
+          "mean": 2.1875
+        },
+        "wand_seeks": {
+          "p50": 142365.0,
+          "p95": 477467.0,
+          "mean": 194383.296875
+        },
+        "filter_blocks": {
+          "p50": 5051.0,
+          "p95": 10210.0,
+          "mean": 5465.21875
+        },
+        "text_ms": {
+          "p50": 2963.2117992732674,
+          "p95": 3770.9926626877855,
+          "mean": 2865.1544896019914
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 15661.5,
+          "p95": 15823.0,
+          "mean": 15648.203125
+        },
+        "stage2_reads": {
+          "p50": 12079.5,
+          "p95": 12205.0,
+          "mean": 12082.5
+        },
+        "score_ms": {
+          "p50": 78.1567268371582,
+          "p95": 79.75958547592163,
+          "mean": 78.33896590024233
+        },
+        "stage2_scored": {
+          "p50": 16000.0,
+          "p95": 16000.0,
+          "mean": 16000
+        },
+        "total_ms": {
+          "p50": 187.7089340686798,
+          "p95": 190.16859631538392,
+          "mean": 190.62113787978888
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 19977.0,
+          "p95": 20306.0,
+          "mean": 20016.234375
+        },
+        "read_ms": {
+          "p50": 94.42386770248413,
+          "p95": 96.80137732028962,
+          "mean": 97.20403520017862
+        },
+        "owned_bytes": {
+          "p50": 254456738.0,
+          "p95": 254460471.0,
+          "mean": 254457166.203125
+        },
+        "stage2_bytes": {
+          "p50": 56592384.0,
+          "p95": 56938496.0,
+          "mean": 56580800
+        },
+        "rerank_ms": {
+          "p50": 10.692091941833496,
+          "p95": 10.973538661003113,
+          "mean": 10.881007689982653
+        },
+        "route_ms": {
+          "p50": 4.009397983551025,
+          "p95": 4.189613080024719,
+          "mean": 3.9057951644062996
+        },
+        "stage1_bytes": {
+          "p50": 72605696.0,
+          "p95": 73367552.0,
+          "mean": 72534592
+        },
+        "rerank_bytes": {
+          "p50": 12292096.0,
+          "p95": 12484608.0,
+          "mean": 12295232
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 15661.0,
+          "p95": 15823.0,
+          "mean": 15648.09375
+        },
+        "decoded_assignments": {
+          "p50": 726796.5,
+          "p95": 736019.0,
+          "mean": 727600.875
+        },
+        "metadata_reads": {
+          "p50": 15662.0,
+          "p95": 15824.0,
+          "mean": 15649.09375
+        },
+        "directory_bytes": {
+          "p50": 6401704.0,
+          "p95": 6401704.0,
+          "mean": 6401704
+        },
+        "scratch_bytes": {
+          "p50": 1315738.0,
+          "p95": 1319471.0,
+          "mean": 1316166.203125
+        },
+        "matched_assignments": {
+          "p50": 19977.0,
+          "p95": 20306.0,
+          "mean": 20016.234375
+        },
+        "metadata_bytes": {
+          "p50": 792643.5,
+          "p95": 802721.0,
+          "mean": 793702.75
+        },
+        "metadata_ns": {
+          "p50": 9104288.0,
+          "p95": 9357316.8,
+          "mean": 9101481.34375
+        }
+      }
+    },
+    "cat50/evicted": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 500272.0,
+        "p95": 500272.0,
+        "mean": 500042.5
+      },
+      "selectivity": {
+        "p50": 0.500272,
+        "p95": 0.500272,
+        "mean": 0.5000425000000001
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9875
+      },
+      "completed_latency_ms": {
+        "p50": 1689.113455126062,
+        "p95": 2720.2164817834273,
+        "mean": 1644.279957155959
+      },
+      "latency_ms": {
+        "p50": 1689.113455126062,
+        "p95": 2720.2164817834273,
+        "mean": 1644.279957155959
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 336486400,
+      "rss_highwater_max": 480972800,
+      "cgroup_peak": 950640640,
+      "cgroup_file_cache_max": 647815168,
+      "cgroup_anon_max": 296017920,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.996875
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9865625
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9875
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.6354254595935345,
+        "p95": 0.8349671818315981,
+        "mean": 0.6568005545123015
+      },
+      "physical_read_bytes": {
+        "p50": 331216896.0,
+        "p95": 478572544.0,
+        "mean": 325175296
+      },
+      "user_cpu_ms": {
+        "p50": 256.09600000000034,
+        "p95": 398.5834499999999,
+        "mean": 256.26246875000004
+      },
+      "system_cpu_ms": {
+        "p50": 151.22999999999996,
+        "p95": 223.72855000000035,
+        "mean": 146.1274140625
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 1442.7695844788104,
+        "p95": 2470.3965759137645,
+        "mean": 1394.9582455898053
+      },
+      "vector_ms": {
+        "p50": 247.94277667999268,
+        "p95": 255.42763714790343,
+        "mean": 248.64758198708296
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "cascade_read_bytes": {
+        "p50": 142911488.0,
+        "p95": 146583552.0,
+        "mean": 142135232
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 10141.0,
+          "p95": 30135.0,
+          "mean": 11770.078125
+        },
+        "posting_bytes": {
+          "p50": 4957725.5,
+          "p95": 14674700.0,
+          "mean": 5749744.703125
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.984375
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 100
+        },
+        "header_seeks": {
+          "p50": 10150.5,
+          "p95": 30190.0,
+          "mean": 11807.265625
+        },
+        "candidates_scored": {
+          "p50": 8854.5,
+          "p95": 18990.0,
+          "mean": 10425.75
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 15.0,
+          "mean": 29.390625
+        },
+        "wand_seeks": {
+          "p50": 84273.0,
+          "p95": 334045.0,
+          "mean": 116546.328125
+        },
+        "filter_blocks": {
+          "p50": 1887.0,
+          "p95": 4628.0,
+          "mean": 1952.328125
+        },
+        "text_ms": {
+          "p50": 1442.7695844788104,
+          "p95": 2470.3965759137645,
+          "mean": 1394.9582455898053
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 24576.0,
+          "p95": 24576.0,
+          "mean": 24576
+        },
+        "stage2_reads": {
+          "p50": 6263.0,
+          "p95": 7054.0,
+          "mean": 6085.359375
+        },
+        "score_ms": {
+          "p50": 117.20798373222351,
+          "p95": 119.53066067695617,
+          "mean": 117.30995259433985
+        },
+        "stage2_scored": {
+          "p50": 16000.0,
+          "p95": 16000.0,
+          "mean": 16000
+        },
+        "total_ms": {
+          "p50": 247.94277667999268,
+          "p95": 255.42763714790343,
+          "mean": 248.64758198708296
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 196671.5,
+          "p95": 225563.0,
+          "mean": 198510.421875
+        },
+        "read_ms": {
+          "p50": 105.71366024017334,
+          "p95": 109.85995714664459,
+          "mean": 106.3537617623806
+        },
+        "owned_bytes": {
+          "p50": 254444372.5,
+          "p95": 254445980.0,
+          "mean": 254444478.796875
+        },
+        "stage2_bytes": {
+          "p50": 28065792.0,
+          "p95": 31924224.0,
+          "mean": 27360448
+        },
+        "rerank_ms": {
+          "p50": 10.89318561553955,
+          "p95": 11.477730917930602,
+          "mean": 10.951537612825632
+        },
+        "route_ms": {
+          "p50": 13.575346231460571,
+          "p95": 13.738926196098328,
+          "mean": 13.570995640009642
+        },
+        "stage1_bytes": {
+          "p50": 102330368.0,
+          "p95": 103759872.0,
+          "mean": 102484672
+        },
+        "rerank_bytes": {
+          "p50": 12290048.0,
+          "p95": 12394496.0,
+          "mean": 12290112
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 120657.0,
+          "p95": 120836.0,
+          "mean": 120732.515625
+        },
+        "decoded_assignments": {
+          "p50": 388110.0,
+          "p95": 445581.0,
+          "mean": 391609.453125
+        },
+        "metadata_reads": {
+          "p50": 24577.0,
+          "p95": 24577.0,
+          "mean": 24577
+        },
+        "directory_bytes": {
+          "p50": 6400136.0,
+          "p95": 6400136.0,
+          "mean": 6400136
+        },
+        "scratch_bytes": {
+          "p50": 1304940.5,
+          "p95": 1306548.0,
+          "mean": 1305046.796875
+        },
+        "matched_assignments": {
+          "p50": 196671.5,
+          "p95": 225563.0,
+          "mean": 198510.421875
+        },
+        "metadata_bytes": {
+          "p50": 321995.0,
+          "p95": 333174.0,
+          "mean": 322554.125
+        },
+        "metadata_ns": {
+          "p50": 12161265.0,
+          "p95": 12847099.75,
+          "mean": 12246947.5
+        }
+      }
+    },
+    "unfiltered/evicted": {
+      "measurements": 128,
+      "queries": 64,
+      "completed": 128,
+      "timeouts": 0,
+      "errors": 0,
+      "eligible_count": {
+        "p50": 1000000.0,
+        "p95": 1000000.0,
+        "mean": 1000000
+      },
+      "selectivity": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 1.0
+      },
+      "all_queries_rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9765625
+      },
+      "completed_latency_ms": {
+        "p50": 220.65290831960738,
+        "p95": 274.6310764923692,
+        "mean": 220.93280692206463
+      },
+      "latency_ms": {
+        "p50": 220.65290831960738,
+        "p95": 274.6310764923692,
+        "mean": 220.93280692206463
+      },
+      "censored_elapsed_ms": {
+        "p50": null,
+        "p95": null,
+        "mean": null
+      },
+      "query_rss_max": 334168064,
+      "rss_highwater_max": 479858688,
+      "cgroup_peak": 674570240,
+      "cgroup_file_cache_max": 280854528,
+      "cgroup_anon_max": 293834752,
+      "dense_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.990625
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.98078125
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9765625
+      },
+      "api_and_fusion_ms": {
+        "p50": 0.5618178583681583,
+        "p95": 0.7205081984400749,
+        "mean": 0.5979177343833726
+      },
+      "physical_read_bytes": {
+        "p50": 112199680.0,
+        "p95": 124534784.0,
+        "mean": 112184512
+      },
+      "user_cpu_ms": {
+        "p50": 112.94349999999963,
+        "p95": 157.21355000000025,
+        "mean": 116.9012265625
+      },
+      "system_cpu_ms": {
+        "p50": 29.95149999999991,
+        "p95": 39.006800000000005,
+        "mean": 30.426335937500003
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "filter_all_exact": true,
+      "lexical_backends": {
+        "block-max-wand-native": 128
+      },
+      "text_ms": {
+        "p50": 37.176430923864245,
+        "p95": 98.28866696916519,
+        "mean": 42.267549248208525
+      },
+      "vector_ms": {
+        "p50": 178.12745785713196,
+        "p95": 188.42597177028654,
+        "mean": 178.05381594970822
+      },
+      "dense_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "lexical_count": {
+        "p50": 100.0,
+        "p95": 100.0,
+        "mean": 100
+      },
+      "cascade_read_bytes": {
+        "p50": 103284736.0,
+        "p95": 109522944.0,
+        "mean": 103012352
+      },
+      "text_counters": {
+        "generation": {
+          "p50": 3912.0,
+          "p95": 3912.0,
+          "mean": 3912
+        },
+        "blocks_decoded": {
+          "p50": 10124.5,
+          "p95": 29973.0,
+          "mean": 11383.140625
+        },
+        "posting_bytes": {
+          "p50": 4949691.0,
+          "p95": 14595698.0,
+          "mean": 5561293.5
+        },
+        "global_terminations": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.984375
+        },
+        "results": {
+          "p50": 100.0,
+          "p95": 100.0,
+          "mean": 100
+        },
+        "header_seeks": {
+          "p50": 10134.5,
+          "p95": 30024.0,
+          "mean": 11438.484375
+        },
+        "candidates_scored": {
+          "p50": 11743.5,
+          "p95": 28146.0,
+          "mean": 13317.640625
+        },
+        "blocks_pruned": {
+          "p50": 0.0,
+          "p95": 32.0,
+          "mean": 58.015625
+        },
+        "wand_seeks": {
+          "p50": 71808.5,
+          "p95": 305915.0,
+          "mean": 102952.25
+        },
+        "filter_blocks": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "text_ms": {
+          "p50": 37.176430923864245,
+          "p95": 98.28866696916519,
+          "mean": 42.267549248208525
+        }
+      },
+      "vector_counters": {
+        "stage1_reads": {
+          "p50": 16772.5,
+          "p95": 18047.0,
+          "mean": 16800.0625
+        },
+        "stage2_reads": {
+          "p50": 4865.5,
+          "p95": 5605.0,
+          "mean": 4685.84375
+        },
+        "score_ms": {
+          "p50": 68.41593027114868,
+          "p95": 72.73312094211578,
+          "mean": 68.4662285298109
+        },
+        "stage2_scored": {
+          "p50": 16000.0,
+          "p95": 16000.0,
+          "mean": 16000
+        },
+        "total_ms": {
+          "p50": 178.12745785713196,
+          "p95": 188.42597177028654,
+          "mean": 178.05381594970822
+        },
+        "rerank_reads": {
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "mean": 2000
+        },
+        "stage1_scored": {
+          "p50": 235071.5,
+          "p95": 298090.0,
+          "mean": 240803.203125
+        },
+        "read_ms": {
+          "p50": 86.34940886497498,
+          "p95": 92.21896166801451,
+          "mean": 86.23188894614577
+        },
+        "owned_bytes": {
+          "p50": 245625904.0,
+          "p95": 245625904.0,
+          "mean": 245625904
+        },
+        "stage2_bytes": {
+          "p50": 21647360.0,
+          "p95": 24510464.0,
+          "mean": 20792704
+        },
+        "rerank_ms": {
+          "p50": 11.184457063674927,
+          "p95": 11.925963401794434,
+          "mean": 11.317646585404873
+        },
+        "route_ms": {
+          "p50": 11.706249713897705,
+          "p95": 11.970529055595398,
+          "mean": 11.71066528186202
+        },
+        "stage1_bytes": {
+          "p50": 69611520.0,
+          "p95": 75001856.0,
+          "mean": 69914752
+        },
+        "rerank_bytes": {
+          "p50": 12308480.0,
+          "p95": 12382208.0,
+          "mean": 12304896
+        }
+      },
+      "metadata_counters": {
+        "eligible_cells": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "decoded_assignments": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "metadata_reads": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "directory_bytes": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "scratch_bytes": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "matched_assignments": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "metadata_bytes": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        },
+        "metadata_ns": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "mean": 0
+        }
+      }
+    }
+  },
+  "opening": {
+    "validation-0-unfiltered-retained": {
+      "text_seconds": 0.0038983640260994434,
+      "cascade_seconds": 0.368960184045136,
+      "initial_eviction_seconds": 0.074548349250108,
+      "warmup_seconds": 0.004452461376786232,
+      "peak_rss_bytes": 479768576,
+      "cgroup_peak_bytes": 674807808
+    },
+    "validation-0-cat50-retained": {
+      "text_seconds": 0.0036336909979581833,
+      "cascade_seconds": 0.38048487482592463,
+      "initial_eviction_seconds": 0.014655867125838995,
+      "warmup_seconds": 0.004495758097618818,
+      "peak_rss_bytes": 480923648,
+      "cgroup_peak_bytes": 675856384
+    },
+    "validation-0-cat1-retained": {
+      "text_seconds": 0.0036509069614112377,
+      "cascade_seconds": 0.37090697698295116,
+      "initial_eviction_seconds": 0.07081691501662135,
+      "warmup_seconds": 0.004406941123306751,
+      "peak_rss_bytes": 482037760,
+      "cgroup_peak_bytes": 676671488
+    },
+    "validation-0-date1-retained": {
+      "text_seconds": 0.003552426118403673,
+      "cascade_seconds": 0.38681699614971876,
+      "initial_eviction_seconds": 0.058690047822892666,
+      "warmup_seconds": 0.004411342088133097,
+      "peak_rss_bytes": 484405248,
+      "cgroup_peak_bytes": 678473728
+    },
+    "validation-0-date01-retained": {
+      "text_seconds": 0.0035251621156930923,
+      "cascade_seconds": 0.39072219282388687,
+      "initial_eviction_seconds": 0.021453056018799543,
+      "warmup_seconds": 0.004435278009623289,
+      "peak_rss_bytes": 483999744,
+      "cgroup_peak_bytes": 678690816
+    },
+    "validation-0-cat_and_date-retained": {
+      "text_seconds": 0.0035194018855690956,
+      "cascade_seconds": 0.37143384385854006,
+      "initial_eviction_seconds": 0.021993255242705345,
+      "warmup_seconds": 0.004568471107631922,
+      "peak_rss_bytes": 483008512,
+      "cgroup_peak_bytes": 677687296
+    },
+    "validation-1-cat_and_date-evicted": {
+      "text_seconds": 0.003574795089662075,
+      "cascade_seconds": 0.38019295781850815,
+      "initial_eviction_seconds": 0.07243403978645802,
+      "warmup_seconds": 0.004337704740464687,
+      "peak_rss_bytes": 482811904,
+      "cgroup_peak_bytes": 677724160
+    },
+    "validation-1-date01-evicted": {
+      "text_seconds": 0.0018178238533437252,
+      "cascade_seconds": 0.38136008800938725,
+      "initial_eviction_seconds": 0.055798147805035114,
+      "warmup_seconds": 0.004515776876360178,
+      "peak_rss_bytes": 484048896,
+      "cgroup_peak_bytes": 678735872
+    },
+    "validation-1-date1-evicted": {
+      "text_seconds": 0.0037068487145006657,
+      "cascade_seconds": 0.3692689440213144,
+      "initial_eviction_seconds": 0.015031157061457634,
+      "warmup_seconds": 0.004510626196861267,
+      "peak_rss_bytes": 484196352,
+      "cgroup_peak_bytes": 678735872
+    },
+    "validation-1-cat1-evicted": {
+      "text_seconds": 0.003517602104693651,
+      "cascade_seconds": 0.3808502280153334,
+      "initial_eviction_seconds": 0.015515048988163471,
+      "warmup_seconds": 0.004525425843894482,
+      "peak_rss_bytes": 481996800,
+      "cgroup_peak_bytes": 676933632
+    },
+    "validation-1-cat50-evicted": {
+      "text_seconds": 0.0035802610218524933,
+      "cascade_seconds": 0.3675135769881308,
+      "initial_eviction_seconds": 0.05608622683212161,
+      "warmup_seconds": 0.004442470148205757,
+      "peak_rss_bytes": 480624640,
+      "cgroup_peak_bytes": 675856384
+    },
+    "validation-1-unfiltered-evicted": {
+      "text_seconds": 0.0036613652482628822,
+      "cascade_seconds": 0.39020842406898737,
+      "initial_eviction_seconds": 0.0250448202714324,
+      "warmup_seconds": 0.004465990234166384,
+      "peak_rss_bytes": 479850496,
+      "cgroup_peak_bytes": 674570240
+    },
+    "validation-2-unfiltered-evicted": {
+      "text_seconds": 0.0035859569907188416,
+      "cascade_seconds": 0.37655988708138466,
+      "initial_eviction_seconds": 0.005413911771029234,
+      "warmup_seconds": 0.004492294974625111,
+      "peak_rss_bytes": 479858688,
+      "cgroup_peak_bytes": 674541568
+    },
+    "validation-2-cat50-evicted": {
+      "text_seconds": 0.003502180799841881,
+      "cascade_seconds": 0.38958732690662146,
+      "initial_eviction_seconds": 0.005506375804543495,
+      "warmup_seconds": 0.0044495421461761,
+      "peak_rss_bytes": 480972800,
+      "cgroup_peak_bytes": 675905536
+    },
+    "validation-2-cat1-evicted": {
+      "text_seconds": 0.0037587592378258705,
+      "cascade_seconds": 0.34855051478371024,
+      "initial_eviction_seconds": 0.026569196954369545,
+      "warmup_seconds": 0.00434936722740531,
+      "peak_rss_bytes": 482009088,
+      "cgroup_peak_bytes": 676671488
+    },
+    "validation-2-date1-evicted": {
+      "text_seconds": 0.0036033671349287033,
+      "cascade_seconds": 0.3722408120520413,
+      "initial_eviction_seconds": 0.04844575934112072,
+      "warmup_seconds": 0.004341673105955124,
+      "peak_rss_bytes": 484126720,
+      "cgroup_peak_bytes": 678735872
+    },
+    "validation-2-date01-evicted": {
+      "text_seconds": 0.0035903751850128174,
+      "cascade_seconds": 0.36689351219683886,
+      "initial_eviction_seconds": 0.014970079064369202,
+      "warmup_seconds": 0.004501305054873228,
+      "peak_rss_bytes": 484188160,
+      "cgroup_peak_bytes": 678735872
+    },
+    "validation-2-cat_and_date-evicted": {
+      "text_seconds": 0.001796468161046505,
+      "cascade_seconds": 0.3677435340359807,
+      "initial_eviction_seconds": 0.015701265074312687,
+      "warmup_seconds": 0.004250216763466597,
+      "peak_rss_bytes": 482910208,
+      "cgroup_peak_bytes": 677949440
+    },
+    "validation-3-cat_and_date-retained": {
+      "text_seconds": 0.0035777203738689423,
+      "cascade_seconds": 0.3644689489156008,
+      "initial_eviction_seconds": 0.06460947310552001,
+      "warmup_seconds": 0.004311225842684507,
+      "peak_rss_bytes": 482660352,
+      "cgroup_peak_bytes": 677658624
+    },
+    "validation-3-date01-retained": {
+      "text_seconds": 0.003595511894673109,
+      "cascade_seconds": 0.37970307283103466,
+      "initial_eviction_seconds": 0.06066607404500246,
+      "warmup_seconds": 0.00429261801764369,
+      "peak_rss_bytes": 484179968,
+      "cgroup_peak_bytes": 678735872
+    },
+    "validation-3-date1-retained": {
+      "text_seconds": 0.003606008365750313,
+      "cascade_seconds": 0.3837899211794138,
+      "initial_eviction_seconds": 0.02208579471334815,
+      "warmup_seconds": 0.004420425742864609,
+      "peak_rss_bytes": 484032512,
+      "cgroup_peak_bytes": 679002112
+    },
+    "validation-3-cat1-retained": {
+      "text_seconds": 0.0035238321870565414,
+      "cascade_seconds": 0.3828328191302717,
+      "initial_eviction_seconds": 0.02209561876952648,
+      "warmup_seconds": 0.00444997800514102,
+      "peak_rss_bytes": 481968128,
+      "cgroup_peak_bytes": 676638720
+    },
+    "validation-3-cat50-retained": {
+      "text_seconds": 0.003627592232078314,
+      "cascade_seconds": 0.3799117631278932,
+      "initial_eviction_seconds": 0.05916714575141668,
+      "warmup_seconds": 0.004446698352694511,
+      "peak_rss_bytes": 480919552,
+      "cgroup_peak_bytes": 675590144
+    },
+    "validation-3-unfiltered-retained": {
+      "text_seconds": 0.0035836081951856613,
+      "cascade_seconds": 0.38981438195332885,
+      "initial_eviction_seconds": 0.07190018426626921,
+      "warmup_seconds": 0.004446810577064753,
+      "peak_rss_bytes": 479571968,
+      "cgroup_peak_bytes": 674541568
+    }
+  },
+  "baseline_relative": {
+    "unfiltered/retained": {
+      "median_ratio": 1.0,
+      "physical_read_ratio": 1.0
+    },
+    "cat50/retained": {
+      "median_ratio": 1.8590285346606934,
+      "physical_read_ratio": 1.451959120066949
+    },
+    "cat1/retained": {
+      "median_ratio": 2.368374412145812,
+      "physical_read_ratio": 1.444883934855313
+    },
+    "date1/retained": {
+      "median_ratio": 2.0048250172394533,
+      "physical_read_ratio": 0.6012656103026319
+    },
+    "date01/retained": {
+      "median_ratio": 2.641021110093139,
+      "physical_read_ratio": 0.1705119025600927
+    },
+    "cat_and_date/retained": {
+      "median_ratio": 3.32323110289156,
+      "physical_read_ratio": 0.6920536471294867
+    },
+    "cat_and_date/evicted": {
+      "median_ratio": 17.361946992500055,
+      "physical_read_ratio": 4.447251756106939
+    },
+    "date01/evicted": {
+      "median_ratio": 4.326227906012472,
+      "physical_read_ratio": 0.6008005097887309
+    },
+    "date1/evicted": {
+      "median_ratio": 3.7199894681530736,
+      "physical_read_ratio": 0.9822235711111352
+    },
+    "cat1/evicted": {
+      "median_ratio": 14.283501793202316,
+      "physical_read_ratio": 4.6225161633719996
+    },
+    "cat50/evicted": {
+      "median_ratio": 7.655069982941014,
+      "physical_read_ratio": 2.898575660782836
+    },
+    "unfiltered/evicted": {
+      "median_ratio": 1.0,
+      "physical_read_ratio": 1.0
+    }
+  },
+  "source": {
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/report.json": {
+      "device": 66306,
+      "inode": 19171814,
+      "size": 25488,
+      "mtime_ns": 1795358129135033292
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/fields.json": {
+      "device": 66306,
+      "inode": 19171815,
+      "size": 11825,
+      "mtime_ns": 1795358122714101408
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/cases.json": {
+      "device": 66306,
+      "inode": 19171809,
+      "size": 161624,
+      "mtime_ns": 1795358116393999554
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/panel.json": {
+      "device": 66306,
+      "inode": 19171798,
+      "size": 2621020,
+      "mtime_ns": 1795341395475261331
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/truth/reference.json": {
+      "device": 66306,
+      "inode": 19171865,
+      "size": 5264288,
+      "mtime_ns": 1795358624744426453
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/truth/dense-truth.npz": {
+      "device": 66306,
+      "inode": 19171862,
+      "size": 727420,
+      "mtime_ns": 1795358490319789256
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/truth/dense-truth.json": {
+      "device": 66306,
+      "inode": 19171863,
+      "size": 38538,
+      "mtime_ns": 1795358490320776123
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/base.f16bin": {
+      "device": 66306,
+      "inode": 19171404,
+      "size": 2048000008,
+      "mtime_ns": 1795338759931180953
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset/meta.bin": {
+      "device": 66306,
+      "inode": 19171406,
+      "size": 213128600,
+      "mtime_ns": 1795338787761576466
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset/prefix.bin": {
+      "device": 66306,
+      "inode": 19171407,
+      "size": 570003456,
+      "mtime_ns": 1795338786708561907
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset/suffix.bin": {
+      "device": 66306,
+      "inode": 19171408,
+      "size": 577789952,
+      "mtime_ns": 1795338786708561907
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/text.db": {
+      "device": 66306,
+      "inode": 19171794,
+      "size": 3136802816,
+      "mtime_ns": 1795358115903998259
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/metadata/bench_group2.u32": {
+      "device": 66306,
+      "inode": 19171802,
+      "size": 4000000,
+      "mtime_ns": 1795357962213603695
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/metadata/bench_group2.present.u8": {
+      "device": 66306,
+      "inode": 19171803,
+      "size": 1000000,
+      "mtime_ns": 1795357962213603695
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/columns/bench_group2.cat": {
+      "device": 66306,
+      "inode": 19171810,
+      "size": 8571578,
+      "mtime_ns": 1795358118144004180
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/metadata/bench_group100.u32": {
+      "device": 66306,
+      "inode": 19171804,
+      "size": 4000000,
+      "mtime_ns": 1795357962213603695
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/metadata/bench_group100.present.u8": {
+      "device": 66306,
+      "inode": 19171805,
+      "size": 1000000,
+      "mtime_ns": 1795357962213603695
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/columns/bench_group100.cat": {
+      "device": 66306,
+      "inode": 19171811,
+      "size": 12304148,
+      "mtime_ns": 1795358119722008353
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/metadata/bench_published_at.i64": {
+      "device": 66306,
+      "inode": 19171806,
+      "size": 8000000,
+      "mtime_ns": 1795357962213603695
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/metadata/bench_published_at.present.u8": {
+      "device": 66306,
+      "inode": 19171807,
+      "size": 1000000,
+      "mtime_ns": 1795357962213603695
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/columns/bench_published_at.rng": {
+      "device": 66306,
+      "inode": 19171812,
+      "size": 26745896,
+      "mtime_ns": 1795358121247012388
+    },
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/columns/prefix-pages.bin": {
+      "device": 66306,
+      "inode": 19171813,
+      "size": 1113376,
+      "mtime_ns": 1795358122665016142
+    }
+  },
+  "native_sha256": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+  "cascade_sha256": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+  "queries": 64,
+  "searches": 1536,
+  "activity_samples": 1805,
+  "all_successful_rankings_identical_across_repeats": true,
+  "notes": [
+    "Agreement with exact filtered FTS5top100 + exhaustive vector top100 RRF60; not judged relevance.",
+    "Metadata are synthetic and independent of document semantics. Panel reused from previous unfiltered study.",
+    "Missing or censored cases remain explicit; no result-dependent validation exclusion."
+  ]
+}

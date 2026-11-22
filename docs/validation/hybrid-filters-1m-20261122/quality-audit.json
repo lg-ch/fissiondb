@@ -1,0 +1,617 @@
+{
+  "verified": true,
+  "scope": "Read-only audit of completed 24 validation passes; no query replay, corpus scan or engine modification.",
+  "validation_passes": 24,
+  "calibration_queries": 128,
+  "calibration_attempts": [
+    {
+      "case": "unfiltered",
+      "probes": 24576,
+      "queries": 16,
+      "recomputed_quality": 0.99375
+    },
+    {
+      "case": "cat50",
+      "probes": 24576,
+      "queries": 16,
+      "recomputed_quality": 0.9875
+    },
+    {
+      "case": "cat1",
+      "probes": 24576,
+      "queries": 16,
+      "recomputed_quality": 1.0
+    },
+    {
+      "case": "date1",
+      "probes": 24576,
+      "queries": 16,
+      "recomputed_quality": 0.9875
+    },
+    {
+      "case": "date01",
+      "probes": 24576,
+      "queries": 16,
+      "recomputed_quality": 0.9375
+    },
+    {
+      "case": "date01",
+      "probes": 49152,
+      "queries": 16,
+      "recomputed_quality": 0.9875
+    },
+    {
+      "case": "cat_and_date",
+      "probes": 24576,
+      "queries": 16,
+      "recomputed_quality": 0.975
+    },
+    {
+      "case": "cat_and_date",
+      "probes": 49152,
+      "queries": 16,
+      "recomputed_quality": 1.0
+    }
+  ],
+  "calibration_validation_ids_disjoint": true,
+  "validation_queries": 1536,
+  "distinct_case_query_pairs": 384,
+  "matches": {
+    "exact_lexical_vs_filtered_FTS": 1536,
+    "independent_RRF_recomputed": 1536,
+    "repeat_ranked_ids_scores_all_branches": 1152,
+    "repeat_non_timing_algorithm_counters": 1152
+  },
+  "errors": [],
+  "cases": {
+    "unfiltered": {
+      "distinct_queries": 64,
+      "probes": 24576,
+      "calibration_mean": 0.99375,
+      "calibration_target_met": true,
+      "validation_target_met": false,
+      "quality": {
+        "rrf_recall_at_10": {
+          "mean": 0.9765625,
+          "minimum": 0.6,
+          "queries_below_95": 10,
+          "queries_below_100": 10
+        },
+        "dense_recall_at_10": {
+          "mean": 0.990625,
+          "minimum": 0.8,
+          "queries_below_95": 4,
+          "queries_below_100": 4
+        },
+        "dense_recall_at_100": {
+          "mean": 0.98078125,
+          "minimum": 0.79,
+          "queries_below_95": 8,
+          "queries_below_100": 28
+        }
+      },
+      "worst_rrf": [
+        {
+          "query_id": "3081968",
+          "text": "what is in connecticut",
+          "rrf_recall_at_10": 0.6,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.9,
+          "missing_GT_RRF": [
+            {
+              "rank": 7,
+              "id": 162666
+            },
+            {
+              "rank": 8,
+              "id": 487855
+            },
+            {
+              "rank": 9,
+              "id": 487856
+            },
+            {
+              "rank": 10,
+              "id": 708251
+            }
+          ]
+        },
+        {
+          "query_id": "1103153",
+          "text": "who is thomas m cooley",
+          "rrf_recall_at_10": 0.8,
+          "dense_recall_at_10": 0.9,
+          "dense_recall_at_100": 0.79,
+          "missing_GT_RRF": [
+            {
+              "rank": 1,
+              "id": 882146
+            },
+            {
+              "rank": 2,
+              "id": 882145
+            }
+          ]
+        },
+        {
+          "query_id": "1114847",
+          "text": "what is dm marketing buffalo",
+          "rrf_recall_at_10": 0.8,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.93,
+          "missing_GT_RRF": [
+            {
+              "rank": 3,
+              "id": 780478
+            },
+            {
+              "rank": 4,
+              "id": 877958
+            }
+          ]
+        }
+      ],
+      "short_lexical_windows": [],
+      "dense_windows_all_full": true
+    },
+    "cat50": {
+      "distinct_queries": 64,
+      "probes": 24576,
+      "calibration_mean": 0.9875,
+      "calibration_target_met": true,
+      "validation_target_met": true,
+      "quality": {
+        "rrf_recall_at_10": {
+          "mean": 0.9875,
+          "minimum": 0.8,
+          "queries_below_95": 6,
+          "queries_below_100": 6
+        },
+        "dense_recall_at_10": {
+          "mean": 0.996875,
+          "minimum": 0.9,
+          "queries_below_95": 2,
+          "queries_below_100": 2
+        },
+        "dense_recall_at_100": {
+          "mean": 0.9865625,
+          "minimum": 0.82,
+          "queries_below_95": 6,
+          "queries_below_100": 21
+        }
+      },
+      "worst_rrf": [
+        {
+          "query_id": "1103153",
+          "text": "who is thomas m cooley",
+          "rrf_recall_at_10": 0.8,
+          "dense_recall_at_10": 0.9,
+          "dense_recall_at_100": 0.82,
+          "missing_GT_RRF": [
+            {
+              "rank": 1,
+              "id": 882146
+            },
+            {
+              "rank": 3,
+              "id": 882145
+            }
+          ]
+        },
+        {
+          "query_id": "1114847",
+          "text": "what is dm marketing buffalo",
+          "rrf_recall_at_10": 0.8,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.93,
+          "missing_GT_RRF": [
+            {
+              "rank": 2,
+              "id": 780478
+            },
+            {
+              "rank": 3,
+              "id": 877958
+            }
+          ]
+        },
+        {
+          "query_id": "2010057",
+          "text": "what is a kester bar solder",
+          "rrf_recall_at_10": 0.9,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.94,
+          "missing_GT_RRF": [
+            {
+              "rank": 6,
+              "id": 441421
+            }
+          ]
+        }
+      ],
+      "short_lexical_windows": [],
+      "dense_windows_all_full": true
+    },
+    "cat1": {
+      "distinct_queries": 64,
+      "probes": 24576,
+      "calibration_mean": 1.0,
+      "calibration_target_met": true,
+      "validation_target_met": true,
+      "quality": {
+        "rrf_recall_at_10": {
+          "mean": 0.9984375,
+          "minimum": 0.9,
+          "queries_below_95": 1,
+          "queries_below_100": 1
+        },
+        "dense_recall_at_10": {
+          "mean": 1.0,
+          "minimum": 1.0,
+          "queries_below_95": 0,
+          "queries_below_100": 0
+        },
+        "dense_recall_at_100": {
+          "mean": 0.9996875,
+          "minimum": 0.98,
+          "queries_below_95": 0,
+          "queries_below_100": 1
+        }
+      },
+      "worst_rrf": [
+        {
+          "query_id": "1114847",
+          "text": "what is dm marketing buffalo",
+          "rrf_recall_at_10": 0.9,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.98,
+          "missing_GT_RRF": [
+            {
+              "rank": 10,
+              "id": 834172
+            }
+          ]
+        },
+        {
+          "query_id": "1052210",
+          "text": "who sings when i get to where i'm going",
+          "rrf_recall_at_10": 1.0,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 1.0,
+          "missing_GT_RRF": []
+        },
+        {
+          "query_id": "1103153",
+          "text": "who is thomas m cooley",
+          "rrf_recall_at_10": 1.0,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 1.0,
+          "missing_GT_RRF": []
+        }
+      ],
+      "short_lexical_windows": [
+        {
+          "query_id": "2032626",
+          "count": 4,
+          "reference_count": 4
+        }
+      ],
+      "dense_windows_all_full": true
+    },
+    "date1": {
+      "distinct_queries": 64,
+      "probes": 24576,
+      "calibration_mean": 0.9875,
+      "calibration_target_met": true,
+      "validation_target_met": true,
+      "quality": {
+        "rrf_recall_at_10": {
+          "mean": 0.9859375,
+          "minimum": 0.8,
+          "queries_below_95": 8,
+          "queries_below_100": 8
+        },
+        "dense_recall_at_10": {
+          "mean": 0.99375,
+          "minimum": 0.8,
+          "queries_below_95": 3,
+          "queries_below_100": 3
+        },
+        "dense_recall_at_100": {
+          "mean": 0.9890625,
+          "minimum": 0.83,
+          "queries_below_95": 1,
+          "queries_below_100": 30
+        }
+      },
+      "worst_rrf": [
+        {
+          "query_id": "1120094",
+          "text": "what did the case korematsu v. u.s. deal with, and what was the verdict by the supreme court?",
+          "rrf_recall_at_10": 0.8,
+          "dense_recall_at_10": 0.8,
+          "dense_recall_at_100": 0.98,
+          "missing_GT_RRF": [
+            {
+              "rank": 5,
+              "id": 776014
+            },
+            {
+              "rank": 10,
+              "id": 402725
+            }
+          ]
+        },
+        {
+          "query_id": "3081968",
+          "text": "what is in connecticut",
+          "rrf_recall_at_10": 0.9,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.83,
+          "missing_GT_RRF": [
+            {
+              "rank": 10,
+              "id": 54641
+            }
+          ]
+        },
+        {
+          "query_id": "717323",
+          "text": "what is an seo fellowship",
+          "rrf_recall_at_10": 0.9,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.95,
+          "missing_GT_RRF": [
+            {
+              "rank": 5,
+              "id": 347008
+            }
+          ]
+        }
+      ],
+      "short_lexical_windows": [
+        {
+          "query_id": "2032626",
+          "count": 5,
+          "reference_count": 5
+        }
+      ],
+      "dense_windows_all_full": true
+    },
+    "date01": {
+      "distinct_queries": 64,
+      "probes": 49152,
+      "calibration_mean": 0.9875,
+      "calibration_target_met": true,
+      "validation_target_met": true,
+      "quality": {
+        "rrf_recall_at_10": {
+          "mean": 0.990625,
+          "minimum": 0.8,
+          "queries_below_95": 5,
+          "queries_below_100": 5
+        },
+        "dense_recall_at_10": {
+          "mean": 1.0,
+          "minimum": 1.0,
+          "queries_below_95": 0,
+          "queries_below_100": 0
+        },
+        "dense_recall_at_100": {
+          "mean": 0.991875,
+          "minimum": 0.96,
+          "queries_below_95": 0,
+          "queries_below_100": 31
+        }
+      },
+      "worst_rrf": [
+        {
+          "query_id": "3100335",
+          "text": "Who murdered Charlotte and how was the crime discovered?",
+          "rrf_recall_at_10": 0.8,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.98,
+          "missing_GT_RRF": [
+            {
+              "rank": 7,
+              "id": 768430
+            },
+            {
+              "rank": 10,
+              "id": 424252
+            }
+          ]
+        },
+        {
+          "query_id": "576538",
+          "text": "what are ugg boots?",
+          "rrf_recall_at_10": 0.9,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.98,
+          "missing_GT_RRF": [
+            {
+              "rank": 10,
+              "id": 644551
+            }
+          ]
+        },
+        {
+          "query_id": "693059",
+          "text": "what is a norms",
+          "rrf_recall_at_10": 0.9,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.98,
+          "missing_GT_RRF": [
+            {
+              "rank": 10,
+              "id": 522683
+            }
+          ]
+        }
+      ],
+      "short_lexical_windows": [
+        {
+          "query_id": "2032626",
+          "count": 1,
+          "reference_count": 1
+        },
+        {
+          "query_id": "2052583",
+          "count": 53,
+          "reference_count": 53
+        },
+        {
+          "query_id": "126670",
+          "count": 37,
+          "reference_count": 37
+        }
+      ],
+      "dense_windows_all_full": true
+    },
+    "cat_and_date": {
+      "distinct_queries": 64,
+      "probes": 49152,
+      "calibration_mean": 1.0,
+      "calibration_target_met": true,
+      "validation_target_met": true,
+      "quality": {
+        "rrf_recall_at_10": {
+          "mean": 0.9984375,
+          "minimum": 0.9,
+          "queries_below_95": 1,
+          "queries_below_100": 1
+        },
+        "dense_recall_at_10": {
+          "mean": 0.9984375,
+          "minimum": 0.9,
+          "queries_below_95": 1,
+          "queries_below_100": 1
+        },
+        "dense_recall_at_100": {
+          "mean": 0.998125,
+          "minimum": 0.97,
+          "queries_below_95": 0,
+          "queries_below_100": 9
+        }
+      },
+      "worst_rrf": [
+        {
+          "query_id": "3081968",
+          "text": "what is in connecticut",
+          "rrf_recall_at_10": 0.9,
+          "dense_recall_at_10": 0.9,
+          "dense_recall_at_100": 0.97,
+          "missing_GT_RRF": [
+            {
+              "rank": 7,
+              "id": 507416
+            }
+          ]
+        },
+        {
+          "query_id": "1120094",
+          "text": "what did the case korematsu v. u.s. deal with, and what was the verdict by the supreme court?",
+          "rrf_recall_at_10": 1.0,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.98,
+          "missing_GT_RRF": []
+        },
+        {
+          "query_id": "1103153",
+          "text": "who is thomas m cooley",
+          "rrf_recall_at_10": 1.0,
+          "dense_recall_at_10": 1.0,
+          "dense_recall_at_100": 0.99,
+          "missing_GT_RRF": []
+        }
+      ],
+      "short_lexical_windows": [
+        {
+          "query_id": "2032626",
+          "count": 5,
+          "reference_count": 5
+        }
+      ],
+      "dense_windows_all_full": true
+    }
+  },
+  "all_reported_frozen_hashes_match": true,
+  "current_small_source_hashes_verified": 43,
+  "source_sha256": {
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-cat1-retained.jsonl": "7309d029338c8ec63d0c693afc27f767f8690ac46e4bd8e45b3778d4a22191ab",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-cat1-retained.json": "2fe6ec38e987af2e252ad268e08ac2c64ffa4189bb41573b4712519da32b9bf9",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-cat50-retained.jsonl": "2871e676ff97ff18d43d1ccc1a3ee3e438240e60b336e2a6de285cde3341c083",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-cat50-retained.json": "72c15b8e3d86981d9b6dd379f0190fbebc46ca39f269cc935f216581d5a74269",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-cat_and_date-retained.jsonl": "28b72186718d0349860766bb0de8d549b72fe126e5c3ab554bf247a717ea2558",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-cat_and_date-retained.json": "3ecb153ea90ee08c8446706d2daba271cbd94d59c2708f46e3b849f0cf21cce4",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-date01-retained.jsonl": "2578b8cfc06a4792d24020808a4418514dac5717e85b3cf6721e404b04c5abd8",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-date01-retained.json": "46f8a50597a8cea7b2d30e0a9f76a3b102f3b66a396e6beffd8c2b02c0e6c5e4",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-date1-retained.jsonl": "64859a17b708ff731b8c4abb552bedd3e8b958942e88ae9a456afd3cbbdf34bc",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-date1-retained.json": "9d09f3fb9cd9c22fc5f3bb827884b5b436b18eab233167098b8c7ad638b6d026",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-unfiltered-retained.jsonl": "7cd897d20af04f6cb84bdf16f0d6eb5709a6a55dfbe32a01f9031fb7e4e0bb25",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-0-unfiltered-retained.json": "79f5d1511a8231760bea7597a185912bb1e556f7c4f1ab714cbaa3f5fcd8dde8",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-cat1-evicted.jsonl": "a0b1e35b2c7488e73e770bb444c9b8f7c0e221e0889489fda282c028dd39fddc",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-cat1-evicted.json": "94e8c06f20cc49dbab968eb616098ed4923d7c560b34733bcdd99dfcc497725a",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-cat50-evicted.jsonl": "94eb574b669604a5e6ece95bdbe52bc1b3302c58da47fdb54e6684fd33f9cf95",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-cat50-evicted.json": "b4e9007f963bf8c43508eaac4ae9e12f5848a139e71ffb05cc632c7d4707c668",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-cat_and_date-evicted.jsonl": "4c6df99c829538e3163b9e08d99fc066354e6b282bf78319a6ea3750ea90c424",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-cat_and_date-evicted.json": "8401b07cde38bb5945c736747e55dfd1c9b416b5737ede37ccc8bf300dccc5bf",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-date01-evicted.jsonl": "d386e8a36f0ab369f04f0bc399fb09638b631a4487a94226ba52e761038c1897",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-date01-evicted.json": "70398177ea740a9dc9be0ea60c5532e997984a50095a62ac87d3cd9f377df665",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-date1-evicted.jsonl": "a0797fb9a6cf762635b057c1aaae6b6e07a9bd4a5c0c7ee6c03c4bd1708ade3c",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-date1-evicted.json": "6d07c74cd828faa34b3b4a6b3efa163315d634e75ac21a4a781b149947edb744",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-unfiltered-evicted.jsonl": "ddd19a9aa026500fa367b7ff97a644ce806bb5c2d912fe3226b6df363275c71d",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-1-unfiltered-evicted.json": "cdc39f970b3f346da1c239b14ade8b7e577d1132021985287b39fb0996fc0136",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-cat1-evicted.jsonl": "112e9886f15a12f709190d9231963255e89a1d748860a71566eb6f8cb1695be3",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-cat1-evicted.json": "d8be21d422bbab36494620e0effff3921c21f733b851484bbf9bd481281981f5",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-cat50-evicted.jsonl": "7b9c49a245dd5740dbe54ceff133b3bdbeca1a8a71448412be348d423119bc78",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-cat50-evicted.json": "f5070e1054bd87ab83125254cd623509df461247ed602a99bed1ca251169ae08",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-cat_and_date-evicted.jsonl": "fae02b6e7d99eb727e7b5367a3f6c7fddecac05d9d78f217b7bd494f3b13f8cd",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-cat_and_date-evicted.json": "0ce52c6b194a1312ae1065939b5d7164753c7ecead754023bc03b467dd149819",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-date01-evicted.jsonl": "01587547ce9edd8230b4433ee99afca1fc6d1ba8d46d8034ebf9526e7c847a50",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-date01-evicted.json": "a2bbea9ac598d6054ab7a18ebbfbcd0a246e340b5b1012a3feec6c87cfce5a82",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-date1-evicted.jsonl": "20b0ed4515329ba96638177e8376724f33c08342447ed0b127e455a75d06280f",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-date1-evicted.json": "f0d84700d9cbaaac7ef420a3b6d90d16728f42fa0fd20f4ab5f11d9a3206b526",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-unfiltered-evicted.jsonl": "1da2a6c20c2092377d901c60408c78aa5749b591d66396cbbc329845d132a2b2",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-2-unfiltered-evicted.json": "abbc81922cfe234f29536c236299b77880db543fdf9f40306972c9be08372ffa",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-cat1-retained.jsonl": "7aff420cba12bd2909ce030e44f0345f1790c071df42632c0e042394bd481fde",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-cat1-retained.json": "c81247f03e3cc00a57806e06d410201b7ae598a755e1a5c9cd136725ba55f5f0",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-cat50-retained.jsonl": "1921ee6152d6971517ed250bfc80bd91cf30b3120974f226d24f85cd3b92aea2",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-cat50-retained.json": "0f133893e99e0979c19e906abaea01dca7ff221697fcef0f7242a8e05f8409d3",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-cat_and_date-retained.jsonl": "011d896832fa9fff75a5a6421c125c95279e85ffc6b2c4092e7135703518ed15",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-cat_and_date-retained.json": "4f0c6cad6c211475ac67aa397d5e43a3fbf85294aec5f7a7d19f01120a44a793",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-date01-retained.jsonl": "2c278f052d6c0257cac83af6dd433d0163897c65d7625a5869e47e3f975e18dd",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-date01-retained.json": "96f8c69e970ef5137ae05285be5d8092cbe6f331ca637f8b464b5ecee034598b",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-date1-retained.jsonl": "0b67e0447a2d0e0bb58f1585fe7bd09831b5a18b2d4994e9da9a5de825567f67",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-date1-retained.json": "9bc2c3db2342d5abf63154738796e2783d886cdd48083cf2e31600c4b2a107ec",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-unfiltered-retained.jsonl": "a8e5d0e2f297f327f48d44b271be6d008c06ae95beb0122ecbe43b86d0ff5b6e",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/validation-3-unfiltered-retained.json": "37cf9ef56b3ca4fcbfafdc0dae0eed959d6ea5b144efbea4180058c546fe8eba",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-unfiltered-24576.json": "ae46ba034a247e00c42c58f38fdf77fe7d41e8d52137550b0536d18b1406f078",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-unfiltered-24576.jsonl": "62ae5cfc9101306dfbcec0a7d120426de65d7942121699d9fb6e1234b953ad49",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat50-24576.json": "93aae847f6810770a5313a5917db8654addacd76e31e9ac11b351662431b20b0",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat50-24576.jsonl": "18b1f887672a4b6a8354e73ff3188abf43b4bdcc11b46062188907b8feb9096e",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat1-24576.json": "1c8b5866205bd4f7a8a8c568ee724f13487877949cd8823a19757c9db781ef28",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat1-24576.jsonl": "2dfbf368781432dbfe3585b8c5f68de0ea5b45499f81350189fd42b6642ff230",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date1-24576.json": "7a985edbec2a3b546c32b452205bf8aa770970c4cb34c96d5775bb0d67d8ece2",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date1-24576.jsonl": "806d1486c109a6a257cede47a18df36a2353e9dcad14397f2478f84e713aba65",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-24576.json": "9ab6c52dd9b79ba42e997f3228628ff084e7f0172783b5d34e0355d8191c28a8",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-24576.jsonl": "225a38f6a2a07adb86b0a0c354f276571310a4950fcad672b22d83dade41eac7",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-49152.json": "9e626e3ee7e79342af8a95d7c6b3a7d4756b3e912034b6858460555ac097edff",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-49152.jsonl": "15b176d521477fbe78f2c63b980ce3ca09b254d2027eb2beec786e09ff798b73",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-24576.json": "041ee435d4d35fd7574cc519722d52b5f17f249f1daa826ed86120f6bbd1e9d6",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-24576.jsonl": "6832bef8caada06ff9eb6c1954b52f4a32e5b376299fc63d8bf99700f00f7dbe",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-49152.json": "f51fab963cfb3b733ea73ccb0bc25649e0dc4aea16046a259665b7c59b93299e",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-49152.jsonl": "f246dc40495e5b2737cfd87b104ed02c131fd7b6c85f901819a8a821a2466c5f",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/truth/reference.json": "8a0d7500d55b4250533c4b440b664ecf885a3c974c546d809b4b172cb7d778d9",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/configuration.json": "634333fd21f06bb4ef360c32ab92962582d37d840c9d29ab3bc0dfb0493499ac",
+    "/home/chatelet/fission-hybrid-filters-1m-20261122/results/final-hashes.json": "01d731fd7eb64ded21107fa58d35e5ac16e7aeac622929eed9a03408eecc83d7"
+  },
+  "limitations": [
+    "Recall is agreement with filtered exhaustive dense top100 and exact global-statistics BM25 RRF60, not human relevance.",
+    "16 calibration and64 validation query IDs are reused from the preceding unfiltered study; metadata are synthetic.",
+    "Dense scores are checked for exact equality across the four measured passes; the GPU float32 reference uses different accumulation and is used for recall, not bitwise score identity.",
+    "Filter exactness uses recorded independent raw-metadata checks; this audit does not remap the corpus.",
+    "Physical read_bytes, wall/CPU timings and memory observations are intentionally excluded from algorithmic invariance.",
+    "The fixed unfiltered control misses the98% validation target despite passing calibration; no postvalidation tuning was applied."
+  ]
+}
