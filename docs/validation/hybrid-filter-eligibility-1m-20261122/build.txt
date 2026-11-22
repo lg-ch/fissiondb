@@ -1,0 +1,62 @@
+cc -O3 -march=armv8.2-a+dotprod+fp16 -fPIC -Wall -Wextra -Wno-unused-parameter -std=c11 -fopenmp -I/tmp/fission-sqlite3450100 -fno-fast-math -ffp-contract=off -shared -o libfission_text_bmw.so src/text_bmw_native.c -lm
+src/text_bmw_native.c: In function ‘take’:
+src/text_bmw_native.c:67:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   67 |     if(n>(size_t)(r->end-r->p))return -1;*p=r->p;r->p+=n;return 0;
+      |     ^~
+src/text_bmw_native.c:67:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   67 |     if(n>(size_t)(r->end-r->p))return -1;*p=r->p;r->p+=n;return 0;
+      |                                          ^
+src/text_bmw_native.c: In function ‘unpack’:
+src/text_bmw_native.c:127:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  127 |         if(tf>max_tf)max_tf=tf;if(tf<min_tf)min_tf=tf;if(dl<min_dl)min_dl=dl;if(dl>max_dl)max_dl=dl;
+      |         ^~
+src/text_bmw_native.c:127:32: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  127 |         if(tf>max_tf)max_tf=tf;if(tf<min_tf)min_tf=tf;if(dl<min_dl)min_dl=dl;if(dl>max_dl)max_dl=dl;
+      |                                ^~
+src/text_bmw_native.c: In function ‘admit’:
+src/text_bmw_native.c:199:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  199 |             if(!worse(q->heap[child],q->heap[i]))break;Hit t=q->heap[i];q->heap[i]=q->heap[child];q->heap[child]=t;i=child;}
+      |             ^~
+src/text_bmw_native.c:199:56: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  199 |             if(!worse(q->heap[child],q->heap[i]))break;Hit t=q->heap[i];q->heap[i]=q->heap[child];q->heap[child]=t;i=child;}
+      |                                                        ^~~
+src/text_bmw_native.c: In function ‘allowed’:
+src/text_bmw_native.c:368:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  368 |         if(!n)return fail(q,"Empty BMW filter batch");q->stats[FILTER_BLOCKS]++;
+      |         ^~
+src/text_bmw_native.c:368:55: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  368 |         if(!n)return fail(q,"Empty BMW filter batch");q->stats[FILTER_BLOCKS]++;
+      |                                                       ^
+src/text_bmw_native.c: In function ‘evaluate’:
+src/text_bmw_native.c:407:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  407 |             if(!isfinite(score))return fail(q,"Non-finite BMW score");admit(q,(Hit){score,(uint32_t)pivot});
+      |             ^~
+src/text_bmw_native.c:407:71: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  407 |             if(!isfinite(score))return fail(q,"Non-finite BMW score");admit(q,(Hit){score,(uint32_t)pivot});
+      |                                                                       ^~~~~
+src/text_bmw_native.c: In function ‘parse_params’:
+src/text_bmw_native.c:423:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  423 |     if(take(&r,4,&p))return fail(q,"Truncated BMW parameters");uint32_t n=get32(p);
+      |     ^~
+src/text_bmw_native.c:423:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  423 |     if(take(&r,4,&p))return fail(q,"Truncated BMW parameters");uint32_t n=get32(p);
+      |                                                                ^~~~~~~~
+src/text_bmw_native.c:424:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  424 |     if(n>BMW_PARAMS)return fail(q,"Too many BMW parameters");q->param_count=(int)n;
+      |     ^~
+src/text_bmw_native.c:424:62: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  424 |     if(n>BMW_PARAMS)return fail(q,"Too many BMW parameters");q->param_count=(int)n;
+      |                                                              ^
+src/text_bmw_native.c:427:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  427 |         if(take(&r,8,&p))return fail(q,"Truncated BMW parameter header");uint32_t kind=get32(p),length=get32(p+4);
+      |         ^~
+src/text_bmw_native.c:427:74: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  427 |         if(take(&r,8,&p))return fail(q,"Truncated BMW parameter header");uint32_t kind=get32(p),length=get32(p+4);
+      |                                                                          ^~~~~~~~
+src/text_bmw_native.c: In function ‘setup’:
+src/text_bmw_native.c:456:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  456 |         if(take(&r,4,&p))return fail(q,"Truncated BMW term length");uint32_t length=get32(p);
+      |         ^~
+src/text_bmw_native.c:456:69: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  456 |         if(take(&r,4,&p))return fail(q,"Truncated BMW term length");uint32_t length=get32(p);
+      |                                                                     ^~~~~~~~

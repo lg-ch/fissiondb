@@ -1,0 +1,241 @@
+{
+  "complete": true,
+  "calibration_only": true,
+  "validation_searches": 0,
+  "selections": {
+    "unfiltered": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.99375,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-unfiltered-24576.json",
+      "calibration_report_sha256": "ae46ba034a247e00c42c58f38fdf77fe7d41e8d52137550b0536d18b1406f078",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-unfiltered-24576.json"
+    },
+    "cat50": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.9875,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat50-24576.json",
+      "calibration_report_sha256": "93aae847f6810770a5313a5917db8654addacd76e31e9ac11b351662431b20b0",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat50-24576.json"
+    },
+    "cat1": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 1.0,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat1-24576.json",
+      "calibration_report_sha256": "1c8b5866205bd4f7a8a8c568ee724f13487877949cd8823a19757c9db781ef28",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat1-24576.json"
+    },
+    "date1": {
+      "probes": 24576,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.9875,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date1-24576.json",
+      "calibration_report_sha256": "7a985edbec2a3b546c32b452205bf8aa770970c4cb34c96d5775bb0d67d8ece2",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date1-24576.json"
+    },
+    "date01": {
+      "probes": 49152,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 0.9875,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-49152.json",
+      "calibration_report_sha256": "9e626e3ee7e79342af8a95d7c6b3a7d4756b3e912034b6858460555ac097edff",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-49152.json"
+    },
+    "cat_and_date": {
+      "probes": 49152,
+      "pool": 16000,
+      "rerank": 2000,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "rank_constant": 60,
+      "top_k": 10,
+      "target": 0.98,
+      "target_met": true,
+      "calibration_quality": 1.0,
+      "calibration_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-49152.json",
+      "calibration_report_sha256": "f51fab963cfb3b733ea73ccb0bc25649e0dc4aea16046a259665b7c59b93299e",
+      "status": "calibrated",
+      "validate": true,
+      "censoring_report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-49152.json"
+    }
+  },
+  "native_sha256": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+  "cascade_sha256": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+  "attempts": {
+    "unfiltered": [
+      {
+        "probes": 24576,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-unfiltered-24576.json",
+        "report_sha256": "ae46ba034a247e00c42c58f38fdf77fe7d41e8d52137550b0536d18b1406f078",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 0.99375,
+        "stop": true,
+        "validate": true,
+        "status": "calibrated",
+        "target_met": true
+      }
+    ],
+    "cat50": [
+      {
+        "probes": 24576,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat50-24576.json",
+        "report_sha256": "93aae847f6810770a5313a5917db8654addacd76e31e9ac11b351662431b20b0",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 0.9875,
+        "stop": true,
+        "validate": true,
+        "status": "calibrated",
+        "target_met": true
+      }
+    ],
+    "cat1": [
+      {
+        "probes": 24576,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat1-24576.json",
+        "report_sha256": "1c8b5866205bd4f7a8a8c568ee724f13487877949cd8823a19757c9db781ef28",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 1.0,
+        "stop": true,
+        "validate": true,
+        "status": "calibrated",
+        "target_met": true
+      }
+    ],
+    "date1": [
+      {
+        "probes": 24576,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date1-24576.json",
+        "report_sha256": "7a985edbec2a3b546c32b452205bf8aa770970c4cb34c96d5775bb0d67d8ece2",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 0.9875,
+        "stop": true,
+        "validate": true,
+        "status": "calibrated",
+        "target_met": true
+      }
+    ],
+    "date01": [
+      {
+        "probes": 24576,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-24576.json",
+        "report_sha256": "9ab6c52dd9b79ba42e997f3228628ff084e7f0172783b5d34e0355d8191c28a8",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 0.9375,
+        "stop": false,
+        "validate": true,
+        "status": "target_not_met",
+        "target_met": false
+      },
+      {
+        "probes": 49152,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-date01-49152.json",
+        "report_sha256": "9e626e3ee7e79342af8a95d7c6b3a7d4756b3e912034b6858460555ac097edff",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 0.9875,
+        "stop": true,
+        "validate": true,
+        "status": "calibrated",
+        "target_met": true
+      }
+    ],
+    "cat_and_date": [
+      {
+        "probes": 24576,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-24576.json",
+        "report_sha256": "041ee435d4d35fd7574cc519722d52b5f17f249f1daa826ed86120f6bbd1e9d6",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 0.975,
+        "stop": false,
+        "validate": true,
+        "status": "target_not_met",
+        "target_met": false
+      },
+      {
+        "probes": 49152,
+        "report": "/home/chatelet/fission-hybrid-filters-1m-20261122/results/calibration-cat_and_date-49152.json",
+        "report_sha256": "f51fab963cfb3b733ea73ccb0bc25649e0dc4aea16046a259665b7c59b93299e",
+        "completed": 16,
+        "timeouts": 0,
+        "errors": 0,
+        "quality": 1.0,
+        "stop": true,
+        "validate": true,
+        "status": "calibrated",
+        "target_met": true
+      }
+    ]
+  },
+  "cases": [
+    "unfiltered",
+    "cat50",
+    "cat1",
+    "date1",
+    "date01",
+    "cat_and_date"
+  ],
+  "study": "/home/chatelet/fission-hybrid-filters-1m-20261122",
+  "panel_sha256": "19b46707929437d14a97d7db94363a00ec2fb1e6e658a57f7ed671bb3c8b7fa7",
+  "cases_sha256": "b3bd2ba8866d19e4f714c0660d2aa8ac604c6ce1c52e1248a4d7a1b458d0efe8",
+  "truth_sha256": "8a0d7500d55b4250533c4b440b664ecf885a3c974c546d809b4b172cb7d778d9"
+}

@@ -1,0 +1,99 @@
+{
+  "verified": true,
+  "source": "/tmp/fission-filter-ab-20261122-independent-audit-v2.json",
+  "source_sha256": "8b14df43c0bcd5412f328c9e0b7cb9abb58c4d0ffb4b4365ee4d25b60835dc84",
+  "activity": {
+    "boundary_snapshots": 96,
+    "interval_samples": 2406,
+    "competing_fission_services_at_boundaries": 0,
+    "nvme_temperature_c": {
+      "min": 52.85,
+      "max": 60.85
+    },
+    "observed_processes": {
+      "python3": {
+        "cpu_seconds": 1087.3899999999828,
+        "max_observed_cores": 1.2984072807858413,
+        "read_bytes": 431223398400,
+        "write_bytes": 40480768
+      },
+      "ChatGPT": {
+        "cpu_seconds": 495.99000000000166,
+        "max_observed_cores": 1.3374356943098826,
+        "read_bytes": 0,
+        "write_bytes": 34754560
+      },
+      "gnome-shell": {
+        "cpu_seconds": 95.66000000000128,
+        "max_observed_cores": 0.15153776209008343,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "Xorg": {
+        "cpu_seconds": 8.470000000000006,
+        "max_observed_cores": 0.15776632624291168,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "firefox": {
+        "cpu_seconds": 5.839999999999997,
+        "max_observed_cores": 0.14556509333427167,
+        "read_bytes": 0,
+        "write_bytes": 47607808
+      },
+      "codex": {
+        "cpu_seconds": 5.0299999999999985,
+        "max_observed_cores": 0.5213160265327055,
+        "read_bytes": 0,
+        "write_bytes": 38002688
+      },
+      "Isolated Web Co": {
+        "cpu_seconds": 1.5600000000000003,
+        "max_observed_cores": 0.14763919831188918,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "Isolated Servic": {
+        "cpu_seconds": 0.18,
+        "max_observed_cores": 0.029527022744834455,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "Privileged Cont": {
+        "cpu_seconds": 0.14,
+        "max_observed_cores": 0.07874599994947842,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "dbus-daemon": {
+        "cpu_seconds": 0.03,
+        "max_observed_cores": 0.02312426627476959,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "gjs": {
+        "cpu_seconds": 0.02,
+        "max_observed_cores": 0.12335838526176893,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "gsd-housekeepin": {
+        "cpu_seconds": 0.01,
+        "max_observed_cores": 0.15776632624291168,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "xdg-document-po": {
+        "cpu_seconds": 0.01,
+        "max_observed_cores": 0.03727383887866373,
+        "read_bytes": 0,
+        "write_bytes": 0
+      }
+    },
+    "limitations": "Snapshots reject concurrent Fission services; interval process names do not establish exclusive machine ownership."
+  },
+  "notes": [
+    "Copied from independent audit v2, full original activity and snapshots archived.",
+    "No exclusivity claim: desktop active; process list snapshots identify names, not precise attribution of individual stalls."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "independent_read_only_code_review",
+  "blocking_findings": [],
+  "reviewed_sha256": {
+    "scripts/fissiondb/text.py": "3d0481b2395b1256afc2968302026efbfdd337f82a936061282b8ab56a275b98",
+    "scripts/fissiondb/_ordered_meta.py": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+    "scripts/fissiondb/_text_bmw_native.py": "db4d6aeee5057e3ed119fc5e6a7f3172c8be7e5deafe37c3f2c3539d02bd894a",
+    "src/text_bmw_native.c": "8e044660a3249cc75c37ee24ba3f8e3259bf35a362290a93225d6fa0ba01856d",
+    "tests/test_text_bmw_eligibility.py": "d1a150d6391bc9409572ebd5c47e70f255d380685d0e24323eeba76ddae06a86",
+    "tests/test_text_filter_plan.py": "d703d052dbbaaf29c5b1c7ce263e0f661089ade0ad3682ccdd52653a9ca02dbe"
+  },
+  "checks": [
+    "Eligibility AND/OR streams preserve candidate predicate semantics and shared numbered parameters.",
+    "Exact ordered BLOB bounds and missing values preserved.",
+    "Rare-term gate uses unique cursor DF upperbound: OR=sum, AND=min; requires N>=4096 and bound<=1024.",
+    "Bitmap storage sized by max live ID, not document count. Two bitmap allocations together stay within32MiB.",
+    "Sparse single-group uint32 array bounded; overflow and sparse multigroup use exact old candidate filtering. No truncated eligibility is returned.",
+    "Same SQLite read connection and WAL snapshot; no persistent eligibility cache across generations.",
+    "Read-only statements, cancellation propagation, cleanup and empty-result short circuit reviewed.",
+    "Three-argument native protocol retains old header/magic/eight stats; feature-probed four-argument path uses new header/thirteen stats.",
+    "Updated install capability reset reviewed: on a different library path, optional filter-version capability resets to0 before load. A new library registers1; an old library leaves0 so Python chooses its original three-argument ABI. The added loader unit test covers new-to-legacy transition."
+  ],
+  "non_blocking_limitations": [
+    "Eligibility preparation diagnostic uses UTC wall clock, so clock adjustment can perturb that counter; outer benchmark timer remains authoritative.",
+    "Ordered enumeration scans ordered_values because there is no field/key range index.",
+    "32MiB bound covers eligibility storage, not SQLite statements/page cache or other query allocations.",
+    "Sparse single-group streams containing duplicate IDs can overflow and fall back earlier than strictly necessary, without result loss."
+  ],
+  "tests_run_by_reviewer": false,
+  "heavy_jobs_started": false,
+  "next_step_design": {
+    "status": "recommendation_only_no_measurements_or_mutation",
+    "date_bottleneck": "Each ordered predicate currently scans ordered_values; exact stream materialization removes repeated candidate lookups but not full ordered-column traversal.",
+    "candidate_index": "An explicitly built optional covering index on ordered_values(field,key,doc_id) can enumerate a date interval from its value bounds, using existing exact8-byte keys and stable-ID output.",
+    "bounded_plan": "Keep current capped bitmaps/sparse fallback and same SQLite snapshot. No allowed-ID Python collection or unrestricted cache. Retain rare-lexical-query gate.",
+    "costs_to_measure": [
+      "additional index bytes per present ordered-field row, including8-byte value,documentID,field andB-tree overhead",
+      "index creation time, temporary disk, peakRAM and WAL space",
+      "ongoing upsert/delete/WAL/checkpoint write amplification",
+      "preparation versus WAND/scoring/total latency on rare and broad ranges",
+      "same IDs,scores,global BM25 statistics under updates and deletions"
+    ],
+    "scope": "No100M+speed claim: current1M benchmark keeps full ordered scan; bounded memoryfallback can still be slow at larger or sparseIDspans."
+  }
+}

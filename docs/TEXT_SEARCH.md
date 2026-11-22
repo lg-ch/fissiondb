@@ -28,7 +28,7 @@ also be counted: use a memory cgroup with swap disabled to enforce a total bound
 No process-global SQLite heap limit is changed behind the application's back.
 
 Prepared SQL statements use memory outside the page-cache setting. Each reader
-therefore retains at most 16 prepared statements (writer: 64). Metadata checks
+therefore retains at most 16 prepared statements (writer: 64). Fallback metadata checks
 use a fixed 128-ID SQL template, including partially filled posting blocks.
 This avoids caching a separate large filter program for every candidate-count
 variant. These bounds are separate from the page-cache budget and do not prove
@@ -206,15 +206,42 @@ pivots, local block bounds and a bounded top-k heap. It preserves BM25 ordering
 and breaks equal scores by ascending document ID; it does not truncate a
 candidate list to approximate the answer.
 
-Only query terms, one decoded block per term, the top-k heap and a small metadata
-eligibility cache are retained by the evaluator. Metadata checks batch up to
-128 actual posting IDs and cache at most 1024 booleans per query. They test IDs
-directly against metadata without reading original text rows. Wide encoded
-range predicates scan each candidate's bounded metadata keys rather than
-performing thousands of individual key lookups per candidate. The complete
-vocabulary, postings and a corpus-sized filter bitmap are never loaded into
-Python RAM. SQLite caches and query temporaries remain subject to the memory
-accounting above. Blocks default to 128 postings and support sizes 16–1024.
+The evaluator keeps query terms, one decoded block per term and a bounded top-k
+heap. A current native library can additionally prepare exact metadata eligibility
+once, inside the same read transaction and timed search. Category groups stream
+document IDs from the existing covering `metadata_by_key` index. Ordered groups
+scan `ordered_values`; this change does not create a range index or migrate data.
+Each group is ORed internally, then groups are intersected in C.
+
+Eligibility arrays use at most **32 MiB total per active query**, separately from
+SQLite caches and native cursors. A bitmap uses `(max_live_id + 8) // 8` bytes;
+multiple groups reuse one equally sized scratch bitmap. Dense IDs 0..999999 need
+125,000 bytes for one group or 250,000 bytes for an intersection. The bound uses
+the maximum ID, not the number of documents. A single sparse group can use a
+bounded sorted uint32 array instead. Sparse multi-group plans and arrays that
+exceed the cap discard materialization and retain exact candidate filtering;
+they never truncate the eligible set. Four simultaneous materializing searches
+may therefore require up to 128 MiB for these arrays, in addition to other memory.
+
+On corpora of at least 4,096 documents, queries whose unique term frequencies
+bound the lexical candidates at 1,024 or fewer also retain candidate filtering.
+This avoids preparing a broad metadata set for a rare lexical term. The bound
+is the sum of DFs for OR and their minimum for AND; it does not alter BM25 DF/IDF.
+
+The Python reference, older native libraries and native fallback batch up to
+128 posting IDs and cache at most 1,024 booleans per query. Wide encoded ranges
+test the candidate's bounded metadata keys. No path loads the full vocabulary,
+postings or allowed-ID Python set. Blocks default to 128 postings and support
+sizes 16–1024. SQLite caches and temporaries remain subject to the memory
+accounting above; the eligibility cap alone is not a total-memory guarantee.
+
+Native filtered stats expose `filter_mode` (0: not prepared, 1: bitmap, 2: sparse
+list, 3: exact fallback), `filter_prepare_rows`, `filter_prepare_bytes` (peak
+array allocation, including a discarded attempt), `filter_prepare_us`, and
+`filter_checks`. `filter_blocks` counts fallback SQL batches. These counters
+are available through the additive native filter protocol; the original
+three-argument protocol and response remain supported. Eligibility is freed at
+query end, so updates/deletions become visible according to the next read snapshot.
 
 The bound uses maximum term frequency and minimum document length. These may
 belong to different documents, making the bound conservative. Heterogeneous

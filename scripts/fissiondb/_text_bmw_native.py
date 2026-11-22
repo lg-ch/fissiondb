@@ -1,7 +1,8 @@
 """Explicitly loaded SQLite-native BMW over the caller's existing snapshot.
 
 There is no compile-on-query path and no CPython connection-pointer access.
-The SQLite extension owns only bounded per-query cursors, a heap and filter LRU.
+The SQLite extension owns bounded per-query cursors, a heap and eligibility
+sets (at most 32 MiB per active filtered query), with an exact filter-LRU fallback.
 """
 from pathlib import Path
 import math
@@ -13,9 +14,12 @@ from . import _text_bmw as reference
 
 REQUEST_MAGIC = 0x314E4D42
 OUTPUT_MAGIC = 0x314F4D42
+FILTER_OUTPUT_MAGIC = 0x324F4D42
 MAX_INPUT = 2 * 1024 * 1024
 STAT_NAMES = ('blocks_decoded', 'posting_bytes', 'header_seeks', 'candidates_scored',
               'blocks_pruned', 'wand_seeks', 'global_terminations', 'filter_blocks')
+FILTER_STAT_NAMES = STAT_NAMES + ('filter_prepare_rows', 'filter_prepare_bytes',
+                                 'filter_mode', 'filter_prepare_us', 'filter_checks')
 
 
 def install(connection, library):
@@ -28,6 +32,9 @@ def install(connection, library):
     if previous != path:
         connection.enable_load_extension(True)
         try:
+            # Loading an older library after a newer one must not inherit the
+            # previous library's optional capability on this connection.
+            connection.create_function('fission_bmw_filter_version', 0, lambda: 0)
             connection.load_extension(path)
         finally:
             connection.enable_load_extension(False)
@@ -97,7 +104,23 @@ def _request(phrases, mode, top_k, snapshot, arithmetic):
     return bytes(result)
 
 
-def search(connection, expression, mode, top_k, suffix, params, snapshot, *, library=None):
+def _filter_plan(streams):
+    """Bounded native plan; SQL comes only from TextIndex's metadata compiler."""
+    if not isinstance(streams, (list, tuple)) or not 1 <= len(streams) <= 32:
+        raise ValueError('Expected 1..32 native BMW metadata streams')
+    result = bytearray(struct.pack('<I', len(streams)))
+    for sql in streams:
+        if not isinstance(sql, str) or not sql or '\0' in sql:
+            raise ValueError('Invalid native BMW metadata stream')
+        raw = sql.encode('utf-8')
+        if len(result) + 4 + len(raw) > 128 * 1024:
+            raise ValueError('Native BMW metadata plan exceeds 128 KiB')
+        result += struct.pack('<I', len(raw)) + raw
+    return bytes(result)
+
+
+def search(connection, expression, mode, top_k, suffix, params, snapshot, *, library=None,
+           filter_streams=None):
     """Same lexical result as reference.search, using its tokenizer/arithmetic.
 
     The caller holds a TextIndex read lease. Optional SQL suffix/parameters are
@@ -122,14 +145,32 @@ def search(connection, expression, mode, top_k, suffix, params, snapshot, *, lib
     if not isinstance(suffix, str) or '\0' in suffix or len(suffix.encode('utf-8')) > 128 * 1024:
         raise ValueError('Invalid native BMW compiled filter')
     request = _request(phrases, mode, top_k, snapshot, arithmetic)
-    blob = connection.execute('SELECT fission_bmw_search(?,?,?)',
-                              (request, suffix, _parameters(params))).fetchone()[0]
+    arguments = (request, suffix, _parameters(params))
+    use_filter_plan = False
+    if suffix and filter_streams:
+        # Older explicitly selected libraries keep the exact legacy path.
+        try:
+            version = connection.execute('SELECT fission_bmw_filter_version()').fetchone()[0]
+        except sqlite3.OperationalError as error:
+            if 'no such function: fission_bmw_filter_version' not in str(error):
+                raise
+        else:
+            use_filter_plan = version == 1
+    if use_filter_plan:
+        blob = connection.execute('SELECT fission_bmw_search(?,?,?,?)',
+                                  (*arguments, _filter_plan(filter_streams))).fetchone()[0]
+    else:
+        blob = connection.execute('SELECT fission_bmw_search(?,?,?)', arguments).fetchone()[0]
     if not isinstance(blob, bytes) or len(blob) < 72:
         raise RuntimeError('Invalid native BMW response')
-    magic, count, *values = struct.unpack_from('<II8Q', blob)
-    if magic != OUTPUT_MAGIC or count > top_k or len(blob) != 72 + count * 12:
+    magic, count = struct.unpack_from('<II', blob)
+    names = FILTER_STAT_NAMES if use_filter_plan else STAT_NAMES
+    header_bytes = 8 + 8 * len(names)
+    expected_magic = FILTER_OUTPUT_MAGIC if use_filter_plan else OUTPUT_MAGIC
+    if magic != expected_magic or count > top_k or len(blob) != header_bytes + count * 12:
         raise RuntimeError('Invalid native BMW response shape')
-    rows = [struct.unpack_from('<Id', blob, 72+i*12) for i in range(count)]
+    values = struct.unpack_from('<' + 'Q' * len(names), blob, 8)
+    rows = [struct.unpack_from('<Id', blob, header_bytes+i*12) for i in range(count)]
     if any(doc >= (1 << 32)-1 or not math.isfinite(score) for doc, score in rows):
         raise RuntimeError('Invalid native BMW result value')
-    return [r[0] for r in rows], [r[1] for r in rows], dict(zip(STAT_NAMES, values))
+    return [r[0] for r in rows], [r[1] for r in rows], dict(zip(names, values))

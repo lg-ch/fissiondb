@@ -138,10 +138,12 @@ def bounds(condition, kind):
     return low, low_inclusive, high, high_inclusive
 
 
-def sql_clause(field, kind, condition):
-    """Correlated predicate on one candidate, using only bound field/key values."""
+def sql_clause(field, kind, condition, *, enumerate_ids=False):
+    """Candidate predicate or ID stream, with identical exact bound semantics."""
     low, li, high, hi = bounds(condition, kind)
-    sql = ('EXISTS (SELECT 1 FROM ordered_values AS ov '
+    sql = ('SELECT ov.doc_id FROM ordered_values AS ov WHERE ov.field=?'
+           if enumerate_ids else
+           'EXISTS (SELECT 1 FROM ordered_values AS ov '
            'WHERE ov.doc_id=postings.rowid AND ov.field=?')
     params = [field]
     if low is not None:
@@ -150,4 +152,4 @@ def sql_clause(field, kind, condition):
     if high is not None:
         sql += ' AND ov.key' + ('<=' if hi else '<') + '?'
         params.append(high)
-    return sql + ')', params
+    return sql + ('' if enumerate_ids else ')'), params

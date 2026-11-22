@@ -360,8 +360,18 @@ class TextIndex:
                 raise
 
     def _where(self, where):
+        suffix, params, _ = self._where_plan(where)
+        return suffix, params
+
+    def _where_plan(self, where):
+        """Compile candidate predicates and independently enumerable AND groups.
+
+        All statements share the same parameter array. Numbered placeholders
+        let each stream bind its own slice without copying or reinterpreting
+        values. Streams may contain duplicates; the native set deduplicates.
+        """
         if where is None:
-            return "", []
+            return "", [], []
         _fields(where)
         ordinary = {field: value for field, value in where.items() if field not in self.ordered_fields}
         for field, condition in ordinary.items():
@@ -391,10 +401,11 @@ class TextIndex:
             raise ValueError("Filter exceeds 4096 encoded keys")
         if any("\x00" in key for key in keys):
             raise ValueError("Filter contains a NUL byte")
-        clauses = []
+        clauses, streams, offset = [], [], 0
         for length in groups:
             if length == 0:
                 clauses.append("0")
+                streams.append("SELECT doc_id FROM metadata WHERE 0")
             else:
                 # A wide range can expand to thousands of encoded keys, while
                 # each document has at most 256 metadata keys. For large sets,
@@ -404,21 +415,32 @@ class TextIndex:
                 # (both stored keys and bound values are strings).
                 column = '+m.key' if length > 16 else 'm.key'
                 clauses.append("EXISTS (SELECT 1 FROM metadata AS m WHERE m.doc_id=postings.rowid AND " + column + " IN (" + ",".join("?" for _ in range(length)) + "))")
+                streams.append('SELECT doc_id FROM metadata INDEXED BY metadata_by_key WHERE key IN (' +
+                               ','.join('?' + str(i + 1) for i in range(offset, offset + length)) + ')')
+            offset += length
         params = list(keys)
         for field, condition in where.items():
             if field in self.ordered_fields:
                 clause, values = _ordered_meta.sql_clause(field, self.ordered_fields[field], condition)
                 clauses.append(clause)
+                stream, stream_values = _ordered_meta.sql_clause(
+                    field, self.ordered_fields[field], condition, enumerate_ids=True)
+                assert stream_values == values
+                # SQL is generated above; neither names nor values contain SQL.
+                pieces = stream.split('?')
+                stream = pieces[0] + ''.join('?' + str(len(params) + i) + part
+                                            for i, part in enumerate(pieces[1:], 1))
+                streams.append(stream)
                 params.extend(values)
         if len(params) > 4096:
             raise ValueError('Filter exceeds 4096 total metadata parameters')
-        return (" AND " + " AND ".join(clauses)) if clauses else "", params
+        return (" AND " + " AND ".join(clauses)) if clauses else "", params, streams
 
     def _search(self, c, text, top_k, where, mode, backend="auto"):
         top_k = _integer(top_k, 1, _MAX_RESULTS, "top_k")
         expression = _match(text, mode)
-        suffix, params = self._where(where)
         started = time.perf_counter()
+        suffix, params, filter_streams = self._where_plan(where)
         # Reading generation also fixes the SQLite snapshot for hybrid calls.
         generation = int(c.execute("SELECT value FROM config WHERE key='generation'").fetchone()[0])
         self._check_ordered_schema(c)
@@ -439,7 +461,8 @@ class TextIndex:
                         if native:
                             from . import _text_bmw_native
                             accelerated = _text_bmw_native.search(c, expression, mode, top_k, suffix, params, snapshot,
-                                                                 library=self.native_library)
+                                                                 library=self.native_library,
+                                                                 filter_streams=filter_streams)
                         else:
                             accelerated = _text_bmw.search(c, expression, mode, top_k, suffix, params, snapshot)
                     except _text_bmw.ProjectionUnavailable as exc:

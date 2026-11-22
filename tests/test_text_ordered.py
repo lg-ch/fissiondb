@@ -265,7 +265,8 @@ def test_native_dispatch_explicit_library_and_auto_preference(tmp_path, monkeypa
     calls = []
     def install(c, path):
         calls.append(('install', path))
-    def search(c, expression, mode, top_k, suffix, params, snapshot, *, library):
+    def search(c, expression, mode, top_k, suffix, params, snapshot, *, library, filter_streams=None):
+        assert filter_streams and 'SELECT ov.doc_id' in filter_streams[0]
         calls.append(('search', library, params))
         return [7], [1.5], {'blocks_decoded': 0}
     fake = types.ModuleType('fissiondb._text_bmw_native')

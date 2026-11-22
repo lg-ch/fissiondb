@@ -11,9 +11,11 @@ SQLITE_EXTENSION_INIT1
 #include <stdio.h>
 #include <math.h>
 #include <limits.h>
+#include <time.h>
 
 #define BMW_MAGIC UINT32_C(0x314e4d42)
 #define BMW_OUTPUT UINT32_C(0x314f4d42)
+#define BMW_FILTER_OUTPUT UINT32_C(0x324f4d42)
 #define BMW_END UINT64_C(4294967296)
 #define BMW_TERMS 64
 #define BMW_RESULTS 10000
@@ -23,13 +25,22 @@ SQLITE_EXTENSION_INIT1
 #define BMW_FILTER 128
 #define BMW_CACHE 1024
 #define BMW_HASH 2048
-enum { DECODED, POSTING_BYTES, HEADERS, SCORED, PRUNED, SEEKS, TERMINATIONS, FILTER_BLOCKS };
+/* Additional eligibility storage per active query, not the SQLite page cache.
+ * Tests may lower this ceiling to exercise exact overflow fallback cheaply. */
+#ifndef BMW_ELIGIBLE_BYTES
+#define BMW_ELIGIBLE_BYTES (32u*1024u*1024u)
+#endif
+#if BMW_ELIGIBLE_BYTES < 4 || BMW_ELIGIBLE_BYTES > (32u*1024u*1024u)
+#error BMW_ELIGIBLE_BYTES must be between 4 and 33554432
+#endif
+enum { DECODED, POSTING_BYTES, HEADERS, SCORED, PRUNED, SEEKS, TERMINATIONS, FILTER_BLOCKS,
+       FILTER_PREPARE_ROWS, FILTER_PREPARE_BYTES, FILTER_MODE, FILTER_PREPARE_US, FILTER_CHECKS };
 typedef struct { const unsigned char *p,*end; } Reader;
 typedef struct { const unsigned char *data; uint32_t size,type; } Param;
 typedef struct { double score; uint32_t doc; } Hit;
 typedef struct {
     const char *term; int term_bytes;
-    uint64_t doc,first,last,max_tf,min_tf,min_dl,max_dl;
+    uint64_t doc,first,last,max_tf,min_tf,min_dl,max_dl,df;
     sqlite3_int64 block_id;
     int count,pos,loaded;
     double idf,upper,block_upper;
@@ -39,7 +50,7 @@ typedef struct {
 typedef struct { uint32_t doc; int allowed,prev,next; } CacheEntry;
 typedef struct {
     sqlite3 *db; const char *error;
-    uint64_t documents,stats[8]; double avgdl;
+    uint64_t documents,stats[13]; double avgdl;
     int top_k,phrase_count,cursor_count,all,format,block_size,denominator_fma,accumulator_fma;
     int phrases[BMW_TERMS]; Cursor *cursors;
     Hit *heap; int heap_count;
@@ -47,6 +58,9 @@ typedef struct {
     Param *params; int param_count;
     CacheEntry cache[BMW_CACHE]; uint16_t hash[BMW_HASH];
     int cache_count,cache_head,cache_tail;
+    sqlite3_stmt *eligible_stmts[32]; int eligible_groups;
+    unsigned char *eligible; size_t eligible_bytes,eligible_count;
+    uint64_t eligible_max;
 } Query;
 
 static int take(Reader*r,size_t n,const unsigned char**p){
@@ -209,9 +223,11 @@ static void cache_put(Query*q,uint32_t doc,int allowed){
     else{i=q->cache_tail;cache_unlink(q,i);cache_hash_remove(q,i);}
     q->cache[i].doc=doc;q->cache[i].allowed=allowed;cache_recent(q,i);cache_hash_insert(q,i);
 }
-static int bind_params(Query*q,sqlite3_stmt*s){
-    for(int i=0;i<q->param_count;i++){
-        Param*p=q->params+i;int slot=BMW_FILTER+1+i,rc;
+static int bind_params_at(Query*q,sqlite3_stmt*s,int offset){
+    int count=sqlite3_bind_parameter_count(s)-offset;
+    if(count<0||count>q->param_count)return fail(q,"BMW parameter count differs");
+    for(int i=0;i<count;i++){
+        Param*p=q->params+i;int slot=offset+1+i,rc;
         if(p->type==0)rc=sqlite3_bind_null(s,slot);
         else if(p->type==1){uint64_t bits=get64(p->data);sqlite3_int64 v;memcpy(&v,&bits,8);rc=sqlite3_bind_int64(s,slot,v);}
         else if(p->type==2)rc=sqlite3_bind_double(s,slot,getdouble(p->data));
@@ -220,8 +236,130 @@ static int bind_params(Query*q,sqlite3_stmt*s){
         if(rc!=SQLITE_OK)return sqlfail(q);
     }return 0;
 }
+static int bind_params(Query*q,sqlite3_stmt*s){return bind_params_at(q,s,BMW_FILTER);}
+static uint64_t timestamp_us(void){
+    struct timespec t;
+    if(timespec_get(&t,TIME_UTC)!=TIME_UTC)return 0;
+    return (uint64_t)t.tv_sec*UINT64_C(1000000)+(uint64_t)t.tv_nsec/1000;
+}
+static void eligible_sift(uint32_t*a,size_t n,size_t root){
+    for(;;){size_t child=root*2+1;if(child>=n)return;
+        if(child+1<n&&a[child]<a[child+1])child++;
+        if(a[root]>=a[child])return;
+        uint32_t t=a[root];a[root]=a[child];a[child]=t;root=child;
+    }
+}
+static int eligibility_interrupted(Query*q){
+    return sqlite3_libversion_number()>=3041000&&sqlite3_is_interrupted(q->db)?fail(q,"interrupted"):0;
+}
+static int eligible_sort(Query*q,uint32_t*a,size_t n){
+    /* In-place heapsort: libc qsort may use another array-sized allocation. */
+    for(size_t i=n/2;i>0;i--){if(!(i&4095)&&eligibility_interrupted(q))return -1;eligible_sift(a,n,i-1);}
+    for(size_t i=n;i>1;i--){if(!(i&4095)&&eligibility_interrupted(q))return -1;
+        uint32_t t=a[0];a[0]=a[i-1];a[i-1]=t;eligible_sift(a,i-1,0);}
+    return 0;
+}
+static int prepare_eligibility(Query*q){
+    uint64_t started=timestamp_us();sqlite3_stmt*maximum=NULL;
+    if(prepare(q,&maximum,"SELECT max(id) FROM documents")){sqlite3_finalize(maximum);return -1;}
+    int rc=sqlite3_step(maximum),empty=0;
+    if(rc!=SQLITE_ROW){sqlfail(q);sqlite3_finalize(maximum);return -1;}
+    if(sqlite3_column_type(maximum,0)==SQLITE_NULL)empty=1;
+    else if(integer_column(q,maximum,0,&q->eligible_max)||q->eligible_max>=BMW_END-1){
+        fail(q,"Invalid BMW maximum document ID");sqlite3_finalize(maximum);return -1;
+    }
+    sqlite3_finalize(maximum);
+    size_t bitmap_bytes=empty?0:(size_t)(q->eligible_max/8+1);
+    unsigned maps=q->eligible_groups>1?2:1;
+    int bitmap=bitmap_bytes<=BMW_ELIGIBLE_BYTES/maps;
+    /* Sparse multi-clause plans retain the original exact SQL path rather
+     * than allocating unbounded intermediate intersections. */
+    if(!bitmap&&maps==2){q->stats[FILTER_MODE]=3;goto finished;}
+    size_t capacity=q->documents<BMW_ELIGIBLE_BYTES/sizeof(uint32_t)?(size_t)q->documents:BMW_ELIGIBLE_BYTES/sizeof(uint32_t);
+    q->eligible_bytes=bitmap?bitmap_bytes:capacity*sizeof(uint32_t);
+    if(q->eligible_bytes){
+        q->eligible=bitmap?calloc(q->eligible_bytes,1):malloc(q->eligible_bytes);
+        if(!q->eligible)return fail(q,"BMW eligibility allocation failed");
+    }
+    q->stats[FILTER_PREPARE_BYTES]=q->eligible_bytes;
+    q->stats[FILTER_MODE]=bitmap?1:2;
+    unsigned char*scratch=NULL;
+    if(bitmap_bytes&&maps==2){
+        scratch=calloc(bitmap_bytes,1);
+        if(!scratch)return fail(q,"BMW eligibility allocation failed");
+        q->stats[FILTER_PREPARE_BYTES]+=bitmap_bytes;
+    }
+    for(int group=0;group<q->eligible_groups;group++){
+        sqlite3_stmt*s=q->eligible_stmts[group];
+        unsigned char*bits=group?scratch:q->eligible;
+        if(group&&bitmap_bytes)memset(scratch,0,bitmap_bytes);
+        if(bind_params_at(q,s,0)){free(scratch);return -1;}
+        while((rc=sqlite3_step(s))==SQLITE_ROW){
+            uint64_t id;
+            if(integer_column(q,s,0,&id)||id>=BMW_END-1||empty||id>q->eligible_max){
+                free(scratch);return fail(q,"Invalid BMW eligibility document ID");
+            }
+            q->stats[FILTER_PREPARE_ROWS]++;
+            if(bitmap){
+                unsigned char mask=(unsigned char)(1u<<(id&7));
+                if(!(bits[id/8]&mask)){bits[id/8]|=mask;if(!group)q->eligible_count++;}
+            }else if(q->eligible_count<capacity)((uint32_t*)q->eligible)[q->eligible_count++]=(uint32_t)id;
+            else{
+                /* Never expose a partial allowed set. Keep the original SQL path. */
+                free(q->eligible);q->eligible=NULL;q->eligible_bytes=q->eligible_count=0;
+                q->stats[FILTER_MODE]=3;
+                rc=sqlite3_reset(s);
+                if(rc!=SQLITE_OK){free(scratch);return sqlfail(q);}
+                break;
+            }
+        }
+        if(q->stats[FILTER_MODE]==3)break;
+        if(rc!=SQLITE_DONE){free(scratch);return sqlfail(q);}
+        if(group){
+            q->eligible_count=0;
+            for(size_t i=0;i<bitmap_bytes;i++){
+                if(!(i&65535)&&eligibility_interrupted(q)){free(scratch);return -1;}
+                unsigned char value=(q->eligible[i]&=scratch[i]);
+                while(value){q->eligible_count++;value&=(unsigned char)(value-1);}
+            }
+        }
+        if(!q->eligible_count)break;
+    }
+    free(scratch);
+    if(q->stats[FILTER_MODE]==2&&q->eligible_count){
+        uint32_t*a=(uint32_t*)q->eligible;if(eligible_sort(q,a,q->eligible_count))return -1;
+        size_t n=1;for(size_t i=1;i<q->eligible_count;i++)if(a[i]!=a[n-1])a[n++]=a[i];
+        q->eligible_count=n;
+    }
+finished:;
+    uint64_t ended=timestamp_us();q->stats[FILTER_PREPARE_US]=ended>=started?ended-started:0;
+    return 0;
+}
+static int prefer_filter_batches(Query*q){
+    /* A rare lexical posting can be cheaper to filter directly than a broad
+     * metadata column is to enumerate. These are conservative unique-term
+     * DF bounds, independent of the observed result quality or query timing. */
+    if(q->documents<4096)return 0;
+    uint64_t candidates=q->all?UINT64_MAX:0;
+    for(int i=0;i<q->cursor_count;i++){
+        uint64_t df=q->cursors[i].df;
+        if(q->all){if(df<candidates)candidates=df;}
+        else candidates+=df;
+    }
+    return candidates<=1024;
+}
 static int allowed(Query*q,Cursor*hint,uint32_t doc,int*out){
     if(!q->filter_stmt){*out=1;return 0;}
+    q->stats[FILTER_CHECKS]++;
+    if(q->stats[FILTER_MODE]==1){
+        *out=doc<=q->eligible_max&&q->eligible_bytes&&((q->eligible[doc/8]>>(doc&7))&1);
+        return 0;
+    }
+    if(q->stats[FILTER_MODE]==2){
+        uint32_t*a=(uint32_t*)q->eligible;size_t low=0,high=q->eligible_count;
+        while(low<high){size_t mid=low+(high-low)/2;if(a[mid]<doc)low=mid+1;else high=mid;}
+        *out=low<q->eligible_count&&a[low]==doc;return 0;
+    }
     int found=cache_find(q,doc);
     if(found<0){
         if(load(q,hint))return -1;
@@ -293,7 +431,7 @@ static int parse_params(Query*q,const unsigned char*data,size_t size){
     }
     return r.p==r.end?0:fail(q,"Trailing BMW parameters");
 }
-static int setup(Query*q,sqlite3_value**argv){
+static int setup(Query*q,int argc,sqlite3_value**argv){
     if(sqlite3_value_type(argv[0])!=SQLITE_BLOB||sqlite3_value_type(argv[1])!=SQLITE_TEXT||sqlite3_value_type(argv[2])!=SQLITE_BLOB)return fail(q,"BMW expects request BLOB, filter TEXT, parameters BLOB");
     int size=sqlite3_value_bytes(argv[0]),psize=sqlite3_value_bytes(argv[2]),suffix_size=sqlite3_value_bytes(argv[1]);
     if(size<48||size>(int)BMW_INPUT||psize<4||psize>(int)BMW_INPUT||suffix_size>128*1024)return fail(q,"Invalid BMW input size");
@@ -325,7 +463,7 @@ static int setup(Query*q,sqlite3_value**argv){
             if(rc!=SQLITE_ROW)return sqlfail(q);
             uint64_t v[5];for(int j=0;j<5;j++)if(integer_column(q,s,j,v+j))return -1;
             if(!v[0]||v[0]>q->documents||q->avgdl<=0||extrema(q,v[1],v[2],v[3],v[4]))return fail(q,"Invalid BMW term statistics");
-            Cursor*c=q->cursors+k;c->term=(const char*)p;c->term_bytes=(int)length;
+            Cursor*c=q->cursors+k;c->term=(const char*)p;c->term_bytes=(int)length;c->df=v[0];
             c->idf=log(((double)(q->documents-v[0])+.5)/((double)v[0]+.5));if(c->idf<=0)c->idf=1e-6;
             c->upper=upper(q,v[1],v[2],v[3],v[4]);q->cursor_count++;
             if(header(q,c,0))return -1;
@@ -342,30 +480,65 @@ static int setup(Query*q,sqlite3_value**argv){
         int rc=prepare(q,&q->filter_stmt,sql);free(sql);if(rc)return -1;
         if(sqlite3_bind_parameter_count(q->filter_stmt)!=BMW_FILTER+q->param_count)return fail(q,"BMW filter parameter count differs");
     }else if(q->param_count)return fail(q,"BMW parameters without filter");
+    if(argc==4){
+        int kind=sqlite3_value_type(argv[3]),n=sqlite3_value_bytes(argv[3]);
+        if((kind!=SQLITE_TEXT&&kind!=SQLITE_BLOB)||n>128*1024)return fail(q,"Invalid BMW eligibility plan");
+        const unsigned char*raw=kind==SQLITE_TEXT?sqlite3_value_text(argv[3]):sqlite3_value_blob(argv[3]);
+        if(n&&!raw)return fail(q,"Invalid BMW eligibility plan");
+        Reader plan={raw,raw?raw+n:raw};uint32_t groups=0;
+        if(kind==SQLITE_BLOB){
+            if(n<4)return fail(q,"Truncated BMW eligibility plan");
+            if(take(&plan,4,&p))return fail(q,"Truncated BMW eligibility plan");
+            groups=get32(p);if(!groups||groups>32)return fail(q,"Invalid BMW eligibility group count");
+        }else if(n)groups=1;
+        if(groups&&!q->filter_stmt)return fail(q,"BMW eligibility requires a filter");
+        for(uint32_t i=0;i<groups;i++){
+            uint32_t length=(uint32_t)n;
+            if(kind==SQLITE_BLOB){
+                if(take(&plan,4,&p))return fail(q,"Truncated BMW eligibility SQL length");
+                length=get32(p);if(take(&plan,length,&p))return fail(q,"Truncated BMW eligibility SQL");
+            }else p=raw;
+            if(!length||memchr(p,0,length))return fail(q,"Invalid BMW eligibility SQL");
+            char*sql=malloc((size_t)length+1);if(!sql)return fail(q,"BMW allocation failed");
+            memcpy(sql,p,length);sql[length]=0;
+            sqlite3_stmt**s=q->eligible_stmts+i;q->eligible_groups=(int)i+1;
+            int status=prepare(q,s,sql);free(sql);if(status)return -1;
+            if(sqlite3_column_count(*s)!=1||sqlite3_bind_parameter_count(*s)>q->param_count)
+                return fail(q,"BMW eligibility shape or parameter count differs");
+        }
+        if(kind==SQLITE_BLOB&&plan.p!=plan.end)return fail(q,"Trailing BMW eligibility plan");
+    }
     return missing_all?1:0;
 }
 static int hit_order(const void*a,const void*b){Hit x=*(const Hit*)a,y=*(const Hit*)b;return better(x,y)?-1:better(y,x)?1:0;}
 static void query(sqlite3_context*context,int argc,sqlite3_value**argv){
-    if(argc!=3){sqlite3_result_error(context,"Invalid BMW argument count",-1);return;}
+    if(argc!=3&&argc!=4){sqlite3_result_error(context,"Invalid BMW argument count",-1);return;}
     Query*q=calloc(1,sizeof(*q));if(!q){sqlite3_result_error_nomem(context);return;}q->db=sqlite3_context_db_handle(context);
-    int rc=setup(q,argv);if(rc==0&&q->documents)rc=evaluate(q);
+    int rc=setup(q,argc,argv);
+    if(rc==0&&q->documents&&q->cursor_count&&q->eligible_groups){
+        if(prefer_filter_batches(q))q->stats[FILTER_MODE]=3;
+        else rc=prepare_eligibility(q);
+    }
+    if(rc==0&&q->documents&&!((q->stats[FILTER_MODE]==1||q->stats[FILTER_MODE]==2)&&!q->eligible_count))rc=evaluate(q);
     /* Copy an error before finalizing statements can replace sqlite3_errmsg(). */
     char*error=q->error?sqlite3_mprintf("%s",q->error):NULL;
     if(rc<0)sqlite3_result_error(context,error?error:"BMW search failed",-1);
     else{
         qsort(q->heap,(size_t)q->heap_count,sizeof(*q->heap),hit_order);
-        size_t bytes=72+(size_t)q->heap_count*12;unsigned char*out=sqlite3_malloc64(bytes);
+        int counters=argc==4?13:8;size_t header_bytes=8+(size_t)counters*8;
+        size_t bytes=header_bytes+(size_t)q->heap_count*12;unsigned char*out=sqlite3_malloc64(bytes);
         if(!out)sqlite3_result_error_nomem(context);
         else{
-            put32(out,BMW_OUTPUT);put32(out+4,(uint32_t)q->heap_count);for(int i=0;i<8;i++)put64(out+8+i*8,q->stats[i]);
-            for(int i=0;i<q->heap_count;i++){uint64_t raw;memcpy(&raw,&q->heap[i].score,8);put32(out+72+i*12,q->heap[i].doc);put64(out+76+i*12,raw);}
+            put32(out,argc==4?BMW_FILTER_OUTPUT:BMW_OUTPUT);put32(out+4,(uint32_t)q->heap_count);for(int i=0;i<counters;i++)put64(out+8+i*8,q->stats[i]);
+            for(int i=0;i<q->heap_count;i++){uint64_t raw;memcpy(&raw,&q->heap[i].score,8);put32(out+header_bytes+i*12,q->heap[i].doc);put64(out+header_bytes+4+i*12,raw);}
             sqlite3_result_blob64(context,out,bytes,sqlite3_free);
         }
     }
     sqlite3_free(error);
     sqlite3_finalize(q->term_stmt);sqlite3_finalize(q->header_stmt);sqlite3_finalize(q->tail_stmt);sqlite3_finalize(q->payload_stmt);sqlite3_finalize(q->filter_stmt);
+    for(int i=0;i<q->eligible_groups;i++)sqlite3_finalize(q->eligible_stmts[i]);
     if(q->cursors)for(int i=0;i<q->cursor_count;i++)free(q->cursors[i].tail);
-    free(q->cursors);free(q->heap);free(q->params);free(q);
+    free(q->eligible);free(q->cursors);free(q->heap);free(q->params);free(q);
 }
 static void version(sqlite3_context*c,int argc,sqlite3_value**argv){(void)argc;(void)argv;sqlite3_result_int(c,1);}
 #ifdef _WIN32
@@ -374,7 +547,9 @@ __declspec(dllexport)
 int sqlite3_fissionbmw_init(sqlite3*db,char**error,const sqlite3_api_routines*api){
     (void)error;SQLITE_EXTENSION_INIT2(api);
     int rc=sqlite3_create_function_v2(db,"fission_bmw_search",3,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,query,NULL,NULL,NULL);
+    if(rc==SQLITE_OK)rc=sqlite3_create_function_v2(db,"fission_bmw_search",4,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,query,NULL,NULL,NULL);
     if(rc==SQLITE_OK)rc=sqlite3_create_function_v2(db,"fission_bmw_version",0,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,version,NULL,NULL,NULL);
+    if(rc==SQLITE_OK)rc=sqlite3_create_function_v2(db,"fission_bmw_filter_version",0,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,version,NULL,NULL,NULL);
     return rc;
 }
 #ifdef _WIN32
