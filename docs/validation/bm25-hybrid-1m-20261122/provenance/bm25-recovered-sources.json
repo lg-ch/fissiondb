@@ -1,0 +1,19 @@
+{
+  "source_worktree": "/home/chatelet/.codex/worktrees/64f0/FissionDB",
+  "source_base": "1f4b2bf",
+  "sha256": {
+    "scripts/fissiondb/text.py": "cb6767fd1a984f4236a2ed76859aadd23df9072cfdcb955f111e41a5d9f04fa7",
+    "scripts/fissiondb/_text_bmw.py": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7",
+    "docs/TEXT_SEARCH.md": "d20915ee037d069b48fcaa43cc06158fbf3a5156704b257dee8086156d0862eb",
+    "tests/test_text.py": "8b25676da314678a6260b005c1a69915af131d9421985627a6f7918c95705cce",
+    "tests/test_text_bmw.py": "d2da5a70bbac1da22f4a46c71b98912106188b511696fc2c4f7cf8eee124d923",
+    "tests/test_text_bmw_live.py": "961626beb85f24e80a348c857b8056532a6a1f846a44d74d2e0560678e63ae37",
+    "tests/test_text_filter_memory.py": "6fca62087477d8f77a0ec6abdf47c0e50154aa2698da84f6c03c389084a5ca58",
+    "tests/test_text_real_stream.py": "9a18d366ed25d5f45da759f6d2d9f6c92e46df35d0c377d729733b366773c8e3",
+    "tests/text_bench_support.py": "15619dad73199e5716b899c0e1c594a658deb6e92ffd4f166e13a03263b99acc",
+    "tests/bench_text_bmw.py": "597ea976778712b8484f18efd939f2464b2a91c7d3cf0ed151ae579ac640885c",
+    "tests/bench_text_bmw_live.py": "da0b7d8d6e1935f812a560bf037364ed1224b309d6ff713e6fdab6840a3e7b66",
+    "tests/bench_text_memory.py": "e4496634021d04fba8ae87bfcae51c71c09f0d4236825a4b7a7a86e537d1ecc2",
+    "tests/bench_text_real.py": "6f64fb6252a39dc290971bfde14b63c19c0a7bf9449a7f713516009673b430f7"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "complete": true,
+  "checked_utc": "2026-11-22T09:57:40.099109+00:00",
+  "configuration_sha256": "0e619b60750c5fb3a077d14ef0d5492bb162b84b613cc9f8314db3750f533755",
+  "prior_panel_sha256": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e",
+  "panel_sha256": "19b46707929437d14a97d7db94363a00ec2fb1e6e658a57f7ed671bb3c8b7fa7",
+  "dense_truth_sha256": "cf864060d6e24eb02b3c96d974e06239acd496aeb130ca4eb5f7f913d9eabcbf",
+  "calibration_rows_identical": true,
+  "calibration_dense_ids_scores_identical": true,
+  "calibration_queries": 16,
+  "new_validation_queries": 64,
+  "old_validation_overlap": 0,
+  "historical_pilot_overlap": 0,
+  "seed": 20261123,
+  "source_links_unchanged": {
+    "report.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/report.json",
+      "device": 66306,
+      "inode": 19171409,
+      "size": 17998,
+      "mtime_ns": 1795338788903074598
+    },
+    "docids.jsonl.gz": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/docids.jsonl.gz",
+      "device": 66306,
+      "inode": 19171400,
+      "size": 15388526,
+      "mtime_ns": 1795338751531056986
+    },
+    "base.f16bin": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/base.f16bin",
+      "device": 66306,
+      "inode": 19171404,
+      "size": 2048000008,
+      "mtime_ns": 1795338759931180953
+    },
+    "text.db": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/text.db",
+      "device": 66306,
+      "inode": 19171397,
+      "size": 2718597120,
+      "mtime_ns": 1795338730065729802
+    },
+    "cascade256-subset": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset",
+      "device": 66306,
+      "inode": 19171405,
+      "size": 4096,
+      "mtime_ns": 1795338786715562004
+    },
+    "alignment.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/alignment.json",
+      "device": 66306,
+      "inode": 19171402,
+      "size": 78449,
+      "mtime_ns": 1795338751555057343
+    },
+    "cascade.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade.json",
+      "device": 66306,
+      "inode": 19171410,
+      "size": 628,
+      "mtime_ns": 1795338788668490147
+    },
+    "vectors.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/vectors.json",
+      "device": 66306,
+      "inode": 19171403,
+      "size": 153,
+      "mtime_ns": 1795338759937654855
+    },
+    "vector-proofs.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/vector-proofs.json",
+      "device": 66306,
+      "inode": 19171396,
+      "size": 40029,
+      "mtime_ns": 1795338752741689070
+    },
+    "local_to_global.u32": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/local_to_global.u32",
+      "device": 66306,
+      "inode": 19171401,
+      "size": 4000000,
+      "mtime_ns": 1795338751551057284
+    }
+  },
+  "dense_preparation_seconds": 4.817690421361476,
+  "dense_resources": {
+    "maxrss_bytes": 560934912,
+    "rss_bytes": 474783744,
+    "memory.current": "778903552",
+    "memory.peak": "982982656",
+    "memory.max": "8000000000",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "notes": [
+    "All original files are linked and unchanged; no large corpus or index copy.",
+    "GT and panel preparation costs are separate from retrieval latency and memory.",
+    "Systemd transient summary reports an implausibly small memory peak; use the worker cgroup counters stored in dense-truth.json."
+  ]
+}

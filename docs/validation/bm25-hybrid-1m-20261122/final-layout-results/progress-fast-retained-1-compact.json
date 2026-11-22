@@ -1,0 +1,87 @@
+{
+  "state": "complete",
+  "result": {
+    "measurements": 64,
+    "queries": 64,
+    "latency_ms": {
+      "p50": 94.9165418278426,
+      "p95": 148.6114260274916,
+      "mean": 97.41860704525607
+    },
+    "text_ms": {
+      "p50": 25.45394143089652,
+      "p95": 81.79023587144901,
+      "mean": 29.529752930102404
+    },
+    "vector_ms": {
+      "p50": 67.72961401939392,
+      "p95": 71.88596844673157,
+      "mean": 67.57455484569073
+    },
+    "dense_recall_at_100": {
+      "p50": 0.99,
+      "p95": 1.0,
+      "mean": 0.95921875
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9484375
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 300449792,
+    "rss_highwater_max": 478191616,
+    "cgroup_peak": 672493568,
+    "cgroup_current_max": 613617664,
+    "cgroup_file_cache_max": 330997760,
+    "cgroup_anon_max": 279130112,
+    "cascade_owned_bytes_max": 235451440,
+    "prefix_candidates": {
+      "p50": 61162.0,
+      "p95": 86739.99999999999,
+      "mean": 64083.859375
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 41990144.0,
+      "p95": 44650496.0,
+      "mean": 41980224
+    },
+    "physical_read_bytes": {
+      "p50": 43327488.0,
+      "p95": 48066355.199999996,
+      "mean": 43816576
+    },
+    "user_cpu_ms": {
+      "p50": 56.50699999999975,
+      "p95": 95.22175000000009,
+      "mean": 58.49809375
+    },
+    "system_cpu_ms": {
+      "p50": 11.744499999999992,
+      "p95": 16.312650000000016,
+      "mean": 12.101453125000006
+    },
+    "dense_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9703125
+    },
+    "api_and_fusion_ms": {
+      "p50": 0.303202660754323,
+      "p95": 0.3643621148541569,
+      "mean": 0.30713295325404033
+    },
+    "lexical_backends": {
+      "block-max-wand-native": 64
+    },
+    "fallback_reasons": {
+      "None": 64
+    }
+  }
+}

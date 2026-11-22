@@ -1,0 +1,72 @@
+{
+  "state": "complete",
+  "selected_probes": 12288,
+  "result": {
+    "measurements": 32,
+    "queries": 16,
+    "latency_ms": {
+      "p50": 148.69481651112437,
+      "p95": 458.69766282849014,
+      "mean": 205.12640195374843
+    },
+    "text_ms": {
+      "p50": 52.4304264690727,
+      "p95": 394.1263350425288,
+      "mean": 120.46620552428067
+    },
+    "vector_ms": {
+      "p50": 82.50132393836975,
+      "p95": 108.31084396839142,
+      "mean": 84.28195837140083
+    },
+    "dense_recall_at_100": {
+      "p50": 0.99,
+      "p95": 1.0,
+      "mean": 0.9596875
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.975
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 305643520,
+    "rss_highwater_max": 480813056,
+    "cgroup_peak": 738852864,
+    "cgroup_current_max": 735928320,
+    "cgroup_file_cache_max": 445046784,
+    "cgroup_anon_max": 284209152,
+    "cascade_owned_bytes_max": 238842928,
+    "prefix_candidates": {
+      "p50": 89671.0,
+      "p95": 141446.75,
+      "mean": 91135.5625
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 51830784.0,
+      "p95": 66260992.0,
+      "mean": 52874880
+    },
+    "physical_read_bytes": {
+      "p50": 62664704.0,
+      "p95": 69705932.8,
+      "mean": 60112768
+    },
+    "user_cpu_ms": {
+      "p50": 65.93949999999992,
+      "p95": 102.55449999999993,
+      "mean": 69.01690624999999
+    },
+    "system_cpu_ms": {
+      "p50": 24.54200000000001,
+      "p95": 41.162699999999944,
+      "mean": 26.427281250000004
+    }
+  }
+}

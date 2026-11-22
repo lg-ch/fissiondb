@@ -1,0 +1,54 @@
+{
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": {
+    "expected": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f",
+    "actual": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw.py": {
+    "expected": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7",
+    "actual": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py": {
+    "expected": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e",
+    "actual": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": {
+    "expected": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10",
+    "actual": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/hybrid_api.py": {
+    "expected": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c",
+    "actual": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/range_api.py": {
+    "expected": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1",
+    "actual": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_hybrid.py": {
+    "expected": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1",
+    "actual": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/calibrate_recovery.py": {
+    "expected": "17be2b17570a54786447b739b9cf3828dc9699ebcabea144e624351a9eba0a35",
+    "actual": "17be2b17570a54786447b739b9cf3828dc9699ebcabea144e624351a9eba0a35"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/bmw-native.so": {
+    "expected": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "actual": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/cascade256.so": {
+    "expected": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+    "actual": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/reference.json": {
+    "expected": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2",
+    "actual": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/calibration.json": {
+    "expected": "32edba95c8873d1c0905121dc8ec0d741038993e825ae139ae08db310f8bc77b",
+    "actual": "32edba95c8873d1c0905121dc8ec0d741038993e825ae139ae08db310f8bc77b"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/summary.json": {
+    "expected": "8675ba3179a6552f492955ceadec9bd8c15e89a98494cadf85a23594c928117d",
+    "actual": "8675ba3179a6552f492955ceadec9bd8c15e89a98494cadf85a23594c928117d"
+  }
+}

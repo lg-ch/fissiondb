@@ -1,0 +1,17 @@
+{
+  "state": "complete_verified",
+  "runs": [
+    "retained-0-fts5",
+    "retained-1-block-max-wand-native",
+    "retained-2-block-max-wand-native",
+    "retained-3-fts5",
+    "evicted-0-fts5",
+    "evicted-1-block-max-wand-native",
+    "evicted-2-block-max-wand-native",
+    "evicted-3-fts5"
+  ],
+  "searches": 512,
+  "comparisons": 256,
+  "unverified": 0,
+  "timeouts": 0
+}

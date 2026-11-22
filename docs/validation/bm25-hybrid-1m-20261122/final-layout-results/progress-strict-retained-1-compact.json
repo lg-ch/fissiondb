@@ -1,0 +1,87 @@
+{
+  "state": "complete",
+  "result": {
+    "measurements": 64,
+    "queries": 64,
+    "latency_ms": {
+      "p50": 205.2947380580008,
+      "p95": 256.2875626375898,
+      "mean": 206.814186713018
+    },
+    "text_ms": {
+      "p50": 25.642023188993335,
+      "p95": 81.76525523886076,
+      "mean": 28.946370832272805
+    },
+    "vector_ms": {
+      "p50": 177.51305413246155,
+      "p95": 185.80893495082856,
+      "mean": 177.46600987017155
+    },
+    "dense_recall_at_100": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.98078125
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9765625
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 311042048,
+    "rss_highwater_max": 478375936,
+    "cgroup_peak": 672583680,
+    "cgroup_current_max": 624160768,
+    "cgroup_file_cache_max": 330395648,
+    "cgroup_anon_max": 289722368,
+    "cascade_owned_bytes_max": 245625904,
+    "prefix_candidates": {
+      "p50": 235071.5,
+      "p95": 297283.14999999997,
+      "mean": 240803.203125
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 103284736.0,
+      "p95": 109099007.99999999,
+      "mean": 103012352
+    },
+    "physical_read_bytes": {
+      "p50": 105127936.0,
+      "p95": 112143769.6,
+      "mean": 104848704
+    },
+    "user_cpu_ms": {
+      "p50": 111.43800000000005,
+      "p95": 148.99319999999972,
+      "mean": 114.61617187499996
+    },
+    "system_cpu_ms": {
+      "p50": 29.323499999999946,
+      "p95": 35.671250000000015,
+      "mean": 29.34414062500002
+    },
+    "dense_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.990625
+    },
+    "api_and_fusion_ms": {
+      "p50": 0.36468123085796833,
+      "p95": 0.40482370983809224,
+      "mean": 0.39352988527389243
+    },
+    "lexical_backends": {
+      "block-max-wand-native": 64
+    },
+    "fallback_reasons": {
+      "None": 64
+    }
+  }
+}

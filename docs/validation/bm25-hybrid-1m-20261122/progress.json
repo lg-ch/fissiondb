@@ -1,0 +1,13 @@
+{
+  "phase": "complete",
+  "wall_time": 1795338788.9095225,
+  "resources": {
+    "maxrss_bytes": 722014208,
+    "memory.current": "549490688",
+    "memory.peak": "999997440",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 101972\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "seconds": 63.28119278186932
+}

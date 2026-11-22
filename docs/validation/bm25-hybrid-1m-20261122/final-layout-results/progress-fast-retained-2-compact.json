@@ -1,0 +1,87 @@
+{
+  "state": "complete",
+  "result": {
+    "measurements": 64,
+    "queries": 64,
+    "latency_ms": {
+      "p50": 94.99295800924301,
+      "p95": 147.99774712882925,
+      "mean": 96.86315411818214
+    },
+    "text_ms": {
+      "p50": 25.42641363106668,
+      "p95": 81.21728668920684,
+      "mean": 28.982486204768065
+    },
+    "vector_ms": {
+      "p50": 67.82824635505676,
+      "p95": 71.88114194869995,
+      "mean": 67.57218531519175
+    },
+    "dense_recall_at_100": {
+      "p50": 0.99,
+      "p95": 1.0,
+      "mean": 0.95921875
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9484375
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 300445696,
+    "rss_highwater_max": 478384128,
+    "cgroup_peak": 672583680,
+    "cgroup_current_max": 613711872,
+    "cgroup_file_cache_max": 330326016,
+    "cgroup_anon_max": 279126016,
+    "cascade_owned_bytes_max": 235451440,
+    "prefix_candidates": {
+      "p50": 61162.0,
+      "p95": 86739.99999999999,
+      "mean": 64083.859375
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 41990144.0,
+      "p95": 44650496.0,
+      "mean": 41980224
+    },
+    "physical_read_bytes": {
+      "p50": 43327488.0,
+      "p95": 48066355.199999996,
+      "mean": 43816576
+    },
+    "user_cpu_ms": {
+      "p50": 55.42449999999999,
+      "p95": 94.42025000000001,
+      "mean": 57.682921875000005
+    },
+    "system_cpu_ms": {
+      "p50": 12.348000000000026,
+      "p95": 17.789149999999992,
+      "mean": 12.864921875000002
+    },
+    "dense_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9703125
+    },
+    "api_and_fusion_ms": {
+      "p50": 0.2950812503695488,
+      "p95": 0.36518400143831964,
+      "mean": 0.30162878439296037
+    },
+    "lexical_backends": {
+      "block-max-wand-native": 64
+    },
+    "fallback_reasons": {
+      "None": 64
+    }
+  }
+}

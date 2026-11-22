@@ -1,0 +1,136 @@
+Running as unit: fission-bm25-subset-1m-20261122.service; invocation ID: b4b64777ddd64e76b1612e89593c2aae
+{"phase": "backup_text"}
+{"phase": "published_offsets"}
+{"phase": "align_bodies", "references": 1594767, "queries": 1677}
+{"phase": "align_bodies", "rows": 50000, "matched_shards": 54}
+{"phase": "align_bodies", "rows": 100000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 150000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 200000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 250000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 300000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 350000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 400000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 450000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 500000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 550000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 600000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 650000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 700000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 750000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 800000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 850000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 900000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 950000, "matched_shards": 60}
+{"phase": "align_bodies", "rows": 1000000, "matched_shards": 60}
+{"phase": "verify_vector_proofs"}
+{"phase": "extract_vectors", "rows": 65104, "reads": 256}
+{"phase": "extract_vectors", "rows": 130464, "reads": 512}
+{"phase": "extract_vectors", "rows": 196000, "reads": 768}
+{"phase": "extract_vectors", "rows": 261536, "reads": 1024}
+{"phase": "extract_vectors", "rows": 326880, "reads": 1280}
+{"phase": "extract_vectors", "rows": 392416, "reads": 1536}
+{"phase": "extract_vectors", "rows": 457952, "reads": 1792}
+{"phase": "extract_vectors", "rows": 523488, "reads": 2048}
+{"phase": "extract_vectors", "rows": 589024, "reads": 2304}
+{"phase": "extract_vectors", "rows": 654560, "reads": 2560}
+{"phase": "extract_vectors", "rows": 720096, "reads": 2816}
+{"phase": "extract_vectors", "rows": 785632, "reads": 3072}
+{"phase": "extract_vectors", "rows": 851168, "reads": 3328}
+{"phase": "extract_vectors", "rows": 916704, "reads": 3584}
+{"phase": "extract_vectors", "rows": 982240, "reads": 3840}
+{"phase": "subset_cascade", "rows": 1000000}
+{"phase": "subset_cascade", "cells": 0, "total_cells": 200000, "kept_assignments": 3}
+{"phase": "subset_cascade", "cells": 4096, "total_cells": 200000, "kept_assignments": 41111}
+{"phase": "subset_cascade", "cells": 6144, "total_cells": 200000, "kept_assignments": 61103}
+{"phase": "subset_cascade", "cells": 8192, "total_cells": 200000, "kept_assignments": 80535}
+{"phase": "subset_cascade", "cells": 10240, "total_cells": 200000, "kept_assignments": 100753}
+{"phase": "subset_cascade", "cells": 12288, "total_cells": 200000, "kept_assignments": 121349}
+{"phase": "subset_cascade", "cells": 14336, "total_cells": 200000, "kept_assignments": 141976}
+{"phase": "subset_cascade", "cells": 16384, "total_cells": 200000, "kept_assignments": 161045}
+{"phase": "subset_cascade", "cells": 18432, "total_cells": 200000, "kept_assignments": 180725}
+{"phase": "subset_cascade", "cells": 20480, "total_cells": 200000, "kept_assignments": 202353}
+{"phase": "subset_cascade", "cells": 22528, "total_cells": 200000, "kept_assignments": 222627}
+{"phase": "subset_cascade", "cells": 26624, "total_cells": 200000, "kept_assignments": 266888}
+{"phase": "subset_cascade", "cells": 30720, "total_cells": 200000, "kept_assignments": 304670}
+{"phase": "subset_cascade", "cells": 32768, "total_cells": 200000, "kept_assignments": 324774}
+{"phase": "subset_cascade", "cells": 34816, "total_cells": 200000, "kept_assignments": 344937}
+{"phase": "subset_cascade", "cells": 36864, "total_cells": 200000, "kept_assignments": 365562}
+{"phase": "subset_cascade", "cells": 38912, "total_cells": 200000, "kept_assignments": 387891}
+{"phase": "subset_cascade", "cells": 40960, "total_cells": 200000, "kept_assignments": 407227}
+{"phase": "subset_cascade", "cells": 45056, "total_cells": 200000, "kept_assignments": 449587}
+{"phase": "subset_cascade", "cells": 49152, "total_cells": 200000, "kept_assignments": 493904}
+{"phase": "subset_cascade", "cells": 53248, "total_cells": 200000, "kept_assignments": 534246}
+{"phase": "subset_cascade", "cells": 57344, "total_cells": 200000, "kept_assignments": 572129}
+{"phase": "subset_cascade", "cells": 59392, "total_cells": 200000, "kept_assignments": 593061}
+{"phase": "subset_cascade", "cells": 61440, "total_cells": 200000, "kept_assignments": 613648}
+{"phase": "subset_cascade", "cells": 63488, "total_cells": 200000, "kept_assignments": 633488}
+{"phase": "subset_cascade", "cells": 65536, "total_cells": 200000, "kept_assignments": 653732}
+{"phase": "subset_cascade", "cells": 67584, "total_cells": 200000, "kept_assignments": 678225}
+{"phase": "subset_cascade", "cells": 69632, "total_cells": 200000, "kept_assignments": 698059}
+{"phase": "subset_cascade", "cells": 71680, "total_cells": 200000, "kept_assignments": 716168}
+{"phase": "subset_cascade", "cells": 73728, "total_cells": 200000, "kept_assignments": 738472}
+{"phase": "subset_cascade", "cells": 75776, "total_cells": 200000, "kept_assignments": 759593}
+{"phase": "subset_cascade", "cells": 77824, "total_cells": 200000, "kept_assignments": 782038}
+{"phase": "subset_cascade", "cells": 79872, "total_cells": 200000, "kept_assignments": 802216}
+{"phase": "subset_cascade", "cells": 81920, "total_cells": 200000, "kept_assignments": 822999}
+{"phase": "subset_cascade", "cells": 83968, "total_cells": 200000, "kept_assignments": 844685}
+{"phase": "subset_cascade", "cells": 86016, "total_cells": 200000, "kept_assignments": 865105}
+{"phase": "subset_cascade", "cells": 88064, "total_cells": 200000, "kept_assignments": 885755}
+{"phase": "subset_cascade", "cells": 90112, "total_cells": 200000, "kept_assignments": 906049}
+{"phase": "subset_cascade", "cells": 92160, "total_cells": 200000, "kept_assignments": 929506}
+{"phase": "subset_cascade", "cells": 94208, "total_cells": 200000, "kept_assignments": 951971}
+{"phase": "subset_cascade", "cells": 96256, "total_cells": 200000, "kept_assignments": 973663}
+{"phase": "subset_cascade", "cells": 100352, "total_cells": 200000, "kept_assignments": 1016478}
+{"phase": "subset_cascade", "cells": 102400, "total_cells": 200000, "kept_assignments": 1035558}
+{"phase": "subset_cascade", "cells": 104448, "total_cells": 200000, "kept_assignments": 1054468}
+{"phase": "subset_cascade", "cells": 106496, "total_cells": 200000, "kept_assignments": 1075136}
+{"phase": "subset_cascade", "cells": 108544, "total_cells": 200000, "kept_assignments": 1096913}
+{"phase": "subset_cascade", "cells": 110592, "total_cells": 200000, "kept_assignments": 1118118}
+{"phase": "subset_cascade", "cells": 112640, "total_cells": 200000, "kept_assignments": 1138501}
+{"phase": "subset_cascade", "cells": 114688, "total_cells": 200000, "kept_assignments": 1159883}
+{"phase": "subset_cascade", "cells": 116736, "total_cells": 200000, "kept_assignments": 1180289}
+{"phase": "subset_cascade", "cells": 118784, "total_cells": 200000, "kept_assignments": 1200587}
+{"phase": "subset_cascade", "cells": 120832, "total_cells": 200000, "kept_assignments": 1221449}
+{"phase": "subset_cascade", "cells": 122880, "total_cells": 200000, "kept_assignments": 1242008}
+{"phase": "subset_cascade", "cells": 124928, "total_cells": 200000, "kept_assignments": 1259945}
+{"phase": "subset_cascade", "cells": 126976, "total_cells": 200000, "kept_assignments": 1279903}
+{"phase": "subset_cascade", "cells": 129024, "total_cells": 200000, "kept_assignments": 1300835}
+{"phase": "subset_cascade", "cells": 131072, "total_cells": 200000, "kept_assignments": 1320900}
+{"phase": "subset_cascade", "cells": 133120, "total_cells": 200000, "kept_assignments": 1343200}
+{"phase": "subset_cascade", "cells": 135168, "total_cells": 200000, "kept_assignments": 1363064}
+{"phase": "subset_cascade", "cells": 137216, "total_cells": 200000, "kept_assignments": 1384661}
+{"phase": "subset_cascade", "cells": 139264, "total_cells": 200000, "kept_assignments": 1403827}
+{"phase": "subset_cascade", "cells": 141312, "total_cells": 200000, "kept_assignments": 1423100}
+{"phase": "subset_cascade", "cells": 143360, "total_cells": 200000, "kept_assignments": 1441674}
+{"phase": "subset_cascade", "cells": 145408, "total_cells": 200000, "kept_assignments": 1459065}
+{"phase": "subset_cascade", "cells": 147456, "total_cells": 200000, "kept_assignments": 1479808}
+{"phase": "subset_cascade", "cells": 149504, "total_cells": 200000, "kept_assignments": 1499338}
+{"phase": "subset_cascade", "cells": 151552, "total_cells": 200000, "kept_assignments": 1518984}
+{"phase": "subset_cascade", "cells": 153600, "total_cells": 200000, "kept_assignments": 1538974}
+{"phase": "subset_cascade", "cells": 155648, "total_cells": 200000, "kept_assignments": 1559745}
+{"phase": "subset_cascade", "cells": 157696, "total_cells": 200000, "kept_assignments": 1580311}
+{"phase": "subset_cascade", "cells": 163840, "total_cells": 200000, "kept_assignments": 1639461}
+{"phase": "subset_cascade", "cells": 165888, "total_cells": 200000, "kept_assignments": 1659180}
+{"phase": "subset_cascade", "cells": 167936, "total_cells": 200000, "kept_assignments": 1680498}
+{"phase": "subset_cascade", "cells": 169984, "total_cells": 200000, "kept_assignments": 1699982}
+{"phase": "subset_cascade", "cells": 172032, "total_cells": 200000, "kept_assignments": 1717743}
+{"phase": "subset_cascade", "cells": 174080, "total_cells": 200000, "kept_assignments": 1736184}
+{"phase": "subset_cascade", "cells": 176128, "total_cells": 200000, "kept_assignments": 1756310}
+{"phase": "subset_cascade", "cells": 178176, "total_cells": 200000, "kept_assignments": 1780738}
+{"phase": "subset_cascade", "cells": 180224, "total_cells": 200000, "kept_assignments": 1802225}
+{"phase": "subset_cascade", "cells": 182272, "total_cells": 200000, "kept_assignments": 1821346}
+{"phase": "subset_cascade", "cells": 184320, "total_cells": 200000, "kept_assignments": 1842515}
+{"phase": "subset_cascade", "cells": 186368, "total_cells": 200000, "kept_assignments": 1863576}
+{"phase": "subset_cascade", "cells": 188416, "total_cells": 200000, "kept_assignments": 1883134}
+{"phase": "subset_cascade", "cells": 190464, "total_cells": 200000, "kept_assignments": 1902136}
+{"phase": "subset_cascade", "cells": 192512, "total_cells": 200000, "kept_assignments": 1922050}
+{"phase": "subset_cascade", "cells": 194560, "total_cells": 200000, "kept_assignments": 1943353}
+{"phase": "subset_cascade", "cells": 198656, "total_cells": 200000, "kept_assignments": 1985663}
+{"phase": "native_validation"}
+{"phase": "complete", "seconds": 63.28119278186932}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1min 3.380s
+CPU time consumed: 37.745s
+Memory peak: 512.0K
+Memory swap peak: 0B

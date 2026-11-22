@@ -1,0 +1,23 @@
+{
+  "state": "complete_verified",
+  "completed": [
+    "reference",
+    "calibration",
+    "retained-0-baseline",
+    "retained-1-baseline",
+    "evicted-0-baseline",
+    "evicted-1-baseline"
+  ],
+  "calibration_target_met": false,
+  "selection": {
+    "baseline": {
+      "probes": 12288,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "calibration_rrf_recall": 0.94375,
+      "calibration_p50_ms": 112.99118492752314,
+      "calibration_target_met": false
+    },
+    "alternative": null
+  }
+}

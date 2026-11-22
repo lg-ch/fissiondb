@@ -1,0 +1,6 @@
+{
+  "rows": 1000000,
+  "bytes": 2048000008,
+  "contiguous_reads": 3910,
+  "sha256": "cb0fc90267b76177330434d125470d1bcd96a7a59def6cdee6fbe1183f220c0a"
+}

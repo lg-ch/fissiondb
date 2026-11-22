@@ -1,0 +1,18 @@
+{
+  "source_documents": 113520750,
+  "documents": 1000000,
+  "source_cells": 200000,
+  "cells": 200000,
+  "source_assignments": 226926994,
+  "assignments": 1999044,
+  "represented_documents": 1000000,
+  "single_assignment_documents": 956,
+  "prefix_bytes": 570003456,
+  "suffix_bytes": 577789952,
+  "seed": 52,
+  "anchors_preserved": true,
+  "residual_bits_preserved": true,
+  "assignment_order_preserved": true,
+  "native_metadata_sha256": "b757e059b71ae2eb8311b2bf148e67c26bb3f7a7ca3204511262f235b9953dd4",
+  "note": "200k-cell topology inherited from full corpus; not a fresh 1M build or a universal 1M latency reference."
+}

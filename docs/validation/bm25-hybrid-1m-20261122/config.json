@@ -1,0 +1,58 @@
+{
+  "frozen_before_new_holdout": true,
+  "configurations": {
+    "fast": {
+      "path": "/home/chatelet/fission-bm25-cascade-1m-20261122/config-fast.json",
+      "sha256": "1d3027951a8711b03eabbf49f3b55b11b40ceb2cd1e50e4af0be4ec6511afa7f",
+      "configuration": {
+        "complete": true,
+        "calibration_only": true,
+        "validation_searches": 0,
+        "selection": {
+          "pool": 16000,
+          "rerank": 2000,
+          "probes": 6144,
+          "lexical_window": 100,
+          "vector_window": 100,
+          "rank_constant": 60,
+          "top_k": 10
+        },
+        "target": 0.98,
+        "target_met": false,
+        "calibration_quality": 0.975,
+        "calibration_report": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool16000-rr2000-probes6144-12288/calibration.json",
+        "calibration_report_sha256": "45e393f68115ede1c22dfde2f2ce7cab48c36204ca4da81d023fa44c36ca27ac",
+        "native_sha256": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+        "cascade_sha256": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+        "note": "Explicitly frozen before the fresh holdout. An unmet98%calibration target stays visible."
+      }
+    },
+    "strict": {
+      "path": "/home/chatelet/fission-bm25-cascade-1m-20261122/config-strict.json",
+      "sha256": "42ac29a94bab94a287e396c65733e9db48cf6a18d99172c69b66e3c8fcce4972",
+      "configuration": {
+        "complete": true,
+        "calibration_only": true,
+        "validation_searches": 0,
+        "selection": {
+          "pool": 16000,
+          "rerank": 2000,
+          "probes": 24576,
+          "lexical_window": 100,
+          "vector_window": 100,
+          "rank_constant": 60,
+          "top_k": 10
+        },
+        "target": 0.98,
+        "target_met": true,
+        "calibration_quality": 0.99375,
+        "calibration_report": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/pool16000-rr2000-probes24576/calibration.json",
+        "calibration_report_sha256": "a315341dc35331d62d734063b59dc3ea578643101d67c43f8e2e5826a735cef5",
+        "native_sha256": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+        "cascade_sha256": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+        "note": "Explicitly frozen before the fresh holdout. An unmet98%calibration target stays visible."
+      }
+    }
+  },
+  "note": "Fast calibration RRF0.975 explicitly misses0.98target; strict calibration0.99375meetsit. No further calibration grid; fresh holdout decides generalization."
+}

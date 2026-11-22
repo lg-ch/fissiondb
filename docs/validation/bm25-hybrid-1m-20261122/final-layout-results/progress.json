@@ -1,0 +1,28 @@
+{
+  "state": "complete_verified",
+  "completed": [
+    "reference",
+    "fast-retained-0-control",
+    "fast-retained-1-compact",
+    "fast-retained-2-compact",
+    "fast-retained-3-control",
+    "fast-evicted-0-control",
+    "fast-evicted-1-compact",
+    "fast-evicted-2-compact",
+    "fast-evicted-3-control",
+    "strict-retained-0-compact",
+    "strict-retained-1-compact",
+    "strict-evicted-0-compact",
+    "strict-evicted-1-compact"
+  ],
+  "searches": 768,
+  "configuration": {
+    "pool": 16000,
+    "rerank": 2000,
+    "probes": 6144,
+    "lexical_window": 100,
+    "vector_window": 100,
+    "rank_constant": 60,
+    "top_k": 10
+  }
+}

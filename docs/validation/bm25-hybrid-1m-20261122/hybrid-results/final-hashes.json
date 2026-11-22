@@ -1,0 +1,122 @@
+{
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/text_bmw_native.c": {
+    "expected": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1",
+    "actual": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py": {
+    "expected": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e",
+    "actual": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw.py": {
+    "expected": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7",
+    "actual": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": {
+    "expected": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f",
+    "actual": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": {
+    "expected": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10",
+    "actual": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": {
+    "expected": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+    "actual": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py": {
+    "expected": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74",
+    "actual": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_hybrid.py": {
+    "expected": "1cff9ed4900901678f49df8736dc87a612bd799df77ffedc7e508c2fd7ddc81a",
+    "actual": "1cff9ed4900901678f49df8736dc87a612bd799df77ffedc7e508c2fd7ddc81a"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/measure_hybrid.py": {
+    "expected": "68edf0c8adb102baf069f52cd4b78d3f5ade375b663742ea64714221deb94469",
+    "actual": "68edf0c8adb102baf069f52cd4b78d3f5ade375b663742ea64714221deb94469"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/hybrid_api.py": {
+    "expected": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c",
+    "actual": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/range_api.py": {
+    "expected": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1",
+    "actual": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_cascade.c": {
+    "expected": "fbf03b373ad0fc8164b92f1df02a9086e6b16cc776e7199e918c4a63708fa81f",
+    "actual": "fbf03b373ad0fc8164b92f1df02a9086e6b16cc776e7199e918c4a63708fa81f"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/residual_cascade.c": {
+    "expected": "f677bcbc71fc9ddab2c897755b363512bf2264d8e77d5c57326d3e679b4621db",
+    "actual": "f677bcbc71fc9ddab2c897755b363512bf2264d8e77d5c57326d3e679b4621db"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/run.py": {
+    "expected": "e3a5c8cd6f8d86fe4c0a0be2a7bd47b5ad7576b24f31ae8e5c613ad1a88e8776",
+    "actual": "e3a5c8cd6f8d86fe4c0a0be2a7bd47b5ad7576b24f31ae8e5c613ad1a88e8776"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_run.py": {
+    "expected": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d",
+    "actual": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/measure_category_speed.py": {
+    "expected": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9",
+    "actual": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_category_decode.inc": {
+    "expected": "bd47e31d2bb0170fca564006c8d5e861473521234668b2e0cc0488bc70370797",
+    "actual": "bd47e31d2bb0170fca564006c8d5e861473521234668b2e0cc0488bc70370797"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_prefix_pages.inc": {
+    "expected": "261ea135f73be51f855eeaa46026d14eb8e55a25ef9db4fd1c284d52e22fd52a",
+    "actual": "261ea135f73be51f855eeaa46026d14eb8e55a25ef9db4fd1c284d52e22fd52a"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_categories.inc": {
+    "expected": "dba86fe55c9ecb166e579032cf93dda13ffb52d307601fdaef5eff8b909fecdf",
+    "actual": "dba86fe55c9ecb166e579032cf93dda13ffb52d307601fdaef5eff8b909fecdf"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_cascade_pages.inc": {
+    "expected": "e3f4cf38cfebde3a9b124140a7bc6e168f01985021b807ab65b17d096057eb07",
+    "actual": "e3f4cf38cfebde3a9b124140a7bc6e168f01985021b807ab65b17d096057eb07"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/static_ranges.inc": {
+    "expected": "1920e01ee9323a8db3afacbd612fde3395669665133cbba7aaef272b7ddd8b9e",
+    "actual": "1920e01ee9323a8db3afacbd612fde3395669665133cbba7aaef272b7ddd8b9e"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.json": {
+    "expected": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e",
+    "actual": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/report.json": {
+    "expected": "76bcff4aecf50c1677e7d68e0e1849f89a23e3b3584e98a215590072ff9ee75c",
+    "actual": "76bcff4aecf50c1677e7d68e0e1849f89a23e3b3584e98a215590072ff9ee75c"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/dense-truth.npz": {
+    "expected": "571a6972a4f204222469bf1c6535089b795cfddfc29ee099c22226d7bce65aed",
+    "actual": "571a6972a4f204222469bf1c6535089b795cfddfc29ee099c22226d7bce65aed"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/dense-truth.json": {
+    "expected": "8d608ff6476ddd5b578429a9b19b4c7cc8145123b95d501b45bf18a2049d7756",
+    "actual": "8d608ff6476ddd5b578429a9b19b4c7cc8145123b95d501b45bf18a2049d7756"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/bmw-native.so": {
+    "expected": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "actual": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/cascade256.so": {
+    "expected": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+    "actual": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/libfission_text_bmw.so": {
+    "expected": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "actual": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7"
+  },
+  "/tmp/fission-hybrid-cascade256.so": {
+    "expected": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+    "actual": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/lexical-ground-truth.json": {
+    "expected": "c4624925a800d1b09d3f8aaf045c6bef5d377cbca803157db3f7ed9f9b7e2785",
+    "actual": "c4624925a800d1b09d3f8aaf045c6bef5d377cbca803157db3f7ed9f9b7e2785"
+  }
+}

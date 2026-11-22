@@ -1,0 +1,87 @@
+{
+  "state": "complete",
+  "result": {
+    "measurements": 64,
+    "queries": 64,
+    "latency_ms": {
+      "p50": 222.6701129693538,
+      "p95": 288.27782471198583,
+      "mean": 223.7559533896274
+    },
+    "text_ms": {
+      "p50": 39.88140355795622,
+      "p95": 97.48244977090505,
+      "mean": 43.547724904783536
+    },
+    "vector_ms": {
+      "p50": 177.52501463890076,
+      "p95": 187.4249236345291,
+      "mean": 179.80034001916647
+    },
+    "dense_recall_at_100": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.98078125
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9765625
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 290164736,
+    "rss_highwater_max": 478277632,
+    "cgroup_peak": 672845824,
+    "cgroup_current_max": 508186624,
+    "cgroup_file_cache_max": 237789184,
+    "cgroup_anon_max": 268832768,
+    "cascade_owned_bytes_max": 245625904,
+    "prefix_candidates": {
+      "p50": 235071.5,
+      "p95": 297283.14999999997,
+      "mean": 240803.203125
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 103284736.0,
+      "p95": 109099007.99999999,
+      "mean": 103012352
+    },
+    "physical_read_bytes": {
+      "p50": 112199680.0,
+      "p95": 124529254.4,
+      "mean": 112184512
+    },
+    "user_cpu_ms": {
+      "p50": 111.59749999999991,
+      "p95": 150.82899999999987,
+      "mean": 116.055671875
+    },
+    "system_cpu_ms": {
+      "p50": 29.622499999999913,
+      "p95": 37.10334999999998,
+      "mean": 29.567125
+    },
+    "dense_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.990625
+    },
+    "api_and_fusion_ms": {
+      "p50": 0.3698422070592642,
+      "p95": 0.4138520097360015,
+      "mean": 0.39902541070478037
+    },
+    "lexical_backends": {
+      "block-max-wand-native": 64
+    },
+    "fallback_reasons": {
+      "None": 64
+    }
+  }
+}

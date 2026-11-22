@@ -1,0 +1,8 @@
+Running as unit: fission-bm25-panel-20261122.service; invocation ID: 70f419ce9acb4cc89182560de7c76baf
+{"panel_queries": 80, "validation": 64, "queries_with_positive_qrel_in_subset": 5}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.289s
+CPU time consumed: 2.276s
+Memory peak: 508.0K
+Memory swap peak: 0B

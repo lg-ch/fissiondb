@@ -1,0 +1,87 @@
+{
+  "state": "complete",
+  "result": {
+    "measurements": 64,
+    "queries": 64,
+    "latency_ms": {
+      "p50": 110.20853649824858,
+      "p95": 178.57869148720047,
+      "mean": 112.56682981183985
+    },
+    "text_ms": {
+      "p50": 39.454647805541754,
+      "p95": 97.76462609879671,
+      "mean": 43.68911926576402
+    },
+    "vector_ms": {
+      "p50": 67.81771898269653,
+      "p95": 72.30720567703247,
+      "mean": 68.54030667245388
+    },
+    "dense_recall_at_100": {
+      "p50": 0.99,
+      "p95": 1.0,
+      "mean": 0.95921875
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9484375
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 278982656,
+    "rss_highwater_max": 478371840,
+    "cgroup_peak": 672583680,
+    "cgroup_current_max": 497164288,
+    "cgroup_file_cache_max": 237789184,
+    "cgroup_anon_max": 257671168,
+    "cascade_owned_bytes_max": 235451440,
+    "prefix_candidates": {
+      "p50": 61162.0,
+      "p95": 86739.99999999999,
+      "mean": 64083.859375
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 41990144.0,
+      "p95": 44650496.0,
+      "mean": 41980224
+    },
+    "physical_read_bytes": {
+      "p50": 50868224.0,
+      "p95": 62911487.99999999,
+      "mean": 51152384
+    },
+    "user_cpu_ms": {
+      "p50": 56.1485,
+      "p95": 95.90590000000002,
+      "mean": 58.654484374999996
+    },
+    "system_cpu_ms": {
+      "p50": 12.859000000000009,
+      "p95": 19.042999999999996,
+      "mean": 13.363187499999992
+    },
+    "dense_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9703125
+    },
+    "api_and_fusion_ms": {
+      "p50": 0.3371938280761242,
+      "p95": 0.37799539212137456,
+      "mean": 0.3295406516408548
+    },
+    "lexical_backends": {
+      "block-max-wand-native": 64
+    },
+    "fallback_reasons": {
+      "None": 64
+    }
+  }
+}

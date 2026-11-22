@@ -1,0 +1,2721 @@
+{
+  "archive_scope": "Benchmark evidence, preparation, calibration, final fresh holdout, source snapshots and test/build logs only.",
+  "deterministic_encoding": "Gzip has empty original filename andmtime0; source snapshots are sorted USTAR files withuid/gid0,mode0644,mtime0.",
+  "excluded": [
+    "Vector bases and index .bin files",
+    "SQLite databases/WAL/SHM",
+    "Native .so libraries",
+    "Million-document ID/text corpora",
+    "Symlinked duplicate files and caches"
+  ],
+  "files": [
+    {
+      "archive": "alignment.json.gz",
+      "archive_bytes": 10733,
+      "archive_sha256": "56da6e30b44c90bc4f456a1058082de7bd29cce03e758bc967a29ae571e65818",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/alignment.json",
+      "source_bytes": 78449,
+      "source_mtime_ns": 1795338751555057343,
+      "source_sha256": "5b1d76fbce1fd2a99d6b38eddc2e0bf8baeda1bd80e04f170394d4501b0f027e"
+    },
+    {
+      "archive": "cascade.json",
+      "archive_bytes": 628,
+      "archive_sha256": "f3f274df29d71391cb886c19a59b3b2497dd842454b5d6c33876c112a4b9a84c",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade.json",
+      "source_bytes": 628,
+      "source_mtime_ns": 1795338788668490147,
+      "source_sha256": "f3f274df29d71391cb886c19a59b3b2497dd842454b5d6c33876c112a4b9a84c"
+    },
+    {
+      "archive": "config-fast.json",
+      "archive_bytes": 845,
+      "archive_sha256": "1d3027951a8711b03eabbf49f3b55b11b40ceb2cd1e50e4af0be4ec6511afa7f",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/config-fast.json",
+      "source_bytes": 845,
+      "source_mtime_ns": 1795341331690832443,
+      "source_sha256": "1d3027951a8711b03eabbf49f3b55b11b40ceb2cd1e50e4af0be4ec6511afa7f"
+    },
+    {
+      "archive": "config-strict.json",
+      "archive_bytes": 850,
+      "archive_sha256": "42ac29a94bab94a287e396c65733e9db48cf6a18d99172c69b66e3c8fcce4972",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/config-strict.json",
+      "source_bytes": 850,
+      "source_mtime_ns": 1795341331690889723,
+      "source_sha256": "42ac29a94bab94a287e396c65733e9db48cf6a18d99172c69b66e3c8fcce4972"
+    },
+    {
+      "archive": "config.json",
+      "archive_bytes": 2606,
+      "archive_sha256": "0e619b60750c5fb3a077d14ef0d5492bb162b84b613cc9f8314db3750f533755",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/config.json",
+      "source_bytes": 2606,
+      "source_mtime_ns": 1795341331691730912,
+      "source_sha256": "0e619b60750c5fb3a077d14ef0d5492bb162b84b613cc9f8314db3750f533755"
+    },
+    {
+      "archive": "dense-truth.json",
+      "archive_bytes": 1237,
+      "archive_sha256": "8d608ff6476ddd5b578429a9b19b4c7cc8145123b95d501b45bf18a2049d7756",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/dense-truth.json",
+      "source_bytes": 1237,
+      "source_mtime_ns": 1795339099442797947,
+      "source_sha256": "8d608ff6476ddd5b578429a9b19b4c7cc8145123b95d501b45bf18a2049d7756"
+    },
+    {
+      "archive": "dense-truth.log",
+      "archive_bytes": 420,
+      "archive_sha256": "3da37eafa13ca5d5fc4e03bc4e3bff68bb5e156a9c1f662b42c151f6f6016bb1",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/dense-truth.log",
+      "source_bytes": 420,
+      "source_mtime_ns": 1795339099610951175,
+      "source_sha256": "3da37eafa13ca5d5fc4e03bc4e3bff68bb5e156a9c1f662b42c151f6f6016bb1"
+    },
+    {
+      "archive": "dense-truth.npz.gz",
+      "archive_bytes": 353885,
+      "archive_sha256": "f7440e686ec4ef115cfbf48aeaadead7750a11659913d09b434bc783e7ea9610",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/dense-truth.npz",
+      "source_bytes": 394920,
+      "source_mtime_ns": 1795339099437949649,
+      "source_sha256": "571a6972a4f204222469bf1c6535089b795cfddfc29ee099c22226d7bce65aed"
+    },
+    {
+      "archive": "final-layout-results/activity.json.gz",
+      "archive_bytes": 20391,
+      "archive_sha256": "7982d5d897dae055ba67c4ffbd4249cec8e7747cf132ffdeab1b9f9f25549484",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/activity.json",
+      "source_bytes": 194969,
+      "source_mtime_ns": 1795341727792212180,
+      "source_sha256": "6920b5f8b85718873fd303acbd1eae9463b6f9ac1e4a676963c36aa1e46c0bed"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-0-control.json",
+      "archive_bytes": 16984,
+      "archive_sha256": "d28d58f14d27d9ecc3038d88dc06840cbb08a38b47a5a175252785b7496909a5",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-0-control.json",
+      "source_bytes": 16984,
+      "source_mtime_ns": 1795341613010940374,
+      "source_sha256": "d28d58f14d27d9ecc3038d88dc06840cbb08a38b47a5a175252785b7496909a5"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-0-control.jsonl.gz",
+      "archive_bytes": 188386,
+      "archive_sha256": "95d4afafc449447762aa16d54abf3f367c198c4fc57e4b6ea3d1a863620dec9a",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-0-control.jsonl",
+      "source_bytes": 599198,
+      "source_mtime_ns": 1795341612998535965,
+      "source_sha256": "605843b9bc8be1186f2e05d5746134e40e6fa610373d2549e43cb14dfcdf0f24"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-1-compact.json",
+      "archive_bytes": 16983,
+      "archive_sha256": "12bc96f034c9fa6115303b06dc0d6c70ef72d63673ed9c23105e5fc10424d192",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-1-compact.json",
+      "source_bytes": 16983,
+      "source_mtime_ns": 1795341620798029875,
+      "source_sha256": "12bc96f034c9fa6115303b06dc0d6c70ef72d63673ed9c23105e5fc10424d192"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-1-compact.jsonl.gz",
+      "archive_bytes": 187672,
+      "archive_sha256": "33ebf1cf36eebf055aa541983910ea0cc001b9ec7a9ed96d29f4b1bc70ea6e26",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-1-compact.jsonl",
+      "source_bytes": 599156,
+      "source_mtime_ns": 1795341620769581676,
+      "source_sha256": "15ba048b346c61730167097aaf865dee151bba84ebf6718397aa250f38111141"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-2-compact.json",
+      "archive_bytes": 16983,
+      "archive_sha256": "beede1f32cf6088cad00dfd5acf7bb04fdb799dfcf6ac2cad0a1e8dc61f19c6d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-2-compact.json",
+      "source_bytes": 16983,
+      "source_mtime_ns": 1795341628757210703,
+      "source_sha256": "beede1f32cf6088cad00dfd5acf7bb04fdb799dfcf6ac2cad0a1e8dc61f19c6d"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-2-compact.jsonl.gz",
+      "archive_bytes": 187667,
+      "archive_sha256": "7aaaa06a1ed795fc604d3f0f06d241b6c124e3ddabe9ca5aad89c72dcb65e025",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-2-compact.jsonl",
+      "source_bytes": 599052,
+      "source_mtime_ns": 1795341628732628526,
+      "source_sha256": "dad5fb2f54ee6bea7db592ac63cef562dae9042b111552d50dbf955155908709"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-3-control.json",
+      "archive_bytes": 16996,
+      "archive_sha256": "70ba60b97fc39b702cab3b0f62aab60d308f3d4783a6c89408b1c3b7d4782570",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-3-control.json",
+      "source_bytes": 16996,
+      "source_mtime_ns": 1795341662534221034,
+      "source_sha256": "70ba60b97fc39b702cab3b0f62aab60d308f3d4783a6c89408b1c3b7d4782570"
+    },
+    {
+      "archive": "final-layout-results/fast-evicted-3-control.jsonl.gz",
+      "archive_bytes": 188428,
+      "archive_sha256": "e28678a7e299cc50a7a59a60a344bdc8be8c70b1588a2f251bc2fee1ddd9576e",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-evicted-3-control.jsonl",
+      "source_bytes": 599211,
+      "source_mtime_ns": 1795341662513827394,
+      "source_sha256": "cbf9cc9ac2c5514df3f329815c7196c74a9b0556338c78220f4a8930bf2a63ab"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-0-control.json",
+      "archive_bytes": 16977,
+      "archive_sha256": "0f8972605908be4f885e6d90ee6c792aad96a4ce4249961dcc98c1a65622a1c6",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-0-control.json",
+      "source_bytes": 16977,
+      "source_mtime_ns": 1795341554881890756,
+      "source_sha256": "0f8972605908be4f885e6d90ee6c792aad96a4ce4249961dcc98c1a65622a1c6"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-0-control.jsonl.gz",
+      "archive_bytes": 185847,
+      "archive_sha256": "3a84a31dd730a3ab1027b9f1e3eb79300d3608481fb9fa204d9131183dcb5b14",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-0-control.jsonl",
+      "source_bytes": 598351,
+      "source_mtime_ns": 1795341554849194260,
+      "source_sha256": "285894775532f93e82a553fe8b9134cb7f0be6001fc7864cec34fa6c91383955"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-1-compact.json",
+      "archive_bytes": 16985,
+      "archive_sha256": "4fa3925dc0cb1111ad8b064af2abffcffadcf9ab1dcb1d291123158e39e908fa",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-1-compact.json",
+      "source_bytes": 16985,
+      "source_mtime_ns": 1795341561840989376,
+      "source_sha256": "4fa3925dc0cb1111ad8b064af2abffcffadcf9ab1dcb1d291123158e39e908fa"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-1-compact.jsonl.gz",
+      "archive_bytes": 185236,
+      "archive_sha256": "511dea6b4d5843bc0c617cb2476b82b228f17f8cf31f2bfeace80c5ae586ac7b",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-1-compact.jsonl",
+      "source_bytes": 598309,
+      "source_mtime_ns": 1795341561804235096,
+      "source_sha256": "20b496c5c587dbc579e4660719c94f3cee159640d7d8eba937d163c616929df7"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-2-compact.json",
+      "archive_bytes": 16998,
+      "archive_sha256": "3ee96f4563c160a72995b7b680b4dfff915ea20e7113f4b272acbd985a40ab53",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-2-compact.json",
+      "source_bytes": 16998,
+      "source_mtime_ns": 1795341568718275701,
+      "source_sha256": "3ee96f4563c160a72995b7b680b4dfff915ea20e7113f4b272acbd985a40ab53"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-2-compact.jsonl.gz",
+      "archive_bytes": 185124,
+      "archive_sha256": "f2cf7c591fcbeda651ad7c0570a308ac78847c06db4659a1e863ac35e99ed663",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-2-compact.jsonl",
+      "source_bytes": 598353,
+      "source_mtime_ns": 1795341568689275531,
+      "source_sha256": "db258657ea3318b5ffb192726abbcf6be44fb0293e3d35a9ad6a6ceac1c6f574"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-3-control.json",
+      "archive_bytes": 16997,
+      "archive_sha256": "b37fb3d336b04c4d900dade627c31684703d40f77a711353aae021b887022de4",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-3-control.json",
+      "source_bytes": 16997,
+      "source_mtime_ns": 1795341579525339187,
+      "source_sha256": "b37fb3d336b04c4d900dade627c31684703d40f77a711353aae021b887022de4"
+    },
+    {
+      "archive": "final-layout-results/fast-retained-3-control.jsonl.gz",
+      "archive_bytes": 185763,
+      "archive_sha256": "b8aa1f3bf16113250eea3d64a2c20a8dc4d99afe899db861b427a8e5e6db154f",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/fast-retained-3-control.jsonl",
+      "source_bytes": 598342,
+      "source_mtime_ns": 1795341579498339028,
+      "source_sha256": "161ae823e82ae64fcdec4b425288e1369b2c7a2dc8cc28382c252bc6f8b24e1d"
+    },
+    {
+      "archive": "final-layout-results/final-hashes.json",
+      "archive_bytes": 8942,
+      "archive_sha256": "06fefa38dbd5216e08dc690a7f207afb1942e81fb0734bebb4772783dfb39c49",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/final-hashes.json",
+      "source_bytes": 8942,
+      "source_mtime_ns": 1795341727725329818,
+      "source_sha256": "06fefa38dbd5216e08dc690a7f207afb1942e81fb0734bebb4772783dfb39c49"
+    },
+    {
+      "archive": "final-layout-results/plan.json",
+      "archive_bytes": 31657,
+      "archive_sha256": "8a7ab43519e1fa787f6ffc230e1401ca799de722e4cc32c80a4c27b2cd6e08ed",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/plan.json",
+      "source_bytes": 31657,
+      "source_mtime_ns": 1795341504336257037,
+      "source_sha256": "8a7ab43519e1fa787f6ffc230e1401ca799de722e4cc32c80a4c27b2cd6e08ed"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-evicted-0-control.json",
+      "archive_bytes": 1989,
+      "archive_sha256": "00b92c49d632e71e0f19237e47e2d4e4a9c7b47de364be58fd8112e6154f73b9",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-evicted-0-control.json",
+      "source_bytes": 1989,
+      "source_mtime_ns": 1795341613011557898,
+      "source_sha256": "00b92c49d632e71e0f19237e47e2d4e4a9c7b47de364be58fd8112e6154f73b9"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-evicted-1-compact.json",
+      "archive_bytes": 1988,
+      "archive_sha256": "244905653765b2a717fbd6f7e4557c4a19d91e5ce7ead245f18cf3ade3ad49d1",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-evicted-1-compact.json",
+      "source_bytes": 1988,
+      "source_mtime_ns": 1795341620798652327,
+      "source_sha256": "244905653765b2a717fbd6f7e4557c4a19d91e5ce7ead245f18cf3ade3ad49d1"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-evicted-2-compact.json",
+      "archive_bytes": 1987,
+      "archive_sha256": "bd6c89988e1d389d949f3121561695128c6ea65ec73fa6e650f2424b6c21ab6b",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-evicted-2-compact.json",
+      "source_bytes": 1987,
+      "source_mtime_ns": 1795341628757845507,
+      "source_sha256": "bd6c89988e1d389d949f3121561695128c6ea65ec73fa6e650f2424b6c21ab6b"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-evicted-3-control.json",
+      "archive_bytes": 1998,
+      "archive_sha256": "df39542ce04d96058c2b801c1d8d57513ff20eb1d94f851d5ebb37d7dbfc6055",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-evicted-3-control.json",
+      "source_bytes": 1998,
+      "source_mtime_ns": 1795341662534844381,
+      "source_sha256": "df39542ce04d96058c2b801c1d8d57513ff20eb1d94f851d5ebb37d7dbfc6055"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-retained-0-control.json",
+      "archive_bytes": 1977,
+      "archive_sha256": "72c8fdf6bc10888d985d69f5e53a4494b36d766edc87e7cc72a54ea70b192b39",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-retained-0-control.json",
+      "source_bytes": 1977,
+      "source_mtime_ns": 1795341554882524904,
+      "source_sha256": "72c8fdf6bc10888d985d69f5e53a4494b36d766edc87e7cc72a54ea70b192b39"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-retained-1-compact.json",
+      "archive_bytes": 1986,
+      "archive_sha256": "f489c21ddc9fea4e2f1ca7bf91e800bec1b1805dfe75952e565f035edc09f1a1",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-retained-1-compact.json",
+      "source_bytes": 1986,
+      "source_mtime_ns": 1795341561841632052,
+      "source_sha256": "f489c21ddc9fea4e2f1ca7bf91e800bec1b1805dfe75952e565f035edc09f1a1"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-retained-2-compact.json",
+      "archive_bytes": 1997,
+      "archive_sha256": "0b409da2afcfe6aaac8eb7740f8e2182afab1aac9bedb70f41f8871d9a9c2c90",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-retained-2-compact.json",
+      "source_bytes": 1997,
+      "source_mtime_ns": 1795341568719081066,
+      "source_sha256": "0b409da2afcfe6aaac8eb7740f8e2182afab1aac9bedb70f41f8871d9a9c2c90"
+    },
+    {
+      "archive": "final-layout-results/progress-fast-retained-3-control.json",
+      "archive_bytes": 2000,
+      "archive_sha256": "2686b92b62120735cf5b1c3b8e81765f66f5238dd330ae9a9f79107e1d9bf38c",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-fast-retained-3-control.json",
+      "source_bytes": 2000,
+      "source_mtime_ns": 1795341579525912566,
+      "source_sha256": "2686b92b62120735cf5b1c3b8e81765f66f5238dd330ae9a9f79107e1d9bf38c"
+    },
+    {
+      "archive": "final-layout-results/progress-strict-evicted-0-compact.json",
+      "archive_bytes": 1991,
+      "archive_sha256": "53ac81fa52405e60fc712f982fb0a86a44054824c71561b8473676303ca5fdeb",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-strict-evicted-0-compact.json",
+      "source_bytes": 1991,
+      "source_mtime_ns": 1795341705500112436,
+      "source_sha256": "53ac81fa52405e60fc712f982fb0a86a44054824c71561b8473676303ca5fdeb"
+    },
+    {
+      "archive": "final-layout-results/progress-strict-evicted-1-compact.json",
+      "archive_bytes": 2007,
+      "archive_sha256": "de951c899467fae85631db693d8b10bbebed44ca4f6c706f1197a53ea7422e57",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-strict-evicted-1-compact.json",
+      "source_bytes": 2007,
+      "source_mtime_ns": 1795341720472342874,
+      "source_sha256": "de951c899467fae85631db693d8b10bbebed44ca4f6c706f1197a53ea7422e57"
+    },
+    {
+      "archive": "final-layout-results/progress-strict-retained-0-compact.json",
+      "archive_bytes": 1996,
+      "archive_sha256": "206cb6526b35fe789aeacd0acf2c9508ec03b9c3e3381b8f13ba1232eef243f4",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-strict-retained-0-compact.json",
+      "source_bytes": 1996,
+      "source_mtime_ns": 1795341676467909593,
+      "source_sha256": "206cb6526b35fe789aeacd0acf2c9508ec03b9c3e3381b8f13ba1232eef243f4"
+    },
+    {
+      "archive": "final-layout-results/progress-strict-retained-1-compact.json",
+      "archive_bytes": 2007,
+      "archive_sha256": "28244f85f9a914f55436812d90cc7f917cba6edd53c791de7c02f9113fba285f",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress-strict-retained-1-compact.json",
+      "source_bytes": 2007,
+      "source_mtime_ns": 1795341690434001733,
+      "source_sha256": "28244f85f9a914f55436812d90cc7f917cba6edd53c791de7c02f9113fba285f"
+    },
+    {
+      "archive": "final-layout-results/progress.json",
+      "archive_bytes": 645,
+      "archive_sha256": "a6388b5c868c01f4159542edaebe22e7dad0e7a62000727fa261bb8b2e6d70e0",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/progress.json",
+      "source_bytes": 645,
+      "source_mtime_ns": 1795341727789224499,
+      "source_sha256": "a6388b5c868c01f4159542edaebe22e7dad0e7a62000727fa261bb8b2e6d70e0"
+    },
+    {
+      "archive": "final-layout-results/reference-progress.json",
+      "archive_bytes": 32,
+      "archive_sha256": "4126b27c46b79bef8986800ed4903b3ef979f6a879afee92e3ee43c5fe43b6a7",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/reference-progress.json",
+      "source_bytes": 32,
+      "source_mtime_ns": 1795341535992078197,
+      "source_sha256": "4126b27c46b79bef8986800ed4903b3ef979f6a879afee92e3ee43c5fe43b6a7"
+    },
+    {
+      "archive": "final-layout-results/reference.json.gz",
+      "archive_bytes": 175681,
+      "archive_sha256": "3f760fea25ce9548b509e0eb97c5cab8fbffce21d4f8a45217b5d2d54b5d04db",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/reference.json",
+      "source_bytes": 672873,
+      "source_mtime_ns": 1795341536004083659,
+      "source_sha256": "0a53168d54945e8ffcb6fdebd56a4856a2cd2a7da19b67e8ce00041302cc949d"
+    },
+    {
+      "archive": "final-layout-results/snapshots.json.gz",
+      "archive_bytes": 12011,
+      "archive_sha256": "f5571aa0673bd2a7048292849cb1f5d12f42b0f7041fb620b99624fd0961ed3f",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/snapshots.json",
+      "source_bytes": 454886,
+      "source_mtime_ns": 1795341727793212186,
+      "source_sha256": "82d8f9fd825cbecb0271e2189120e8f37118f7df83627dd2dbb6db20e29da739"
+    },
+    {
+      "archive": "final-layout-results/strict-evicted-0-compact.json",
+      "archive_bytes": 16989,
+      "archive_sha256": "f9da67f2eef6a252e7803c30bcabc1933e36df7f344a6524d22dd86c9e512c56",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-evicted-0-compact.json",
+      "source_bytes": 16989,
+      "source_mtime_ns": 1795341705499080702,
+      "source_sha256": "f9da67f2eef6a252e7803c30bcabc1933e36df7f344a6524d22dd86c9e512c56"
+    },
+    {
+      "archive": "final-layout-results/strict-evicted-0-compact.jsonl.gz",
+      "archive_bytes": 188010,
+      "archive_sha256": "c049b69782a8aa51ef7ef25c38bea636a1c28ec0ab73e6b04ed002f2e6f8631e",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-evicted-0-compact.jsonl",
+      "source_bytes": 599589,
+      "source_mtime_ns": 1795341705469080525,
+      "source_sha256": "d31f3d8817de76800932ad28cca4300acfa59a8cec13c7709966b8982e4fab73"
+    },
+    {
+      "archive": "final-layout-results/strict-evicted-1-compact.json",
+      "archive_bytes": 17008,
+      "archive_sha256": "311ce092920ca3b7c29dba55c57b1b9701e258b9a8cb8037e745e95f27afc3e3",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-evicted-1-compact.json",
+      "source_bytes": 17008,
+      "source_mtime_ns": 1795341720471730951,
+      "source_sha256": "311ce092920ca3b7c29dba55c57b1b9701e258b9a8cb8037e745e95f27afc3e3"
+    },
+    {
+      "archive": "final-layout-results/strict-evicted-1-compact.jsonl.gz",
+      "archive_bytes": 187954,
+      "archive_sha256": "8962f2587037c0e32468e82ea7c885cc0191690f96ddaffc46543775ecd9076a",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-evicted-1-compact.jsonl",
+      "source_bytes": 599529,
+      "source_mtime_ns": 1795341720443168830,
+      "source_sha256": "310ba32491a7c185b5c33cb69b941ec0f704e7d44d8b438e3ab263c83c44ebb1"
+    },
+    {
+      "archive": "final-layout-results/strict-retained-0-compact.json",
+      "archive_bytes": 17002,
+      "archive_sha256": "f520059461aabeaa6cbe5d8dc7cb44d95df38597bc75aa8585c81d294c0b32b4",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-retained-0-compact.json",
+      "source_bytes": 17002,
+      "source_mtime_ns": 1795341676467765160,
+      "source_sha256": "f520059461aabeaa6cbe5d8dc7cb44d95df38597bc75aa8585c81d294c0b32b4"
+    },
+    {
+      "archive": "final-layout-results/strict-retained-0-compact.jsonl.gz",
+      "archive_bytes": 185330,
+      "archive_sha256": "04ac186b1bfa839b90942b4a2b21d965705c2b85ce541f815b4740ff041a4136",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-retained-0-compact.jsonl",
+      "source_bytes": 598781,
+      "source_mtime_ns": 1795341676430909375,
+      "source_sha256": "7de854d8370c0c2cc939ca6b2b388892e687ec922fcab0a2d1028e371f710435"
+    },
+    {
+      "archive": "final-layout-results/strict-retained-1-compact.json",
+      "archive_bytes": 17011,
+      "archive_sha256": "9d53c99bb6f224f02cb1ce09a5e3d58302b54f97de4badb4d7f5a683061e8150",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-retained-1-compact.json",
+      "source_bytes": 17011,
+      "source_mtime_ns": 1795341690432991887,
+      "source_sha256": "9d53c99bb6f224f02cb1ce09a5e3d58302b54f97de4badb4d7f5a683061e8150"
+    },
+    {
+      "archive": "final-layout-results/strict-retained-1-compact.jsonl.gz",
+      "archive_bytes": 185308,
+      "archive_sha256": "bb84be44eab66ffb78144bf84c5773e4c80110987bf4fd762ea759855dc0621e",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/strict-retained-1-compact.jsonl",
+      "source_bytes": 598721,
+      "source_mtime_ns": 1795341690395991669,
+      "source_sha256": "51fe59347a3fc31be0c7687413dea60efbdf651da3760e08e4d4d36488177df2"
+    },
+    {
+      "archive": "final-layout-results/summary.json",
+      "archive_bytes": 16790,
+      "archive_sha256": "8e81cb29810343cbf2aaa52dc6a09480b791017349adf5af8630439142c2487d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/summary.json",
+      "source_bytes": 16790,
+      "source_mtime_ns": 1795341727788960689,
+      "source_sha256": "8e81cb29810343cbf2aaa52dc6a09480b791017349adf5af8630439142c2487d"
+    },
+    {
+      "archive": "final-study/dense-truth.json",
+      "archive_bytes": 1261,
+      "archive_sha256": "0db343750e83bbb1b76b1324879e7c2b8380e1171d3e1714ca09ca88c3e4d9be",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/dense-truth.json",
+      "source_bytes": 1261,
+      "source_mtime_ns": 1795341430352019944,
+      "source_sha256": "0db343750e83bbb1b76b1324879e7c2b8380e1171d3e1714ca09ca88c3e4d9be"
+    },
+    {
+      "archive": "final-study/dense-truth.log",
+      "archive_bytes": 421,
+      "archive_sha256": "d3649daa6640ed79ee09af70e430265c6e35124740528cc7e3c89fac018019d0",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/dense-truth.log",
+      "source_bytes": 421,
+      "source_mtime_ns": 1795341430529466021,
+      "source_sha256": "d3649daa6640ed79ee09af70e430265c6e35124740528cc7e3c89fac018019d0"
+    },
+    {
+      "archive": "final-study/dense-truth.npz.gz",
+      "archive_bytes": 354111,
+      "archive_sha256": "4ec86fa8dee56f47f1714863a154d3d307ad01a0c5f7c89fa61b60b07a84844a",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/dense-truth.npz",
+      "source_bytes": 394920,
+      "source_mtime_ns": 1795341430347464958,
+      "source_sha256": "cf864060d6e24eb02b3c96d974e06239acd496aeb130ca4eb5f7f913d9eabcbf"
+    },
+    {
+      "archive": "final-study/panel.json.gz",
+      "archive_bytes": 818470,
+      "archive_sha256": "4921af2bd0d66ffb9cfa1c01b24cc18dc75ccd73daa8ee4740e8bbe0519921c9",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/panel.json",
+      "source_bytes": 2621020,
+      "source_mtime_ns": 1795341395475261331,
+      "source_sha256": "19b46707929437d14a97d7db94363a00ec2fb1e6e658a57f7ed671bb3c8b7fa7"
+    },
+    {
+      "archive": "final-study/panel.log",
+      "archive_bytes": 360,
+      "archive_sha256": "7130c00736e6bac238ec6b1deb6a5d510c6a1cbd4ccecab30835e020f01d9cc6",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/panel.log",
+      "source_bytes": 360,
+      "source_mtime_ns": 1795341395500261477,
+      "source_sha256": "7130c00736e6bac238ec6b1deb6a5d510c6a1cbd4ccecab30835e020f01d9cc6"
+    },
+    {
+      "archive": "final-study/preparation-plan.json",
+      "archive_bytes": 2799,
+      "archive_sha256": "90f944a44732b003da0eb4b7ade9c00d96fc3a667937607ebc48182c0c7af092",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/preparation-plan.json",
+      "source_bytes": 2799,
+      "source_mtime_ns": 1795341381649609643,
+      "source_sha256": "90f944a44732b003da0eb4b7ade9c00d96fc3a667937607ebc48182c0c7af092"
+    },
+    {
+      "archive": "final-study/preparation-report.json",
+      "archive_bytes": 3574,
+      "archive_sha256": "1ed93df271b1831656376c02a2fb4e1cc7068ec7ce19f30e18c28cf0fedb9efc",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/preparation-report.json",
+      "source_bytes": 3574,
+      "source_mtime_ns": 1795341460103262306,
+      "source_sha256": "1ed93df271b1831656376c02a2fb4e1cc7068ec7ce19f30e18c28cf0fedb9efc"
+    },
+    {
+      "archive": "hybrid-recovery/activity.json.gz",
+      "archive_bytes": 1601,
+      "archive_sha256": "a64fd14a77d382af0b32f2ab080f1dd627458699d8f784203c4fe72600f88df0",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/activity.json",
+      "source_bytes": 11868,
+      "source_mtime_ns": 1795340650045611745,
+      "source_sha256": "e5797de6c1d80d7431379793d44c7dc660d9cbc9b470cde88b00af15e1d837ce"
+    },
+    {
+      "archive": "hybrid-recovery/final-hashes.json",
+      "archive_bytes": 3126,
+      "archive_sha256": "f0133f05e919cd0c50b9f7e692f031f26308e665db76bc1789f99c3a23354374",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/final-hashes.json",
+      "source_bytes": 3126,
+      "source_mtime_ns": 1795340650045139870,
+      "source_sha256": "f0133f05e919cd0c50b9f7e692f031f26308e665db76bc1789f99c3a23354374"
+    },
+    {
+      "archive": "hybrid-recovery/plan.json",
+      "archive_bytes": 23844,
+      "archive_sha256": "39640189113d32bbc21fc18fc6a0d6d1f734850d28123a95732d69efbbf9bf3f",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/plan.json",
+      "source_bytes": 23844,
+      "source_mtime_ns": 1795340636017022494,
+      "source_sha256": "39640189113d32bbc21fc18fc6a0d6d1f734850d28123a95732d69efbbf9bf3f"
+    },
+    {
+      "archive": "hybrid-recovery/pool16000-rr2000-probes6144-12288/calibration.json",
+      "archive_bytes": 23074,
+      "archive_sha256": "45e393f68115ede1c22dfde2f2ce7cab48c36204ca4da81d023fa44c36ca27ac",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool16000-rr2000-probes6144-12288/calibration.json",
+      "source_bytes": 23074,
+      "source_mtime_ns": 1795340649975979674,
+      "source_sha256": "45e393f68115ede1c22dfde2f2ce7cab48c36204ca4da81d023fa44c36ca27ac"
+    },
+    {
+      "archive": "hybrid-recovery/pool16000-rr2000-probes6144-12288/calibration.jsonl.gz",
+      "archive_bytes": 93681,
+      "archive_sha256": "c4a2d35e4db84e255a08271757ec7cca837fa670252fc708113a55d8ea601fe5",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool16000-rr2000-probes6144-12288/calibration.jsonl",
+      "source_bytes": 293961,
+      "source_mtime_ns": 1795340649950038878,
+      "source_sha256": "09679e103f8f2a7e26f0a47a771de9d46359e0e400c0279deed0396c6ff5b37a"
+    },
+    {
+      "archive": "hybrid-recovery/pool16000-rr2000-probes6144-12288/progress-calibration.json",
+      "archive_bytes": 1656,
+      "archive_sha256": "a31c1b49eacc721692e6e0328bdc764ebc36830e48679b121ffd48f81554089c",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool16000-rr2000-probes6144-12288/progress-calibration.json",
+      "source_bytes": 1656,
+      "source_mtime_ns": 1795340649976282539,
+      "source_sha256": "a31c1b49eacc721692e6e0328bdc764ebc36830e48679b121ffd48f81554089c"
+    },
+    {
+      "archive": "hybrid-recovery/pool16000-rr2000-probes6144-12288/reference.json.gz",
+      "archive_bytes": 218459,
+      "archive_sha256": "0df9155ed9e6dc0ef45eb9a31b1bb67b9c0a53ba343b0596c9c66894853ff75c",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool16000-rr2000-probes6144-12288/reference.json",
+      "source_bytes": 836959,
+      "source_mtime_ns": 1795340235802937674,
+      "source_sha256": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2"
+    },
+    {
+      "archive": "hybrid-recovery/pool8000-rr1000-probes6144-12288/calibration.json",
+      "archive_bytes": 23062,
+      "archive_sha256": "2054566a6f110b9fab311fda23dc0c9010989ba78c7687917ca43c4757c57ee2",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool8000-rr1000-probes6144-12288/calibration.json",
+      "source_bytes": 23062,
+      "source_mtime_ns": 1795340642777000259,
+      "source_sha256": "2054566a6f110b9fab311fda23dc0c9010989ba78c7687917ca43c4757c57ee2"
+    },
+    {
+      "archive": "hybrid-recovery/pool8000-rr1000-probes6144-12288/calibration.jsonl.gz",
+      "archive_bytes": 93659,
+      "archive_sha256": "e22848457a1c932bba98d9fe8702a0f20b1b29e7cc2c4a748a95232bd07aaadf",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool8000-rr1000-probes6144-12288/calibration.jsonl",
+      "source_bytes": 293841,
+      "source_mtime_ns": 1795340642743000076,
+      "source_sha256": "51dbf1843f64310dc839d221633ddaf854966c3930711ed56ed40efe0628e6e3"
+    },
+    {
+      "archive": "hybrid-recovery/pool8000-rr1000-probes6144-12288/progress-calibration.json",
+      "archive_bytes": 1648,
+      "archive_sha256": "412bc6b233f79b6c0fcb7360989c59e3da174d3c3b35f54ee46325576badc419",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool8000-rr1000-probes6144-12288/progress-calibration.json",
+      "source_bytes": 1648,
+      "source_mtime_ns": 1795340642777804487,
+      "source_sha256": "412bc6b233f79b6c0fcb7360989c59e3da174d3c3b35f54ee46325576badc419"
+    },
+    {
+      "archive": "hybrid-recovery/pool8000-rr1000-probes6144-12288/reference.json.gz",
+      "archive_bytes": 218459,
+      "archive_sha256": "0df9155ed9e6dc0ef45eb9a31b1bb67b9c0a53ba343b0596c9c66894853ff75c",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool8000-rr1000-probes6144-12288/reference.json",
+      "source_bytes": 836959,
+      "source_mtime_ns": 1795340235802937674,
+      "source_sha256": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2"
+    },
+    {
+      "archive": "hybrid-recovery/progress.json",
+      "archive_bytes": 149,
+      "archive_sha256": "bce73bf32a9f1746539b49a839fbf4810e10b54f37f690dce417d51254e045cd",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/progress.json",
+      "source_bytes": 149,
+      "source_mtime_ns": 1795340650045375807,
+      "source_sha256": "bce73bf32a9f1746539b49a839fbf4810e10b54f37f690dce417d51254e045cd"
+    },
+    {
+      "archive": "hybrid-recovery/snapshots.json.gz",
+      "archive_bytes": 6077,
+      "archive_sha256": "6ee25ecc3f30cab86f2ffaadebb4a5e8ac51cf0a8fe3d821915de9a74e73b000",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/snapshots.json",
+      "source_bytes": 70825,
+      "source_mtime_ns": 1795340650045741521,
+      "source_sha256": "62250ad60f4ed61752abd817577552dabaf2de38543eebbb48e480c03d482d2f"
+    },
+    {
+      "archive": "hybrid-recovery/summary.json",
+      "archive_bytes": 7767,
+      "archive_sha256": "1c869608bb498d6cb3979aae04dbf06cfb221a48f4a190dfb7ae2b66490a8a30",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/summary.json",
+      "source_bytes": 7767,
+      "source_mtime_ns": 1795340650045339071,
+      "source_sha256": "1c869608bb498d6cb3979aae04dbf06cfb221a48f4a190dfb7ae2b66490a8a30"
+    },
+    {
+      "archive": "hybrid-recovery-routing/activity.json.gz",
+      "archive_bytes": 1001,
+      "archive_sha256": "387f1c7c2dfadb3d9a2679923f49289d919b75b14c4a9d367125b508b480ea22",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/activity.json",
+      "source_bytes": 5881,
+      "source_mtime_ns": 1795341221694502299,
+      "source_sha256": "a7efc9a09e39e0fdaa8114bb26e216ca8b0ea0544eddef2a713e67ffddae3264"
+    },
+    {
+      "archive": "hybrid-recovery-routing/final-hashes.json",
+      "archive_bytes": 3400,
+      "archive_sha256": "50e2a625c79255e65eecf8cbfafe4de2aa7b33e6905498481330947fd0feac26",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/final-hashes.json",
+      "source_bytes": 3400,
+      "source_mtime_ns": 1795341221694156841,
+      "source_sha256": "50e2a625c79255e65eecf8cbfafe4de2aa7b33e6905498481330947fd0feac26"
+    },
+    {
+      "archive": "hybrid-recovery-routing/plan.json",
+      "archive_bytes": 23895,
+      "archive_sha256": "0ebee2c51f9b8640e999a82120e140495a8497a52cd199ec3e5b88dafe60f332",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/plan.json",
+      "source_bytes": 23895,
+      "source_mtime_ns": 1795341214907942203,
+      "source_sha256": "0ebee2c51f9b8640e999a82120e140495a8497a52cd199ec3e5b88dafe60f332"
+    },
+    {
+      "archive": "hybrid-recovery-routing/pool16000-rr2000-probes24576/calibration.json",
+      "archive_bytes": 21268,
+      "archive_sha256": "a315341dc35331d62d734063b59dc3ea578643101d67c43f8e2e5826a735cef5",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/pool16000-rr2000-probes24576/calibration.json",
+      "source_bytes": 21268,
+      "source_mtime_ns": 1795341221589880990,
+      "source_sha256": "a315341dc35331d62d734063b59dc3ea578643101d67c43f8e2e5826a735cef5"
+    },
+    {
+      "archive": "hybrid-recovery-routing/pool16000-rr2000-probes24576/calibration.jsonl.gz",
+      "archive_bytes": 47978,
+      "archive_sha256": "7d978c619f62f275cacfff3dcb76dccf072865dc8341d3722cb76abbfd872581",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/pool16000-rr2000-probes24576/calibration.jsonl",
+      "source_bytes": 147024,
+      "source_mtime_ns": 1795341221564251146,
+      "source_sha256": "40fa52734ef9a7573ecc027279ee45e98dca6ad3ed22d69ee7f83e6b84cc80aa"
+    },
+    {
+      "archive": "hybrid-recovery-routing/pool16000-rr2000-probes24576/progress-calibration.json",
+      "archive_bytes": 1651,
+      "archive_sha256": "9ccf42e0fa7499001cae3575751ce5ac01f1ec268a6b4a15aca2dc6475f36856",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/pool16000-rr2000-probes24576/progress-calibration.json",
+      "source_bytes": 1651,
+      "source_mtime_ns": 1795341221590159839,
+      "source_sha256": "9ccf42e0fa7499001cae3575751ce5ac01f1ec268a6b4a15aca2dc6475f36856"
+    },
+    {
+      "archive": "hybrid-recovery-routing/pool16000-rr2000-probes24576/reference.json.gz",
+      "archive_bytes": 218459,
+      "archive_sha256": "0df9155ed9e6dc0ef45eb9a31b1bb67b9c0a53ba343b0596c9c66894853ff75c",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/pool16000-rr2000-probes24576/reference.json",
+      "source_bytes": 836959,
+      "source_mtime_ns": 1795340235802937674,
+      "source_sha256": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2"
+    },
+    {
+      "archive": "hybrid-recovery-routing/progress.json",
+      "archive_bytes": 259,
+      "archive_sha256": "6c0a178435753a174932ade045563c102c2933da38d45bd3bf476459b4f03f47",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/progress.json",
+      "source_bytes": 259,
+      "source_mtime_ns": 1795341221694273225,
+      "source_sha256": "6c0a178435753a174932ade045563c102c2933da38d45bd3bf476459b4f03f47"
+    },
+    {
+      "archive": "hybrid-recovery-routing/snapshots.json.gz",
+      "archive_bytes": 5531,
+      "archive_sha256": "263c34e60c1878ef2aba2a730d65b83ee4a291e60df6c9733e8b5e46b41f6dc0",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/snapshots.json",
+      "source_bytes": 35223,
+      "source_mtime_ns": 1795341221694576523,
+      "source_sha256": "319039f6f58864f4a6a1a75d1b2c77bcc45c9179c00a89bf811fa6dfc94d7ac6"
+    },
+    {
+      "archive": "hybrid-recovery-routing/summary.json",
+      "archive_bytes": 2334,
+      "archive_sha256": "90437e5458507e55d27d44f6aee20fcf28a5cbce3b28a16df9d1e66d3059903d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/summary.json",
+      "source_bytes": 2334,
+      "source_mtime_ns": 1795341221694243529,
+      "source_sha256": "90437e5458507e55d27d44f6aee20fcf28a5cbce3b28a16df9d1e66d3059903d"
+    },
+    {
+      "archive": "hybrid-recovery4000/activity.json.gz",
+      "archive_bytes": 1087,
+      "archive_sha256": "e9b64aef74c3d6b65cb1584d358c32099519f97f43f4301d7ff7923007261539",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/activity.json",
+      "source_bytes": 7085,
+      "source_mtime_ns": 1795341038408898685,
+      "source_sha256": "3dab35783f1ac545cbd19e556fef13b5008bc866422d7d17a37809ad89d2b57f"
+    },
+    {
+      "archive": "hybrid-recovery4000/final-hashes.json",
+      "archive_bytes": 3388,
+      "archive_sha256": "d0c64975c71ee3150f05ff230b146dd3be65f5a3face1689dc409cd56617479f",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/final-hashes.json",
+      "source_bytes": 3388,
+      "source_mtime_ns": 1795341038408118777,
+      "source_sha256": "d0c64975c71ee3150f05ff230b146dd3be65f5a3face1689dc409cd56617479f"
+    },
+    {
+      "archive": "hybrid-recovery4000/plan.json",
+      "archive_bytes": 23954,
+      "archive_sha256": "9f2390d630260dda385e9f066b5b5d3b748f73f07289b6429a5a0f22d3fe57af",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/plan.json",
+      "source_bytes": 23954,
+      "source_mtime_ns": 1795341030290286253,
+      "source_sha256": "9f2390d630260dda385e9f066b5b5d3b748f73f07289b6429a5a0f22d3fe57af"
+    },
+    {
+      "archive": "hybrid-recovery4000/pool32000-rr4000-probes6144-12288/calibration.json",
+      "archive_bytes": 23078,
+      "archive_sha256": "428a5c9c90b15157ac739673536227ac5c5522ae3f1fdcf372cae34547485a51",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/pool32000-rr4000-probes6144-12288/calibration.json",
+      "source_bytes": 23078,
+      "source_mtime_ns": 1795341038294682386,
+      "source_sha256": "428a5c9c90b15157ac739673536227ac5c5522ae3f1fdcf372cae34547485a51"
+    },
+    {
+      "archive": "hybrid-recovery4000/pool32000-rr4000-probes6144-12288/calibration.jsonl.gz",
+      "archive_bytes": 93818,
+      "archive_sha256": "82bfcce7d2705b75778bd2c617dbf453b916b23e2b4f0c9409e40ea0707f826d",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/pool32000-rr4000-probes6144-12288/calibration.jsonl",
+      "source_bytes": 294042,
+      "source_mtime_ns": 1795341038260198750,
+      "source_sha256": "25f1da6fee84cd37c237d9d2913eabff3c88e98bb59329d7f0e704e18958dbd5"
+    },
+    {
+      "archive": "hybrid-recovery4000/pool32000-rr4000-probes6144-12288/progress-calibration.json",
+      "archive_bytes": 1655,
+      "archive_sha256": "455263c8a273369dce073673e29296ffdf6aef62c01451f738682f03dbfcb592",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/pool32000-rr4000-probes6144-12288/progress-calibration.json",
+      "source_bytes": 1655,
+      "source_mtime_ns": 1795341038294995284,
+      "source_sha256": "455263c8a273369dce073673e29296ffdf6aef62c01451f738682f03dbfcb592"
+    },
+    {
+      "archive": "hybrid-recovery4000/pool32000-rr4000-probes6144-12288/reference.json.gz",
+      "archive_bytes": 218459,
+      "archive_sha256": "0df9155ed9e6dc0ef45eb9a31b1bb67b9c0a53ba343b0596c9c66894853ff75c",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/pool32000-rr4000-probes6144-12288/reference.json",
+      "source_bytes": 836959,
+      "source_mtime_ns": 1795340235802937674,
+      "source_sha256": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2"
+    },
+    {
+      "archive": "hybrid-recovery4000/progress.json",
+      "archive_bytes": 109,
+      "archive_sha256": "342632abe6791d24ae64ccee62bc62f91dc92897ebda8d17d5f0defa93a879f8",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/progress.json",
+      "source_bytes": 109,
+      "source_mtime_ns": 1795341038408433098,
+      "source_sha256": "342632abe6791d24ae64ccee62bc62f91dc92897ebda8d17d5f0defa93a879f8"
+    },
+    {
+      "archive": "hybrid-recovery4000/snapshots.json.gz",
+      "archive_bytes": 5535,
+      "archive_sha256": "2f52660aa6784ffc0a2aa755871bcb6f1ee55bdf2e8dab4f3a8565d7d0337cff",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/snapshots.json",
+      "source_bytes": 35260,
+      "source_mtime_ns": 1795341038409090366,
+      "source_sha256": "a466808852550019ef6775b4aea8b420bfd358e01f4f2272d5c30ee4bed45a91"
+    },
+    {
+      "archive": "hybrid-recovery4000/summary.json",
+      "archive_bytes": 4042,
+      "archive_sha256": "8675ba3179a6552f492955ceadec9bd8c15e89a98494cadf85a23594c928117d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/summary.json",
+      "source_bytes": 4042,
+      "source_mtime_ns": 1795341038408346810,
+      "source_sha256": "8675ba3179a6552f492955ceadec9bd8c15e89a98494cadf85a23594c928117d"
+    },
+    {
+      "archive": "hybrid-results/activity.json.gz",
+      "archive_bytes": 10109,
+      "archive_sha256": "c5f813e7961e54ef0f881f33008034559e35d069f54591ac843ac91c859156a3",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/activity.json",
+      "source_bytes": 93295,
+      "source_mtime_ns": 1795340373179600251,
+      "source_sha256": "4dfffd1a30397602b162fcfcdee33bff1f2e0b68e3fbbe4e790bebe1445f5681"
+    },
+    {
+      "archive": "hybrid-results/calibration.json",
+      "archive_bytes": 45904,
+      "archive_sha256": "32edba95c8873d1c0905121dc8ec0d741038993e825ae139ae08db310f8bc77b",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/calibration.json",
+      "source_bytes": 45904,
+      "source_mtime_ns": 1795340256340306595,
+      "source_sha256": "32edba95c8873d1c0905121dc8ec0d741038993e825ae139ae08db310f8bc77b"
+    },
+    {
+      "archive": "hybrid-results/calibration.jsonl.gz",
+      "archive_bytes": 557513,
+      "archive_sha256": "27e53912ad940dd58d31f83d827a8171382e3bbc27feea0d7052137ec9fb04bf",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/calibration.jsonl",
+      "source_bytes": 1908547,
+      "source_mtime_ns": 1795340256303033779,
+      "source_sha256": "55bed188ea460c3632149bb882f787118fd708fa0d125fcb809b8c92fcee14eb"
+    },
+    {
+      "archive": "hybrid-results/evicted-0-baseline.json",
+      "archive_bytes": 21124,
+      "archive_sha256": "6f5775770b798a577a7fcf83cf8345aa8a22612d28703a1186baa260dad6cf72",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/evicted-0-baseline.json",
+      "source_bytes": 21124,
+      "source_mtime_ns": 1795340318813992159,
+      "source_sha256": "6f5775770b798a577a7fcf83cf8345aa8a22612d28703a1186baa260dad6cf72"
+    },
+    {
+      "archive": "hybrid-results/evicted-0-baseline.jsonl.gz",
+      "archive_bytes": 186996,
+      "archive_sha256": "d84b439987af7a9d8ab63a18e45f20bd8fda38623539051b630013c4fc79fb3d",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/evicted-0-baseline.jsonl",
+      "source_bytes": 586783,
+      "source_mtime_ns": 1795340318779332870,
+      "source_sha256": "9fcb447b260ebe63efe4d2e883aaea18406ae31d81b98a1f350fe87aef6e98fe"
+    },
+    {
+      "archive": "hybrid-results/evicted-1-baseline.json",
+      "archive_bytes": 21100,
+      "archive_sha256": "76737c210b9baefcbbcfe7cc9df6cc859cfdfde25a61a2d6016d47f7adc1a8f4",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/evicted-1-baseline.json",
+      "source_bytes": 21100,
+      "source_mtime_ns": 1795340356610278826,
+      "source_sha256": "76737c210b9baefcbbcfe7cc9df6cc859cfdfde25a61a2d6016d47f7adc1a8f4"
+    },
+    {
+      "archive": "hybrid-results/evicted-1-baseline.jsonl.gz",
+      "archive_bytes": 186952,
+      "archive_sha256": "393cf11f7ea5acd6ee80fe4973df98cc409c872da60459e8f1432314df4e9075",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/evicted-1-baseline.jsonl",
+      "source_bytes": 586839,
+      "source_mtime_ns": 1795340356593518087,
+      "source_sha256": "18460429b62111dfd4ba79a650a226f9cc31d0941115902cbfbd6ec59b0bfbc4"
+    },
+    {
+      "archive": "hybrid-results/final-hashes.json",
+      "archive_bytes": 7777,
+      "archive_sha256": "8b9552dff6781f6398474b2515cc0543613abe0beee97850791c8c9ed4fe3801",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/final-hashes.json",
+      "source_bytes": 7777,
+      "source_mtime_ns": 1795340373155837285,
+      "source_sha256": "8b9552dff6781f6398474b2515cc0543613abe0beee97850791c8c9ed4fe3801"
+    },
+    {
+      "archive": "hybrid-results/plan.json",
+      "archive_bytes": 25115,
+      "archive_sha256": "17ae53b50b1f7e25a55fe3aa9750445eca6852bf2d2304056da8a1fa628e516e",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/plan.json",
+      "source_bytes": 25115,
+      "source_mtime_ns": 1795340226771286919,
+      "source_sha256": "17ae53b50b1f7e25a55fe3aa9750445eca6852bf2d2304056da8a1fa628e516e"
+    },
+    {
+      "archive": "hybrid-results/progress-calibration.json",
+      "archive_bytes": 1690,
+      "archive_sha256": "3ae30d6a37ae3ce27c0d5e231ea206b5a99ef4b63ce7dbe816d88808c6d6c2fa",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/progress-calibration.json",
+      "source_bytes": 1690,
+      "source_mtime_ns": 1795340256341114023,
+      "source_sha256": "3ae30d6a37ae3ce27c0d5e231ea206b5a99ef4b63ce7dbe816d88808c6d6c2fa"
+    },
+    {
+      "archive": "hybrid-results/progress-evicted-0-baseline.json",
+      "archive_bytes": 1674,
+      "archive_sha256": "9f4af7016796c36e903d2e1c320c931c2f13d85fb9525197f206862fe065ea9f",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/progress-evicted-0-baseline.json",
+      "source_bytes": 1674,
+      "source_mtime_ns": 1795340318814269984,
+      "source_sha256": "9f4af7016796c36e903d2e1c320c931c2f13d85fb9525197f206862fe065ea9f"
+    },
+    {
+      "archive": "hybrid-results/progress-evicted-1-baseline.json",
+      "archive_bytes": 1662,
+      "archive_sha256": "f5b0576744a1ab261f332fbdab6d455dfdb0a3f732e5ff07a8e388a2030866ef",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/progress-evicted-1-baseline.json",
+      "source_bytes": 1662,
+      "source_mtime_ns": 1795340356610564267,
+      "source_sha256": "f5b0576744a1ab261f332fbdab6d455dfdb0a3f732e5ff07a8e388a2030866ef"
+    },
+    {
+      "archive": "hybrid-results/progress-retained-0-baseline.json",
+      "archive_bytes": 1669,
+      "archive_sha256": "3ac5ba39f6c70850d91e11fbb9304c167b24cf7def9a74edce38d50d1ed3a247",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/progress-retained-0-baseline.json",
+      "source_bytes": 1669,
+      "source_mtime_ns": 1795340268608536414,
+      "source_sha256": "3ac5ba39f6c70850d91e11fbb9304c167b24cf7def9a74edce38d50d1ed3a247"
+    },
+    {
+      "archive": "hybrid-results/progress-retained-1-baseline.json",
+      "archive_bytes": 1675,
+      "archive_sha256": "bbc3992ac1bbe3a0c563ad263eef396627f70e850a7ba583ae4c8d8078dd705b",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/progress-retained-1-baseline.json",
+      "source_bytes": 1675,
+      "source_mtime_ns": 1795340280996239693,
+      "source_sha256": "bbc3992ac1bbe3a0c563ad263eef396627f70e850a7ba583ae4c8d8078dd705b"
+    },
+    {
+      "archive": "hybrid-results/progress.json",
+      "archive_bytes": 511,
+      "archive_sha256": "7184184b48a31c3f2c33fa8ab2269d7b22d640652a99e07bcd4363830a91d7ec",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/progress.json",
+      "source_bytes": 511,
+      "source_mtime_ns": 1795340373178219780,
+      "source_sha256": "7184184b48a31c3f2c33fa8ab2269d7b22d640652a99e07bcd4363830a91d7ec"
+    },
+    {
+      "archive": "hybrid-results/reference-progress.json",
+      "archive_bytes": 54,
+      "archive_sha256": "6ae3b3fb3363797fd83bc7564bcf5d20eb855209d6676822469d6aba8a92c4b3",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/reference-progress.json",
+      "source_bytes": 54,
+      "source_mtime_ns": 1795340235784783829,
+      "source_sha256": "6ae3b3fb3363797fd83bc7564bcf5d20eb855209d6676822469d6aba8a92c4b3"
+    },
+    {
+      "archive": "hybrid-results/reference.json.gz",
+      "archive_bytes": 218459,
+      "archive_sha256": "0df9155ed9e6dc0ef45eb9a31b1bb67b9c0a53ba343b0596c9c66894853ff75c",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/reference.json",
+      "source_bytes": 836959,
+      "source_mtime_ns": 1795340235802937674,
+      "source_sha256": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2"
+    },
+    {
+      "archive": "hybrid-results/retained-0-baseline.json",
+      "archive_bytes": 21116,
+      "archive_sha256": "62c949d7a068d9729f61ed064150c38e2804040c182254e588bd60646d31d994",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/retained-0-baseline.json",
+      "source_bytes": 21116,
+      "source_mtime_ns": 1795340268608253581,
+      "source_sha256": "62c949d7a068d9729f61ed064150c38e2804040c182254e588bd60646d31d994"
+    },
+    {
+      "archive": "hybrid-results/retained-0-baseline.jsonl.gz",
+      "archive_bytes": 184553,
+      "archive_sha256": "6bcbe5a5b3a4c51ef9f806343ff8e21cd40f445aa68ebf333d571a5d989b13f3",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/retained-0-baseline.jsonl",
+      "source_bytes": 585990,
+      "source_mtime_ns": 1795340268580091831,
+      "source_sha256": "2c9a8059b1a3e7048488496b1027bb94b5a6e90eb28e2a5eaafd2d9e9c61b3dc"
+    },
+    {
+      "archive": "hybrid-results/retained-1-baseline.json",
+      "archive_bytes": 21129,
+      "archive_sha256": "05fc09265dc5633bf99aad731c8d1388cbc972fc4c4049b0d7c291e44f910676",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/retained-1-baseline.json",
+      "source_bytes": 21129,
+      "source_mtime_ns": 1795340280995968060,
+      "source_sha256": "05fc09265dc5633bf99aad731c8d1388cbc972fc4c4049b0d7c291e44f910676"
+    },
+    {
+      "archive": "hybrid-results/retained-1-baseline.jsonl.gz",
+      "archive_bytes": 184652,
+      "archive_sha256": "90575822264d8ae57ce7622b898d5d1a93e15b54ffa25ba657304c3abf20d643",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/retained-1-baseline.jsonl",
+      "source_bytes": 585976,
+      "source_mtime_ns": 1795340280978150823,
+      "source_sha256": "b76534b33d89fdf76f7d23eb7bc2786864201d3a61ffc84324460ec00dc5cfc0"
+    },
+    {
+      "archive": "hybrid-results/snapshots.json.gz",
+      "archive_bytes": 8560,
+      "archive_sha256": "78a2822029e410e1f38d34c9034865346914ef4715725036eea5bb6e6abd688d",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/snapshots.json",
+      "source_bytes": 210844,
+      "source_mtime_ns": 1795340373180756129,
+      "source_sha256": "e776932a64050a1f9a7daad797c9f7b106706225515826dd73b5203593b87c60"
+    },
+    {
+      "archive": "hybrid-results/summary.json",
+      "archive_bytes": 43818,
+      "archive_sha256": "c18ac2720c6811041e95a92adf2eec5e7e8aaf0e8409868ca0dc001b09d7a2d8",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/summary.json",
+      "source_bytes": 43818,
+      "source_mtime_ns": 1795340373176600236,
+      "source_sha256": "c18ac2720c6811041e95a92adf2eec5e7e8aaf0e8409868ca0dc001b09d7a2d8"
+    },
+    {
+      "archive": "hybrid-results/validation-plan.json",
+      "archive_bytes": 1668,
+      "archive_sha256": "4030924e27a8b5c88a78c32217581329a2995385865dcbcdb95f2b1458e71ba9",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/validation-plan.json",
+      "source_bytes": 1668,
+      "source_mtime_ns": 1795340256430725757,
+      "source_sha256": "4030924e27a8b5c88a78c32217581329a2995385865dcbcdb95f2b1458e71ba9"
+    },
+    {
+      "archive": "lexical/activity.json.gz",
+      "archive_bytes": 34115,
+      "archive_sha256": "dac6c0c250154e2ad3110009ed40c7ac16304182cbd8c383a63f481dc249f5a9",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/activity.json",
+      "source_bytes": 335668,
+      "source_mtime_ns": 1795339693618647688,
+      "source_sha256": "a4db1109f316ce614d4b68b60d60ef8af313f42e0063e45eb5a06a5d909847c3"
+    },
+    {
+      "archive": "lexical/evicted-0-fts5.json",
+      "archive_bytes": 9628,
+      "archive_sha256": "85f6d70e22f508c234b04e0558861e7d7f4b8712efa299d68a144dcc4444085d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-0-fts5.json",
+      "source_bytes": 9628,
+      "source_mtime_ns": 1795339581000534871,
+      "source_sha256": "85f6d70e22f508c234b04e0558861e7d7f4b8712efa299d68a144dcc4444085d"
+    },
+    {
+      "archive": "lexical/evicted-0-fts5.jsonl.gz",
+      "archive_bytes": 91993,
+      "archive_sha256": "5a87cbc2bbbe3d4834d8a7177d758f1f5e3f0cd2ae5e83f90ad8794b8402dd00",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-0-fts5.jsonl",
+      "source_bytes": 307577,
+      "source_mtime_ns": 1795339580997765907,
+      "source_sha256": "8294a16fef2e9de0c0b9d8d8badd23aa9eca9b4fe8aea23447569cc5dcfa69ad"
+    },
+    {
+      "archive": "lexical/evicted-1-block-max-wand-native.json",
+      "archive_bytes": 9668,
+      "archive_sha256": "f13c1fe5c4fc567211c4d2217c36bae96f288c13a2ddff16edfe6a0d73b44cc1",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-1-block-max-wand-native.json",
+      "source_bytes": 9668,
+      "source_mtime_ns": 1795339612903270531,
+      "source_sha256": "f13c1fe5c4fc567211c4d2217c36bae96f288c13a2ddff16edfe6a0d73b44cc1"
+    },
+    {
+      "archive": "lexical/evicted-1-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94516,
+      "archive_sha256": "fa87abec891c33c3b2d7f8b915a158fd97582de4c667c62c07715fe47c2bc776",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-1-block-max-wand-native.jsonl",
+      "source_bytes": 319469,
+      "source_mtime_ns": 1795339612900810864,
+      "source_sha256": "50d972941b146173e62afc971aa3fee7913bc772eb0b31b6f31436b6972c722c"
+    },
+    {
+      "archive": "lexical/evicted-2-block-max-wand-native.json",
+      "archive_bytes": 9661,
+      "archive_sha256": "10b5bb8d33c6fce3d40ebd5ca533e05bea6f1b6a38ca1eb6ba4dde487f685cca",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-2-block-max-wand-native.json",
+      "source_bytes": 9661,
+      "source_mtime_ns": 1795339644939782833,
+      "source_sha256": "10b5bb8d33c6fce3d40ebd5ca533e05bea6f1b6a38ca1eb6ba4dde487f685cca"
+    },
+    {
+      "archive": "lexical/evicted-2-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94527,
+      "archive_sha256": "cbe2d0a32b5b885234783bc7d16582c1ddeea9288b2a8a4d99ef0ce3c20edd81",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-2-block-max-wand-native.jsonl",
+      "source_bytes": 319525,
+      "source_mtime_ns": 1795339644936864860,
+      "source_sha256": "0d903c9dca94d478f44102fe95145ed5c896bf6cc7b56e3585483585cf9ccb92"
+    },
+    {
+      "archive": "lexical/evicted-3-fts5.json",
+      "archive_bytes": 9632,
+      "archive_sha256": "afc1df84a7f7386bbe3f3897a5c3876018a8163a283872f726bf09beb94c71a1",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-3-fts5.json",
+      "source_bytes": 9632,
+      "source_mtime_ns": 1795339693482772206,
+      "source_sha256": "afc1df84a7f7386bbe3f3897a5c3876018a8163a283872f726bf09beb94c71a1"
+    },
+    {
+      "archive": "lexical/evicted-3-fts5.jsonl.gz",
+      "archive_bytes": 92037,
+      "archive_sha256": "df51ff77fce65a4b6d0330b2b684bf30212d5095448ec2149c5ee684b171ec9a",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/evicted-3-fts5.jsonl",
+      "source_bytes": 307570,
+      "source_mtime_ns": 1795339693479962392,
+      "source_sha256": "9069ddf54cf141c6dafae401374c2ae9b9a479ff608baca23ef2a133477cdd93"
+    },
+    {
+      "archive": "lexical/final-hashes.json",
+      "archive_bytes": 4073,
+      "archive_sha256": "4739bc3341ecd00a53fe65fa6899eb61e7caecfac074776c1c12f10554aeece6",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/final-hashes.json",
+      "source_bytes": 4073,
+      "source_mtime_ns": 1795339693584699422,
+      "source_sha256": "4739bc3341ecd00a53fe65fa6899eb61e7caecfac074776c1c12f10554aeece6"
+    },
+    {
+      "archive": "lexical/lexical-ground-truth.json.gz",
+      "archive_bytes": 85108,
+      "archive_sha256": "5ed1380d73463ee2233c0bf0527e4667c63d2ec4b02bd4c78df8945a0819e88e",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/lexical-ground-truth.json",
+      "source_bytes": 295750,
+      "source_mtime_ns": 1795339693612962684,
+      "source_sha256": "373541dc2338080d9b5f05b624402f5a57b181c433bf92c278cba444f141be99"
+    },
+    {
+      "archive": "lexical/pilot-panel.json.gz",
+      "archive_bytes": 508,
+      "archive_sha256": "df9bd88ca2b1ef9735f6e63e5680fb0420d2734b79cb1fd301674c43130d0022",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/pilot-panel.json",
+      "source_bytes": 1558,
+      "source_mtime_ns": 1795339351874199044,
+      "source_sha256": "257faf083922c7fef99876e12e541fc2603529f54db559c48cc895f39dd6dac8"
+    },
+    {
+      "archive": "lexical/pilot-three-backends.json",
+      "archive_bytes": 9743,
+      "archive_sha256": "8a6f74d5c0b1533e27fa3ae781bb351ab2002b579fdada7ddd9b3d2cb0f36075",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/pilot-three-backends.json",
+      "source_bytes": 9743,
+      "source_mtime_ns": 1795339439934276141,
+      "source_sha256": "8a6f74d5c0b1533e27fa3ae781bb351ab2002b579fdada7ddd9b3d2cb0f36075"
+    },
+    {
+      "archive": "lexical/pilot-three-backends.jsonl.gz",
+      "archive_bytes": 30110,
+      "archive_sha256": "002666114f3aca32e1b42bac36c6ad0e2502c3dfcfd1f3f262fec66276376ad5",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/pilot-three-backends.jsonl",
+      "source_bytes": 269172,
+      "source_mtime_ns": 1795339439930635475,
+      "source_sha256": "2a3a588884561d15155314d823407d7bc1827bf22386e9d84ac7869e83d52872"
+    },
+    {
+      "archive": "lexical/plan.json",
+      "archive_bytes": 23304,
+      "archive_sha256": "a9d78ea2afe6ba813c4a7b6d0e1a869ac0a8bb29c0b467212154755a981bfdba",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/plan.json",
+      "source_bytes": 23304,
+      "source_mtime_ns": 1795339351876896488,
+      "source_sha256": "a9d78ea2afe6ba813c4a7b6d0e1a869ac0a8bb29c0b467212154755a981bfdba"
+    },
+    {
+      "archive": "lexical/progress-evicted-0-fts5.json",
+      "archive_bytes": 424,
+      "archive_sha256": "c452957d273f8980d3df1a0d78b71281335b0752f2767da6cdb694ee29bf78c4",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-evicted-0-fts5.json",
+      "source_bytes": 424,
+      "source_mtime_ns": 1795339581000594695,
+      "source_sha256": "c452957d273f8980d3df1a0d78b71281335b0752f2767da6cdb694ee29bf78c4"
+    },
+    {
+      "archive": "lexical/progress-evicted-1-block-max-wand-native.json",
+      "archive_bytes": 427,
+      "archive_sha256": "8414a7d11f9970ace3269386babaa3be02289932aec667e07c3e178c5179f28d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-evicted-1-block-max-wand-native.json",
+      "source_bytes": 427,
+      "source_mtime_ns": 1795339612903336996,
+      "source_sha256": "8414a7d11f9970ace3269386babaa3be02289932aec667e07c3e178c5179f28d"
+    },
+    {
+      "archive": "lexical/progress-evicted-2-block-max-wand-native.json",
+      "archive_bytes": 423,
+      "archive_sha256": "43e91ba09924d2ff17ed1ec741bde374c184a1c9c36c588251caa13f7d6ef108",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-evicted-2-block-max-wand-native.json",
+      "source_bytes": 423,
+      "source_mtime_ns": 1795339644939845489,
+      "source_sha256": "43e91ba09924d2ff17ed1ec741bde374c184a1c9c36c588251caa13f7d6ef108"
+    },
+    {
+      "archive": "lexical/progress-evicted-3-fts5.json",
+      "archive_bytes": 425,
+      "archive_sha256": "d024acee4f4f2c3593bade80763605d6d18609a92256196ac1d682164fa9c504",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-evicted-3-fts5.json",
+      "source_bytes": 425,
+      "source_mtime_ns": 1795339693482834990,
+      "source_sha256": "d024acee4f4f2c3593bade80763605d6d18609a92256196ac1d682164fa9c504"
+    },
+    {
+      "archive": "lexical/progress-pilot-three-backends.json",
+      "archive_bytes": 431,
+      "archive_sha256": "73b900b1fb544c637fc4d7b567c2ef62f57e1417909634df0e53f966e1cb3bae",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-pilot-three-backends.json",
+      "source_bytes": 431,
+      "source_mtime_ns": 1795339439934339470,
+      "source_sha256": "73b900b1fb544c637fc4d7b567c2ef62f57e1417909634df0e53f966e1cb3bae"
+    },
+    {
+      "archive": "lexical/progress-retained-0-fts5.json",
+      "archive_bytes": 408,
+      "archive_sha256": "7a2cf81cd2b783b12ad7541e9e46e8e08b965c10287154b456e2196f82d6c706",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-retained-0-fts5.json",
+      "source_bytes": 408,
+      "source_mtime_ns": 1795339472949018474,
+      "source_sha256": "7a2cf81cd2b783b12ad7541e9e46e8e08b965c10287154b456e2196f82d6c706"
+    },
+    {
+      "archive": "lexical/progress-retained-1-block-max-wand-native.json",
+      "archive_bytes": 415,
+      "archive_sha256": "f458876c43454b9123ae18914a37cf888c1a0ebf5184627426c13a563c24a2ab",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-retained-1-block-max-wand-native.json",
+      "source_bytes": 415,
+      "source_mtime_ns": 1795339490841439226,
+      "source_sha256": "f458876c43454b9123ae18914a37cf888c1a0ebf5184627426c13a563c24a2ab"
+    },
+    {
+      "archive": "lexical/progress-retained-2-block-max-wand-native.json",
+      "archive_bytes": 425,
+      "archive_sha256": "6ef4e036578156e36a9fab3c9cc12033e49e273df28849e29a8106cafdb8ecc1",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-retained-2-block-max-wand-native.json",
+      "source_bytes": 425,
+      "source_mtime_ns": 1795339500456932667,
+      "source_sha256": "6ef4e036578156e36a9fab3c9cc12033e49e273df28849e29a8106cafdb8ecc1"
+    },
+    {
+      "archive": "lexical/progress-retained-3-fts5.json",
+      "archive_bytes": 420,
+      "archive_sha256": "bc378ddea4ea44e403cba41211ab20e68efd425e1ce451d2b4dbd07245654ada",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress-retained-3-fts5.json",
+      "source_bytes": 420,
+      "source_mtime_ns": 1795339532174966278,
+      "source_sha256": "bc378ddea4ea44e403cba41211ab20e68efd425e1ce451d2b4dbd07245654ada"
+    },
+    {
+      "archive": "lexical/progress.json",
+      "archive_bytes": 404,
+      "archive_sha256": "8a9ab18f73a67f2dc9eabc41ce1306f954d75093ef9b612f7057116558bafc16",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/progress.json",
+      "source_bytes": 404,
+      "source_mtime_ns": 1795339693614149406,
+      "source_sha256": "8a9ab18f73a67f2dc9eabc41ce1306f954d75093ef9b612f7057116558bafc16"
+    },
+    {
+      "archive": "lexical/retained-0-fts5.json",
+      "archive_bytes": 9659,
+      "archive_sha256": "fafce0ac4d921e86836f7bd698a01fa2ccdecd397640b88db529f11d659f7cbe",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-0-fts5.json",
+      "source_bytes": 9659,
+      "source_mtime_ns": 1795339472948954538,
+      "source_sha256": "fafce0ac4d921e86836f7bd698a01fa2ccdecd397640b88db529f11d659f7cbe"
+    },
+    {
+      "archive": "lexical/retained-0-fts5.jsonl.gz",
+      "archive_bytes": 90992,
+      "archive_sha256": "4bb3a234422c9c268f8307e3fdc1f4a6f4b3f82d13effbeaec6b087616b53eb2",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-0-fts5.jsonl",
+      "source_bytes": 307353,
+      "source_mtime_ns": 1795339472945686857,
+      "source_sha256": "c062e3e93a0f267881130510a7b33a3c2f2c61dc86418dc8cf1c3ee578dbe959"
+    },
+    {
+      "archive": "lexical/retained-1-block-max-wand-native.json",
+      "archive_bytes": 9718,
+      "archive_sha256": "4854c0e352b03dd1f0b38e580ec36cdda6b0ae47ac7f6d065074f8bbc34a2fcc",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-1-block-max-wand-native.json",
+      "source_bytes": 9718,
+      "source_mtime_ns": 1795339490840691498,
+      "source_sha256": "4854c0e352b03dd1f0b38e580ec36cdda6b0ae47ac7f6d065074f8bbc34a2fcc"
+    },
+    {
+      "archive": "lexical/retained-1-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94702,
+      "archive_sha256": "bbe8c22bb197b5db75c5b55fe8312c50d7eda0f7b6502e0fe7a384dbf189917b",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-1-block-max-wand-native.jsonl",
+      "source_bytes": 320328,
+      "source_mtime_ns": 1795339490837691497,
+      "source_sha256": "2ab99b7269d3ad3815719e05664f4b808baaacad2419e182df6c1982fd8fb0a9"
+    },
+    {
+      "archive": "lexical/retained-2-block-max-wand-native.json",
+      "archive_bytes": 9714,
+      "archive_sha256": "efc25aae762f4b1ab39765001e61f7be70ae758b4b004f056ff9b1db35dc941d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-2-block-max-wand-native.json",
+      "source_bytes": 9714,
+      "source_mtime_ns": 1795339500456864955,
+      "source_sha256": "efc25aae762f4b1ab39765001e61f7be70ae758b4b004f056ff9b1db35dc941d"
+    },
+    {
+      "archive": "lexical/retained-2-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94473,
+      "archive_sha256": "96e1b21cb07198fe1e821acbfcdb243236d2fcd0771d12d6850d85eb15f913d7",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-2-block-max-wand-native.jsonl",
+      "source_bytes": 319846,
+      "source_mtime_ns": 1795339500452695449,
+      "source_sha256": "34bb0946e0184ec1326282a4fee075c56671692a8a32554acecb081a18d2ed73"
+    },
+    {
+      "archive": "lexical/retained-3-fts5.json",
+      "archive_bytes": 9632,
+      "archive_sha256": "0476f575f509d0bbb2a5b5fb1b92d8faf43b819e9182d97528d5a62472c106e4",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-3-fts5.json",
+      "source_bytes": 9632,
+      "source_mtime_ns": 1795339532174898533,
+      "source_sha256": "0476f575f509d0bbb2a5b5fb1b92d8faf43b819e9182d97528d5a62472c106e4"
+    },
+    {
+      "archive": "lexical/retained-3-fts5.jsonl.gz",
+      "archive_bytes": 89380,
+      "archive_sha256": "62ed65145729d8104628e7857e7ee43a9279dd0fb9c387c3d7abc9bb266efe40",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/retained-3-fts5.jsonl",
+      "source_bytes": 306508,
+      "source_mtime_ns": 1795339532171715443,
+      "source_sha256": "f1af661e94d09604396b495818d908bfe95574a9c2d750f6a667e3bea57053e4"
+    },
+    {
+      "archive": "lexical/snapshots.json.gz",
+      "archive_bytes": 10818,
+      "archive_sha256": "787f4c98e3130c10331357909f9a828993de73d065ccb1140a471a23acf739d5",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/snapshots.json",
+      "source_bytes": 319693,
+      "source_mtime_ns": 1795339693619231721,
+      "source_sha256": "47b3a990cc8b82f1179464259822d5957216275c9efdba551c1465bcb4a8a50d"
+    },
+    {
+      "archive": "lexical/summary.json",
+      "archive_bytes": 6736,
+      "archive_sha256": "59f81a5444a9b54a668dfc8e225cdc1c45a1c19b800d2eb755feee7cbbf7ba06",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/summary.json",
+      "source_bytes": 6736,
+      "source_mtime_ns": 1795339693609853541,
+      "source_sha256": "59f81a5444a9b54a668dfc8e225cdc1c45a1c19b800d2eb755feee7cbbf7ba06"
+    },
+    {
+      "archive": "lexical/validation-panel.json.gz",
+      "archive_bytes": 2524,
+      "archive_sha256": "69bba12e0ed4ee01f6c05805f2b830972e1f3c9a5341ae2e88b79a977678b46b",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/validation-panel.json",
+      "source_bytes": 10031,
+      "source_mtime_ns": 1795339351874087603,
+      "source_sha256": "7067271021cfcfe426698a9c759220836389b00a6bebf89facb1c4d6957c0435"
+    },
+    {
+      "archive": "lexical-contained/activity.json.gz",
+      "archive_bytes": 25384,
+      "archive_sha256": "320c7c7f25a05007404390a2cca06b36ee499043b2569895184367c7a722915d",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/activity.json",
+      "source_bytes": 244751,
+      "source_mtime_ns": 1795340174854545314,
+      "source_sha256": "b7022dd643698260b04100136aa174f97ef6b00c9bc62a97eea2b9e5f47c990a"
+    },
+    {
+      "archive": "lexical-contained/evicted-0-fts5.json",
+      "archive_bytes": 11402,
+      "archive_sha256": "90b5eb9454434912e9fe700ae109823a6e0ea1aed1a549952735274ca5b0422a",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-0-fts5.json",
+      "source_bytes": 11402,
+      "source_mtime_ns": 1795340062109171580,
+      "source_sha256": "90b5eb9454434912e9fe700ae109823a6e0ea1aed1a549952735274ca5b0422a"
+    },
+    {
+      "archive": "lexical-contained/evicted-0-fts5.jsonl.gz",
+      "archive_bytes": 92107,
+      "archive_sha256": "f06343df62c50a98a9a699ef352599661032180ec6d60fbf4149ced80f90ded3",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-0-fts5.jsonl",
+      "source_bytes": 307562,
+      "source_mtime_ns": 1795340062107171204,
+      "source_sha256": "12645aeb59441d87f456bbcd60c7e9323184eeffc2a42522f04b67b9f90ef6cd"
+    },
+    {
+      "archive": "lexical-contained/evicted-1-block-max-wand-native.json",
+      "archive_bytes": 11423,
+      "archive_sha256": "e8d9e732e362a9114174dba98dc98fe9c86e0b0fbdac380b68dce4c221e50d6d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-1-block-max-wand-native.json",
+      "source_bytes": 11423,
+      "source_mtime_ns": 1795340094022979491,
+      "source_sha256": "e8d9e732e362a9114174dba98dc98fe9c86e0b0fbdac380b68dce4c221e50d6d"
+    },
+    {
+      "archive": "lexical-contained/evicted-1-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94501,
+      "archive_sha256": "f535f0af7c39263fd5a5716773d186f04770da97e13c847fcf3cfc8eec75e2b6",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-1-block-max-wand-native.jsonl",
+      "source_bytes": 319493,
+      "source_mtime_ns": 1795340094020304904,
+      "source_sha256": "0348e5a60e7811f2a4f4ef21f2d13bcc2f42d343693c123c68c69eb7aad6ab68"
+    },
+    {
+      "archive": "lexical-contained/evicted-2-block-max-wand-native.json",
+      "archive_bytes": 11437,
+      "archive_sha256": "3b25491c7d4a656da73579514e715dd7834741fad75a115fc5f3b31efea926b6",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-2-block-max-wand-native.json",
+      "source_bytes": 11437,
+      "source_mtime_ns": 1795340125849441678,
+      "source_sha256": "3b25491c7d4a656da73579514e715dd7834741fad75a115fc5f3b31efea926b6"
+    },
+    {
+      "archive": "lexical-contained/evicted-2-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94565,
+      "archive_sha256": "671879c0f21d1f55e734126208252cd72e9c506505203f21cb773c77f99d478d",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-2-block-max-wand-native.jsonl",
+      "source_bytes": 319528,
+      "source_mtime_ns": 1795340125847441669,
+      "source_sha256": "2568f483e7a714b13b479f796ffcbee96cd059ddc8b55fd590688616e835336b"
+    },
+    {
+      "archive": "lexical-contained/evicted-3-fts5.json",
+      "archive_bytes": 11403,
+      "archive_sha256": "bf45e61bc1f1a1f426c22e9d6e6e094d18524b5255861dc065f6a4c63538ecce",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-3-fts5.json",
+      "source_bytes": 11403,
+      "source_mtime_ns": 1795340174738230999,
+      "source_sha256": "bf45e61bc1f1a1f426c22e9d6e6e094d18524b5255861dc065f6a4c63538ecce"
+    },
+    {
+      "archive": "lexical-contained/evicted-3-fts5.jsonl.gz",
+      "archive_bytes": 92165,
+      "archive_sha256": "f687c6faf8c84f74130b515c1af56d786efcc97da202e6d2eb604a259f90c8c1",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/evicted-3-fts5.jsonl",
+      "source_bytes": 307529,
+      "source_mtime_ns": 1795340174735657932,
+      "source_sha256": "d977724c3aba03eff2dca6c91079b6237906e3f7cc005097008b0bb0321278b1"
+    },
+    {
+      "archive": "lexical-contained/final-hashes.json",
+      "archive_bytes": 4103,
+      "archive_sha256": "84f181d7a80cc71c51f69c7e4b5e5943fafb8733dc3ac2271a3de542b4ef76b7",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/final-hashes.json",
+      "source_bytes": 4103,
+      "source_mtime_ns": 1795340174824427771,
+      "source_sha256": "84f181d7a80cc71c51f69c7e4b5e5943fafb8733dc3ac2271a3de542b4ef76b7"
+    },
+    {
+      "archive": "lexical-contained/lexical-ground-truth.json.gz",
+      "archive_bytes": 85086,
+      "archive_sha256": "665d5975a98bae54b40f546de4508535a0e219e40dbdccda2f606e8839ba78af",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/lexical-ground-truth.json",
+      "source_bytes": 295722,
+      "source_mtime_ns": 1795340174850658449,
+      "source_sha256": "c4624925a800d1b09d3f8aaf045c6bef5d377cbca803157db3f7ed9f9b7e2785"
+    },
+    {
+      "archive": "lexical-contained/pilot-panel.json.gz",
+      "archive_bytes": 508,
+      "archive_sha256": "df9bd88ca2b1ef9735f6e63e5680fb0420d2734b79cb1fd301674c43130d0022",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/pilot-panel.json",
+      "source_bytes": 1558,
+      "source_mtime_ns": 1795339899086695123,
+      "source_sha256": "257faf083922c7fef99876e12e541fc2603529f54db559c48cc895f39dd6dac8"
+    },
+    {
+      "archive": "lexical-contained/plan.json",
+      "archive_bytes": 24178,
+      "archive_sha256": "004339ef28b45bd69267779c9d122aa047be438180e1117e0b923daefdc7da04",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/plan.json",
+      "source_bytes": 24178,
+      "source_mtime_ns": 1795339899089331916,
+      "source_sha256": "004339ef28b45bd69267779c9d122aa047be438180e1117e0b923daefdc7da04"
+    },
+    {
+      "archive": "lexical-contained/progress-evicted-0-fts5.json",
+      "archive_bytes": 423,
+      "archive_sha256": "0900c1085e024df5f46365f50164f904c960bf350d4a10cf128a0d4ed5f7f44b",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-evicted-0-fts5.json",
+      "source_bytes": 423,
+      "source_mtime_ns": 1795340062109243053,
+      "source_sha256": "0900c1085e024df5f46365f50164f904c960bf350d4a10cf128a0d4ed5f7f44b"
+    },
+    {
+      "archive": "lexical-contained/progress-evicted-1-block-max-wand-native.json",
+      "archive_bytes": 414,
+      "archive_sha256": "a6e1e61d97d7152b41b64d707868a84f338a73b1ccfe054aebf03bf3de1a6b17",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-evicted-1-block-max-wand-native.json",
+      "source_bytes": 414,
+      "source_mtime_ns": 1795340094023047955,
+      "source_sha256": "a6e1e61d97d7152b41b64d707868a84f338a73b1ccfe054aebf03bf3de1a6b17"
+    },
+    {
+      "archive": "lexical-contained/progress-evicted-2-block-max-wand-native.json",
+      "archive_bytes": 425,
+      "archive_sha256": "e3b4297b1f75fc9ade97a981559b3f3dfd07e1c150d65e94e4f1d54d369892f8",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-evicted-2-block-max-wand-native.json",
+      "source_bytes": 425,
+      "source_mtime_ns": 1795340125850464642,
+      "source_sha256": "e3b4297b1f75fc9ade97a981559b3f3dfd07e1c150d65e94e4f1d54d369892f8"
+    },
+    {
+      "archive": "lexical-contained/progress-evicted-3-fts5.json",
+      "archive_bytes": 425,
+      "archive_sha256": "dec0eeccd15a23eb9fe295fcd3b1f665f60a0381e2a6c438d975fd5dab767cf7",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-evicted-3-fts5.json",
+      "source_bytes": 425,
+      "source_mtime_ns": 1795340174738299224,
+      "source_sha256": "dec0eeccd15a23eb9fe295fcd3b1f665f60a0381e2a6c438d975fd5dab767cf7"
+    },
+    {
+      "archive": "lexical-contained/progress-retained-0-fts5.json",
+      "archive_bytes": 420,
+      "archive_sha256": "06dde2f975a7e959f0acf3c48c20bb6352a7ab7b34ae4d8197b99eb0ccd7f82d",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-retained-0-fts5.json",
+      "source_bytes": 420,
+      "source_mtime_ns": 1795339932962988820,
+      "source_sha256": "06dde2f975a7e959f0acf3c48c20bb6352a7ab7b34ae4d8197b99eb0ccd7f82d"
+    },
+    {
+      "archive": "lexical-contained/progress-retained-1-block-max-wand-native.json",
+      "archive_bytes": 423,
+      "archive_sha256": "bc5392969ed74dfcfcc0547f0b7151776750e882e905d2124f40d7eeac90b893",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-retained-1-block-max-wand-native.json",
+      "source_bytes": 423,
+      "source_mtime_ns": 1795339956443068741,
+      "source_sha256": "bc5392969ed74dfcfcc0547f0b7151776750e882e905d2124f40d7eeac90b893"
+    },
+    {
+      "archive": "lexical-contained/progress-retained-2-block-max-wand-native.json",
+      "archive_bytes": 424,
+      "archive_sha256": "59187e1990ebae796565d2f63e8671af5a5d483ff6735eeb2d44b95ea1971fcc",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-retained-2-block-max-wand-native.json",
+      "source_bytes": 424,
+      "source_mtime_ns": 1795339979854339520,
+      "source_sha256": "59187e1990ebae796565d2f63e8671af5a5d483ff6735eeb2d44b95ea1971fcc"
+    },
+    {
+      "archive": "lexical-contained/progress-retained-3-fts5.json",
+      "archive_bytes": 415,
+      "archive_sha256": "8b97e5cdcc6165669513a50b95f7fa893547357e52169c10ef715a712522213b",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress-retained-3-fts5.json",
+      "source_bytes": 415,
+      "source_mtime_ns": 1795340013319094582,
+      "source_sha256": "8b97e5cdcc6165669513a50b95f7fa893547357e52169c10ef715a712522213b"
+    },
+    {
+      "archive": "lexical-contained/progress.json",
+      "archive_bytes": 376,
+      "archive_sha256": "27ad2f61abf0e77cdaf27b7326e784b3f37763f72ed300b057e44d3cb3a8d5e5",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/progress.json",
+      "source_bytes": 376,
+      "source_mtime_ns": 1795340174851476245,
+      "source_sha256": "27ad2f61abf0e77cdaf27b7326e784b3f37763f72ed300b057e44d3cb3a8d5e5"
+    },
+    {
+      "archive": "lexical-contained/retained-0-fts5.json",
+      "archive_bytes": 11453,
+      "archive_sha256": "1925b8b393315c4f29cf41de3f3b585f287dbfb233130f102b9746f0a86bc0a8",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-0-fts5.json",
+      "source_bytes": 11453,
+      "source_mtime_ns": 1795339932962920612,
+      "source_sha256": "1925b8b393315c4f29cf41de3f3b585f287dbfb233130f102b9746f0a86bc0a8"
+    },
+    {
+      "archive": "lexical-contained/retained-0-fts5.jsonl.gz",
+      "archive_bytes": 91843,
+      "archive_sha256": "e938dfea26d1da3de32706c1e69d4ae575359889e73cc3a5b3e6c5a12cf887a0",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-0-fts5.jsonl",
+      "source_bytes": 308046,
+      "source_mtime_ns": 1795339932958670021,
+      "source_sha256": "1113aae55c24ba3030d00dbcdb62f41160b0201e795052dff909df5cf4c8feec"
+    },
+    {
+      "archive": "lexical-contained/retained-1-block-max-wand-native.json",
+      "archive_bytes": 11504,
+      "archive_sha256": "a37976eebb07d1df2d07a06b8e2192cfea5e02cb51d10e16ef4e638c8d23c557",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-1-block-max-wand-native.json",
+      "source_bytes": 11504,
+      "source_mtime_ns": 1795339956442991749,
+      "source_sha256": "a37976eebb07d1df2d07a06b8e2192cfea5e02cb51d10e16ef4e638c8d23c557"
+    },
+    {
+      "archive": "lexical-contained/retained-1-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94936,
+      "archive_sha256": "7f7408cb8928004c001c5d6441885d359183c15e244418795399cf50e02bb048",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-1-block-max-wand-native.jsonl",
+      "source_bytes": 320504,
+      "source_mtime_ns": 1795339956438755941,
+      "source_sha256": "45540201e1034e534e0f7623515b9c160c10a8f6b557787661c1d5b11ef74681"
+    },
+    {
+      "archive": "lexical-contained/retained-2-block-max-wand-native.json",
+      "archive_bytes": 11503,
+      "archive_sha256": "8e00a51e897be854a130659e8eff14e186e8e570af8278851042910741d513a7",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-2-block-max-wand-native.json",
+      "source_bytes": 11503,
+      "source_mtime_ns": 1795339979854268448,
+      "source_sha256": "8e00a51e897be854a130659e8eff14e186e8e570af8278851042910741d513a7"
+    },
+    {
+      "archive": "lexical-contained/retained-2-block-max-wand-native.jsonl.gz",
+      "archive_bytes": 94992,
+      "archive_sha256": "aab9f5798beefe34a3b77e120a79a856fd96c2ff18eab33974744ea44134d822",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-2-block-max-wand-native.jsonl",
+      "source_bytes": 320457,
+      "source_mtime_ns": 1795339979849844031,
+      "source_sha256": "63cbe2ad6c64d70923a78cc8994fd4b17286cbf2ef96652e1f356c3ca9abae0e"
+    },
+    {
+      "archive": "lexical-contained/retained-3-fts5.json",
+      "archive_bytes": 11454,
+      "archive_sha256": "695b994027e7a5bf84f7bf646244513e24335dab92542caeb670008047b00226",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-3-fts5.json",
+      "source_bytes": 11454,
+      "source_mtime_ns": 1795340013319023862,
+      "source_sha256": "695b994027e7a5bf84f7bf646244513e24335dab92542caeb670008047b00226"
+    },
+    {
+      "archive": "lexical-contained/retained-3-fts5.jsonl.gz",
+      "archive_bytes": 91668,
+      "archive_sha256": "3dfc4d486920682708feab05dbc18855d7f4daabc482e59eaa2a78630a616fdd",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/retained-3-fts5.jsonl",
+      "source_bytes": 308095,
+      "source_mtime_ns": 1795340013315973946,
+      "source_sha256": "0cc4c5642f4fc22710e007f16c3403d34edc47e3123e34a964ec8241ef6c8701"
+    },
+    {
+      "archive": "lexical-contained/snapshots.json.gz",
+      "archive_bytes": 10500,
+      "archive_sha256": "0e9541f4ab9a3abb639e1be8074ba25624ca6963c28d7085833394a45a7e8659",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/snapshots.json",
+      "source_bytes": 293020,
+      "source_mtime_ns": 1795340174855101653,
+      "source_sha256": "90b2914ec14d83ee83d2a3001bde9b5e69f09207401d2302201742429d4dec20"
+    },
+    {
+      "archive": "lexical-contained/summary.json",
+      "archive_bytes": 2941,
+      "archive_sha256": "8063ac4364c31033fd49a986ef376826a0ef5fe35dde37fa3c7bc80dbae27303",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/summary.json",
+      "source_bytes": 2941,
+      "source_mtime_ns": 1795340174847206161,
+      "source_sha256": "8063ac4364c31033fd49a986ef376826a0ef5fe35dde37fa3c7bc80dbae27303"
+    },
+    {
+      "archive": "lexical-contained/validation-panel.json.gz",
+      "archive_bytes": 2524,
+      "archive_sha256": "69bba12e0ed4ee01f6c05805f2b830972e1f3c9a5341ae2e88b79a977678b46b",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/validation-panel.json",
+      "source_bytes": 10031,
+      "source_mtime_ns": 1795339899086591155,
+      "source_sha256": "7067271021cfcfe426698a9c759220836389b00a6bebf89facb1c4d6957c0435"
+    },
+    {
+      "archive": "lexical-contained-measurement.log",
+      "archive_bytes": 8098,
+      "archive_sha256": "0ac51f5595786023535ac69e44078776709147bea197b0e58acbfabc2a6f18a0",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained-measurement.log",
+      "source_bytes": 8098,
+      "source_mtime_ns": 1795340174851476245,
+      "source_sha256": "0ac51f5595786023535ac69e44078776709147bea197b0e58acbfabc2a6f18a0"
+    },
+    {
+      "archive": "lexical-layouts/progress.json",
+      "archive_bytes": 46,
+      "archive_sha256": "7c88822dfa238cd557925f591a311e8046d1fb73be25c4cf56bff7dbe3be62fb",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-layouts/progress.json",
+      "source_bytes": 46,
+      "source_mtime_ns": 1795340951721541100,
+      "source_sha256": "7c88822dfa238cd557925f591a311e8046d1fb73be25c4cf56bff7dbe3be62fb"
+    },
+    {
+      "archive": "lexical-layouts/report.json",
+      "archive_bytes": 11199,
+      "archive_sha256": "e495951af56d5796023760e8449a24b4d3b416717e072e84d3ac5478a8956549",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-layouts/report.json",
+      "source_bytes": 11199,
+      "source_mtime_ns": 1795340951719143215,
+      "source_sha256": "e495951af56d5796023760e8449a24b4d3b416717e072e84d3ac5478a8956549"
+    },
+    {
+      "archive": "lexical-layouts-preparation.log",
+      "archive_bytes": 11751,
+      "archive_sha256": "1f0b4ec575033f5b3805be6e0ddb243562d03f792deb79bae8f90714673708d1",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-layouts-preparation.log",
+      "source_bytes": 11751,
+      "source_mtime_ns": 1795340951735707868,
+      "source_sha256": "1f0b4ec575033f5b3805be6e0ddb243562d03f792deb79bae8f90714673708d1"
+    },
+    {
+      "archive": "lexical-measurement.log",
+      "archive_bytes": 12544,
+      "archive_sha256": "a1ca38ea0138fede7760745bd8c8246b57f8e7228bcba3622c8c504da573ea63",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-measurement.log",
+      "source_bytes": 12544,
+      "source_mtime_ns": 1795339693614149406,
+      "source_sha256": "a1ca38ea0138fede7760745bd8c8246b57f8e7228bcba3622c8c504da573ea63"
+    },
+    {
+      "archive": "panel.json.gz",
+      "archive_bytes": 1036619,
+      "archive_sha256": "b5594aeee66553639681f0f9b122caaaf8871b1e9bebcab59ccd277a0a95c1ec",
+      "encoding": "gzip-mtime0",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.json",
+      "source_bytes": 4358045,
+      "source_mtime_ns": 1795339015365175475,
+      "source_sha256": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e"
+    },
+    {
+      "archive": "panel.log",
+      "archive_bytes": 359,
+      "archive_sha256": "27074cd071fa0e68f7b82ff7c0291736c87af057bb1156601a6a1690c1b69aaa",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.log",
+      "source_bytes": 359,
+      "source_mtime_ns": 1795339015395175765,
+      "source_sha256": "27074cd071fa0e68f7b82ff7c0291736c87af057bb1156601a6a1690c1b69aaa"
+    },
+    {
+      "archive": "plan.json",
+      "archive_bytes": 15889,
+      "archive_sha256": "718178da510bfe82b0060290d36098d57cdf77b14e6cdb074cd259551ef26d57",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/plan.json",
+      "source_bytes": 15889,
+      "source_mtime_ns": 1795338725629782392,
+      "source_sha256": "718178da510bfe82b0060290d36098d57cdf77b14e6cdb074cd259551ef26d57"
+    },
+    {
+      "archive": "progress.json",
+      "archive_bytes": 358,
+      "archive_sha256": "2e884ed500f834065b18aefc19d40174f70bb4cda012eb67ec7388576060857a",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/progress.json",
+      "source_bytes": 358,
+      "source_mtime_ns": 1795338788909785011,
+      "source_sha256": "2e884ed500f834065b18aefc19d40174f70bb4cda012eb67ec7388576060857a"
+    },
+    {
+      "archive": "report.json",
+      "archive_bytes": 17998,
+      "archive_sha256": "76bcff4aecf50c1677e7d68e0e1849f89a23e3b3584e98a215590072ff9ee75c",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/report.json",
+      "source_bytes": 17998,
+      "source_mtime_ns": 1795338788903074598,
+      "source_sha256": "76bcff4aecf50c1677e7d68e0e1849f89a23e3b3584e98a215590072ff9ee75c"
+    },
+    {
+      "archive": "vector-proofs.json",
+      "archive_bytes": 40029,
+      "archive_sha256": "5a216c40e5860bce15bf95c5fabd59a562d395bb1767fa5bf384316e80b597c0",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/vector-proofs.json",
+      "source_bytes": 40029,
+      "source_mtime_ns": 1795338752741689070,
+      "source_sha256": "5a216c40e5860bce15bf95c5fabd59a562d395bb1767fa5bf384316e80b597c0"
+    },
+    {
+      "archive": "vectors.json",
+      "archive_bytes": 153,
+      "archive_sha256": "0548db2899228f1353155d17b56c189a2691c3e78cc58ecde5a3c4cc0693d2fd",
+      "encoding": "identity",
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/vectors.json",
+      "source_bytes": 153,
+      "source_mtime_ns": 1795338759937654855,
+      "source_sha256": "0548db2899228f1353155d17b56c189a2691c3e78cc58ecde5a3c4cc0693d2fd"
+    },
+    {
+      "archive": "provenance/bm25-recovered-sources.json",
+      "archive_bytes": 1438,
+      "archive_sha256": "5508b61eff1844e991e2ebae8b5c78e72c8d64bb44abf8a1f07cbf6d6abb3277",
+      "encoding": "identity",
+      "source": "/tmp/bm25-recovered-sources.json",
+      "source_bytes": 1438,
+      "source_mtime_ns": 1795337942730723871,
+      "source_sha256": "5508b61eff1844e991e2ebae8b5c78e72c8d64bb44abf8a1f07cbf6d6abb3277"
+    },
+    {
+      "archive": "logs/fission-bm25-cascade-build.log",
+      "archive_bytes": 0,
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity",
+      "source": "/tmp/fission-bm25-cascade-build.log",
+      "source_bytes": 0,
+      "source_mtime_ns": 1795339788553202386,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive": "logs/fission-bm25-product-build.log",
+      "archive_bytes": 40,
+      "archive_sha256": "577c6d7fdef03fe2f1d5dd11dac4dc4bd62f2f6763eb29e4e98087637cf3817a",
+      "encoding": "identity",
+      "source": "/tmp/fission-bm25-product-build.log",
+      "source_bytes": 40,
+      "source_mtime_ns": 1795339788552202383,
+      "source_sha256": "577c6d7fdef03fe2f1d5dd11dac4dc4bd62f2f6763eb29e4e98087637cf3817a"
+    },
+    {
+      "archive": "logs/fission-bm25-final-core-tests.log",
+      "archive_bytes": 352,
+      "archive_sha256": "b4001aea99bef8aa450dcddc63c2545658b76648536b9708a2188ff7cb4aed64",
+      "encoding": "identity",
+      "source": "/tmp/fission-bm25-final-core-tests.log",
+      "source_bytes": 352,
+      "source_mtime_ns": 1795339824104306945,
+      "source_sha256": "b4001aea99bef8aa450dcddc63c2545658b76648536b9708a2188ff7cb4aed64"
+    },
+    {
+      "archive": "logs/fission-bm25-full-tests.log",
+      "archive_bytes": 1003,
+      "archive_sha256": "fe3f780b8039154709e96df2f574bf124b465fd9b62f84b29fa7997ed8cecc8f",
+      "encoding": "identity",
+      "source": "/tmp/fission-bm25-full-tests.log",
+      "source_bytes": 1003,
+      "source_mtime_ns": 1795341950310527850,
+      "source_sha256": "fe3f780b8039154709e96df2f574bf124b465fd9b62f84b29fa7997ed8cecc8f"
+    },
+    {
+      "archive": "logs/fission-bmw-integrated-tests.log",
+      "archive_bytes": 181,
+      "archive_sha256": "d43423fef7e92f37f24a4c04b7e51091ee4baaf81e52eb9f4429bd1b9945daf6",
+      "encoding": "identity",
+      "source": "/tmp/fission-bmw-integrated-tests.log",
+      "source_bytes": 181,
+      "source_mtime_ns": 1795339309956666900,
+      "source_sha256": "d43423fef7e92f37f24a4c04b7e51091ee4baaf81e52eb9f4429bd1b9945daf6"
+    },
+    {
+      "archive": "logs/fission-bmw-native-build.log",
+      "archive_bytes": 5365,
+      "archive_sha256": "4c092745a7118a266194d828492ab218572bd425a32ad72b8b7408c5795c028a",
+      "encoding": "identity",
+      "source": "/tmp/fission-bmw-native-build.log",
+      "source_bytes": 5365,
+      "source_mtime_ns": 1795339275909404253,
+      "source_sha256": "4c092745a7118a266194d828492ab218572bd425a32ad72b8b7408c5795c028a"
+    },
+    {
+      "archive": "logs/fission-bmw-native-tests.log",
+      "archive_bytes": 99,
+      "archive_sha256": "eb15f45cf9235d3178beff98a872561dc9e1161fa032529b0624525ebb799450",
+      "encoding": "identity",
+      "source": "/tmp/fission-bmw-native-tests.log",
+      "source_bytes": 99,
+      "source_mtime_ns": 1795338808164852656,
+      "source_sha256": "eb15f45cf9235d3178beff98a872561dc9e1161fa032529b0624525ebb799450"
+    },
+    {
+      "archive": "logs/fission-hybrid-api-tests.log.gz",
+      "archive_bytes": 1748,
+      "archive_sha256": "3fca6b186e1394fa8dbf05b9d40a65593ebd4b3bfb48b7627f0c01d50c50c885",
+      "encoding": "gzip-mtime0",
+      "source": "/tmp/fission-hybrid-api-tests.log",
+      "source_bytes": 8230,
+      "source_mtime_ns": 1795338738656862597,
+      "source_sha256": "398e5fc82f06cb16fc0ae314df245ba86e4773b6f3b9b06459b330c8eaaba001"
+    },
+    {
+      "archive": "logs/fission-hybrid-asymmetric-tests.log",
+      "archive_bytes": 100,
+      "archive_sha256": "af05a43a2b688506ea42177d4c4db77a5d26c7ab872fe0dbf1b024dccd1382a2",
+      "encoding": "identity",
+      "source": "/tmp/fission-hybrid-asymmetric-tests.log",
+      "source_bytes": 100,
+      "source_mtime_ns": 1795339800838237668,
+      "source_sha256": "af05a43a2b688506ea42177d4c4db77a5d26c7ab872fe0dbf1b024dccd1382a2"
+    },
+    {
+      "archive": "logs/fission-static-topk-tests.log",
+      "archive_bytes": 181,
+      "archive_sha256": "8ad30cdb090371e22f1195748bc02ebf48286343444c1e4f9e8bcdf18f071e23",
+      "encoding": "identity",
+      "source": "/tmp/fission-static-topk-tests.log",
+      "source_bytes": 181,
+      "source_mtime_ns": 1795338196995810716,
+      "source_sha256": "8ad30cdb090371e22f1195748bc02ebf48286343444c1e4f9e8bcdf18f071e23"
+    },
+    {
+      "archive": "logs/fission-static-topk-regression.log",
+      "archive_bytes": 352,
+      "archive_sha256": "c6a16087e119363288373e513ace37764b95a4ee07e48bc8c894f700340839aa",
+      "encoding": "identity",
+      "source": "/tmp/fission-static-topk-regression.log",
+      "source_bytes": 352,
+      "source_mtime_ns": 1795338266633988512,
+      "source_sha256": "c6a16087e119363288373e513ace37764b95a4ee07e48bc8c894f700340839aa"
+    },
+    {
+      "archive": "logs/fission-subset-preparation-tests.log",
+      "archive_bytes": 110,
+      "archive_sha256": "e106d63c8bedf125cff0c3e4c44947a24a1c768c5758256e458d1835149ab0dd",
+      "encoding": "identity",
+      "source": "/tmp/fission-subset-preparation-tests.log",
+      "source_bytes": 110,
+      "source_mtime_ns": 1795338694186146465,
+      "source_sha256": "e106d63c8bedf125cff0c3e4c44947a24a1c768c5758256e458d1835149ab0dd"
+    },
+    {
+      "archive": "logs/fission-text-ordered-tests.log",
+      "archive_bytes": 204,
+      "archive_sha256": "5e5692c40d00183bff04165ffb758b6cd1b073adf6e45a1e22aa850ffe2602a3",
+      "encoding": "identity",
+      "source": "/tmp/fission-text-ordered-tests.log",
+      "source_bytes": 204,
+      "source_mtime_ns": 1795338593094199715,
+      "source_sha256": "5e5692c40d00183bff04165ffb758b6cd1b073adf6e45a1e22aa850ffe2602a3"
+    },
+    {
+      "archive": "logs/fission-text-ordered-native.log",
+      "archive_bytes": 99,
+      "archive_sha256": "4ee026bd2f9c151fe0a143e49f045925a1f6c6c485931b4a795fa1b20e169f4c",
+      "encoding": "identity",
+      "source": "/tmp/fission-text-ordered-native.log",
+      "source_bytes": 99,
+      "source_mtime_ns": 1795339094444905490,
+      "source_sha256": "4ee026bd2f9c151fe0a143e49f045925a1f6c6c485931b4a795fa1b20e169f4c"
+    },
+    {
+      "archive": "logs/fission-text-ordered-focused.log",
+      "archive_bytes": 110,
+      "archive_sha256": "f9835aa9a2af579ae7c6c3b35c6006ef8ea77c121203bb12b74071efa7a70c45",
+      "encoding": "identity",
+      "source": "/tmp/fission-text-ordered-focused.log",
+      "source_bytes": 110,
+      "source_mtime_ns": 1795338463090754301,
+      "source_sha256": "f9835aa9a2af579ae7c6c3b35c6006ef8ea77c121203bb12b74071efa7a70c45"
+    },
+    {
+      "archive": "logs/fission-bm25-subset-preparation.log",
+      "archive_bytes": 11088,
+      "archive_sha256": "28f3207344b24f51347eb4445d35eecafd3f5797341160a0048fe65ba1046b6f",
+      "encoding": "identity",
+      "source": "/tmp/fission-bm25-subset-preparation.log",
+      "source_bytes": 11088,
+      "source_mtime_ns": 1795338788958592980,
+      "source_sha256": "28f3207344b24f51347eb4445d35eecafd3f5797341160a0048fe65ba1046b6f"
+    },
+    {
+      "archive": "logs/fission-hybrid-final-layout.log",
+      "archive_bytes": 20610,
+      "archive_sha256": "bc483ad7b03c22f49dad98cec23eec61140b4d56ef54c205b09bf61e50443205",
+      "encoding": "identity",
+      "source": "/tmp/fission-hybrid-final-layout.log",
+      "source_bytes": 20610,
+      "source_mtime_ns": 1795341727789224499,
+      "source_sha256": "bc483ad7b03c22f49dad98cec23eec61140b4d56ef54c205b09bf61e50443205"
+    },
+    {
+      "archive": "logs/fission-hybrid-1m-measure.log",
+      "archive_bytes": 52047,
+      "archive_sha256": "6e6e85e7f0873d50df2f5e8f655c4a68efb458af5cc20a6a83ec0b2d5bf3ad3c",
+      "encoding": "identity",
+      "source": "/tmp/fission-hybrid-1m-measure.log",
+      "source_bytes": 52047,
+      "source_mtime_ns": 1795340373178219780,
+      "source_sha256": "6e6e85e7f0873d50df2f5e8f655c4a68efb458af5cc20a6a83ec0b2d5bf3ad3c"
+    },
+    {
+      "archive": "logs/fission-hybrid-recovery.log",
+      "archive_bytes": 3204,
+      "archive_sha256": "a6f13924fa7ffdc428c2b216aa45caafad3a55b61580906077c0ceac256cc616",
+      "encoding": "identity",
+      "source": "/tmp/fission-hybrid-recovery.log",
+      "source_bytes": 3204,
+      "source_mtime_ns": 1795340650045375807,
+      "source_sha256": "a6f13924fa7ffdc428c2b216aa45caafad3a55b61580906077c0ceac256cc616"
+    },
+    {
+      "archive": "logs/fission-hybrid-recovery4000.log",
+      "archive_bytes": 1626,
+      "archive_sha256": "3335635da7e1677e3a9a9e7b9f99bae35613e92e8f81d53c412eb2240bf9ffd3",
+      "encoding": "identity",
+      "source": "/tmp/fission-hybrid-recovery4000.log",
+      "source_bytes": 1626,
+      "source_mtime_ns": 1795341038408433098,
+      "source_sha256": "3335635da7e1677e3a9a9e7b9f99bae35613e92e8f81d53c412eb2240bf9ffd3"
+    },
+    {
+      "archive": "logs/fission-hybrid-recovery-routing.log",
+      "archive_bytes": 1739,
+      "archive_sha256": "1bae7217393fe5e852a6fd7ca6f13973901c16bf03e62cb59818b531a46e4764",
+      "encoding": "identity",
+      "source": "/tmp/fission-hybrid-recovery-routing.log",
+      "source_bytes": 1739,
+      "source_mtime_ns": 1795341221694273225,
+      "source_sha256": "1bae7217393fe5e852a6fd7ca6f13973901c16bf03e62cb59818b531a46e4764"
+    }
+  ],
+  "format": 1,
+  "interpretation": {
+    "config*.json": "Both final configurations frozen before the fresh validation panel.",
+    "final-layout-results": "Final768measuredqueries; controlled layout ABBA forfastconfig and compact-onlystrictconfirmation.",
+    "final-study": "Reused16calibration +64newvalidation; original datasets linked, not duplicated; includes exact dense GT.",
+    "hybrid-recovery*": "Configuration calibration on the same16calibrationqueries; never final held-out quality.",
+    "hybrid-results": "First diagnostic4000/400top100campaign;98%calibrationtargetnotmet. Old validation is excluded from the final holdout.",
+    "lexical": "Historical diagnostic; page-cache ownership was not reset per worker. Do not use its RAM/latency as canonical measurements.",
+    "lexical-contained": "Canonical standalone lexical ABBA; initial per-worker eviction,128MiBtotal/noSwap.",
+    "lexical-layouts": "Physical compaction/control logical identity evidence; databases intentionally omitted.",
+    "logs": "Chronological logs include intermediate failures as well as final successful checks; do not sum overlapping test counts."
+  },
+  "runtime": "/home/chatelet/fission-bm25-cascade-1m-20261122",
+  "source_snapshots": [
+    {
+      "archive": "final-layout-results/source-snapshot.tar.gz",
+      "archive_bytes": 97504,
+      "archive_sha256": "8f5bf712e4248b64ebd08f229eb40007dc58581dfa6fb987e6ccf387fd5e8698",
+      "encoding": "ustar-uid0-gid0-mode0644-mtime0+gzip-mtime0",
+      "members": [
+        {
+          "member": "experiments/lexical_cascade/bench_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/lexical_cascade/bench_hybrid.py",
+          "source_bytes": 35464,
+          "source_sha256": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1"
+        },
+        {
+          "member": "experiments/lexical_cascade/bench_layout_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/lexical_cascade/bench_layout_hybrid.py",
+          "source_bytes": 23669,
+          "source_sha256": "7855a28598c7c34c8c32a75fa89ec49ac3cab2fabafa8f3fc4276a8203f57962"
+        },
+        {
+          "member": "experiments/lexical_cascade/measure_layout_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/lexical_cascade/measure_layout_hybrid.py",
+          "source_bytes": 9230,
+          "source_sha256": "be02d15bd2289c4e7fa7fb2f3f10bdb056f5578701c2df132c38cff9c318eb8e"
+        },
+        {
+          "member": "experiments/residual_cascade/category_run.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/category_run.py",
+          "source_bytes": 17616,
+          "source_sha256": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d"
+        },
+        {
+          "member": "experiments/residual_cascade/hybrid_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/hybrid_api.py",
+          "source_bytes": 8936,
+          "source_sha256": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c"
+        },
+        {
+          "member": "experiments/residual_cascade/measure_category_speed.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/measure_category_speed.py",
+          "source_bytes": 7575,
+          "source_sha256": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9"
+        },
+        {
+          "member": "experiments/residual_cascade/range_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/range_api.py",
+          "source_bytes": 10884,
+          "source_sha256": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1"
+        },
+        {
+          "member": "experiments/residual_cascade/residual_cascade.c",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/residual_cascade.c",
+          "source_bytes": 21947,
+          "source_sha256": "f677bcbc71fc9ddab2c897755b363512bf2264d8e77d5c57326d3e679b4621db"
+        },
+        {
+          "member": "experiments/residual_cascade/run.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/run.py",
+          "source_bytes": 23565,
+          "source_sha256": "e3a5c8cd6f8d86fe4c0a0be2a7bd47b5ad7576b24f31ae8e5c613ad1a88e8776"
+        },
+        {
+          "member": "experiments/residual_cascade/static_cascade.c",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/static_cascade.c",
+          "source_bytes": 26274,
+          "source_sha256": "fbf03b373ad0fc8164b92f1df02a9086e6b16cc776e7199e918c4a63708fa81f"
+        },
+        {
+          "member": "experiments/residual_cascade/static_cascade_pages.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/static_cascade_pages.inc",
+          "source_bytes": 6731,
+          "source_sha256": "e3f4cf38cfebde3a9b124140a7bc6e168f01985021b807ab65b17d096057eb07"
+        },
+        {
+          "member": "experiments/residual_cascade/static_categories.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/static_categories.inc",
+          "source_bytes": 19474,
+          "source_sha256": "dba86fe55c9ecb166e579032cf93dda13ffb52d307601fdaef5eff8b909fecdf"
+        },
+        {
+          "member": "experiments/residual_cascade/static_category_decode.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/static_category_decode.inc",
+          "source_bytes": 4176,
+          "source_sha256": "bd47e31d2bb0170fca564006c8d5e861473521234668b2e0cc0488bc70370797"
+        },
+        {
+          "member": "experiments/residual_cascade/static_prefix_pages.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/static_prefix_pages.inc",
+          "source_bytes": 6584,
+          "source_sha256": "261ea135f73be51f855eeaa46026d14eb8e55a25ef9db4fd1c284d52e22fd52a"
+        },
+        {
+          "member": "experiments/residual_cascade/static_ranges.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/experiments/residual_cascade/static_ranges.inc",
+          "source_bytes": 22047,
+          "source_sha256": "1920e01ee9323a8db3afacbd612fde3395669665133cbba7aaef272b7ddd8b9e"
+        },
+        {
+          "member": "manifest.json",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/manifest.json",
+          "source_bytes": 5501,
+          "source_sha256": "ff6dd2ba9fade339e8b031f1fcb6a83e4149f8daa09843f6027f60f871a899a7"
+        },
+        {
+          "member": "scripts/fissiondb/__init__.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/scripts/fissiondb/__init__.py",
+          "source_bytes": 837,
+          "source_sha256": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74"
+        },
+        {
+          "member": "scripts/fissiondb/_ordered_meta.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/scripts/fissiondb/_ordered_meta.py",
+          "source_bytes": 5566,
+          "source_sha256": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/scripts/fissiondb/_text_bmw.py",
+          "source_bytes": 33228,
+          "source_sha256": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw_native.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/scripts/fissiondb/_text_bmw_native.py",
+          "source_bytes": 6381,
+          "source_sha256": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+        },
+        {
+          "member": "scripts/fissiondb/metatypes.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/scripts/fissiondb/metatypes.py",
+          "source_bytes": 6758,
+          "source_sha256": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+        },
+        {
+          "member": "scripts/fissiondb/text.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/scripts/fissiondb/text.py",
+          "source_bytes": 32472,
+          "source_sha256": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+        },
+        {
+          "member": "src/text_bmw_native.c",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot/src/text_bmw_native.c",
+          "source_bytes": 24016,
+          "source_sha256": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1"
+        }
+      ],
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/final-layout-results/source-snapshot",
+      "source_bytes": 358931,
+      "uncompressed_tar_sha256": "419ad4dd7755912e410e568f3b2da86a392ea6d60bab86202b98b62b011daf53"
+    },
+    {
+      "archive": "hybrid-recovery/source-snapshot.tar.gz",
+      "archive_bytes": 38026,
+      "archive_sha256": "648c9b99fd550c569b5092cdea752efd20101f86f34fe1a5af654c7aa2894397",
+      "encoding": "ustar-uid0-gid0-mode0644-mtime0+gzip-mtime0",
+      "members": [
+        {
+          "member": "experiments/lexical_cascade/bench_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/experiments/lexical_cascade/bench_hybrid.py",
+          "source_bytes": 35464,
+          "source_sha256": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1"
+        },
+        {
+          "member": "experiments/lexical_cascade/calibrate_recovery.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/experiments/lexical_cascade/calibrate_recovery.py",
+          "source_bytes": 9007,
+          "source_sha256": "3e956d01b3aafa57f5eae890f054bc0a970ca84b18dadba048cba47e8c24bcc1"
+        },
+        {
+          "member": "experiments/residual_cascade/hybrid_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/experiments/residual_cascade/hybrid_api.py",
+          "source_bytes": 8936,
+          "source_sha256": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c"
+        },
+        {
+          "member": "experiments/residual_cascade/range_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/experiments/residual_cascade/range_api.py",
+          "source_bytes": 10884,
+          "source_sha256": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1"
+        },
+        {
+          "member": "manifest.json",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/manifest.json",
+          "source_bytes": 1929,
+          "source_sha256": "a263552e60368caf6a8adb26a31e990cd85fd2b9576ede071e15734b9c7cbde3"
+        },
+        {
+          "member": "scripts/fissiondb/_ordered_meta.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/scripts/fissiondb/_ordered_meta.py",
+          "source_bytes": 5566,
+          "source_sha256": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/scripts/fissiondb/_text_bmw.py",
+          "source_bytes": 33228,
+          "source_sha256": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw_native.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/scripts/fissiondb/_text_bmw_native.py",
+          "source_bytes": 6381,
+          "source_sha256": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+        },
+        {
+          "member": "scripts/fissiondb/text.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot/scripts/fissiondb/text.py",
+          "source_bytes": 32472,
+          "source_sha256": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+        }
+      ],
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/source-snapshot",
+      "source_bytes": 143867,
+      "uncompressed_tar_sha256": "a5f00f7e987a12c08ee8c813092fdc3e1f3287c766fa203f4b8ebce01590f34e"
+    },
+    {
+      "archive": "hybrid-recovery-routing/source-snapshot.tar.gz",
+      "archive_bytes": 38462,
+      "archive_sha256": "83f3224148a8dde17bbf1141f06c3fea269371eb33d3e1362dad33aa2c136648",
+      "encoding": "ustar-uid0-gid0-mode0644-mtime0+gzip-mtime0",
+      "members": [
+        {
+          "member": "experiments/lexical_cascade/bench_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/experiments/lexical_cascade/bench_hybrid.py",
+          "source_bytes": 35464,
+          "source_sha256": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1"
+        },
+        {
+          "member": "experiments/lexical_cascade/calibrate_recovery.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/experiments/lexical_cascade/calibrate_recovery.py",
+          "source_bytes": 10454,
+          "source_sha256": "17be2b17570a54786447b739b9cf3828dc9699ebcabea144e624351a9eba0a35"
+        },
+        {
+          "member": "experiments/residual_cascade/hybrid_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/experiments/residual_cascade/hybrid_api.py",
+          "source_bytes": 8936,
+          "source_sha256": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c"
+        },
+        {
+          "member": "experiments/residual_cascade/range_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/experiments/residual_cascade/range_api.py",
+          "source_bytes": 10884,
+          "source_sha256": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1"
+        },
+        {
+          "member": "manifest.json",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/manifest.json",
+          "source_bytes": 2101,
+          "source_sha256": "38bf70e883785d60159b8ea34e9881ee7bf98fbe9fa28e2f49206612a2050646"
+        },
+        {
+          "member": "scripts/fissiondb/_ordered_meta.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/scripts/fissiondb/_ordered_meta.py",
+          "source_bytes": 5566,
+          "source_sha256": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/scripts/fissiondb/_text_bmw.py",
+          "source_bytes": 33228,
+          "source_sha256": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw_native.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/scripts/fissiondb/_text_bmw_native.py",
+          "source_bytes": 6381,
+          "source_sha256": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+        },
+        {
+          "member": "scripts/fissiondb/text.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot/scripts/fissiondb/text.py",
+          "source_bytes": 32472,
+          "source_sha256": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+        }
+      ],
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery-routing/source-snapshot",
+      "source_bytes": 145486,
+      "uncompressed_tar_sha256": "12238bb06e03059772bca7bf8d585edcf24a3c9710fe4547f815670db93c10fc"
+    },
+    {
+      "archive": "hybrid-recovery4000/source-snapshot.tar.gz",
+      "archive_bytes": 38328,
+      "archive_sha256": "aee7bf8adcabf15d0bf83821bf8bf5ea48e5495962a5a17fb7d108cc4da56c82",
+      "encoding": "ustar-uid0-gid0-mode0644-mtime0+gzip-mtime0",
+      "members": [
+        {
+          "member": "experiments/lexical_cascade/bench_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/experiments/lexical_cascade/bench_hybrid.py",
+          "source_bytes": 35464,
+          "source_sha256": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1"
+        },
+        {
+          "member": "experiments/lexical_cascade/calibrate_recovery.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/experiments/lexical_cascade/calibrate_recovery.py",
+          "source_bytes": 9996,
+          "source_sha256": "d08993a02f99bfe29317aea8cd41103b34955e3169c5606acf4cf972162c190c"
+        },
+        {
+          "member": "experiments/residual_cascade/hybrid_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/experiments/residual_cascade/hybrid_api.py",
+          "source_bytes": 8936,
+          "source_sha256": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c"
+        },
+        {
+          "member": "experiments/residual_cascade/range_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/experiments/residual_cascade/range_api.py",
+          "source_bytes": 10884,
+          "source_sha256": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1"
+        },
+        {
+          "member": "manifest.json",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/manifest.json",
+          "source_bytes": 2089,
+          "source_sha256": "f4974475e61b150bc5865014cc8c176b4fe77a798e738eb68f2b00351e0c50f6"
+        },
+        {
+          "member": "scripts/fissiondb/_ordered_meta.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/scripts/fissiondb/_ordered_meta.py",
+          "source_bytes": 5566,
+          "source_sha256": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/scripts/fissiondb/_text_bmw.py",
+          "source_bytes": 33228,
+          "source_sha256": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw_native.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/scripts/fissiondb/_text_bmw_native.py",
+          "source_bytes": 6381,
+          "source_sha256": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+        },
+        {
+          "member": "scripts/fissiondb/text.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot/scripts/fissiondb/text.py",
+          "source_bytes": 32472,
+          "source_sha256": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+        }
+      ],
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/source-snapshot",
+      "source_bytes": 145016,
+      "uncompressed_tar_sha256": "c8ad4d817b0120b63f3914674b21161ddff4d17d2f361952c5c24780c3bb6145"
+    },
+    {
+      "archive": "hybrid-results/source-snapshot.tar.gz",
+      "archive_bytes": 91720,
+      "archive_sha256": "caf07117d6d6467373e10368833834b6778998c65f2ae1b20369e5518a5753f5",
+      "encoding": "ustar-uid0-gid0-mode0644-mtime0+gzip-mtime0",
+      "members": [
+        {
+          "member": "experiments/lexical_cascade/bench_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/lexical_cascade/bench_hybrid.py",
+          "source_bytes": 34393,
+          "source_sha256": "1cff9ed4900901678f49df8736dc87a612bd799df77ffedc7e508c2fd7ddc81a"
+        },
+        {
+          "member": "experiments/lexical_cascade/measure_hybrid.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/lexical_cascade/measure_hybrid.py",
+          "source_bytes": 9020,
+          "source_sha256": "68edf0c8adb102baf069f52cd4b78d3f5ade375b663742ea64714221deb94469"
+        },
+        {
+          "member": "experiments/residual_cascade/category_run.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/category_run.py",
+          "source_bytes": 17616,
+          "source_sha256": "46ba7e75ff23c748babe90927def7c7fd5d90ba834151bf4bcc6334ae21ca36d"
+        },
+        {
+          "member": "experiments/residual_cascade/hybrid_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/hybrid_api.py",
+          "source_bytes": 8936,
+          "source_sha256": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c"
+        },
+        {
+          "member": "experiments/residual_cascade/measure_category_speed.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/measure_category_speed.py",
+          "source_bytes": 7575,
+          "source_sha256": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9"
+        },
+        {
+          "member": "experiments/residual_cascade/range_api.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/range_api.py",
+          "source_bytes": 10884,
+          "source_sha256": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1"
+        },
+        {
+          "member": "experiments/residual_cascade/residual_cascade.c",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/residual_cascade.c",
+          "source_bytes": 21947,
+          "source_sha256": "f677bcbc71fc9ddab2c897755b363512bf2264d8e77d5c57326d3e679b4621db"
+        },
+        {
+          "member": "experiments/residual_cascade/run.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/run.py",
+          "source_bytes": 23565,
+          "source_sha256": "e3a5c8cd6f8d86fe4c0a0be2a7bd47b5ad7576b24f31ae8e5c613ad1a88e8776"
+        },
+        {
+          "member": "experiments/residual_cascade/static_cascade.c",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/static_cascade.c",
+          "source_bytes": 26274,
+          "source_sha256": "fbf03b373ad0fc8164b92f1df02a9086e6b16cc776e7199e918c4a63708fa81f"
+        },
+        {
+          "member": "experiments/residual_cascade/static_cascade_pages.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/static_cascade_pages.inc",
+          "source_bytes": 6731,
+          "source_sha256": "e3f4cf38cfebde3a9b124140a7bc6e168f01985021b807ab65b17d096057eb07"
+        },
+        {
+          "member": "experiments/residual_cascade/static_categories.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/static_categories.inc",
+          "source_bytes": 19474,
+          "source_sha256": "dba86fe55c9ecb166e579032cf93dda13ffb52d307601fdaef5eff8b909fecdf"
+        },
+        {
+          "member": "experiments/residual_cascade/static_category_decode.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/static_category_decode.inc",
+          "source_bytes": 4176,
+          "source_sha256": "bd47e31d2bb0170fca564006c8d5e861473521234668b2e0cc0488bc70370797"
+        },
+        {
+          "member": "experiments/residual_cascade/static_prefix_pages.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/static_prefix_pages.inc",
+          "source_bytes": 6584,
+          "source_sha256": "261ea135f73be51f855eeaa46026d14eb8e55a25ef9db4fd1c284d52e22fd52a"
+        },
+        {
+          "member": "experiments/residual_cascade/static_ranges.inc",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/experiments/residual_cascade/static_ranges.inc",
+          "source_bytes": 22047,
+          "source_sha256": "1920e01ee9323a8db3afacbd612fde3395669665133cbba7aaef272b7ddd8b9e"
+        },
+        {
+          "member": "manifest.json",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/manifest.json",
+          "source_bytes": 2767,
+          "source_sha256": "ccb894a4ab2e195ffb747ec069bcb941e19a2139d3b1e22e30a315d2fc23954f"
+        },
+        {
+          "member": "scripts/fissiondb/__init__.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/scripts/fissiondb/__init__.py",
+          "source_bytes": 837,
+          "source_sha256": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74"
+        },
+        {
+          "member": "scripts/fissiondb/_ordered_meta.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/scripts/fissiondb/_ordered_meta.py",
+          "source_bytes": 5566,
+          "source_sha256": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/scripts/fissiondb/_text_bmw.py",
+          "source_bytes": 33228,
+          "source_sha256": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+        },
+        {
+          "member": "scripts/fissiondb/_text_bmw_native.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/scripts/fissiondb/_text_bmw_native.py",
+          "source_bytes": 6381,
+          "source_sha256": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+        },
+        {
+          "member": "scripts/fissiondb/metatypes.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/scripts/fissiondb/metatypes.py",
+          "source_bytes": 6758,
+          "source_sha256": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+        },
+        {
+          "member": "scripts/fissiondb/text.py",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/scripts/fissiondb/text.py",
+          "source_bytes": 32472,
+          "source_sha256": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+        },
+        {
+          "member": "src/text_bmw_native.c",
+          "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot/src/text_bmw_native.c",
+          "source_bytes": 24016,
+          "source_sha256": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1"
+        }
+      ],
+      "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/source-snapshot",
+      "source_bytes": 331247,
+      "uncompressed_tar_sha256": "aeb3391d7afa8f490d1e953a0fcc3aaf455ce6588126cee4c409a8bcb32b22bc"
+    }
+  ],
+  "totals": {
+    "archive_bytes": 11048830,
+    "archive_files": 225,
+    "source_bytes": 35706110,
+    "source_files": 292
+  }
+}

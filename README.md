@@ -136,6 +136,29 @@ with AnchorIndex('/data/index', '/data/base.f16bin',
 
 [Index creation, service configuration, filters and maintenance](docs/OPERATIONS.md)
 
+## Text and hybrid retrieval
+
+`TextIndex` provides on-disk BM25 search with SQLite FTS5 and optional native
+Block-Max WAND scoring. Metadata filters apply before top-k selection, including
+exact int64, float64 and UTC timestamp comparisons for declared ordered fields.
+`hybrid_search` combines lexical and vector rankings with reciprocal rank fusion
+(RRF). Text and vectors use separate stores with matching document IDs; the
+static cascade adapter also checks the bound text generation.
+
+Build the optional scorer with `make text-native` (SQLite development headers
+required), then pass its path as `native_library` when opening `TextIndex`.
+The scorer is loaded explicitly; queries do not compile code.
+[Text search API, snapshot guarantees and hybrid limitations](docs/TEXT_SEARCH.md)
+describe the supported backends and integration.
+
+On an aligned **1M-passage** subset, grouping sealed lexical postings by term
+enabled hybrid retrieval at **222 ms median / 286 ms p95**, with **97.66% mean
+agreement** against an exact top100/top100 RRF reference and **673 MB peak total
+memory**, cache included. This used one GB10 core and requested lexical cache
+eviction before every query. [Protocol, faster setting and scope](docs/validation/bm25-hybrid-1m-20261122.md)
+separate exact BM25, vector recall and hybrid agreement; these are not judged
+RAG relevance scores or a 100M-text benchmark.
+
 ## Scope
 
 - Dimensions 1–1024 are supported. Recall depends on the data, filters and search

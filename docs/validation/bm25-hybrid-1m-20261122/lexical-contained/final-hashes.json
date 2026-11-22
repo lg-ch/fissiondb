@@ -1,0 +1,66 @@
+{
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/text_bmw_native.c": {
+    "expected": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1",
+    "actual": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py": {
+    "expected": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e",
+    "actual": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw.py": {
+    "expected": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7",
+    "actual": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": {
+    "expected": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f",
+    "actual": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": {
+    "expected": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10",
+    "actual": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": {
+    "expected": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+    "actual": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py": {
+    "expected": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74",
+    "actual": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_native.py": {
+    "expected": "d0682ce9a8160b3fd5fdb003d1c5a03b1d1bed56d0c5207be0e01350f932c644",
+    "actual": "d0682ce9a8160b3fd5fdb003d1c5a03b1d1bed56d0c5207be0e01350f932c644"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/measure_native.py": {
+    "expected": "09d255e6f39099c641604e50f7583d8fbbdc3f6771c298d8d55e9fea5c8434fe",
+    "actual": "09d255e6f39099c641604e50f7583d8fbbdc3f6771c298d8d55e9fea5c8434fe"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/measure_category_speed.py": {
+    "expected": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9",
+    "actual": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.json": {
+    "expected": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e",
+    "actual": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e"
+  },
+  "/home/chatelet/fission-text-real-msmarco-20261025/manifest.json": {
+    "expected": "73e6ad82b66f2f1ac60aac96ec9c67bc09e1e1eaf944378115ed092c0adb66a4",
+    "actual": "73e6ad82b66f2f1ac60aac96ec9c67bc09e1e1eaf944378115ed092c0adb66a4"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/validation-panel.json": {
+    "expected": "7067271021cfcfe426698a9c759220836389b00a6bebf89facb1c4d6957c0435",
+    "actual": "7067271021cfcfe426698a9c759220836389b00a6bebf89facb1c4d6957c0435"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/pilot-panel.json": {
+    "expected": "257faf083922c7fef99876e12e541fc2603529f54db559c48cc895f39dd6dac8",
+    "actual": "257faf083922c7fef99876e12e541fc2603529f54db559c48cc895f39dd6dac8"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-contained/native.so": {
+    "expected": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "actual": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/libfission_text_bmw.so": {
+    "expected": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "actual": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "calibration_only": true,
+  "validation_searches": 0,
+  "selection": {
+    "pool": 16000,
+    "rerank": 2000,
+    "probes": 6144,
+    "lexical_window": 100,
+    "vector_window": 100,
+    "rank_constant": 60,
+    "top_k": 10
+  },
+  "target": 0.98,
+  "target_met": false,
+  "calibration_quality": 0.975,
+  "calibration_report": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/pool16000-rr2000-probes6144-12288/calibration.json",
+  "calibration_report_sha256": "45e393f68115ede1c22dfde2f2ce7cab48c36204ca4da81d023fa44c36ca27ac",
+  "native_sha256": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+  "cascade_sha256": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+  "note": "Explicitly frozen before the fresh holdout. An unmet98%calibration target stays visible."
+}

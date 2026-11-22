@@ -1,0 +1,8 @@
+{
+  "state": "complete",
+  "completed": [
+    "pool8000-rr1000-probes6144-12288",
+    "pool16000-rr2000-probes6144-12288"
+  ],
+  "selection": null
+}

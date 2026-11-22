@@ -1,0 +1,201 @@
+{
+  "initial_state": {
+    "services": "fissiondb-console.service loaded active running /usr/bin/python3 -m fissiondb.console --root /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections --root /home/chatelet/FissionDB/work/categorical-10m --state /home/chatelet/.codex/worktrees/e079/FissionDB/work/console.json --load /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections/playground --port 8090\n",
+    "processes": "    PID %CPU COMMAND\n  24155 75.0 python3\n   4667  1.3 gnome-shell\n2947316  0.7 ChatGPT\n2949246  0.5 firefox\n2947558  0.4 ChatGPT\n3764799  0.3 Isolated Web Co\n2947362  0.3 ChatGPT\n2950177  0.2 Isolated Web Co\n2950178  0.1 Isolated Web Co\n   2650  0.1 containerd\n3328424  0.1 Isolated Web Co\n  24045  0.1 Web Content\n   4530  0.0 Xorg\n3764326  0.0 Isolated Web Co\n2950145  0.0 Isolated Web Co\n2947364  0.0 ChatGPT\n3335521  0.0 Isolated Web Co\n2950208  0.0 Privileged Cont\n2947693  0.0 codex\n   4780  0.0 ibus-daemon\n  16564  0.0 kworker/u80:0-mt76\n 233454  0.0 python3\n  23954  0.0 Web Content\n   3009  0.0 nvidia-modeset/kthread_q\n3335864  0.0 ChatGPT\n3327408  0.0 Isolated Web Co\n  23757  0.0 Isolated Servic\n  23036  0.0 kworker/u82:3-flush-259:0\n  22238  0.0 kworker/u82:2-events_unbound\n     15  0.0 rcu_preempt\n  22114  0.0 kworker/u81:0-events_power_efficient\n  23871  0.0 Web Content\n3335707  0.0 ChatGPT\n   5127  0.0 ibus-engine-sim\n   2085  0.0 polkitd\n   2068  0.0 dbus-daemon\n   1772  0.0 napi/phy0-0\n   1773  0.0 napi/phy0-0\n   2200  0.0 systemd-resolve\n  23113  0.0 kworker/7:1-mm_percpu_wq\n   2897  0.0 dockerd\n    880  0.0 systemd-journal\n   2113  0.0 snapd\n3328415  0.0 sd_dummy\n    930  0.0 systemd-udevd\n  17485  0.0 kworker/u81:7-flush-259:0\n  14033  0.0 kworker/u82:0-writeback\n  23383  0.0 kworker/16:1-events\n    177  0.0 hwrng\n   2164  0.0 NetworkManager\n   2422  0.0 mt76-tx phy0\n3325325  0.0 ChatGPT\n   8910  0.0 fwupd\n  23152  0.0 kworker/2:2-events\n    924  0.0 multipathd\n3777256  0.0 gnome-control-c\n   3848  0.0 colord\n      1  0.0 systemd\n3337515  0.0 codex\n    633  0.0 usb-storage\n  22679  0.0 kworker/0:2-events\n  23569  0.0 kworker/4:0-mm_percpu_wq\n  18944  0.0 MainThread\n  20207  0.0 kworker/u81:2-flush-259:0\n2947157  0.0 nautilus\n  23519  0.0 kworker/8:2-events\n    803  0.0 jbd2/nvme0n1p2-8\n2947368  0.0 ChatGPT\n  22622  0.0 kworker/11:2-events\n3774770  0.0 Isolated Web Co\n   3928  0.0 upowerd\n   4923  0.0 ibus-extension-\n  22496  0.0 kworker/17:1-events\n  23730  0.0 kworker/19:2-mm_percpu_wq\n3327741  0.0 Isolated Web Co\n3327808  0.0 Isolated Web Co\n    149  0.0 kcompactd0\n  22190  0.0 kworker/6:2-cgroup_free\n  20507  0.0 kworker/9:1-events\n   2299  0.0 rsyslogd\n   5065  0.0 gvfs-afc-volume\n  23254  0.0 kworker/13:0-events\n   4799  0.0 gsd-media-keys\n2947681  0.0 ChatGPT\n  22048  0.0 kworker/10:2-events\n  22040  0.0 kworker/12:2-events\n3325336  0.0 ChatGPT\n  20212  0.0 kworker/u82:1-kvfree_rcu_reclaim\n  20208  0.0 kworker/u81:3-flush-259:0\n3328237  0.0 Isolated Web Co\n   9566  0.0 MainThread\n  15581  0.0 MainThread\n   4787  0.0 gsd-color\n   2064  0.0 accounts-daemon\n  19851  0.0 kworker/u80:2-netns\n  22794  0.0 kworker/15:0-events\n  21987  0.0 kworker/3:2-events\n   2066  0.0 avahi-daemon\n3327959  0.0 Isolated Web Co\n  20338  0.0 kworker/5:0-events\n  22717  0.0 kworker/4:2-events\n3327842  0.0 Isolated Web Co\n3327967  0.0 Isolated Web Co\n   5197  0.0 xdg-desktop-por\n  14258  0.0 MainThread\n   4383  0.0 systemd\n   4827  0.0 gsd-xsettings\n3335959  0.0 ChatGPT\n   5212  0.0 xdg-desktop-por\n  22153  0.0 kworker/18:0-mm_percpu_wq\n   2130  0.0 systemd-logind\n  20386  0.0 kworker/1:1-events\n   5191  0.0 xdg-desktop-por\n  23240  0.0 kworker/1:0-mm_percpu_wq\n3327785  0.0 Isolated Web Co\n  37329  0.0 snap\n  23227  0.0 kworker/12:1-events\n  22007  0.0 kworker/14:1-events\n  23223  0.0 kworker/3:0-events\n   5455  0.0 snapd-desktop-i\n   4401  0.0 pipewire-pulse\n  12666  0.0 gnome-terminal-\n   4725  0.0 mutter-x11-fram\n   4876  0.0 evolution-alarm\n   4801  0.0 gsd-power\n   9551  0.0 MainThread\n3328141  0.0 Isolated Web Co\n  18655  0.0 kworker/8:1-mm_percpu_wq\n   4824  0.0 gsd-wacom\n   4798  0.0 gsd-keyboard\n   4941  0.0 ibus-x11\n    151  0.0 khugepaged\n  22868  0.0 kworker/19:0-events\n  14214  0.0 node_repl\n   4866  0.0 gvfs-udisks2-vo\n  17263  0.0 kworker/15:1-events\n   4810  0.0 gsd-sharing\n  19968  0.0 kworker/0:0-events\n   5054  0.0 gvfs-gphoto2-vo\n   5000  0.0 gvfs-mtp-volume\n   2673  0.0 lldpd\n3778272  0.0 ChatGPT\n2946839  0.0 gnome-calendar\n   4797  0.0 gsd-housekeepin\n  15530  0.0 node_repl\n3327897  0.0 Isolated Web Co\n   3679  0.0 rtkit-daemon\n  15317  0.0 kworker/18:2-events\n3693396  0.0 MainThread\n  15225  0.0 kworker/10:1-mm_percpu_wq\n3784606  0.0 MainThread\n3785667  0.0 MainThread\n3335863  0.0 ChatGPT\n3355276  0.0 MainThread\n3336641  0.0 MainThread\n3324146  0.0 MainThread\n3336666  0.0 MainThread\n3336649  0.0 MainThread\n3336657  0.0 MainThread\n3322369  0.0 MainThread\n3355968  0.0 MainThread\n3229724  0.0 MainThread\n3321481  0.0 MainThread\n3327725  0.0 Isolated Web Co\n3336673  0.0 MainThread\n3336631  0.0 MainThread\n3320667  0.0 MainThread\n3778280  0.0 ChatGPT\n3697080  0.0 MainThread\n3327801  0.0 Isolated Web Co\n3693397  0.0 MainThread\n3785690  0.0 MainThread\n2949448  0.0 forkserver\n  17698  0.0 kworker/14:0-events\n3336044  0.0 ChatGPT\n  17445  0.0 kworker/11:1-events\n3328673  0.0 Isolated Web Co\n   2165  0.0 wpa_supplicant\n   4636  0.0 gnome-session-b\n3328066  0.0 Isolated Web Co\n2954719  0.0 codex-code-mode\n   2134  0.0 udisksd\n  20891  0.0 kworker/7:0-events\n   9587  0.0 node_repl\n   9552  0.0 node_repl\n   4414  0.0 dbus-daemon\n     48  0.0 ksoftirqd/5\n3765155  0.0 Isolated Web Co\n  12774  0.0 kworker/19:1-events\n    159  0.0 kworker/0:1H-kblockd\n   1824  0.0 systemd-network\n3253031  0.0 cups-proxyd\n     14  0.0 ksoftirqd/0\n   2315  0.0 ModemManager\n   2067  0.0 bluetoothd\n   2075  0.0 gnome-remote-de\n  17417  0.0 kworker/2:0-events\n3328334  0.0 Isolated Web Co\n2949471  0.0 RDD Process\n     18  0.0 migration/0\n     23  0.0 migration/1\n    139  0.0 kdevtmpfs\n   3000  0.0 nv_queue\n     77  0.0 migration/10\n    168  0.0 watchdogd\n  15594  0.0 node_repl\n     29  0.0 migration/2\n    281  0.0 kworker/1:1H-kblockd\n     84  0.0 migration/11\n     96  0.0 migration/13\n  14277  0.0 node_repl\n     90  0.0 migration/12\n   2044  0.0 systemd-timesyn\n    102  0.0 migration/14\n     24  0.0 ksoftirqd/1\n     35  0.0 migration/3\n3328901  0.0 Isolated Web Co\n     41  0.0 migration/4\n    263  0.0 kworker/2:1H-kblockd\n    126  0.0 migration/18\n    108  0.0 migration/15\n    120  0.0 migration/17\n   5132  0.0 tracker-miner-f\n     72  0.0 ksoftirqd/9\n    132  0.0 migration/19\n    114  0.0 migration/16\n2949982  0.0 Utility Process\n2955369  0.0 Isolated Web Co\n    264  0.0 kworker/3:1H-kblockd\n    145  0.0 khungtaskd\n      2  0.0 kthreadd\n    121  0.0 ksoftirqd/17\n3328652  0.0 Isolated Web Co\n     91  0.0 ksoftirqd/12\n     59  0.0 migration/7\n     85  0.0 ksoftirqd/11\n     71  0.0 migration/9\n     65  0.0 migration/8\n     47  0.0 migration/5\n    172  0.0 kswapd0\n     53  0.0 migration/6\n    261  0.0 kworker/4:1H-kblockd\n3327578  0.0 Isolated Web Co\n3784395  0.0 Isolated Web Co\n     30  0.0 ksoftirqd/2\n   2720  0.0 cron\n    296  0.0 kworker/14:1H-kblockd\n     78  0.0 ksoftirqd/10\n   4400  0.0 wireplumber\n    292  0.0 kworker/11:1H-kblockd\n    284  0.0 kworker/13:1H-kblockd\n     97  0.0 ksoftirqd/13\n    282  0.0 kworker/5:1H-kblockd\n2949325  0.0 crashhelper\n    186  0.0 kworker/6:1H-kblockd\n3327935  0.0 Isolated Web Co\n4155447  0.0 cups-browsed\n    294  0.0 kworker/18:1H-kblockd\n    259  0.0 kworker/7:1H-kblockd\n   2670  0.0 rpcbind\n    289  0.0 kworker/17:1H-kblockd\n    117  0.0 kworker/16:0H-kblockd\n    297  0.0 kworker/12:1H-kblockd\n2949462  0.0 WebExtensions\n    290  0.0 kworker/8:1H-kblockd\n   2069  0.0 dashboard-admin\n    103  0.0 ksoftirqd/14\n    293  0.0 kworker/15:1H-kblockd\n   2070  0.0 dashboard-servi\n    109  0.0 ksoftirqd/15\n4014570  0.0 gvfsd-dnssd\n     36  0.0 ksoftirqd/3\n   5036  0.0 goa-identity-se\n    295  0.0 kworker/10:1H-kblockd\n3328188  0.0 Isolated Web Co\n3328172  0.0 Isolated Web Co\n3328088  0.0 Isolated Web Co\n3327584  0.0 Isolated Web Co\n     60  0.0 ksoftirqd/7\n    291  0.0 kworker/9:1H-kblockd\n3693449  0.0 node_repl\n   4728  0.0 at-spi2-registr\n3229763  0.0 node_repl\n3320722  0.0 node_repl\n     42  0.0 ksoftirqd/4\n3328665  0.0 Isolated Web Co\n3321517  0.0 node_repl\n3697143  0.0 node_repl\n3322384  0.0 node_repl\n     54  0.0 ksoftirqd/6\n3325457  0.0 node_repl\n3324197  0.0 node_repl\n    115  0.0 ksoftirqd/16\n     66  0.0 ksoftirqd/8\n3785753  0.0 node_repl\n3356030  0.0 node_repl\n    171  0.0 kworker/19:1H-kblockd\n   2104  0.0 nvidia-persiste\n   5057  0.0 evolution-calen\n    127  0.0 ksoftirqd/18\n   5017  0.0 goa-daemon\n   5092  0.0 evolution-addre\n   4892  0.0 gsd-disk-utilit\n     17  0.0 rcu_exp_gp_kthread_worker\n   2614  0.0 lldpd\n    133  0.0 ksoftirqd/19\n3328381  0.0 speech-dispatch\n2947335  0.0 ChatGPT\n     16  0.0 rcu_exp_par_gp_kthread_worker/1\n   4397  0.0 pipewire\n4155443  0.0 cupsd\n3253030  0.0 cupsd\n   8754  0.0 dart:firmware-n\n   4601  0.0 dbus-daemon\n   4774  0.0 gjs\n   2109  0.0 smartd\n3252727  0.0 run-cups-browse\n   4319  0.0 gdm-session-wor\n   4763  0.0 evolution-sourc\n   4404  0.0 gnome-keyring-d\n   4464  0.0 xdg-document-po\n3252734  0.0 run-cupsd\n   4802  0.0 gsd-print-notif\n3785665  0.0 node_repl\n3693404  0.0 node_repl\n4014559  0.0 gvfsd-network\n   4947  0.0 ibus-portal\n3355967  0.0 node_repl\n3325393  0.0 MainThread\n3253036  0.0 run-cups-browse\n2949413  0.0 Socket Process\n   5170  0.0 gvfsd-trash\n3697079  0.0 node_repl\n   5085  0.0 gjs\n   4752  0.0 gnome-shell-cal\n3229697  0.0 node_repl\n   2827  0.0 gdm3\n   5376  0.0 user-session-he\n   4756  0.0 dconf-service\n   4625  0.0 gvfsd\n   2992  0.0 irq/401-nvidia\n3325399  0.0 node_repl\n3324159  0.0 node_repl\n3322383  0.0 node_repl\n3321487  0.0 node_repl\n3320641  0.0 node_repl\n  12678  0.0 bash\n   4803  0.0 gsd-rfkill\n    157  0.0 kworker/u83:0-hci0\n   4781  0.0 gsd-a11y-settin\n   4795  0.0 gsd-datetime\n   4805  0.0 gsd-screensaver\n   4813  0.0 gsd-smartcard\n   4815  0.0 gsd-sound\n3328409  0.0 sd_espeak-ng-mb\n   1770  0.0 kworker/u83:2-hci0\n2947328  0.0 ChatGPT\n2947329  0.0 ChatGPT\n2947195  0.0 gvfsd-recent\n  16412  0.0 sshd\n   5329  0.0 gvfsd-metadata\n   5025  0.0 gvfs-goa-volume\n   4980  0.0 gsd-printer\n   4544  0.0 gnome-session-b\n  36909  0.0 gvfsd-http\n   4594  0.0 at-spi-bus-laun\n   4468  0.0 xdg-permission-\n   2120  0.0 switcheroo-cont\n    144  0.0 kauditd\n      3  0.0 pool_workqueue_release\n      4  0.0 kworker/R-rcu_gp\n      5  0.0 kworker/R-sync_wq\n      6  0.0 kworker/R-kvfree_rcu_reclaim\n      7  0.0 kworker/R-slub_flushwq\n      8  0.0 kworker/R-netns\n     10  0.0 kworker/0:0H-events_highpri\n     13  0.0 kworker/R-mm_percpu_wq\n     19  0.0 idle_inject/0\n     20  0.0 cpuhp/0\n     21  0.0 cpuhp/1\n     22  0.0 idle_inject/1\n     26  0.0 kworker/1:0H-events_highpri\n     27  0.0 cpuhp/2\n     28  0.0 idle_inject/2\n     32  0.0 kworker/2:0H-events_highpri\n     33  0.0 cpuhp/3\n     34  0.0 idle_inject/3\n     38  0.0 kworker/3:0H-events_highpri\n     39  0.0 cpuhp/4\n     40  0.0 idle_inject/4\n     44  0.0 kworker/4:0H-events_highpri\n     45  0.0 cpuhp/5\n     46  0.0 idle_inject/5\n     50  0.0 kworker/5:0H-events_highpri\n     51  0.0 cpuhp/6\n     52  0.0 idle_inject/6\n     56  0.0 kworker/6:0H-events_highpri\n     57  0.0 cpuhp/7\n     58  0.0 idle_inject/7\n     62  0.0 kworker/7:0H-events_highpri\n     63  0.0 cpuhp/8\n     64  0.0 idle_inject/8\n     68  0.0 kworker/8:0H-events_highpri\n     69  0.0 cpuhp/9\n     70  0.0 idle_inject/9\n     74  0.0 kworker/9:0H-events_highpri\n     75  0.0 cpuhp/10\n     76  0.0 idle_inject/10\n     80  0.0 kworker/10:0H-events_highpri\n     81  0.0 rcu_exp_par_gp_kthread_worker/2\n     82  0.0 cpuhp/11\n     83  0.0 idle_inject/11\n     87  0.0 kworker/11:0H-events_highpri\n     88  0.0 cpuhp/12\n     89  0.0 idle_inject/12\n     93  0.0 kworker/12:0H-events_highpri\n     94  0.0 cpuhp/13\n     95  0.0 idle_inject/13\n     99  0.0 kworker/13:0H-events_highpri\n    100  0.0 cpuhp/14\n    101  0.0 idle_inject/14\n    105  0.0 kworker/14:0H-events_highpri\n    106  0.0 cpuhp/15\n    107  0.0 idle_inject/15\n    111  0.0 kworker/15:0H-events_highpri\n    112  0.0 cpuhp/16\n    113  0.0 idle_inject/16\n    118  0.0 cpuhp/17\n    119  0.0 idle_inject/17\n    123  0.0 kworker/17:0H-events_highpri\n    124  0.0 cpuhp/18\n    125  0.0 idle_inject/18\n    129  0.0 kworker/18:0H-events_highpri\n    130  0.0 cpuhp/19\n    131  0.0 idle_inject/19\n    135  0.0 kworker/19:0H-events_highpri\n    140  0.0 kworker/R-inet_frag_wq\n    141  0.0 rcu_tasks_kthread\n    142  0.0 rcu_tasks_rude_kthread\n    143  0.0 rcu_tasks_trace_kthread\n    146  0.0 oom_reaper\n    148  0.0 kworker/R-writeback\n    150  0.0 ksmd\n    152  0.0 kworker/R-kblockd\n    153  0.0 kworker/R-blkcg_punt_bio\n    154  0.0 kworker/R-kintegrityd\n    160  0.0 kworker/R-tpm_dev_wq\n    161  0.0 kworker/R-ata_sff\n    162  0.0 kworker/R-md\n    163  0.0 kworker/R-md_bitmap\n    164  0.0 kworker/R-edac-poller\n    166  0.0 kworker/R-devfreq_wq\n    169  0.0 kworker/R-quota_events_unbound\n    170  0.0 kworker/R-ffa_pcpu_irq_notification\n    173  0.0 ecryptfs-kthread\n    174  0.0 kworker/R-kthrotld\n    175  0.0 kworker/R-acpi_thermal_pm\n    178  0.0 irq/29-arm-smmu-v3-evtq\n    179  0.0 irq/30-arm-smmu-v3-priq\n    181  0.0 irq/33-arm-smmu-v3-evtq\n    182  0.0 irq/34-arm-smmu-v3-priq\n    183  0.0 irq/37-arm-smmu-v3-evtq\n    184  0.0 kworker/R-mld\n    185  0.0 kworker/R-ipv6_addrconf\n    187  0.0 kworker/R-kstrp\n    197  0.0 kworker/u84:0\n    198  0.0 kworker/u85:0\n    202  0.0 irq/330-aerdrv\n    204  0.0 irq/333-aerdrv\n    205  0.0 irq/336-aerdrv\n    206  0.0 irq/335-pciehp\n    207  0.0 irq/339-aerdrv\n    208  0.0 irq/338-pciehp\n    209  0.0 irq/342-aerdrv\n    210  0.0 irq/341-pciehp\n    211  0.0 irq/345-aerdrv\n    212  0.0 kworker/R-charger_manager\n    285  0.0 kworker/16:1H\n    328  0.0 kworker/R-tls-strp\n    373  0.0 kworker/R-nvme-wq\n    385  0.0 kworker/R-nvme-reset-wq\n    392  0.0 kworker/R-nvme-delete-wq\n    393  0.0 kworker/R-nvme-auth-wq\n    631  0.0 scsi_eh_0\n    632  0.0 kworker/R-scsi_tmf_0\n    634  0.0 kworker/R-uas\n    664  0.0 kworker/R-ib-comp-wq\n    665  0.0 kworker/R-ib-comp-unb-wq\n    666  0.0 kworker/R-ib_mcast\n    667  0.0 kworker/R-ib_nl_sa_wq\n    712  0.0 kworker/R-raid5wq\n    804  0.0 kworker/R-ext4-rsv-conversion\n    910  0.0 kworker/R-rpciod\n    911  0.0 kworker/R-xprtiod\n    912  0.0 kworker/R-ipmi-msghandler-remove-wq\n    913  0.0 kworker/R-kmpathd\n    915  0.0 kworker/R-kmpath_handlerd\n    964  0.0 psimon\n   1267  0.0 cppc_fie\n   1269  0.0 irq/195-pcie_hotplug\n   1270  0.0 irq/196-pcie_hotplug\n   1467  0.0 kworker/R-cfg80211\n   1663  0.0 kworker/R-iw_cm_wq\n   1683  0.0 kworker/R-rdma_cm\n   1685  0.0 nv_queue\n   1686  0.0 nv_queue\n   1687  0.0 nv_open_q\n   1690  0.0 kworker/R-iscsi_conn_cleanup\n   2053  0.0 blkmapd\n   2056  0.0 nfsdcld\n   2074  0.0 fsidd\n   2089  0.0 rasdaemon\n   2163  0.0 avahi-daemon\n   2621  0.0 rpc.idmapd\n   2706  0.0 rpc.statd\n   2716  0.0 rpc.mountd\n   2759  0.0 lockd\n   2900  0.0 nfsd\n   2901  0.0 nfsd\n   2902  0.0 nfsd\n   2903  0.0 nfsd\n   2904  0.0 nfsd\n   2905  0.0 nfsd\n   2906  0.0 nfsd\n   2907  0.0 nfsd\n   2989  0.0 irq/399-nvidia\n   2991  0.0 irq/400-nvidia\n   2993  0.0 irq/402-nvidia\n   2994  0.0 irq/403-nvidia\n   2995  0.0 irq/404-nvidia\n   2996  0.0 irq/405-nvidia\n   2998  0.0 irq/406-nvidia\n   2999  0.0 nvidia\n   3010  0.0 nvidia-modeset/deferred_close_kthread_q\n   3637  0.0 UVM global queue\n   3642  0.0 UVM deferred release queue\n   3643  0.0 UVM Tools Event Queue\n   3744  0.0 krfcommd\n   4217  0.0 agetty\n   4386  0.0 (sd-pam)\n   4398  0.0 pipewire\n   4475  0.0 fusermount3\n   4528  0.0 gdm-x-session\n   4606  0.0 gcr-ssh-agent\n   4607  0.0 gnome-session-c\n   4633  0.0 gvfsd-fuse\n   4915  0.0 ibus-dconf\n  18008  0.0 sleep\n  20412  0.0 kworker/16:0-events\n  21726  0.0 kworker/4:1-events\n  22156  0.0 kworker/13:1-events\n  22632  0.0 kworker/8:0-events\n  22849  0.0 kworker/9:0-mm_percpu_wq\n  23081  0.0 kworker/5:1-mm_percpu_wq\n  23106  0.0 kworker/6:1-events\n  23382  0.0 kworker/17:0-events\n  23536  0.0 kworker/11:0-events\n  23598  0.0 kworker/18:1-events\n  23832  0.0 kworker/15:2-events\n  23834  0.0 kworker/14:2-mm_percpu_wq\n  23859  0.0 kworker/10:0-events\n  23870  0.0 kworker/3:1-mm_percpu_wq\n  23985  0.0 kworker/12:0-mm_percpu_wq\n  23996  0.0 kworker/6:0-mm_percpu_wq\n  24001  0.0 kworker/9:2-events\n  24009  0.0 kworker/13:2-mm_percpu_wq\n  24030  0.0 kworker/0:1-mm_percpu_wq\n  24031  0.0 kworker/17:2-mm_percpu_wq\n  24093  0.0 kworker/2:1-mm_percpu_wq\n  24109  0.0 kworker/u80:1\n  24154  0.0 bash\n  24158  0.0 ps\n2947322  0.0 browser_crashpa\n2947324  0.0 browser_crashpa\n2947459  0.0 ChatGPT\n3328412  0.0 sd_espeak-ng\n3328418  0.0 sd_openjtalk\n3777292  0.0 obexd\n4006536  0.0 scsi_eh_1\n4006537  0.0 kworker/R-scsi_tmf_1\n4006836  0.0 jbd2/sdb2-8\n4006837  0.0 kworker/R-ext4-rsv-conversion\n4014526  0.0 scsi_eh_2\n4014527  0.0 kworker/R-scsi_tmf_2\n4014529  0.0 usb-storage\n4121503  0.0 psimon\n4155446  0.0 dbus\n"
+  },
+  "source": {
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/text.db": {
+      "device": 66306,
+      "inode": 19171397,
+      "size": 2718597120,
+      "mtime_ns": 1795338730065729802
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/base.f16bin": {
+      "device": 66306,
+      "inode": 19171404,
+      "size": 2048000008,
+      "mtime_ns": 1795338759931180953
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/report.json": {
+      "device": 66306,
+      "inode": 19171409,
+      "size": 17998,
+      "mtime_ns": 1795338788903074598
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.json": {
+      "device": 66306,
+      "inode": 19171413,
+      "size": 4358045,
+      "mtime_ns": 1795339015365175475
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/dense-truth.npz": {
+      "device": 66306,
+      "inode": 19171415,
+      "size": 394920,
+      "mtime_ns": 1795339099437949649
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/dense-truth.json": {
+      "device": 66306,
+      "inode": 19171416,
+      "size": 1237,
+      "mtime_ns": 1795339099442797947
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset/meta.bin": {
+      "device": 66306,
+      "inode": 19171406,
+      "size": 213128600,
+      "mtime_ns": 1795338787761576466
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset/prefix.bin": {
+      "device": 66306,
+      "inode": 19171407,
+      "size": 570003456,
+      "mtime_ns": 1795338786708561907
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset/suffix.bin": {
+      "device": 66306,
+      "inode": 19171408,
+      "size": 577789952,
+      "mtime_ns": 1795338786708561907
+    }
+  },
+  "frozen_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": "ec5a9339f7c6f662d2ea6bed7c2473ae5406c7697db1ed59c7c6aafec52d875f",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw.py": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/hybrid_api.py": "2f602f6f99063d26fabe1ede6de9ab98df3bc09d84fb342e2aedfe1aecaf496c",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/range_api.py": "6f910f0ee8fe93d28e20e8109e29619a17e0c122731888bdce6f8d091704d8a1",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_hybrid.py": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/calibrate_recovery.py": "d08993a02f99bfe29317aea8cd41103b34955e3169c5606acf4cf972162c190c",
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/bmw-native.so": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery4000/cascade256.so": "e0762b5bfe18b1f4c36ace217e06f87d6ba170e42567ba297ebe8dc1f976c111",
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/reference.json": "d414402fea5f4c928cee7053f3887443b6f20aabaeae77f101297e9a807438f2",
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-results/calibration.json": "32edba95c8873d1c0905121dc8ec0d741038993e825ae139ae08db310f8bc77b",
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/summary.json": "1c869608bb498d6cb3979aae04dbf06cfb221a48f4a190dfb7ae2b66490a8a30"
+  },
+  "calibration_queries": [
+    "563799",
+    "3100625",
+    "2031771",
+    "842827",
+    "3045412",
+    "816390",
+    "1108500",
+    "1116388",
+    "854995",
+    "3047111",
+    "1102843",
+    "2004810",
+    "3100013",
+    "3100545",
+    "3100489",
+    "2029021"
+  ],
+  "previous_attempt": {
+    "pool": 4000,
+    "rerank": 400,
+    "target_met": false,
+    "selection": {
+      "baseline": {
+        "probes": 12288,
+        "lexical_window": 100,
+        "vector_window": 100,
+        "calibration_rrf_recall": 0.94375,
+        "calibration_p50_ms": 112.99118492752314,
+        "calibration_target_met": false
+      },
+      "alternative": null
+    }
+  },
+  "exact_short_window_rrf": {
+    "100": {
+      "mean": 1.0,
+      "per_query": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "50": {
+      "mean": 0.93125,
+      "per_query": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8,
+        1.0,
+        1.0,
+        0.6,
+        1.0,
+        0.9,
+        0.8,
+        0.9,
+        1.0,
+        0.9,
+        1.0,
+        1.0
+      ]
+    },
+    "20": {
+      "mean": 0.75625,
+      "per_query": [
+        0.5,
+        0.3,
+        0.8,
+        0.9,
+        0.8,
+        0.8,
+        0.9,
+        0.1,
+        0.9,
+        0.9,
+        0.8,
+        0.7,
+        1.0,
+        0.7,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "grid": [
+    {
+      "pool": 32000,
+      "rerank": 4000,
+      "probes": [
+        6144,
+        12288
+      ]
+    }
+  ],
+  "prior_recovery": "/home/chatelet/fission-bm25-cascade-1m-20261122/hybrid-recovery/summary.json",
+  "lower_probe_rule": "Also test3072for each budget that reaches target on6144/12288.",
+  "selection_rule": "Among qualifying calibration configurations, prefer smaller pool, then fewer probes.",
+  "cpu": 17,
+  "memory_max": 1000000000,
+  "swap_max": 0,
+  "rank_window": 100,
+  "lexical_window": 100,
+  "notes": [
+    "No validation query is executed or used for selection.",
+    "The previous400/4000result remains preserved as a technically verified but quality-insufficient attempt.",
+    "Exact shortened-window scores are not absolute upper bounds on accidental ANN errors.",
+    "Latency calibration uses the original SQLite layout and does not forecast a compact layout.",
+    "A disjoint fresh64-query holdout must be generated only after the configuration is frozen."
+  ]
+}

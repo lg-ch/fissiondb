@@ -1,0 +1,87 @@
+{
+  "state": "complete",
+  "result": {
+    "measurements": 64,
+    "queries": 64,
+    "latency_ms": {
+      "p50": 115.77067989856005,
+      "p95": 603.7752089789119,
+      "mean": 281.1793742366717
+    },
+    "text_ms": {
+      "p50": 48.81875868886709,
+      "p95": 536.1524611944313,
+      "mean": 205.7079983787844
+    },
+    "vector_ms": {
+      "p50": 68.21811270713806,
+      "p95": 75.29875366687774,
+      "mean": 75.10559329390526
+    },
+    "dense_recall_at_100": {
+      "p50": 0.99,
+      "p95": 1.0,
+      "mean": 0.95921875
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9484375
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 300412928,
+    "rss_highwater_max": 478277632,
+    "cgroup_peak": 906260480,
+    "cgroup_current_max": 906235904,
+    "cgroup_file_cache_max": 618684416,
+    "cgroup_anon_max": 279105536,
+    "cascade_owned_bytes_max": 235451440,
+    "prefix_candidates": {
+      "p50": 61162.0,
+      "p95": 86739.99999999999,
+      "mean": 64083.859375
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 41990144.0,
+      "p95": 44650496.0,
+      "mean": 41980224
+    },
+    "physical_read_bytes": {
+      "p50": 44707840.0,
+      "p95": 70277939.19999996,
+      "mean": 48336832
+    },
+    "user_cpu_ms": {
+      "p50": 58.89500000000003,
+      "p95": 120.98510000000003,
+      "mean": 64.30659375
+    },
+    "system_cpu_ms": {
+      "p50": 19.42849999999996,
+      "p95": 44.78145,
+      "mean": 26.37956249999999
+    },
+    "dense_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9703125
+    },
+    "api_and_fusion_ms": {
+      "p50": 0.35793848894536495,
+      "p95": 0.39834881126880645,
+      "mean": 0.3583484707050957
+    },
+    "lexical_backends": {
+      "block-max-wand-native": 64
+    },
+    "fallback_reasons": {
+      "None": 64
+    }
+  }
+}

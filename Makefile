@@ -19,6 +19,11 @@ libfissiondb_anchor.so: $(CORE)
 	$(CC) $(CFLAGS) -c $< -o $@
 test: product
 	PYTHONPATH=scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m pytest tests -q
+# Optional exact BM25 kernel; uses the SQLite API of the loading connection.
+SQLITE_CFLAGS ?= $(shell pkg-config --cflags sqlite3 2>/dev/null)
+text-native: libfission_text_bmw.so
+libfission_text_bmw.so: src/text_bmw_native.c
+	$(CC) $(CFLAGS) $(SQLITE_CFLAGS) -fno-fast-math -ffp-contract=off -shared -o $@ $< -lm
 clean:
-	rm -f $(CORE) src/anchor_main.o fissiondb-engine libfissiondb_anchor.so
-.PHONY: all product test clean
+	rm -f $(CORE) src/anchor_main.o fissiondb-engine libfissiondb_anchor.so libfission_text_bmw.so
+.PHONY: all product text-native test clean

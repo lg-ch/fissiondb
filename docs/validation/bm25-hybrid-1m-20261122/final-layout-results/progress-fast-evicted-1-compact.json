@@ -1,0 +1,87 @@
+{
+  "state": "complete",
+  "result": {
+    "measurements": 64,
+    "queries": 64,
+    "latency_ms": {
+      "p50": 108.20157220587134,
+      "p95": 164.94781489018348,
+      "mean": 110.72339775273576
+    },
+    "text_ms": {
+      "p50": 38.307001581415534,
+      "p95": 97.38246959168463,
+      "mean": 42.948592046741396
+    },
+    "vector_ms": {
+      "p50": 67.52021288871765,
+      "p95": 71.38798415660858,
+      "mean": 67.43654736876488
+    },
+    "dense_recall_at_100": {
+      "p50": 0.99,
+      "p95": 1.0,
+      "mean": 0.95921875
+    },
+    "rrf_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9484375
+    },
+    "lexical_all_exact": true,
+    "fusion_all_exact": true,
+    "query_rss_max": 278994944,
+    "rss_highwater_max": 478380032,
+    "cgroup_peak": 672583680,
+    "cgroup_current_max": 497115136,
+    "cgroup_file_cache_max": 237789184,
+    "cgroup_anon_max": 257675264,
+    "cascade_owned_bytes_max": 235451440,
+    "prefix_candidates": {
+      "p50": 61162.0,
+      "p95": 86739.99999999999,
+      "mean": 64083.859375
+    },
+    "refined_candidates": {
+      "p50": 16000.0,
+      "p95": 16000.0,
+      "mean": 16000
+    },
+    "cascade_read_bytes": {
+      "p50": 41990144.0,
+      "p95": 44650496.0,
+      "mean": 41980224
+    },
+    "physical_read_bytes": {
+      "p50": 50868224.0,
+      "p95": 62911487.99999999,
+      "mean": 51152384
+    },
+    "user_cpu_ms": {
+      "p50": 55.687500000000114,
+      "p95": 97.97839999999995,
+      "mean": 58.18173437500001
+    },
+    "system_cpu_ms": {
+      "p50": 13.979999999999993,
+      "p95": 20.20035,
+      "mean": 13.987812499999995
+    },
+    "dense_recall_at_10": {
+      "p50": 1.0,
+      "p95": 1.0,
+      "mean": 0.9703125
+    },
+    "api_and_fusion_ms": {
+      "p50": 0.3264414630830288,
+      "p95": 0.38312197756022215,
+      "mean": 0.3298735818825662
+    },
+    "lexical_backends": {
+      "block-max-wand-native": 64
+    },
+    "fallback_reasons": {
+      "None": 64
+    }
+  }
+}

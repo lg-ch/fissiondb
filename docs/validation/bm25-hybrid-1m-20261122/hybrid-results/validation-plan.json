@@ -1,0 +1,61 @@
+{
+  "schedule": [
+    {
+      "name": "retained-0-baseline",
+      "regime": "retained",
+      "setting": "baseline",
+      "probes": 12288,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "calibration_rrf_recall": 0.94375,
+      "calibration_p50_ms": 112.99118492752314,
+      "calibration_target_met": false
+    },
+    {
+      "name": "retained-1-baseline",
+      "regime": "retained",
+      "setting": "baseline",
+      "probes": 12288,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "calibration_rrf_recall": 0.94375,
+      "calibration_p50_ms": 112.99118492752314,
+      "calibration_target_met": false
+    },
+    {
+      "name": "evicted-0-baseline",
+      "regime": "evicted",
+      "setting": "baseline",
+      "probes": 12288,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "calibration_rrf_recall": 0.94375,
+      "calibration_p50_ms": 112.99118492752314,
+      "calibration_target_met": false
+    },
+    {
+      "name": "evicted-1-baseline",
+      "regime": "evicted",
+      "setting": "baseline",
+      "probes": 12288,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "calibration_rrf_recall": 0.94375,
+      "calibration_p50_ms": 112.99118492752314,
+      "calibration_target_met": false
+    }
+  ],
+  "calibration_sha256": "32edba95c8873d1c0905121dc8ec0d741038993e825ae139ae08db310f8bc77b",
+  "selection": {
+    "baseline": {
+      "probes": 12288,
+      "lexical_window": 100,
+      "vector_window": 100,
+      "calibration_rrf_recall": 0.94375,
+      "calibration_p50_ms": 112.99118492752314,
+      "calibration_target_met": false
+    },
+    "alternative": null
+  },
+  "target_met": false
+}

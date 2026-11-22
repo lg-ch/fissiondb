@@ -1,0 +1,159 @@
+{
+  "complete": true,
+  "calibration_only": true,
+  "calibration_queries": 16,
+  "validation_searches": 0,
+  "target": 0.98,
+  "target_met": false,
+  "selection": null,
+  "attempts": [
+    {
+      "probes": 6144,
+      "lexical_window": 100,
+      "pool": 32000,
+      "rerank": 4000,
+      "measurements": 16,
+      "queries": 16,
+      "latency_ms": {
+        "p50": 216.27042349427938,
+        "p95": 617.0912699308246,
+        "mean": 296.8136822746601
+      },
+      "text_ms": {
+        "p50": 131.52112485840917,
+        "p95": 533.3683652570471,
+        "mean": 212.72689732722938
+      },
+      "vector_ms": {
+        "p50": 82.30686068534851,
+        "p95": 89.41918885707855,
+        "mean": 83.70656976103783
+      },
+      "dense_recall_at_100": {
+        "p50": 0.99,
+        "p95": 1.0,
+        "mean": 0.953125
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.975
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "query_rss_max": 304472064,
+      "rss_highwater_max": 480813056,
+      "cgroup_peak": 734375936,
+      "cgroup_current_max": 734334976,
+      "cgroup_file_cache_max": 444973056,
+      "cgroup_anon_max": 283152384,
+      "cascade_owned_bytes_max": 237603440,
+      "prefix_candidates": {
+        "p50": 58900.5,
+        "p95": 81997.0,
+        "mean": 61955.3125
+      },
+      "refined_candidates": {
+        "p50": 32000.0,
+        "p95": 32000.0,
+        "mean": 32000
+      },
+      "cascade_read_bytes": {
+        "p50": 57716736.0,
+        "p95": 60352512.0,
+        "mean": 57655552
+      },
+      "physical_read_bytes": {
+        "p50": 66291712.0,
+        "p95": 98334720.0,
+        "mean": 72131328
+      },
+      "user_cpu_ms": {
+        "p50": 65.55250000000001,
+        "p95": 98.55275000000012,
+        "mean": 67.39687500000001
+      },
+      "system_cpu_ms": {
+        "p50": 28.45450000000002,
+        "p95": 53.64775000000002,
+        "mean": 31.9555625
+      },
+      "run": "pool32000-rr4000-probes6144-12288"
+    },
+    {
+      "probes": 12288,
+      "lexical_window": 100,
+      "pool": 32000,
+      "rerank": 4000,
+      "measurements": 16,
+      "queries": 16,
+      "latency_ms": {
+        "p50": 187.323299003765,
+        "p95": 202.25197565741837,
+        "mean": 167.99754099338315
+      },
+      "text_ms": {
+        "p50": 29.641224537044764,
+        "p95": 66.8864295585081,
+        "mean": 33.2826534868218
+      },
+      "vector_ms": {
+        "p50": 129.2441439628601,
+        "p95": 157.6788431406021,
+        "mean": 134.1991105377674
+      },
+      "dense_recall_at_100": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.969375
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.975
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "query_rss_max": 307724288,
+      "rss_highwater_max": 480813056,
+      "cgroup_peak": 737808384,
+      "cgroup_current_max": 737808384,
+      "cgroup_file_cache_max": 445067264,
+      "cgroup_anon_max": 286400512,
+      "cascade_owned_bytes_max": 240994928,
+      "prefix_candidates": {
+        "p50": 118375.0,
+        "p95": 148518.5,
+        "mean": 120315.8125
+      },
+      "refined_candidates": {
+        "p50": 32000.0,
+        "p95": 32000.0,
+        "mean": 32000
+      },
+      "cascade_read_bytes": {
+        "p50": 83912704.0,
+        "p95": 86697984.0,
+        "mean": 83043328
+      },
+      "physical_read_bytes": {
+        "p50": 83912704.0,
+        "p95": 86697984.0,
+        "mean": 83043328
+      },
+      "user_cpu_ms": {
+        "p50": 89.12449999999994,
+        "p95": 121.72950000000004,
+        "mean": 87.82443749999999
+      },
+      "system_cpu_ms": {
+        "p50": 28.822499999999973,
+        "p95": 45.9479999999999,
+        "mean": 30.848749999999995
+      },
+      "run": "pool32000-rr4000-probes6144-12288"
+    }
+  ],
+  "source_unchanged": true,
+  "note": "No final quality claim: selected configuration still requires a new disjoint holdout."
+}

@@ -2,9 +2,15 @@
 from .client import Client, ServiceError
 
 __version__ = '0.3.0.dev0'
-__all__ = ['Client', 'ServiceError', 'AnchorIndex', 'AnchorBatchError', 'IdempotencyConflict', 'integer_backend']
+__all__ = ['Client', 'ServiceError', 'AnchorIndex', 'AnchorBatchError', 'IdempotencyConflict', 'integer_backend',
+           'TextIndex', 'TextBatchError', 'TextFilterTooBroad', 'reciprocal_rank_fusion']
 
 def __getattr__(name):
+    if name in ('TextIndex', 'TextBatchError', 'TextFilterTooBroad', 'reciprocal_rank_fusion'):
+        from . import text
+        value = getattr(text, name)
+        globals()[name] = value
+        return value
     if name in ('AnchorIndex', 'AnchorBatchError', 'IdempotencyConflict', 'integer_backend'):
         from . import anchors
         value = getattr(anchors, name)

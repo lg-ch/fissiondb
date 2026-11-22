@@ -1,0 +1,36 @@
+{
+  "rows": 1000000,
+  "queries": 80,
+  "top_k": 100,
+  "seconds": 4.817690421361476,
+  "math": "FP32 cuBLAS PEDANTIC; TF32 disabled",
+  "metric": "dot(normalized query, stored float16 row); matches final cascade metric",
+  "max_error_vs_float64": 4.4748040395337085e-07,
+  "source": {
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/base.f16bin": {
+      "device": 66306,
+      "inode": 19171404,
+      "size": 2048000008,
+      "mtime_ns": 1795338759931180953
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/final-study/panel.json": {
+      "device": 66306,
+      "inode": 19171689,
+      "size": 2621020,
+      "mtime_ns": 1795341395475261331
+    }
+  },
+  "source_unchanged": true,
+  "base_sha256": "cb0fc90267b76177330434d125470d1bcd96a7a59def6cdee6fbe1183f220c0a",
+  "truth_sha256": "cf864060d6e24eb02b3c96d974e06239acd496aeb130ca4eb5f7f913d9eabcbf",
+  "panel_sha256": "19b46707929437d14a97d7db94363a00ec2fb1e6e658a57f7ed671bb3c8b7fa7",
+  "resources": {
+    "maxrss_bytes": 560934912,
+    "rss_bytes": 474783744,
+    "memory.current": "778903552",
+    "memory.peak": "982982656",
+    "memory.max": "8000000000",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  }
+}

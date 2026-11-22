@@ -168,23 +168,35 @@ def bind(path, bits=256):
         C.POINTER(RangePredicate), C.c_uint32, C.c_void_p, C.c_void_p,
         C.POINTER(Stats), C.POINTER(CategoryStats), C.c_void_p]
     lib.sc_query_where.restype = C.c_int
+    # Old frozen libraries remain usable for the original top-10 API.
+    if hasattr(lib, 'sc_query_where_k'):
+        lib.sc_query_where_k.argtypes = lib.sc_query_where.argtypes[:5] + [C.c_uint32] + lib.sc_query_where.argtypes[5:]
+        lib.sc_query_where_k.restype = C.c_int
+    if hasattr(lib, 'sc_query_k'):
+        lib.sc_query_k.argtypes = [C.c_void_p, C.c_void_p] + [C.c_uint32] * 4 + [
+            C.c_void_p, C.c_void_p, C.POINTER(Stats)]
+        lib.sc_query_k.restype = C.c_int
     return lib
 
 
-def search_where(lib, index, query, fields, where, *, pages=None, probes=3072, pool=4000, rerank=400):
+def search_where(lib, index, query, fields, where, *, pages=None, probes=3072, pool=4000, rerank=400, top_k=10):
     """Search with {name: (column_handle, type)} and an AND `where` dictionary.
 
     Type 'category' accepts an integer, a list, {'eq': code}, or {'in': codes}.
     Ordered types accept predicate()'s operators. Handles belong to this index.
+    top_k may be any value in 1..rerank. Wider result windows do not increase
+    the candidate pool or rerank reads; their retrieval recall must be measured.
     """
     import numpy as np
     from category_run import CategoryStats
     from run import Stats
     if not isinstance(where, Mapping) or len(where) > 8:
         raise ValueError('where must contain at most eight fields combined by AND')
-    probes, pool, rerank = map(integer, (probes, pool, rerank))
-    if not 1 <= probes <= 0xFFFFFFFF or not 10 <= rerank <= 1000000 or not 2 * rerank <= pool <= 10000000:
+    probes, pool, rerank, top_k = map(integer, (probes, pool, rerank, top_k))
+    if not 1 <= probes <= 0xFFFFFFFF or not 10 <= rerank <= 1000000 or not 2 * rerank <= pool <= 10000000 or not 1 <= top_k <= rerank:
         raise ValueError('Invalid probe, candidate-pool or rerank budget')
+    if top_k != 10 and not hasattr(lib, 'sc_query_where_k'):
+        raise ValueError('This static library only supports top_k=10')
     query = np.ascontiguousarray(query, dtype=np.float32)
     if query.ndim != 1 or len(query) != 1024 or not np.isfinite(query).all():
         raise ValueError('This frozen adapter requires a finite 1024-dimensional query')
@@ -222,9 +234,14 @@ def search_where(lib, index, query, fields, where, *, pages=None, probes=3072, p
     cv = (C.c_uint32 * len(values))(*values)
     cl = (C.c_uint32 * len(lengths))(*lengths)
     rp = (RangePredicate * len(ranges))(*ranges)
-    ids, scores = np.empty(10, 'u4'), np.empty(10, 'f4')
+    ids, scores = np.empty(top_k, 'u4'), np.empty(top_k, 'f4')
     stats, metadata = Stats(), CategoryStats()
-    n = lib.sc_query_where(index, query.ctypes.data, probes, pool, rerank,
+    prefix = (index, query.ctypes.data, probes, pool, rerank)
+    search = lib.sc_query_where
+    if top_k != 10:
+        search = lib.sc_query_where_k
+        prefix += (top_k,)
+    n = search(*prefix,
         cp, cv, cl, len(categories), rp, len(ranges), ids.ctypes.data, scores.ctypes.data,
         C.byref(stats), C.byref(metadata), pages)
     if n < 0:

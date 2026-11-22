@@ -1,0 +1,66 @@
+{
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/text_bmw_native.c": {
+    "expected": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1",
+    "actual": "1b2cd983efc4ace7492c2df761989eb90852cacbc03b5ae938ad5401d2335fd1"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py": {
+    "expected": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e",
+    "actual": "9cc53adb6fc261e901cb577bedff61b6882545f4edba06cc1a192c6804fe5a7e"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw.py": {
+    "expected": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7",
+    "actual": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": {
+    "expected": "c0241f5d6e0139067ce4f272d5084071134c411f63355598e2caba6ad70685b4",
+    "actual": "c0241f5d6e0139067ce4f272d5084071134c411f63355598e2caba6ad70685b4"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": {
+    "expected": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10",
+    "actual": "1a76cd4384c5fe793de058f34771362a8f172f84a477978c144f225f7dd01b10"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": {
+    "expected": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+    "actual": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py": {
+    "expected": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74",
+    "actual": "6684922d004ae19e7ff5b61d85b96ecdb7b9e91235ede63e7244a4d58a157a74"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_native.py": {
+    "expected": "deb683a761d695b36ebdbdc3551b41e0fc2b5bb4c9bdfbf69c39551c0a1044e3",
+    "actual": "deb683a761d695b36ebdbdc3551b41e0fc2b5bb4c9bdfbf69c39551c0a1044e3"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/measure_native.py": {
+    "expected": "202efd7997a079a31acd75a81111d7d0c143c98f966ed7a6fe6435915d18a23e",
+    "actual": "202efd7997a079a31acd75a81111d7d0c143c98f966ed7a6fe6435915d18a23e"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/measure_category_speed.py": {
+    "expected": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9",
+    "actual": "fda9059a6c011a23772754569340f49e61fa1ab86537e50feb9b51b2e80d8db9"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.json": {
+    "expected": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e",
+    "actual": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e"
+  },
+  "/home/chatelet/fission-text-real-msmarco-20261025/manifest.json": {
+    "expected": "73e6ad82b66f2f1ac60aac96ec9c67bc09e1e1eaf944378115ed092c0adb66a4",
+    "actual": "73e6ad82b66f2f1ac60aac96ec9c67bc09e1e1eaf944378115ed092c0adb66a4"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/validation-panel.json": {
+    "expected": "7067271021cfcfe426698a9c759220836389b00a6bebf89facb1c4d6957c0435",
+    "actual": "7067271021cfcfe426698a9c759220836389b00a6bebf89facb1c4d6957c0435"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/pilot-panel.json": {
+    "expected": "257faf083922c7fef99876e12e541fc2603529f54db559c48cc895f39dd6dac8",
+    "actual": "257faf083922c7fef99876e12e541fc2603529f54db559c48cc895f39dd6dac8"
+  },
+  "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical/native.so": {
+    "expected": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "actual": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7"
+  },
+  "/home/chatelet/.codex/worktrees/0e30/FissionDB/libfission_text_bmw.so": {
+    "expected": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7",
+    "actual": "6bee19be8c40783d7af66964a7146086ba8f7c90fc48db9480318ac7c85e5bb7"
+  }
+}

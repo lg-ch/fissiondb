@@ -1,0 +1,494 @@
+{
+  "complete": true,
+  "source_unchanged": true,
+  "source": {
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_00.json.gz": {
+      "device": 66306,
+      "inode": 195333422,
+      "size": 430869937,
+      "mtime_ns": 1789334010374545457
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_01.json.gz": {
+      "device": 66306,
+      "inode": 195333333,
+      "size": 481854943,
+      "mtime_ns": 1789334650031840703
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_02.json.gz": {
+      "device": 66306,
+      "inode": 195333449,
+      "size": 457742782,
+      "mtime_ns": 1789334822201196799
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_03.json.gz": {
+      "device": 66306,
+      "inode": 195333484,
+      "size": 451450577,
+      "mtime_ns": 1789335048408728847
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_04.json.gz": {
+      "device": 66306,
+      "inode": 195333454,
+      "size": 414569911,
+      "mtime_ns": 1789335254185255636
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_05.json.gz": {
+      "device": 66306,
+      "inode": 195333450,
+      "size": 436657801,
+      "mtime_ns": 1789335425677715584
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_06.json.gz": {
+      "device": 66306,
+      "inode": 195333477,
+      "size": 423370943,
+      "mtime_ns": 1789335583598151021
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_07.json.gz": {
+      "device": 66306,
+      "inode": 195333455,
+      "size": 419566592,
+      "mtime_ns": 1789335740120590762
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_08.json.gz": {
+      "device": 66306,
+      "inode": 195333458,
+      "size": 436742155,
+      "mtime_ns": 1789335898505041784
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_09.json.gz": {
+      "device": 66306,
+      "inode": 195333472,
+      "size": 442900450,
+      "mtime_ns": 1789336056358495772
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_10.json.gz": {
+      "device": 66306,
+      "inode": 195333495,
+      "size": 356444107,
+      "mtime_ns": 1789336205643928203
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_11.json.gz": {
+      "device": 66306,
+      "inode": 195333485,
+      "size": 409410633,
+      "mtime_ns": 1789336361095803917
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_12.json.gz": {
+      "device": 66306,
+      "inode": 195333487,
+      "size": 497518391,
+      "mtime_ns": 1789336543237826046
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_13.json.gz": {
+      "device": 66306,
+      "inode": 195333494,
+      "size": 472326255,
+      "mtime_ns": 1789336720424518141
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_14.json.gz": {
+      "device": 66306,
+      "inode": 195333496,
+      "size": 449746974,
+      "mtime_ns": 1789336892799657881
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_15.json.gz": {
+      "device": 66306,
+      "inode": 195333499,
+      "size": 459700418,
+      "mtime_ns": 1789337074651062021
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_16.json.gz": {
+      "device": 66306,
+      "inode": 195333500,
+      "size": 640062685,
+      "mtime_ns": 1789337275071664018
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_17.json.gz": {
+      "device": 66306,
+      "inode": 195333502,
+      "size": 673915131,
+      "mtime_ns": 1789337483024446557
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_18.json.gz": {
+      "device": 66306,
+      "inode": 195333504,
+      "size": 648489041,
+      "mtime_ns": 1789337690746362457
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_19.json.gz": {
+      "device": 66306,
+      "inode": 195333505,
+      "size": 470691392,
+      "mtime_ns": 1789337874373362966
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_20.json.gz": {
+      "device": 66306,
+      "inode": 195333508,
+      "size": 470452633,
+      "mtime_ns": 1789338053147409935
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_21.json.gz": {
+      "device": 66306,
+      "inode": 195333591,
+      "size": 421442976,
+      "mtime_ns": 1789338220799483431
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_22.json.gz": {
+      "device": 66306,
+      "inode": 195333610,
+      "size": 451387190,
+      "mtime_ns": 1789338397374002878
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_23.json.gz": {
+      "device": 66306,
+      "inode": 195333611,
+      "size": 458382283,
+      "mtime_ns": 1789338573689888958
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_24.json.gz": {
+      "device": 66306,
+      "inode": 195333618,
+      "size": 473399303,
+      "mtime_ns": 1789338758870637889
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_25.json.gz": {
+      "device": 66306,
+      "inode": 195333655,
+      "size": 459221862,
+      "mtime_ns": 1789338937980237711
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_26.json.gz": {
+      "device": 66306,
+      "inode": 195333656,
+      "size": 436779911,
+      "mtime_ns": 1789339095084692177
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_27.json.gz": {
+      "device": 66306,
+      "inode": 195333664,
+      "size": 464807857,
+      "mtime_ns": 1789339263483125812
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_28.json.gz": {
+      "device": 66306,
+      "inode": 195333666,
+      "size": 463779050,
+      "mtime_ns": 1789339431479518395
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_29.json.gz": {
+      "device": 66306,
+      "inode": 195333667,
+      "size": 434317365,
+      "mtime_ns": 1789339603244890106
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_30.json.gz": {
+      "device": 66306,
+      "inode": 195333668,
+      "size": 506197515,
+      "mtime_ns": 1789339789501269102
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_31.json.gz": {
+      "device": 66306,
+      "inode": 195333669,
+      "size": 467276156,
+      "mtime_ns": 1789339967576614896
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_32.json.gz": {
+      "device": 66306,
+      "inode": 195333670,
+      "size": 437259439,
+      "mtime_ns": 1789340142225942971
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_33.json.gz": {
+      "device": 66306,
+      "inode": 195333671,
+      "size": 396808008,
+      "mtime_ns": 1789340309842250545
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_34.json.gz": {
+      "device": 66306,
+      "inode": 195333672,
+      "size": 447230791,
+      "mtime_ns": 1789340472208193472
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_35.json.gz": {
+      "device": 66306,
+      "inode": 195333675,
+      "size": 436002065,
+      "mtime_ns": 1789340630065662451
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_36.json.gz": {
+      "device": 66306,
+      "inode": 195333698,
+      "size": 427507799,
+      "mtime_ns": 1789340791984474081
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_37.json.gz": {
+      "device": 66306,
+      "inode": 195333739,
+      "size": 408361712,
+      "mtime_ns": 1789340942779592335
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_38.json.gz": {
+      "device": 66306,
+      "inode": 195333740,
+      "size": 401717708,
+      "mtime_ns": 1789341095641376269
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_39.json.gz": {
+      "device": 66306,
+      "inode": 195333741,
+      "size": 411513331,
+      "mtime_ns": 1789341259360987518
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_40.json.gz": {
+      "device": 66306,
+      "inode": 195333759,
+      "size": 431992040,
+      "mtime_ns": 1789341422078364289
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_41.json.gz": {
+      "device": 66306,
+      "inode": 195333760,
+      "size": 440688574,
+      "mtime_ns": 1789341594827648837
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_42.json.gz": {
+      "device": 66306,
+      "inode": 195333761,
+      "size": 457254358,
+      "mtime_ns": 1789341771306826108
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_43.json.gz": {
+      "device": 66306,
+      "inode": 195333762,
+      "size": 404525483,
+      "mtime_ns": 1789341916211718924
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_44.json.gz": {
+      "device": 66306,
+      "inode": 195333763,
+      "size": 437348573,
+      "mtime_ns": 1789342076022647204
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_45.json.gz": {
+      "device": 66306,
+      "inode": 195333764,
+      "size": 414473542,
+      "mtime_ns": 1789342223618465414
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_46.json.gz": {
+      "device": 66306,
+      "inode": 195333765,
+      "size": 358280024,
+      "mtime_ns": 1789342364842222078
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_47.json.gz": {
+      "device": 66306,
+      "inode": 195333767,
+      "size": 402829065,
+      "mtime_ns": 1789342508986961003
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_48.json.gz": {
+      "device": 66306,
+      "inode": 195333768,
+      "size": 461351570,
+      "mtime_ns": 1789342675743369431
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_49.json.gz": {
+      "device": 66306,
+      "inode": 195333769,
+      "size": 439170407,
+      "mtime_ns": 1789342838128110296
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_50.json.gz": {
+      "device": 66306,
+      "inode": 195333770,
+      "size": 546115956,
+      "mtime_ns": 1789343035067094332
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_51.json.gz": {
+      "device": 66306,
+      "inode": 195333771,
+      "size": 466554997,
+      "mtime_ns": 1789343203924265281
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_52.json.gz": {
+      "device": 66306,
+      "inode": 195333772,
+      "size": 434738655,
+      "mtime_ns": 1789343362518535903
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_53.json.gz": {
+      "device": 66306,
+      "inode": 195333773,
+      "size": 408520440,
+      "mtime_ns": 1789343515049869676
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_54.json.gz": {
+      "device": 66306,
+      "inode": 195333774,
+      "size": 517545668,
+      "mtime_ns": 1789343701253347884
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_55.json.gz": {
+      "device": 66306,
+      "inode": 195333775,
+      "size": 455367960,
+      "mtime_ns": 1789343862551807546
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_56.json.gz": {
+      "device": 66306,
+      "inode": 195333776,
+      "size": 425292297,
+      "mtime_ns": 1789344021850291201
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_57.json.gz": {
+      "device": 66306,
+      "inode": 195333777,
+      "size": 386104954,
+      "mtime_ns": 1789344168816756677
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_58.json.gz": {
+      "device": 66306,
+      "inode": 195333778,
+      "size": 427414326,
+      "mtime_ns": 1789344322812259157
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl/msmarco_v2.1_doc_segmented_59.json.gz": {
+      "device": 66306,
+      "inode": 195333779,
+      "size": 255268200,
+      "mtime_ns": 1789344431810621764
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/queries_jsonl/queries.jsonl.gz": {
+      "device": 66306,
+      "inode": 195333150,
+      "size": 58724798,
+      "mtime_ns": 1789333868027043596
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": {
+      "device": 66306,
+      "inode": 195333294,
+      "size": 232490496008,
+      "mtime_ns": 1789344445675668233
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/cascade256-ranges-v3.so": {
+      "device": 66306,
+      "inode": 19171233,
+      "size": 419664,
+      "mtime_ns": 1795335111297169487
+    },
+    "/home/chatelet/fission-text-real-msmarco-20261025/text.db": {
+      "device": 66306,
+      "inode": 19301964,
+      "size": 2718597120,
+      "mtime_ns": 1792965077026278440
+    },
+    "/home/chatelet/fission-text-real-msmarco-20261025/text.db-wal": {
+      "device": 66306,
+      "inode": 19301965,
+      "size": 111330672,
+      "mtime_ns": 1792965077008278342
+    },
+    "/home/chatelet/fission-text-real-msmarco-20261025/cursor.json": {
+      "device": 66306,
+      "inode": 19302012,
+      "size": 1601,
+      "mtime_ns": 1792965077040337637
+    },
+    "/home/chatelet/fission-text-real-msmarco-20261025/manifest.json": {
+      "device": 66306,
+      "inode": 19302164,
+      "size": 13806,
+      "mtime_ns": 1792963146687385672
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/meta.bin": {
+      "device": 66306,
+      "inode": 19019215,
+      "size": 233969072,
+      "mtime_ns": 1794951880369098293
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/prefix.bin": {
+      "device": 66306,
+      "inode": 19019226,
+      "size": 8526471168,
+      "mtime_ns": 1794951879657080105
+    },
+    "/home/chatelet/fission-cascade113m-20261117/cascade256/suffix.bin": {
+      "device": 66306,
+      "inode": 19019230,
+      "size": 11248111616,
+      "mtime_ns": 1794951879657080105
+    }
+  },
+  "documents": 1000000,
+  "text_generation": 3911,
+  "verified_alignment": true,
+  "sourcebodyproof": "6251d9ddd4e51d397078257e1e7916f2e73d0df64e6518126e1ffc6f657b187e",
+  "mapping_sha256": "b0b33b26a70afc9d7db63a1c8b0ed8725f0dc700fb2572efd61a7967fd4d212f",
+  "output_identities": {
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/text.db": {
+      "device": 66306,
+      "inode": 19171397,
+      "size": 2718597120,
+      "mtime_ns": 1795338730065729802
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/base.f16bin": {
+      "device": 66306,
+      "inode": 19171404,
+      "size": 2048000008,
+      "mtime_ns": 1795338759931180953
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset/meta.bin": {
+      "device": 66306,
+      "inode": 19171406,
+      "size": 213128600,
+      "mtime_ns": 1795338787761576466
+    }
+  },
+  "seconds": 63.25771557772532,
+  "vectors": {
+    "rows": 1000000,
+    "bytes": 2048000008,
+    "contiguous_reads": 3910,
+    "sha256": "cb0fc90267b76177330434d125470d1bcd96a7a59def6cdee6fbe1183f220c0a"
+  },
+  "cascade": {
+    "source_documents": 113520750,
+    "documents": 1000000,
+    "source_cells": 200000,
+    "cells": 200000,
+    "source_assignments": 226926994,
+    "assignments": 1999044,
+    "represented_documents": 1000000,
+    "single_assignment_documents": 956,
+    "prefix_bytes": 570003456,
+    "suffix_bytes": 577789952,
+    "seed": 52,
+    "anchors_preserved": true,
+    "residual_bits_preserved": true,
+    "assignment_order_preserved": true,
+    "native_metadata_sha256": "b757e059b71ae2eb8311b2bf148e67c26bb3f7a7ca3204511262f235b9953dd4",
+    "note": "200k-cell topology inherited from full corpus; not a fresh 1M build or a universal 1M latency reference."
+  },
+  "native_open_verified": true,
+  "resources": {
+    "maxrss_bytes": 722014208,
+    "memory.current": "545824768",
+    "memory.peak": "999997440",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 101972\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "artifact_sha256": {
+    "alignment.json": "5b1d76fbce1fd2a99d6b38eddc2e0bf8baeda1bd80e04f170394d4501b0f027e",
+    "local_to_global.u32": "b0b33b26a70afc9d7db63a1c8b0ed8725f0dc700fb2572efd61a7967fd4d212f",
+    "cascade.json": "f3f274df29d71391cb886c19a59b3b2497dd842454b5d6c33876c112a4b9a84c",
+    "vector-proofs.json": "5a216c40e5860bce15bf95c5fabd59a562d395bb1767fa5bf384316e80b597c0",
+    "plan.json": "718178da510bfe82b0060290d36098d57cdf77b14e6cdb074cd259551ef26d57",
+    "vectors.json": "0548db2899228f1353155d17b56c189a2691c3e78cc58ecde5a3c4cc0693d2fd"
+  },
+  "note": "Preparation only. No ANN recall, RRF relevance or latency result is claimed."
+}

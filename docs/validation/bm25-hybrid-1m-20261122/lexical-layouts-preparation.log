@@ -1,0 +1,339 @@
+Running as unit: fission-lexical-payload-compact.service; invocation ID: 0306432d8b2341cd846690894c248509
+{"stage": "copy_control"}
+{"stage": "copy_compact"}
+{"stage": "canonical_source_proof"}
+{"stage": "packing", "blocks": 510464, "payload_bytes": 259056040, "seconds": 5.004775303881615}
+{"stage": "canonical_compact_proof"}
+{"stage": "complete", "verified": true}
+{
+  "verified": true,
+  "proof_version": 1,
+  "source": "/home/chatelet/fission-bm25-cascade-1m-20261122/text.db",
+  "source_identity": {
+    "device": 66306,
+    "inode": 19171397,
+    "size": 2718597120,
+    "mtime_ns": 1795338730065729802
+  },
+  "source_sha256": "9797658f25ece58c193b5fa3929676036cbb83057e172693af26bbb84448b380",
+  "control_sha256": "9797658f25ece58c193b5fa3929676036cbb83057e172693af26bbb84448b380",
+  "compact_sha256": "188d687d770cae009be0cb5c3aab67bc169d984c237ebfaede7746040d41f427",
+  "copies": {
+    "control": {
+      "path": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-layouts/control.db",
+      "identity": {
+        "device": 66306,
+        "inode": 19171602,
+        "size": 2718597120,
+        "mtime_ns": 1795340750407585519
+      },
+      "sha256": "9797658f25ece58c193b5fa3929676036cbb83057e172693af26bbb84448b380",
+      "logical_sha256": "e2f880e0aac8da1b5e0bd35253c511ecd1356bd1ac67341e8e3ce73fb47d91c3",
+      "state": {
+        "generation": 3911,
+        "state": {
+          "format": 4,
+          "arithmetic": {
+            "denominator_fma": false,
+            "accumulator_fma": true,
+            "machine": "aarch64",
+            "sqlite_source_id": "2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1"
+          },
+          "generation": 3911,
+          "documents": 1000000,
+          "tokens": 175492040,
+          "avgdl": 175.49204,
+          "block_size": 128,
+          "terms": 661373,
+          "blocks": 1412851,
+          "postings": 102858907,
+          "payload_bytes": 411093109,
+          "live_transactions": 3911,
+          "build_seconds": 0.0017739570030244067,
+          "last_update": {
+            "changed_terms": 1881,
+            "blocks_read": 1837,
+            "blocks_written": 1951,
+            "tails_written": 1871,
+            "blocks_sealed": 80,
+            "sealed_blocks_rewritten": 0,
+            "posting_rows_decoded": 0,
+            "seconds": 0.15332904700335348
+          }
+        },
+        "application_id": 1178878548,
+        "user_version": 1
+      },
+      "payload_proof": {
+        "rows": 751783,
+        "sha256": "8bce21abaf767f45404f2c777b194fc84fa7ff26ed33afcaf293851fda8bc5c8",
+        "payload_bytes": 381511873
+      },
+      "other_table_proof": {
+        "schema": {
+          "rows": 15,
+          "sha256": "86d53dbd4335e5f3a60c5e4f2e1f3c34386a0a6e868ebca5a6b722a9328786c8"
+        },
+        "payload_columns": {
+          "rows": 2,
+          "sha256": "db5d9f6b7a9845a464966750a03d6f1d26771207307721c1bac964ad0c8c4e4d"
+        },
+        "bmw_tails": {
+          "rows": 661068,
+          "sha256": "46665054aaf6f6282928ede57aa6ee4624dfc305b798f2a5b1a490dc63046361"
+        },
+        "bmw_terms": {
+          "rows": 661373,
+          "sha256": "40128fe0c7a2446774419cd22058ffa16275245029fe51fff53d35fdbeaca8a5"
+        },
+        "config": {
+          "rows": 3,
+          "sha256": "8ea9449069df9a1b119f0f64eaef23f268909c43d59c5d7ea8c0816bd8214c57"
+        },
+        "documents": {
+          "rows": 1000000,
+          "sha256": "4505069c2b289b62876b22496b0dd69161add128ad896cfcc2210e984b2c32c3"
+        },
+        "metadata": {
+          "rows": 7000000,
+          "sha256": "4fc8380d8132cc892a56f52d886851aafb9fae22993c6ac820c88ea1694d66a6"
+        },
+        "postings_config": {
+          "rows": 1,
+          "sha256": "2eee18b47241a07b2ecd37fdd39f7c0480c628cd1f033d415dcab461d6245d05"
+        },
+        "postings_data": {
+          "rows": 110826,
+          "sha256": "53879157fda832692f8ee38a99469c7e48a70918e83631791cb4999e2ae4bf05"
+        },
+        "postings_docsize": {
+          "rows": 1000000,
+          "sha256": "74e0971ec3e2f8ede41257427ea1c00f92aed67e85a3a36578a1488ce45a5823"
+        },
+        "postings_idx": {
+          "rows": 45740,
+          "sha256": "a9c40c9151a6760d8705ef31ffefb5724940218caceb7813d2b860a3ebe8797a"
+        }
+      }
+    },
+    "compact": {
+      "path": "/home/chatelet/fission-bm25-cascade-1m-20261122/lexical-layouts/compact.db",
+      "identity": {
+        "device": 66306,
+        "inode": 19171598,
+        "size": 3136802816,
+        "mtime_ns": 1795340942970738585
+      },
+      "sha256": "188d687d770cae009be0cb5c3aab67bc169d984c237ebfaede7746040d41f427",
+      "logical_sha256": "e2f880e0aac8da1b5e0bd35253c511ecd1356bd1ac67341e8e3ce73fb47d91c3",
+      "state": {
+        "generation": 3911,
+        "state": {
+          "format": 4,
+          "arithmetic": {
+            "denominator_fma": false,
+            "accumulator_fma": true,
+            "machine": "aarch64",
+            "sqlite_source_id": "2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1"
+          },
+          "generation": 3911,
+          "documents": 1000000,
+          "tokens": 175492040,
+          "avgdl": 175.49204,
+          "block_size": 128,
+          "terms": 661373,
+          "blocks": 1412851,
+          "postings": 102858907,
+          "payload_bytes": 411093109,
+          "live_transactions": 3911,
+          "build_seconds": 0.0017739570030244067,
+          "last_update": {
+            "changed_terms": 1881,
+            "blocks_read": 1837,
+            "blocks_written": 1951,
+            "tails_written": 1871,
+            "blocks_sealed": 80,
+            "sealed_blocks_rewritten": 0,
+            "posting_rows_decoded": 0,
+            "seconds": 0.15332904700335348
+          }
+        },
+        "application_id": 1178878548,
+        "user_version": 1
+      },
+      "payload_proof": {
+        "rows": 751783,
+        "sha256": "8bce21abaf767f45404f2c777b194fc84fa7ff26ed33afcaf293851fda8bc5c8",
+        "payload_bytes": 381511873
+      },
+      "other_table_proof": {
+        "schema": {
+          "rows": 15,
+          "sha256": "86d53dbd4335e5f3a60c5e4f2e1f3c34386a0a6e868ebca5a6b722a9328786c8"
+        },
+        "payload_columns": {
+          "rows": 2,
+          "sha256": "db5d9f6b7a9845a464966750a03d6f1d26771207307721c1bac964ad0c8c4e4d"
+        },
+        "bmw_tails": {
+          "rows": 661068,
+          "sha256": "46665054aaf6f6282928ede57aa6ee4624dfc305b798f2a5b1a490dc63046361"
+        },
+        "bmw_terms": {
+          "rows": 661373,
+          "sha256": "40128fe0c7a2446774419cd22058ffa16275245029fe51fff53d35fdbeaca8a5"
+        },
+        "config": {
+          "rows": 3,
+          "sha256": "8ea9449069df9a1b119f0f64eaef23f268909c43d59c5d7ea8c0816bd8214c57"
+        },
+        "documents": {
+          "rows": 1000000,
+          "sha256": "4505069c2b289b62876b22496b0dd69161add128ad896cfcc2210e984b2c32c3"
+        },
+        "metadata": {
+          "rows": 7000000,
+          "sha256": "4fc8380d8132cc892a56f52d886851aafb9fae22993c6ac820c88ea1694d66a6"
+        },
+        "postings_config": {
+          "rows": 1,
+          "sha256": "2eee18b47241a07b2ecd37fdd39f7c0480c628cd1f033d415dcab461d6245d05"
+        },
+        "postings_data": {
+          "rows": 110826,
+          "sha256": "53879157fda832692f8ee38a99469c7e48a70918e83631791cb4999e2ae4bf05"
+        },
+        "postings_docsize": {
+          "rows": 1000000,
+          "sha256": "74e0971ec3e2f8ede41257427ea1c00f92aed67e85a3a36578a1488ce45a5823"
+        },
+        "postings_idx": {
+          "rows": 45740,
+          "sha256": "a9c40c9151a6760d8705ef31ffefb5724940218caceb7813d2b860a3ebe8797a"
+        }
+      }
+    }
+  },
+  "logical_sha256": "e2f880e0aac8da1b5e0bd35253c511ecd1356bd1ac67341e8e3ce73fb47d91c3",
+  "state": {
+    "generation": 3911,
+    "state": {
+      "format": 4,
+      "arithmetic": {
+        "denominator_fma": false,
+        "accumulator_fma": true,
+        "machine": "aarch64",
+        "sqlite_source_id": "2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1"
+      },
+      "generation": 3911,
+      "documents": 1000000,
+      "tokens": 175492040,
+      "avgdl": 175.49204,
+      "block_size": 128,
+      "terms": 661373,
+      "blocks": 1412851,
+      "postings": 102858907,
+      "payload_bytes": 411093109,
+      "live_transactions": 3911,
+      "build_seconds": 0.0017739570030244067,
+      "last_update": {
+        "changed_terms": 1881,
+        "blocks_read": 1837,
+        "blocks_written": 1951,
+        "tails_written": 1871,
+        "blocks_sealed": 80,
+        "sealed_blocks_rewritten": 0,
+        "posting_rows_decoded": 0,
+        "seconds": 0.15332904700335348
+      }
+    },
+    "application_id": 1178878548,
+    "user_version": 1
+  },
+  "journal_mode": "wal",
+  "payload_proof": {
+    "rows": 751783,
+    "sha256": "8bce21abaf767f45404f2c777b194fc84fa7ff26ed33afcaf293851fda8bc5c8",
+    "payload_bytes": 381511873
+  },
+  "other_table_proof": {
+    "schema": {
+      "rows": 15,
+      "sha256": "86d53dbd4335e5f3a60c5e4f2e1f3c34386a0a6e868ebca5a6b722a9328786c8"
+    },
+    "payload_columns": {
+      "rows": 2,
+      "sha256": "db5d9f6b7a9845a464966750a03d6f1d26771207307721c1bac964ad0c8c4e4d"
+    },
+    "bmw_tails": {
+      "rows": 661068,
+      "sha256": "46665054aaf6f6282928ede57aa6ee4624dfc305b798f2a5b1a490dc63046361"
+    },
+    "bmw_terms": {
+      "rows": 661373,
+      "sha256": "40128fe0c7a2446774419cd22058ffa16275245029fe51fff53d35fdbeaca8a5"
+    },
+    "config": {
+      "rows": 3,
+      "sha256": "8ea9449069df9a1b119f0f64eaef23f268909c43d59c5d7ea8c0816bd8214c57"
+    },
+    "documents": {
+      "rows": 1000000,
+      "sha256": "4505069c2b289b62876b22496b0dd69161add128ad896cfcc2210e984b2c32c3"
+    },
+    "metadata": {
+      "rows": 7000000,
+      "sha256": "4fc8380d8132cc892a56f52d886851aafb9fae22993c6ac820c88ea1694d66a6"
+    },
+    "postings_config": {
+      "rows": 1,
+      "sha256": "2eee18b47241a07b2ecd37fdd39f7c0480c628cd1f033d415dcab461d6245d05"
+    },
+    "postings_data": {
+      "rows": 110826,
+      "sha256": "53879157fda832692f8ee38a99469c7e48a70918e83631791cb4999e2ae4bf05"
+    },
+    "postings_docsize": {
+      "rows": 1000000,
+      "sha256": "74e0971ec3e2f8ede41257427ea1c00f92aed67e85a3a36578a1488ce45a5823"
+    },
+    "postings_idx": {
+      "rows": 45740,
+      "sha256": "a9c40c9151a6760d8705ef31ffefb5724940218caceb7813d2b860a3ebe8797a"
+    }
+  },
+  "compaction": {
+    "blocks": 751783,
+    "payload_bytes": 381511873,
+    "seconds": 12.239567655138671
+  },
+  "compact_layout": {
+    "page_size": 4096,
+    "page_count": 765821,
+    "freelist_count": 104541
+  },
+  "control_bytes": 2718597120,
+  "compact_bytes": 3136802816,
+  "peak_rss_bytes": 44589056,
+  "memory_cgroup": {
+    "memory.max": "1073741824",
+    "memory.peak": "1073741824",
+    "memory.current": "1073590272",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 145478\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "notes": [
+    "Offline private-copy experiment; source must remain quiescent/checkpointed.",
+    "Control is byte-identical to source; both copies were byte-identical before compaction.",
+    "Only sealed payload row IDs and header block_id references change.",
+    "Payload order follows (term,last_id); this does not promise contiguous filesystem extents.",
+    "No VACUUM or FTS rewriting; all other stored tables and schema are independently hashed.",
+    "Compaction transaction is atomic; only the fully proven directory is published."
+  ]
+}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3min 26.614s
+CPU time consumed: 1min 19.148s
+Memory peak: 1.0G
+Memory swap peak: 0B

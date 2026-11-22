@@ -1,0 +1,17 @@
+Running as unit: fission-hybrid-cal-pool8000-rr1000-probes6144-12288.service; invocation ID: 3462f455f3f54ab5997a79b59ee834e3
+{"name": "calibration", "probes": 12288, "result": {"measurements": 32, "queries": 16, "latency_ms": {"p50": 138.35766445845366, "p95": 442.8931806702167, "mean": 194.25233941001352}, "text_ms": {"p50": 52.4380502756685, "p95": 388.5885751573369, "mean": 120.71659587672912}, "vector_ms": {"p50": 71.17610239982605, "p95": 94.79792585372924, "mean": 73.16196082532406}, "dense_recall_at_100": {"p50": 0.99, "p95": 1.0, "mean": 0.9478125}, "rrf_recall_at_10": {"p50": 1.0, "p95": 1.0, "mean": 0.965625}, "lexical_all_exact": true, "fusion_all_exact": true, "query_rss_max": 304680960, "rss_highwater_max": 480931840, "cgroup_peak": 737406976, "cgroup_current_max": 734568448, "cgroup_file_cache_max": 445112320, "cgroup_anon_max": 283361280, "cascade_owned_bytes_max": 237766928, "prefix_candidates": {"p50": 89671.0, "p95": 141446.75, "mean": 91135.5625}, "refined_candidates": {"p50": 8000.0, "p95": 8000.0, "mean": 8000}, "cascade_read_bytes": {"p50": 41037824.0, "p95": 54026854.4, "mean": 42147840}, "physical_read_bytes": {"p50": 51218432.0, "p95": 59326054.39999999, "mean": 49385728}, "user_cpu_ms": {"p50": 60.06, "p95": 97.44034999999992, "mean": 63.08649999999998}, "system_cpu_ms": {"p50": 23.838499999999982, "p95": 38.45939999999999, "mean": 25.414125000000013}}}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 6.727s
+CPU time consumed: 3.228s
+Memory peak: 612.0K
+Memory swap peak: 0B
+Running as unit: fission-hybrid-cal-pool16000-rr2000-probes6144-12288.service; invocation ID: a9e63fb469484dc88504e0aa4865de35
+{"name": "calibration", "probes": 12288, "result": {"measurements": 32, "queries": 16, "latency_ms": {"p50": 148.69481651112437, "p95": 458.69766282849014, "mean": 205.12640195374843}, "text_ms": {"p50": 52.4304264690727, "p95": 394.1263350425288, "mean": 120.46620552428067}, "vector_ms": {"p50": 82.50132393836975, "p95": 108.31084396839142, "mean": 84.28195837140083}, "dense_recall_at_100": {"p50": 0.99, "p95": 1.0, "mean": 0.9596875}, "rrf_recall_at_10": {"p50": 1.0, "p95": 1.0, "mean": 0.975}, "lexical_all_exact": true, "fusion_all_exact": true, "query_rss_max": 305643520, "rss_highwater_max": 480813056, "cgroup_peak": 738852864, "cgroup_current_max": 735928320, "cgroup_file_cache_max": 445046784, "cgroup_anon_max": 284209152, "cascade_owned_bytes_max": 238842928, "prefix_candidates": {"p50": 89671.0, "p95": 141446.75, "mean": 91135.5625}, "refined_candidates": {"p50": 16000.0, "p95": 16000.0, "mean": 16000}, "cascade_read_bytes": {"p50": 51830784.0, "p95": 66260992.0, "mean": 52874880}, "physical_read_bytes": {"p50": 62664704.0, "p95": 69705932.8, "mean": 60112768}, "user_cpu_ms": {"p50": 65.93949999999992, "p95": 102.55449999999993, "mean": 69.01690624999999}, "system_cpu_ms": {"p50": 24.54200000000001, "p95": 41.162699999999944, "mean": 26.427281250000004}}}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 7.088s
+CPU time consumed: 3.475s
+Memory peak: 256.0K
+Memory swap peak: 0B
+{"selection": null, "target_met": false}

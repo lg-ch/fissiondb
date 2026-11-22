@@ -182,15 +182,18 @@ static void sc_prepare(RcIndex*x,const PgCandidate*routes,uint32_t n,uint32_t*ne
 
 #include "static_cascade_pages.inc"
 
-static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st,ScCatPlan*filter,ScPrefixPages*pages){
-    RcIndex*x=ptr;if(!x||x->m.magic!=SC_MAGIC||!x->ring_ok||!q||!out||!values||!st||!probes||!pool||rr<10||pool<2*rr||pool>10000000||rr>1000000)return -1;
+static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t top_k,uint32_t*out,float*values,RcStats*st,ScCatPlan*filter,ScPrefixPages*pages){
+    RcIndex*x=ptr;if(!x||x->m.magic!=SC_MAGIC||!x->ring_ok||!q||!out||!values||!st||!probes||!pool||rr<10||pool<2*rr||pool>10000000||rr>1000000||!top_k||top_k>rr)return -1;
     if(pages&&(!filter||pages->owner!=x))return -1;
     memset(st,0,sizeof(*st));double begin=now_ms();if(probes>x->m.K)probes=x->m.K;
     PgCandidate*routes=malloc((size_t)probes*sizeof(*routes));RcWeights*weights=malloc((size_t)probes*sizeof(*weights));
     RcCandidate*hits=malloc((size_t)pool*sizeof(*hits));RcSecondary*tails=malloc((size_t)pool*sizeof(*tails));RcNeed*needs=malloc((size_t)pool*2*sizeof(*needs));
     PgCandidate*full=malloc((size_t)rr*2*sizeof(*full));uint32_t*selected=malloc((size_t)rr*4);
+    /* Preserve the old top-10 fast path; wider fusion windows need only a
+     * bounded result heap, not extra candidate scoring or vector reads. */
+    Hit inline_final[10],*final=top_k<=10?inline_final:malloc((size_t)top_k*sizeof(*final));
     RcBatch batch[2]={{0}};int result=-2;uint32_t rn=0,hn=0,nn=0,fn=0;float qn[1024]={0},qr[1024],norm=0,mx=0;int8_t q8[1024];
-    if(!routes||!weights||!hits||!tails||!needs||!full||!selected)goto done;
+    if(!routes||!weights||!hits||!tails||!needs||!full||!selected||!final)goto done;
     if(filter&&scf_plan_begin(filter))goto done;
     for(uint32_t d=0;d<x->m.input;d++)norm+=q[d]*q[d];if(!isfinite(norm)||norm<=0)goto done;
     for(uint32_t d=0;d<1024;d++){qn[d]=d<x->m.input?q[d]/sqrtf(norm):0;mx=fmaxf(mx,fabsf(qn[d]));}
@@ -270,14 +273,14 @@ suffix_stage:
     }
     st->stage2_scored=hn;qsort(full,fn,sizeof(*full),rc_route_cmp);uint32_t used=0;
     for(uint32_t i=0;i<fn&&used<rr;i++){int dup=0;for(uint32_t j=0;j<used;j++)if(full[selected[j]].id==full[i].id){dup=1;break;}if(!dup)selected[used++]=i;}
-    st->score_ms+=now_ms()-t;t=now_ms();Hit final[10];uint32_t finaln=0;
+    st->score_ms+=now_ms()-t;t=now_ms();uint32_t finaln=0;
     for(uint32_t first=0;first<used;first+=RC_WIDTH){RcBatch*b=batch;memset(b,0,sizeof(*b));b->count=used-first;if(b->count>RC_WIDTH)b->count=RC_WIDTH;
         for(uint32_t j=0;j<b->count;j++){uint64_t at=full[selected[first+j]].offset;b->offset[j]=at&~UINT64_C(4095);b->length[j]=rc_align(at-b->offset[j]+2048);b->data[j]=x->io[0]+j*8192;}
         if(rc_submit(x,b,x->log)||rc_wait(x,b,1))goto done;
         for(uint32_t j=0;j<b->count;j++){PgCandidate*c=full+selected[first+j];uint64_t at=c->offset;const uint16_t*v=(const uint16_t*)(b->data[j]+at-b->offset[j]);float vf[1024];row_f16_padded(v,vf,1024,1024);
             /* Same float16 decoder and SIMD float dot as the frozen engine. */
             float score=dotf(qn,vf,1024);Hit h={score,c->id};
-            if(finaln<10)heap_push(final,&finaln,h,0);else if(better(h,final[0])){heap_pop(final,&finaln,0);heap_push(final,&finaln,h,0);}st->rerank_bytes+=b->length[j];}
+            if(finaln<top_k)heap_push(final,&finaln,h,0);else if(better(h,final[0])){heap_pop(final,&finaln,0);heap_push(final,&finaln,h,0);}st->rerank_bytes+=b->length[j];}
         st->rerank_reads+=b->count;
     }
     qsort(final,finaln,sizeof(Hit),compare);for(uint32_t i=0;i<finaln;i++){out[i]=final[i].id;values[i]=final[i].score;}result=finaln;st->rerank_ms=now_ms()-t;
@@ -287,11 +290,15 @@ done:
         (uint64_t)pool*(sizeof(*hits)+sizeof(*tails)+2*sizeof(*needs))+(uint64_t)rr*(2*sizeof(*full)+4);
     if(filter)st->owned_bytes+=filter->stats->directory_bytes+filter->stats->scratch_bytes;
     if(pages)st->owned_bytes+=sizeof(*pages)+pages->h.page_count*sizeof(uint64_t);
+    if(top_k>10){st->owned_bytes+=(uint64_t)top_k*sizeof(*final);free(final);}
     free(routes);free(weights);free(hits);free(tails);free(needs);free(full);free(selected);return result;
 }
 
+int sc_query_k(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t top_k,uint32_t*out,float*values,RcStats*st){
+    return sc_query_impl(ptr,q,probes,pool,rr,top_k,out,values,st,NULL,NULL);
+}
 int sc_query(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t*out,float*values,RcStats*st){
-    return sc_query_impl(ptr,q,probes,pool,rr,out,values,st,NULL,NULL);
+    return sc_query_k(ptr,q,probes,pool,rr,10,out,values,st);
 }
 int sc_query_filtered(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,
                      void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
@@ -299,7 +306,7 @@ int sc_query_filtered(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint3
     if(!cstats)return -1;memset(cstats,0,sizeof(*cstats));
     if(!nfields)return sc_query(ptr,q,probes,pool,rr,out,scores,stats);
     ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,.lengths=lengths,.stats=cstats};
-    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p,NULL);scc_plan_clear(&p);
+    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,10,out,scores,stats,&p,NULL);scc_plan_clear(&p);
     if(stats)stats->total_ms=now_ms()-begin;return result;
 }
 
@@ -310,25 +317,32 @@ int sc_query_filtered_paged(void*ptr,const float*q,uint32_t probes,uint32_t pool
     if(!nfields)return sc_query_filtered(ptr,q,probes,pool,rr,columns,values,lengths,nfields,out,scores,stats,cstats);
     if(!cstats)return -1;memset(cstats,0,sizeof(*cstats));
     ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,.lengths=lengths,.stats=cstats};
-    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p,pages);scc_plan_clear(&p);
+    double begin=now_ms();int result=sc_query_impl(ptr,q,probes,pool,rr,10,out,scores,stats,&p,pages);scc_plan_clear(&p);
     if(stats)stats->total_ms=now_ms()-begin;return result;
 }
 
 /* Category IN groups and exact ordered ranges are all intersected. Existing
  * categorical entry points and persisted categorical files remain compatible. */
-int sc_query_where(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,
+int sc_query_where_k(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t top_k,
                    void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
                    const ScRangePredicate*ranges,uint32_t nranges,
                    uint32_t*out,float*scores,RcStats*stats,ScCategoryStats*cstats,void*pages){
     if(!cstats||nfields>8||nranges>8||nfields+nranges>8||(nranges&&!ranges))return -1;
     memset(cstats,0,sizeof(*cstats));
-    if(!nfields&&!nranges)return sc_query(ptr,q,probes,pool,rr,out,scores,stats);
+    if(!nfields&&!nranges)return sc_query_k(ptr,q,probes,pool,rr,top_k,out,scores,stats);
     ScRangePlan ordered={.predicates=ranges,.count=nranges};
     ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,
         .lengths=lengths,.stats=cstats,.range_plan=nranges?&ordered:NULL};
     double begin=now_ms();
-    int result=sc_query_impl(ptr,q,probes,pool,rr,out,scores,stats,&p,pages);scc_plan_clear(&p);
+    int result=sc_query_impl(ptr,q,probes,pool,rr,top_k,out,scores,stats,&p,pages);scc_plan_clear(&p);
     if(stats)stats->total_ms=now_ms()-begin;return result;
+}
+int sc_query_where(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,
+                   void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
+                   const ScRangePredicate*ranges,uint32_t nranges,
+                   uint32_t*out,float*scores,RcStats*stats,ScCategoryStats*cstats,void*pages){
+    return sc_query_where_k(ptr,q,probes,pool,rr,10,columns,values,lengths,nfields,
+        ranges,nranges,out,scores,stats,cstats,pages);
 }
 
 /* The reference uses the public frozen engine and an explicitly prepared

@@ -1,0 +1,17 @@
+{
+  "state": "complete",
+  "done": 72,
+  "result": {
+    "measurements": 72,
+    "completed": 72,
+    "timeouts": 0,
+    "errors": 0,
+    "p50_ms": 482.0980611257255,
+    "p95_ms": 4697.417416260579,
+    "completed_p50_ms": 482.0980611257255,
+    "completed_p95_ms": 4697.417416260579,
+    "mean_physical_read_bytes": 63277340.44444445,
+    "mean_user_cpu_ms": 585.4026111111114,
+    "mean_system_cpu_ms": 46.234486111111096
+  }
+}

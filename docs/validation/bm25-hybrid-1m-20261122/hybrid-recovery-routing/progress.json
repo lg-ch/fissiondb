@@ -1,0 +1,15 @@
+{
+  "state": "complete",
+  "completed": [
+    "pool16000-rr2000-probes24576"
+  ],
+  "selection": {
+    "pool": 16000,
+    "rerank": 2000,
+    "probes": 24576,
+    "lexical_window": 100,
+    "vector_window": 100,
+    "rank_constant": 60,
+    "top_k": 10
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-11-22T09:56:21.649372+00:00",
+  "configuration": "/home/chatelet/fission-bm25-cascade-1m-20261122/config.json",
+  "configuration_sha256": "0e619b60750c5fb3a077d14ef0d5492bb162b84b613cc9f8314db3750f533755",
+  "source_links": {
+    "report.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/report.json",
+      "device": 66306,
+      "inode": 19171409,
+      "size": 17998,
+      "mtime_ns": 1795338788903074598
+    },
+    "docids.jsonl.gz": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/docids.jsonl.gz",
+      "device": 66306,
+      "inode": 19171400,
+      "size": 15388526,
+      "mtime_ns": 1795338751531056986
+    },
+    "base.f16bin": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/base.f16bin",
+      "device": 66306,
+      "inode": 19171404,
+      "size": 2048000008,
+      "mtime_ns": 1795338759931180953
+    },
+    "text.db": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/text.db",
+      "device": 66306,
+      "inode": 19171397,
+      "size": 2718597120,
+      "mtime_ns": 1795338730065729802
+    },
+    "cascade256-subset": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade256-subset",
+      "device": 66306,
+      "inode": 19171405,
+      "size": 4096,
+      "mtime_ns": 1795338786715562004
+    },
+    "alignment.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/alignment.json",
+      "device": 66306,
+      "inode": 19171402,
+      "size": 78449,
+      "mtime_ns": 1795338751555057343
+    },
+    "cascade.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/cascade.json",
+      "device": 66306,
+      "inode": 19171410,
+      "size": 628,
+      "mtime_ns": 1795338788668490147
+    },
+    "vectors.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/vectors.json",
+      "device": 66306,
+      "inode": 19171403,
+      "size": 153,
+      "mtime_ns": 1795338759937654855
+    },
+    "vector-proofs.json": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/vector-proofs.json",
+      "device": 66306,
+      "inode": 19171396,
+      "size": 40029,
+      "mtime_ns": 1795338752741689070
+    },
+    "local_to_global.u32": {
+      "target": "/home/chatelet/fission-bm25-cascade-1m-20261122/local_to_global.u32",
+      "device": 66306,
+      "inode": 19171401,
+      "size": 4000000,
+      "mtime_ns": 1795338751551057284
+    }
+  },
+  "prior_panel": "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.json",
+  "seed": 20261123,
+  "reused_calibration": 16,
+  "new_validation": 64,
+  "panel_memory_max": 1000000000,
+  "dense_memory_max": 8000000000,
+  "swap_max": 0,
+  "cpu": 17,
+  "source_code_sha256": "b067f7bbac176213c8e6f3023a056a7cd0deeca6585b86f5357b16b5ca1dfe38"
+}

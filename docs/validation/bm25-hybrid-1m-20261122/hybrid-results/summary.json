@@ -1,0 +1,1566 @@
+{
+  "verified": true,
+  "failures": [],
+  "calibration": {
+    "selection": {
+      "baseline": {
+        "probes": 12288,
+        "lexical_window": 100,
+        "vector_window": 100,
+        "calibration_rrf_recall": 0.94375,
+        "calibration_p50_ms": 112.99118492752314,
+        "calibration_target_met": false
+      },
+      "alternative": null
+    },
+    "target": 0.98,
+    "target_met": false,
+    "attempts": [
+      {
+        "probes": 768,
+        "lexical_window": 100,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 144.86472494900227,
+          "p95": 546.1252450477332,
+          "mean": 224.24438275629655
+        },
+        "text_ms": {
+          "p50": 128.40256816707551,
+          "p95": 529.8140286467969,
+          "mean": 207.59858301607892
+        },
+        "vector_ms": {
+          "p50": 16.32497215270996,
+          "p95": 17.68079400062561,
+          "mean": 16.298029094934464
+        },
+        "dense_recall_at_100": {
+          "p50": 0.92,
+          "p95": 0.99,
+          "mean": 0.835
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.95,
+          "p95": 1.0,
+          "mean": 0.89375
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 298160128,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 727912448,
+        "cgroup_current_max": 727912448,
+        "cgroup_file_cache_max": 444973056,
+        "cgroup_anon_max": 276840448,
+        "cascade_owned_bytes_max": 230864688,
+        "prefix_candidates": {
+          "p50": 7659.5,
+          "p95": 12909.75,
+          "mean": 8014.25
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 6668288.0,
+          "p95": 7492608.0,
+          "mean": 6722816
+        },
+        "physical_read_bytes": {
+          "p50": 14823424.0,
+          "p95": 46477312.0,
+          "mean": 21198592
+        },
+        "user_cpu_ms": {
+          "p50": 32.53200000000001,
+          "p95": 68.04050000000001,
+          "mean": 36.97337499999999
+        },
+        "system_cpu_ms": {
+          "p50": 14.567999999999984,
+          "p95": 37.78675000000002,
+          "mean": 17.676750000000002
+        }
+      },
+      {
+        "probes": 1536,
+        "lexical_window": 100,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 51.18245491757989,
+          "p95": 89.61891033686697,
+          "mean": 54.65860536787659
+        },
+        "text_ms": {
+          "p50": 29.533106833696365,
+          "p95": 66.76220428198576,
+          "mean": 33.062849688576534
+        },
+        "vector_ms": {
+          "p50": 21.190195560455322,
+          "p95": 23.057363390922546,
+          "mean": 21.27199837565422
+        },
+        "dense_recall_at_100": {
+          "p50": 0.945,
+          "p95": 1.0,
+          "mean": 0.868125
+        },
+        "rrf_recall_at_10": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.925
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 298217472,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 728137728,
+        "cgroup_current_max": 728133632,
+        "cgroup_file_cache_max": 445046784,
+        "cgroup_anon_max": 276856832,
+        "cascade_owned_bytes_max": 231288624,
+        "prefix_candidates": {
+          "p50": 14972.5,
+          "p95": 24507.5,
+          "mean": 16040.0625
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 9932800.0,
+          "p95": 11264000.0,
+          "mean": 10035200
+        },
+        "physical_read_bytes": {
+          "p50": 9932800.0,
+          "p95": 11264000.0,
+          "mean": 10035200
+        },
+        "user_cpu_ms": {
+          "p50": 32.89399999999998,
+          "p95": 64.0889999999999,
+          "mean": 36.322562500000004
+        },
+        "system_cpu_ms": {
+          "p50": 12.985499999999984,
+          "p95": 21.39524999999992,
+          "mean": 13.027187499999982
+        }
+      },
+      {
+        "probes": 3072,
+        "lexical_window": 100,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 60.68474007770419,
+          "p95": 99.65292178094387,
+          "mean": 63.947725924663246
+        },
+        "text_ms": {
+          "p50": 29.36776145361364,
+          "p95": 66.76374038215727,
+          "mean": 32.97920120530762
+        },
+        "vector_ms": {
+          "p50": 30.675703287124634,
+          "p95": 33.00313377380371,
+          "mean": 30.649515211582184
+        },
+        "dense_recall_at_100": {
+          "p50": 0.9450000000000001,
+          "p95": 1.0,
+          "mean": 0.883125
+        },
+        "rrf_recall_at_10": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.93125
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 298979328,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 729112576,
+        "cgroup_current_max": 729108480,
+        "cgroup_file_cache_max": 445255680,
+        "cgroup_anon_max": 277659648,
+        "cascade_owned_bytes_max": 232136496,
+        "prefix_candidates": {
+          "p50": 29420.5,
+          "p95": 44921.0,
+          "mean": 31436.875
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 15763456.0,
+          "p95": 17299456.0,
+          "mean": 15657216
+        },
+        "physical_read_bytes": {
+          "p50": 15763456.0,
+          "p95": 17299456.0,
+          "mean": 15657216
+        },
+        "user_cpu_ms": {
+          "p50": 36.50150000000008,
+          "p95": 69.66550000000011,
+          "mean": 43.46806249999999
+        },
+        "system_cpu_ms": {
+          "p50": 14.315999999999995,
+          "p95": 21.343,
+          "mean": 12.364937499999993
+        }
+      },
+      {
+        "probes": 6144,
+        "lexical_window": 100,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 78.73396831564605,
+          "p95": 125.75542367994785,
+          "mean": 83.34287907928228
+        },
+        "text_ms": {
+          "p50": 29.31236894801259,
+          "p95": 66.68875191826373,
+          "mean": 32.977540424326435
+        },
+        "vector_ms": {
+          "p50": 48.654011487960815,
+          "p95": 59.0045405626297,
+          "mean": 50.03641730546951
+        },
+        "dense_recall_at_100": {
+          "p50": 0.965,
+          "p95": 1.0,
+          "mean": 0.895
+        },
+        "rrf_recall_at_10": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.94375
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 300769280,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 730923008,
+        "cgroup_current_max": 730923008,
+        "cgroup_file_cache_max": 445358080,
+        "cgroup_anon_max": 279429120,
+        "cascade_owned_bytes_max": 233832240,
+        "prefix_candidates": {
+          "p50": 58900.5,
+          "p95": 81997.0,
+          "mean": 61955.3125
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 26251264.0,
+          "p95": 27798528.0,
+          "mean": 25696512
+        },
+        "physical_read_bytes": {
+          "p50": 26251264.0,
+          "p95": 27798528.0,
+          "mean": 25696512
+        },
+        "user_cpu_ms": {
+          "p50": 51.059500000000035,
+          "p95": 77.05349999999999,
+          "mean": 52.422375000000024
+        },
+        "system_cpu_ms": {
+          "p50": 14.966000000000035,
+          "p95": 27.39800000000003,
+          "mean": 15.779625000000006
+        }
+      },
+      {
+        "probes": 12288,
+        "lexical_window": 100,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 112.99118492752314,
+          "p95": 156.58084559254348,
+          "mean": 116.02039932040498
+        },
+        "text_ms": {
+          "p50": 29.46556988172233,
+          "p95": 66.69844104908407,
+          "mean": 33.057553810067475
+        },
+        "vector_ms": {
+          "p50": 83.70773601531982,
+          "p95": 87.82450735569,
+          "mean": 82.56602784991264
+        },
+        "dense_recall_at_100": {
+          "p50": 0.97,
+          "p95": 1.0,
+          "mean": 0.91125
+        },
+        "rrf_recall_at_10": {
+          "p50": 1.0,
+          "p95": 1.0,
+          "mean": 0.94375
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304504832,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 734834688,
+        "cgroup_file_cache_max": 445558784,
+        "cgroup_anon_max": 283185152,
+        "cascade_owned_bytes_max": 237223728,
+        "prefix_candidates": {
+          "p50": 118375.0,
+          "p95": 148518.5,
+          "mean": 120315.8125
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 44625920.0,
+          "p95": 46243840.0,
+          "mean": 44104960
+        },
+        "physical_read_bytes": {
+          "p50": 44625920.0,
+          "p95": 46243840.0,
+          "mean": 44104960
+        },
+        "user_cpu_ms": {
+          "p50": 68.8120000000001,
+          "p95": 100.98949999999984,
+          "mean": 70.43462499999997
+        },
+        "system_cpu_ms": {
+          "p50": 19.94700000000005,
+          "p95": 29.607000000000163,
+          "mean": 21.375687500000033
+        }
+      },
+      {
+        "probes": 768,
+        "lexical_window": 50,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 43.887038016691804,
+          "p95": 79.83744610100985,
+          "mean": 47.63178515713662
+        },
+        "text_ms": {
+          "p50": 27.595560997724533,
+          "p95": 62.70007730927318,
+          "mean": 31.356388761196285
+        },
+        "vector_ms": {
+          "p50": 16.065171241760254,
+          "p95": 17.32681715488434,
+          "mean": 15.997470825910568
+        },
+        "dense_recall_at_100": {
+          "p50": 0.92,
+          "p95": 0.99,
+          "mean": 0.835
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.9,
+          "p95": 1.0,
+          "mean": 0.8375
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304504832,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 735748096,
+        "cgroup_file_cache_max": 446328832,
+        "cgroup_anon_max": 283185152,
+        "cascade_owned_bytes_max": 230864688,
+        "prefix_candidates": {
+          "p50": 7659.5,
+          "p95": 12909.75,
+          "mean": 8014.25
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 6668288.0,
+          "p95": 7492608.0,
+          "mean": 6722816
+        },
+        "physical_read_bytes": {
+          "p50": 6723584.0,
+          "p95": 7492608.0,
+          "mean": 6764032
+        },
+        "user_cpu_ms": {
+          "p50": 28.301999999999605,
+          "p95": 54.5739999999999,
+          "mean": 32.642249999999926
+        },
+        "system_cpu_ms": {
+          "p50": 11.010499999999812,
+          "p95": 22.452000000000027,
+          "mean": 10.980625000000035
+        }
+      },
+      {
+        "probes": 1536,
+        "lexical_window": 50,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 49.03963813558221,
+          "p95": 85.80387069378048,
+          "mean": 52.753234369447455
+        },
+        "text_ms": {
+          "p50": 27.2708002012223,
+          "p95": 63.06583934929222,
+          "mean": 31.122256797971204
+        },
+        "vector_ms": {
+          "p50": 21.544276475906372,
+          "p95": 22.839455008506775,
+          "mean": 21.35228419303894
+        },
+        "dense_recall_at_100": {
+          "p50": 0.945,
+          "p95": 1.0,
+          "mean": 0.868125
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.9,
+          "p95": 1.0,
+          "mean": 0.86875
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304504832,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 735735808,
+        "cgroup_file_cache_max": 446373888,
+        "cgroup_anon_max": 283185152,
+        "cascade_owned_bytes_max": 231288624,
+        "prefix_candidates": {
+          "p50": 14972.5,
+          "p95": 24507.5,
+          "mean": 16040.0625
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 9932800.0,
+          "p95": 11264000.0,
+          "mean": 10035200
+        },
+        "physical_read_bytes": {
+          "p50": 9932800.0,
+          "p95": 11264000.0,
+          "mean": 10035200
+        },
+        "user_cpu_ms": {
+          "p50": 35.96050000000028,
+          "p95": 64.12275000000034,
+          "mean": 36.77956250000014
+        },
+        "system_cpu_ms": {
+          "p50": 9.765000000000024,
+          "p95": 21.009250000000034,
+          "mean": 10.586312500000014
+        }
+      },
+      {
+        "probes": 3072,
+        "lexical_window": 50,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 58.82030003704131,
+          "p95": 95.83662974182516,
+          "mean": 62.084907258395106
+        },
+        "text_ms": {
+          "p50": 27.352080680429935,
+          "p95": 63.190016779117286,
+          "mean": 31.1372043506708
+        },
+        "vector_ms": {
+          "p50": 30.784616231918335,
+          "p95": 32.91905868053436,
+          "mean": 30.595075458288193
+        },
+        "dense_recall_at_100": {
+          "p50": 0.9450000000000001,
+          "p95": 1.0,
+          "mean": 0.883125
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.9,
+          "p95": 1.0,
+          "mean": 0.875
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304504832,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 735924224,
+        "cgroup_file_cache_max": 446492672,
+        "cgroup_anon_max": 283185152,
+        "cascade_owned_bytes_max": 232136496,
+        "prefix_candidates": {
+          "p50": 29420.5,
+          "p95": 44921.0,
+          "mean": 31436.875
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 15763456.0,
+          "p95": 17299456.0,
+          "mean": 15657216
+        },
+        "physical_read_bytes": {
+          "p50": 15763456.0,
+          "p95": 17299456.0,
+          "mean": 15657216
+        },
+        "user_cpu_ms": {
+          "p50": 40.9609999999998,
+          "p95": 68.3539999999998,
+          "mean": 42.461437499999974
+        },
+        "system_cpu_ms": {
+          "p50": 10.153999999999996,
+          "p95": 18.438999999999652,
+          "mean": 11.508499999999962
+        }
+      },
+      {
+        "probes": 6144,
+        "lexical_window": 50,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 76.62614341825247,
+          "p95": 114.4050172297284,
+          "mean": 79.79149351012893
+        },
+        "text_ms": {
+          "p50": 27.259215945377946,
+          "p95": 63.12082812655717,
+          "mean": 31.246804719557986
+        },
+        "vector_ms": {
+          "p50": 48.90486931800842,
+          "p95": 52.00191593170166,
+          "mean": 48.237708419561386
+        },
+        "dense_recall_at_100": {
+          "p50": 0.965,
+          "p95": 1.0,
+          "mean": 0.895
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.9,
+          "p95": 1.0,
+          "mean": 0.8875
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304504832,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 736096256,
+        "cgroup_file_cache_max": 446631936,
+        "cgroup_anon_max": 283185152,
+        "cascade_owned_bytes_max": 233832240,
+        "prefix_candidates": {
+          "p50": 58900.5,
+          "p95": 81997.0,
+          "mean": 61955.3125
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 26251264.0,
+          "p95": 27798528.0,
+          "mean": 25696512
+        },
+        "physical_read_bytes": {
+          "p50": 26251264.0,
+          "p95": 27798528.0,
+          "mean": 25696512
+        },
+        "user_cpu_ms": {
+          "p50": 46.392500000000055,
+          "p95": 74.40824999999984,
+          "mean": 50.23187499999998
+        },
+        "system_cpu_ms": {
+          "p50": 15.225000000000044,
+          "p95": 26.477500000000042,
+          "mean": 16.160812499999956
+        }
+      },
+      {
+        "probes": 12288,
+        "lexical_window": 50,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 111.55302007682621,
+          "p95": 152.73858176078647,
+          "mean": 114.54499402316287
+        },
+        "text_ms": {
+          "p50": 27.47098496183753,
+          "p95": 63.263449585065246,
+          "mean": 31.37636632891372
+        },
+        "vector_ms": {
+          "p50": 82.88252544403076,
+          "p95": 89.10834312438965,
+          "mean": 82.82632407546043
+        },
+        "dense_recall_at_100": {
+          "p50": 0.97,
+          "p95": 1.0,
+          "mean": 0.91125
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.9,
+          "p95": 1.0,
+          "mean": 0.89375
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304902144,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 736567296,
+        "cgroup_file_cache_max": 446803968,
+        "cgroup_anon_max": 283566080,
+        "cascade_owned_bytes_max": 237223728,
+        "prefix_candidates": {
+          "p50": 118375.0,
+          "p95": 148518.5,
+          "mean": 120315.8125
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 44625920.0,
+          "p95": 46243840.0,
+          "mean": 44104960
+        },
+        "physical_read_bytes": {
+          "p50": 44625920.0,
+          "p95": 46243840.0,
+          "mean": 44104960
+        },
+        "user_cpu_ms": {
+          "p50": 67.04799999999977,
+          "p95": 95.96899999999998,
+          "mean": 69.77143750000003
+        },
+        "system_cpu_ms": {
+          "p50": 19.371999999999723,
+          "p95": 31.228750000000026,
+          "mean": 20.583562499999985
+        }
+      },
+      {
+        "probes": 768,
+        "lexical_window": 20,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 39.281640434637666,
+          "p95": 73.20288382470608,
+          "mean": 43.8439559948165
+        },
+        "text_ms": {
+          "p50": 22.968123899772763,
+          "p95": 57.468942482955754,
+          "mean": 27.728551503969356
+        },
+        "vector_ms": {
+          "p50": 15.97197937965393,
+          "p95": 16.713823199272156,
+          "mean": 15.850980669260025
+        },
+        "dense_recall_at_100": {
+          "p50": 0.92,
+          "p95": 0.99,
+          "mean": 0.835
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.75,
+          "p95": 1.0,
+          "mean": 0.6875
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304902144,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 737009664,
+        "cgroup_file_cache_max": 447172608,
+        "cgroup_anon_max": 283582464,
+        "cascade_owned_bytes_max": 230864688,
+        "prefix_candidates": {
+          "p50": 7659.5,
+          "p95": 12909.75,
+          "mean": 8014.25
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 6668288.0,
+          "p95": 7492608.0,
+          "mean": 6722816
+        },
+        "physical_read_bytes": {
+          "p50": 6674432.0,
+          "p95": 7492608.0,
+          "mean": 6744320
+        },
+        "user_cpu_ms": {
+          "p50": 27.650000000000396,
+          "p95": 49.14850000000026,
+          "mean": 29.924249999999873
+        },
+        "system_cpu_ms": {
+          "p50": 6.908499999999984,
+          "p95": 20.855500000000138,
+          "mean": 10.037375000000015
+        }
+      },
+      {
+        "probes": 1536,
+        "lexical_window": 20,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 44.71452999860048,
+          "p95": 79.59591445978731,
+          "mean": 49.4241614069324
+        },
+        "text_ms": {
+          "p50": 22.94807555153966,
+          "p95": 58.322418364696205,
+          "mean": 27.550904487725347
+        },
+        "vector_ms": {
+          "p50": 21.42056441307068,
+          "p95": 23.559983015060425,
+          "mean": 21.58140656352043
+        },
+        "dense_recall_at_100": {
+          "p50": 0.945,
+          "p95": 1.0,
+          "mean": 0.868125
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.75,
+          "p95": 1.0,
+          "mean": 0.7125
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304902144,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 737202176,
+        "cgroup_file_cache_max": 447352832,
+        "cgroup_anon_max": 283582464,
+        "cascade_owned_bytes_max": 231288624,
+        "prefix_candidates": {
+          "p50": 14972.5,
+          "p95": 24507.5,
+          "mean": 16040.0625
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 9932800.0,
+          "p95": 11264000.0,
+          "mean": 10035200
+        },
+        "physical_read_bytes": {
+          "p50": 9932800.0,
+          "p95": 11264000.0,
+          "mean": 10035200
+        },
+        "user_cpu_ms": {
+          "p50": 27.724499999999708,
+          "p95": 57.27025000000063,
+          "mean": 32.815312500000026
+        },
+        "system_cpu_ms": {
+          "p50": 9.977499999999973,
+          "p95": 20.183250000000097,
+          "mean": 10.983249999999972
+        }
+      },
+      {
+        "probes": 3072,
+        "lexical_window": 20,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 54.106734693050385,
+          "p95": 88.0182107212022,
+          "mean": 58.49733736249618
+        },
+        "text_ms": {
+          "p50": 22.853371454402804,
+          "p95": 57.6617147307843,
+          "mean": 27.556722576264292
+        },
+        "vector_ms": {
+          "p50": 30.949097394943237,
+          "p95": 33.01440370082855,
+          "mean": 30.635196179151535
+        },
+        "dense_recall_at_100": {
+          "p50": 0.9450000000000001,
+          "p95": 1.0,
+          "mean": 0.883125
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.8,
+          "p95": 1.0,
+          "mean": 0.725
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304902144,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 737370112,
+        "cgroup_file_cache_max": 447504384,
+        "cgroup_anon_max": 283582464,
+        "cascade_owned_bytes_max": 232136496,
+        "prefix_candidates": {
+          "p50": 29420.5,
+          "p95": 44921.0,
+          "mean": 31436.875
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 15763456.0,
+          "p95": 17299456.0,
+          "mean": 15657216
+        },
+        "physical_read_bytes": {
+          "p50": 15763456.0,
+          "p95": 17299456.0,
+          "mean": 15657216
+        },
+        "user_cpu_ms": {
+          "p50": 37.22649999999916,
+          "p95": 61.68999999999958,
+          "mean": 38.744624999999644
+        },
+        "system_cpu_ms": {
+          "p50": 11.004999999999932,
+          "p95": 20.179750000000052,
+          "mean": 11.54731249999999
+        }
+      },
+      {
+        "probes": 6144,
+        "lexical_window": 20,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 72.26621173322201,
+          "p95": 105.30298843514174,
+          "mean": 76.20324779418297
+        },
+        "text_ms": {
+          "p50": 22.925155935809016,
+          "p95": 57.793668704107404,
+          "mean": 27.65393233858049
+        },
+        "vector_ms": {
+          "p50": 48.67306160926819,
+          "p95": 52.1567097902298,
+          "mean": 48.21804693341255
+        },
+        "dense_recall_at_100": {
+          "p50": 0.965,
+          "p95": 1.0,
+          "mean": 0.895
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.8,
+          "p95": 1.0,
+          "mean": 0.7375
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 304902144,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 737411072,
+        "cgroup_current_max": 737361920,
+        "cgroup_file_cache_max": 447610880,
+        "cgroup_anon_max": 283582464,
+        "cascade_owned_bytes_max": 233832240,
+        "prefix_candidates": {
+          "p50": 58900.5,
+          "p95": 81997.0,
+          "mean": 61955.3125
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 26251264.0,
+          "p95": 27798528.0,
+          "mean": 25696512
+        },
+        "physical_read_bytes": {
+          "p50": 26251264.0,
+          "p95": 27798528.0,
+          "mean": 25696512
+        },
+        "user_cpu_ms": {
+          "p50": 45.53800000000052,
+          "p95": 68.13000000000046,
+          "mean": 47.49131250000005
+        },
+        "system_cpu_ms": {
+          "p50": 14.604500000000131,
+          "p95": 21.942499999999754,
+          "mean": 15.238625000000006
+        }
+      },
+      {
+        "probes": 12288,
+        "lexical_window": 20,
+        "measurements": 16,
+        "queries": 16,
+        "latency_ms": {
+          "p50": 106.62847035564482,
+          "p95": 140.32945677172393,
+          "mean": 110.09746373747475
+        },
+        "text_ms": {
+          "p50": 22.9289080016315,
+          "p95": 57.966688415035605,
+          "mean": 27.677085221512243
+        },
+        "vector_ms": {
+          "p50": 82.94631147384644,
+          "p95": 86.49670767784119,
+          "mean": 82.07592469453812
+        },
+        "dense_recall_at_100": {
+          "p50": 0.97,
+          "p95": 1.0,
+          "mean": 0.91125
+        },
+        "rrf_recall_at_10": {
+          "p50": 0.8,
+          "p95": 1.0,
+          "mean": 0.74375
+        },
+        "lexical_all_exact": true,
+        "fusion_all_exact": true,
+        "query_rss_max": 305360896,
+        "rss_highwater_max": 480878592,
+        "cgroup_peak": 738025472,
+        "cgroup_current_max": 738021376,
+        "cgroup_file_cache_max": 447672320,
+        "cgroup_anon_max": 283967488,
+        "cascade_owned_bytes_max": 237223728,
+        "prefix_candidates": {
+          "p50": 118375.0,
+          "p95": 148518.5,
+          "mean": 120315.8125
+        },
+        "refined_candidates": {
+          "p50": 4000.0,
+          "p95": 4000.0,
+          "mean": 4000
+        },
+        "cascade_read_bytes": {
+          "p50": 44625920.0,
+          "p95": 46243840.0,
+          "mean": 44104960
+        },
+        "physical_read_bytes": {
+          "p50": 44625920.0,
+          "p95": 46243840.0,
+          "mean": 44104960
+        },
+        "user_cpu_ms": {
+          "p50": 63.553499999999374,
+          "p95": 85.55999999999919,
+          "mean": 64.96481249999975
+        },
+        "system_cpu_ms": {
+          "p50": 19.841999999999913,
+          "p95": 34.036000000000065,
+          "mean": 21.22674999999999
+        }
+      }
+    ]
+  },
+  "validation": {
+    "retained/baseline": {
+      "measurements": 128,
+      "queries": 64,
+      "latency_ms": {
+        "p50": 126.60274491645396,
+        "p95": 451.6930515645072,
+        "mean": 181.10509676625952
+      },
+      "text_ms": {
+        "p50": 43.1297009345144,
+        "p95": 368.9041693462059,
+        "mean": 98.69878715107916
+      },
+      "vector_ms": {
+        "p50": 81.94909405708313,
+        "p95": 87.40232143402099,
+        "mean": 82.01159504801035
+      },
+      "dense_recall_at_100": {
+        "p50": 0.95,
+        "p95": 1.0,
+        "mean": 0.90078125
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9328125
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "query_rss_max": 304500736,
+      "rss_highwater_max": 480911360,
+      "cgroup_peak": 908673024,
+      "cgroup_current_max": 908664832,
+      "cgroup_file_cache_max": 618639360,
+      "cgroup_anon_max": 283181056,
+      "cascade_owned_bytes_max": 237223728,
+      "prefix_candidates": {
+        "p50": 120704.0,
+        "p95": 155708.0,
+        "mean": 120549.1875
+      },
+      "refined_candidates": {
+        "p50": 4000.0,
+        "p95": 4000.0,
+        "mean": 4000
+      },
+      "cascade_read_bytes": {
+        "p50": 43952128.0,
+        "p95": 46575616.0,
+        "mean": 43731200
+      },
+      "physical_read_bytes": {
+        "p50": 46178304.0,
+        "p95": 69857280.0,
+        "mean": 50056832
+      },
+      "user_cpu_ms": {
+        "p50": 62.69399999999992,
+        "p95": 109.67575000000004,
+        "mean": 69.10085156249998
+      },
+      "system_cpu_ms": {
+        "p50": 20.75300000000002,
+        "p95": 43.88674999999994,
+        "mean": 23.8671875
+      }
+    },
+    "evicted/baseline": {
+      "measurements": 128,
+      "queries": 64,
+      "latency_ms": {
+        "p50": 483.6722679901868,
+        "p95": 1295.7823233911768,
+        "mean": 574.5709934053593
+      },
+      "text_ms": {
+        "p50": 406.83210198767483,
+        "p95": 1207.8101126477122,
+        "mean": 490.9438316753949
+      },
+      "vector_ms": {
+        "p50": 83.2551794052124,
+        "p95": 88.85735423564911,
+        "mean": 83.21981599926949
+      },
+      "dense_recall_at_100": {
+        "p50": 0.95,
+        "p95": 1.0,
+        "mean": 0.90078125
+      },
+      "rrf_recall_at_10": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "mean": 0.9328125
+      },
+      "lexical_all_exact": true,
+      "fusion_all_exact": true,
+      "query_rss_max": 283529216,
+      "rss_highwater_max": 480907264,
+      "cgroup_peak": 675467264,
+      "cgroup_current_max": 585588736,
+      "cgroup_file_cache_max": 317632512,
+      "cgroup_anon_max": 262209536,
+      "cascade_owned_bytes_max": 237223728,
+      "prefix_candidates": {
+        "p50": 120704.0,
+        "p95": 155708.0,
+        "mean": 120549.1875
+      },
+      "refined_candidates": {
+        "p50": 4000.0,
+        "p95": 4000.0,
+        "mean": 4000
+      },
+      "cascade_read_bytes": {
+        "p50": 43952128.0,
+        "p95": 46575616.0,
+        "mean": 43731200
+      },
+      "physical_read_bytes": {
+        "p50": 72407040.0,
+        "p95": 132108288.0,
+        "mean": 78966912
+      },
+      "user_cpu_ms": {
+        "p50": 65.65900000000002,
+        "p95": 117.41065000000012,
+        "mean": 72.78767968750002
+      },
+      "system_cpu_ms": {
+        "p50": 32.34750000000008,
+        "p95": 72.90160000000004,
+        "mean": 36.223679687499995
+      }
+    }
+  },
+  "runs": {
+    "retained-0-baseline": {
+      "text_open_seconds": 0.003465936053544283,
+      "cascade_open_seconds": 0.27643768675625324,
+      "lexical_warmup_seconds": 0.005750571843236685,
+      "after_close": {
+        "maxrss_bytes": 480911360,
+        "rss_bytes": 92303360,
+        "memory.current": "696193024",
+        "memory.peak": "908410880",
+        "memory.max": "999997440",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cgroup_memory_stat": {
+          "anon": 71045120,
+          "file": 618651648,
+          "kernel": 6225920,
+          "kernel_stack": 0,
+          "pagetables": 700416,
+          "sec_pagetables": 0,
+          "percpu": 352,
+          "sock": 0,
+          "vmalloc": 0,
+          "shmem": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "file_mapped": 0,
+          "file_dirty": 589824,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 0,
+          "active_anon": 71045120,
+          "inactive_file": 618651648,
+          "active_file": 0,
+          "unevictable": 0,
+          "slab_reclaimable": 5411592,
+          "slab_unreclaimable": 103440,
+          "slab": 5515032,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "workingset_nodereclaim": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgpromote_success": 0,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 125612,
+          "pgmajfault": 0,
+          "pgrefill": 0,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "numa_hint_faults": 0
+        }
+      }
+    },
+    "retained-1-baseline": {
+      "text_open_seconds": 0.0034746406599879265,
+      "cascade_open_seconds": 0.29423056403174996,
+      "lexical_warmup_seconds": 0.005708714947104454,
+      "after_close": {
+        "maxrss_bytes": 480681984,
+        "rss_bytes": 92303360,
+        "memory.current": "696524800",
+        "memory.peak": "908673024",
+        "memory.max": "999997440",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cgroup_memory_stat": {
+          "anon": 71045120,
+          "file": 618651648,
+          "kernel": 6254592,
+          "kernel_stack": 0,
+          "pagetables": 720896,
+          "sec_pagetables": 0,
+          "percpu": 352,
+          "sock": 0,
+          "vmalloc": 0,
+          "shmem": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "file_mapped": 0,
+          "file_dirty": 618496,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 0,
+          "active_anon": 71045120,
+          "inactive_file": 618651648,
+          "active_file": 0,
+          "unevictable": 0,
+          "slab_reclaimable": 5411592,
+          "slab_unreclaimable": 103440,
+          "slab": 5515032,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "workingset_nodereclaim": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgpromote_success": 0,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 125609,
+          "pgmajfault": 0,
+          "pgrefill": 0,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "numa_hint_faults": 0
+        }
+      }
+    },
+    "evicted-0-baseline": {
+      "text_open_seconds": 0.0034716161899268627,
+      "cascade_open_seconds": 0.30209889775142074,
+      "lexical_warmup_seconds": 0.005763852037489414,
+      "after_close": {
+        "maxrss_bytes": 480874496,
+        "rss_bytes": 71319552,
+        "memory.current": "310284288",
+        "memory.peak": "675205120",
+        "memory.max": "999997440",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cgroup_memory_stat": {
+          "anon": 50061312,
+          "file": 255385600,
+          "kernel": 4608000,
+          "kernel_stack": 0,
+          "pagetables": 663552,
+          "sec_pagetables": 0,
+          "percpu": 352,
+          "sock": 0,
+          "vmalloc": 0,
+          "shmem": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "file_mapped": 0,
+          "file_dirty": 77824,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 0,
+          "active_anon": 50061312,
+          "inactive_file": 255385600,
+          "active_file": 0,
+          "unevictable": 0,
+          "slab_reclaimable": 3832096,
+          "slab_unreclaimable": 103440,
+          "slab": 3935536,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "workingset_nodereclaim": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgpromote_success": 0,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 120486,
+          "pgmajfault": 0,
+          "pgrefill": 0,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "numa_hint_faults": 0
+        }
+      }
+    },
+    "evicted-1-baseline": {
+      "text_open_seconds": 0.0034080329351127148,
+      "cascade_open_seconds": 0.29121075896546245,
+      "lexical_warmup_seconds": 0.005723852198570967,
+      "after_close": {
+        "maxrss_bytes": 480907264,
+        "rss_bytes": 71331840,
+        "memory.current": "310603776",
+        "memory.peak": "675467264",
+        "memory.max": "999997440",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cgroup_memory_stat": {
+          "anon": 50073600,
+          "file": 255385600,
+          "kernel": 4644864,
+          "kernel_stack": 0,
+          "pagetables": 688128,
+          "sec_pagetables": 0,
+          "percpu": 352,
+          "sock": 0,
+          "vmalloc": 0,
+          "shmem": 0,
+          "zswap": 0,
+          "zswapped": 0,
+          "file_mapped": 0,
+          "file_dirty": 40960,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 0,
+          "active_anon": 50073600,
+          "inactive_file": 255385600,
+          "active_file": 0,
+          "unevictable": 0,
+          "slab_reclaimable": 3835232,
+          "slab_unreclaimable": 103824,
+          "slab": 3939056,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "workingset_nodereclaim": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgpromote_success": 0,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 0,
+          "pgscan_direct": 0,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 0,
+          "pgsteal_direct": 0,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 120489,
+          "pgmajfault": 0,
+          "pgrefill": 0,
+          "pgactivate": 0,
+          "pgdeactivate": 0,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "zswpin": 0,
+          "zswpout": 0,
+          "zswpwb": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0,
+          "numa_pages_migrated": 0,
+          "numa_pte_updates": 0,
+          "numa_hint_faults": 0
+        }
+      }
+    }
+  },
+  "calibration_queries": 16,
+  "validation_queries": 64,
+  "rank_window": 100,
+  "rank_constant": 60,
+  "pool": 4000,
+  "rerank": 400,
+  "text_cache_budget_bytes": 33554432,
+  "cpu": 17,
+  "total_memory_limit": 1000000000,
+  "qrel_note": "Only5/80queries have positive judgments present; RRF exact-ranking agreement is not general semantic quality.",
+  "topology_note": "This1Msubset retains the200k-cell topology of its113Msource."
+}

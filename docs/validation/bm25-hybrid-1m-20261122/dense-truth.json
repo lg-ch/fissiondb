@@ -1,0 +1,36 @@
+{
+  "rows": 1000000,
+  "queries": 80,
+  "top_k": 100,
+  "seconds": 4.362284759990871,
+  "math": "FP32 cuBLAS PEDANTIC; TF32 disabled",
+  "metric": "dot(normalized query, stored float16 row); matches final cascade metric",
+  "max_error_vs_float64": 4.4748040395337085e-07,
+  "source": {
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/base.f16bin": {
+      "device": 66306,
+      "inode": 19171404,
+      "size": 2048000008,
+      "mtime_ns": 1795338759931180953
+    },
+    "/home/chatelet/fission-bm25-cascade-1m-20261122/panel.json": {
+      "device": 66306,
+      "inode": 19171413,
+      "size": 4358045,
+      "mtime_ns": 1795339015365175475
+    }
+  },
+  "source_unchanged": true,
+  "base_sha256": "cb0fc90267b76177330434d125470d1bcd96a7a59def6cdee6fbe1183f220c0a",
+  "truth_sha256": "571a6972a4f204222469bf1c6535089b795cfddfc29ee099c22226d7bce65aed",
+  "panel_sha256": "3681db4a16ac648f9d32f282ab73e2ae7c33d1a657d4d000337701babea8866e",
+  "resources": {
+    "maxrss_bytes": 568246272,
+    "rss_bytes": 483844096,
+    "memory.current": "790421504",
+    "memory.peak": "991027200",
+    "memory.max": "8000000000",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  }
+}

@@ -1,0 +1,8 @@
+Running as unit: fission-final-panel-20261122.service; invocation ID: 65b319f8536540ec9a24baa9bc7ba8ce
+{"panel_queries": 80, "validation": 64, "queries_with_positive_qrel_in_subset": 6}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.336s
+CPU time consumed: 2.331s
+Memory peak: 512.0K
+Memory swap peak: 0B
