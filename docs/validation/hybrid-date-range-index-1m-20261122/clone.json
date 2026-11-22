@@ -1,0 +1,189 @@
+{
+  "verified": true,
+  "source_database": {
+    "path": "/home/chatelet/fission-hybrid-filters-1m-20261122/text.db",
+    "identity": {
+      "device": 66306,
+      "inode": 19171794,
+      "size": 3136802816,
+      "mtime_ns": 1795358115903998259
+    },
+    "sha256": "3c8504ebe234fc12da394cb00ba4edff3993cc24b243105266a1c725c41a930d"
+  },
+  "database": {
+    "path": "/home/chatelet/fission-date-index-1m-20261122/text.db",
+    "identity": {
+      "device": 66306,
+      "inode": 19172627,
+      "size": 3136802816,
+      "mtime_ns": 1795378636444182560
+    },
+    "sha256": "3c8504ebe234fc12da394cb00ba4edff3993cc24b243105266a1c725c41a930d"
+  },
+  "copy_seconds": 5.420609266962856,
+  "logical_proof": {
+    "schema": {
+      "rows": 17,
+      "sha256": "7d025996464d4625829a0ae6247a3d68c43d7daa40663879842d9f65f34bb6e9"
+    },
+    "tables": {
+      "bmw_data": {
+        "rows": 751783,
+        "sha256": "1cbd914f9bf00c23821919b6814bb0b47466b90f082dcea57effafe55f81c354"
+      },
+      "bmw_headers": {
+        "rows": 751783,
+        "sha256": "8502f94893c852f42f0489806e3a0f4000e40f39755eef52644b973659b00ae9"
+      },
+      "bmw_tails": {
+        "rows": 661068,
+        "sha256": "46665054aaf6f6282928ede57aa6ee4624dfc305b798f2a5b1a490dc63046361"
+      },
+      "bmw_terms": {
+        "rows": 661373,
+        "sha256": "40128fe0c7a2446774419cd22058ffa16275245029fe51fff53d35fdbeaca8a5"
+      },
+      "config": {
+        "rows": 4,
+        "sha256": "32b772903b4ecd671125069afa8ea430d495b21b3060ca072f84a7188c432626"
+      },
+      "documents": {
+        "rows": 1000000,
+        "sha256": "4505069c2b289b62876b22496b0dd69161add128ad896cfcc2210e984b2c32c3"
+      },
+      "metadata": {
+        "rows": 11000000,
+        "sha256": "8521c80c25693ab4a81096a888f07c6491f2077ca748e2ebdf3419fcc4005749"
+      },
+      "ordered_values": {
+        "rows": 989983,
+        "sha256": "df615c62bec89078f263d41411d111adc1f66e4c9fa42d7e05f13952c872b73f"
+      },
+      "postings_config": {
+        "rows": 1,
+        "sha256": "2eee18b47241a07b2ecd37fdd39f7c0480c628cd1f033d415dcab461d6245d05"
+      },
+      "postings_data": {
+        "rows": 110826,
+        "sha256": "53879157fda832692f8ee38a99469c7e48a70918e83631791cb4999e2ae4bf05"
+      },
+      "postings_docsize": {
+        "rows": 1000000,
+        "sha256": "74e0971ec3e2f8ede41257427ea1c00f92aed67e85a3a36578a1488ce45a5823"
+      },
+      "postings_idx": {
+        "rows": 45740,
+        "sha256": "a9c40c9151a6760d8705ef31ffefb5724940218caceb7813d2b860a3ebe8797a"
+      }
+    },
+    "application_id": 1178878548,
+    "user_version": 2
+  },
+  "generation": "3912",
+  "storage": {
+    "page_size": 4096,
+    "page_count": 765821,
+    "freelist_count": 38677,
+    "files": {
+      "/home/chatelet/fission-date-index-1m-20261122/text.db": {
+        "bytes": 3136802816,
+        "allocated_bytes": 3136806912
+      },
+      "/home/chatelet/fission-date-index-1m-20261122/text.db-wal": {
+        "bytes": 0,
+        "allocated_bytes": 0
+      },
+      "/home/chatelet/fission-date-index-1m-20261122/text.db-shm": {
+        "bytes": 32768,
+        "allocated_bytes": 32768
+      }
+    },
+    "index": {
+      "pages": 0,
+      "bytes": 0,
+      "payload_bytes": 0
+    }
+  },
+  "resources": {
+    "maxrss_bytes": 48181248,
+    "rss_bytes": 48541696,
+    "memory.current": "34336768",
+    "memory.peak": "999997440",
+    "memory.max": "999997440",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 19974\noom 0\noom_kill 0\noom_group_kill 0",
+    "cgroup_memory_stat": {
+      "anon": 31117312,
+      "file": 32768,
+      "kernel": 3170304,
+      "kernel_stack": 0,
+      "pagetables": 180224,
+      "sec_pagetables": 0,
+      "percpu": 352,
+      "sock": 0,
+      "vmalloc": 0,
+      "shmem": 0,
+      "zswap": 0,
+      "zswapped": 0,
+      "file_mapped": 0,
+      "file_dirty": 32768,
+      "file_writeback": 0,
+      "swapcached": 0,
+      "anon_thp": 0,
+      "file_thp": 0,
+      "shmem_thp": 0,
+      "inactive_anon": 0,
+      "active_anon": 31113216,
+      "inactive_file": 32768,
+      "active_file": 0,
+      "unevictable": 0,
+      "slab_reclaimable": 2919152,
+      "slab_unreclaimable": 65048,
+      "slab": 2984200,
+      "workingset_refault_anon": 0,
+      "workingset_refault_file": 721133,
+      "workingset_activate_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_restore_anon": 0,
+      "workingset_restore_file": 0,
+      "workingset_nodereclaim": 0,
+      "pgdemote_kswapd": 0,
+      "pgdemote_direct": 0,
+      "pgdemote_khugepaged": 0,
+      "pgdemote_proactive": 0,
+      "pgpromote_success": 0,
+      "pgscan": 1252284,
+      "pgsteal": 1252284,
+      "pswpin": 0,
+      "pswpout": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_direct": 1252284,
+      "pgscan_khugepaged": 0,
+      "pgscan_proactive": 0,
+      "pgsteal_kswapd": 0,
+      "pgsteal_direct": 1252284,
+      "pgsteal_khugepaged": 0,
+      "pgsteal_proactive": 0,
+      "pgfault": 9753,
+      "pgmajfault": 0,
+      "pgrefill": 66520,
+      "pgactivate": 0,
+      "pgdeactivate": 0,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "swpin_zero": 0,
+      "swpout_zero": 0,
+      "zswpin": 0,
+      "zswpout": 0,
+      "zswpwb": 0,
+      "thp_fault_alloc": 0,
+      "thp_collapse_alloc": 0,
+      "thp_swpout": 0,
+      "thp_swpout_fallback": 0,
+      "numa_pages_migrated": 0,
+      "numa_pte_updates": 0,
+      "numa_hint_faults": 0
+    }
+  },
+  "script_sha256": "131f8c5bd2cac5a4aa1b93f9e9cf7fe65318cbc6a7d9ae8c5b2c824711325949"
+}

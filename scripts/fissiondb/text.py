@@ -490,6 +490,49 @@ class TextIndex:
         with self._lease() as c:
             return self._search(c, text, top_k, where, mode, backend)
 
+    def build_ordered_index(self):
+        """Explicitly build the covering index used by ordered eligibility scans.
+
+        Return True when created, False when the exact index already exists.
+        This physical index is maintained by SQLite on later upserts/deletes.
+        Construction serializes writers; WAL readers retain their snapshots.
+        It does not change format version, logical generation or the BMW state.
+        No search or open operation calls this potentially expensive build.
+        """
+        name = 'ordered_values_by_range'
+        with self._lease(True) as c:
+            c.execute('BEGIN IMMEDIATE')
+            try:
+                self._check_ordered_schema(c)
+                table = c.execute("SELECT 1 FROM main.sqlite_master "
+                                  "WHERE type='table' AND name='ordered_values'").fetchone()
+                if not self.ordered_fields or not self._has_ordered_table or table is None:
+                    raise ValueError('Building an ordered index requires declared ordered_fields and their storage')
+                existing = c.execute('SELECT type,tbl_name FROM main.sqlite_master '
+                                     'WHERE name=? COLLATE NOCASE', (name,)).fetchall()
+                if existing:
+                    listing = [row for row in c.execute('PRAGMA main.index_list(ordered_values)')
+                               if row[1].casefold() == name]
+                    columns = c.execute('PRAGMA main.index_xinfo(ordered_values_by_range)').fetchall()
+                    keys = [(row[2], row[3], row[4]) for row in columns if row[5]]
+                    if (existing != [('index', 'ordered_values')] or len(listing) != 1
+                            or listing[0][2:] != (0, 'c', 0)
+                            or keys != [('field', 0, 'BINARY'), ('key', 0, 'BINARY'), ('doc_id', 0, 'BINARY')]):
+                        raise ValueError('Conflicting ordered_values_by_range object or index definition')
+                    created = False
+                else:
+                    c.execute('CREATE INDEX main.ordered_values_by_range '
+                              'ON ordered_values(field,key,doc_id)')
+                    created = True
+                # Physical access-path change only: _commit would incorrectly
+                # advance generation and make the current BMW projection stale.
+                c.execute('COMMIT')
+                return created
+            except BaseException:
+                if c.in_transaction:
+                    c.execute('ROLLBACK')
+                raise
+
     def rebuild_block_max(self, *, block_size=128, progress=None):
         """Build and atomically publish derived bounds for the current generation.
 

@@ -1,0 +1,28 @@
+Running as unit: fission-date-index-20261122-write-0-scan.service; invocation ID: 6faab30c0ae44573939abfdc9f0cd996
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 16.305s
+CPU time consumed: 11.605s
+Memory peak: 460.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20261122-write-1-range.service; invocation ID: 6e089e22ed2a4f39b413a893a4fa3ed5
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 15.267s
+CPU time consumed: 11.332s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20261122-write-2-range.service; invocation ID: 095e2243423b428286ca9e3e794d863c
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 15.211s
+CPU time consumed: 11.187s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20261122-write-3-scan.service; invocation ID: a4be4a8b2db141e4a8827e497810dba8
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 16.184s
+CPU time consumed: 11.435s
+Memory peak: 512.0K
+Memory swap peak: 0B

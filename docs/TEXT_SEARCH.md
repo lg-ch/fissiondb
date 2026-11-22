@@ -120,6 +120,37 @@ the schema. Current handles detect a schema change by another handle and require
 reopening, while already-established read transactions retain their old snapshot.
 Ordered fields cannot also have a `FloatSpec`.
 
+To accelerate enumeration of documents within a date or numeric interval, build
+the optional covering index explicitly on an existing schema-2 text index:
+
+```python
+with TextIndex('/data/ordered-text.sqlite', cache_bytes=32*1024**2) as text:
+    created = text.build_ordered_index()
+    # True: created now. False: the exact index was already present.
+```
+
+This creates `ordered_values_by_range(field,key,doc_id)`. The native metadata
+streams can then seek a field's bounded key interval and obtain document IDs
+from the index. Opening and searching never trigger its construction. Existing
+schema-2 databases remain usable without it; their ordered eligibility streams
+may scan `ordered_values` instead. A declared ordered schema and its storage are
+required. A conflicting object, partial index or different definition using the
+reserved name is rejected rather than silently accepted or replaced.
+
+Construction is a physical access-path change in one transaction. It leaves the
+format version (`PRAGMA user_version=2`), logical generation, stored values and
+BMW projection unchanged. It serializes writers while existing WAL readers
+retain their snapshots. On success, SQLite maintains the index during subsequent
+upserts and deletions, including metadata-only changes. An interrupted build
+rolls back. A closed or stale-schema handle rejects the operation.
+
+The index adds a disk entry per present ordered document/field and adds work to
+later writes. Building it reads and sorts existing values and can consume
+temporary disk/WAL space; schedule this explicit operation accordingly. SQLite's
+configured cache remains a target rather than a total-memory bound. No build
+latency, ingestion-rate or memory guarantee follows from the existence of this
+API; measure these costs under the deployment's cgroup and storage limits.
+
 Undeclared fields retain the earlier encoded-key behavior: tuple ranges
 `('range', low, high)` support the legacy nonnegative integer/date domain, and
 floats require persisted `FloatSpec(decimals)`. This legacy path quantizes floats
@@ -210,7 +241,9 @@ The evaluator keeps query terms, one decoded block per term and a bounded top-k
 heap. A current native library can additionally prepare exact metadata eligibility
 once, inside the same read transaction and timed search. Category groups stream
 document IDs from the existing covering `metadata_by_key` index. Ordered groups
-scan `ordered_values`; this change does not create a range index or migrate data.
+use the covering range index when `build_ordered_index()` has been called;
+otherwise they scan `ordered_values`. Query execution creates neither index nor
+migration.
 Each group is ORed internally, then groups are intersected in C.
 
 Eligibility arrays use at most **32 MiB total per active query**, separately from
@@ -448,7 +481,7 @@ PYTHONPATH=scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 FISSIONDB_TEXT_NATIVE_LIBRARY="$PWD/libfission_text_bmw.so" \
 python3 -m pytest -q tests/test_text.py tests/test_text_bmw.py \
     tests/test_text_bmw_live.py tests/test_text_filter_memory.py \
-    tests/test_text_bmw_native.py tests/test_text_ordered.py
+    tests/test_text_bmw_native.py tests/test_text_ordered.py tests/test_text_ordered_index.py
 ```
 
 Tests independently recompute BM25 and compare Python, native C and FTS5 within

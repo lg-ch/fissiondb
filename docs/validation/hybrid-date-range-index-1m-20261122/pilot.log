@@ -1,0 +1,84 @@
+Running as unit: fission-date-index-20dc34eb34-date-pilot-retained-0-unfiltered-baseline.service; invocation ID: 6595c34684a74067aaa06923ddffa147
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.489s
+CPU time consumed: 2.919s
+Memory peak: 472.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-retained-0-date1-baseline.service; invocation ID: 5318fc4aa62f4a9384a57114a1e752f2
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.837s
+CPU time consumed: 4.320s
+Memory peak: 464.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-retained-0-cat_and_date-baseline.service; invocation ID: 7c50bf9194d84cf4abc6c9cbcc8bdbd7
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.400s
+CPU time consumed: 6.839s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-retained-1-cat_and_date-candidate.service; invocation ID: 2b7e562b34a44bb2af3b829d8b530445
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 7.223s
+CPU time consumed: 5.990s
+Memory peak: 512.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-retained-1-date1-candidate.service; invocation ID: 319c7fea1de6413782495897c3407927
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.369s
+CPU time consumed: 3.447s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-retained-1-unfiltered-candidate.service; invocation ID: 137a2a2708cd4abd94490b63b89adda2
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.067s
+CPU time consumed: 2.876s
+Memory peak: 288.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-evicted-0-unfiltered-baseline.service; invocation ID: cb4f6658be6c4269907c2d88600069b4
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.254s
+CPU time consumed: 2.915s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-evicted-0-date1-baseline.service; invocation ID: 07a6f8dcc9b44893bd3af85a6c883dc4
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 12.072s
+CPU time consumed: 4.840s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-evicted-0-cat_and_date-baseline.service; invocation ID: ff17db77c7ca4ff2a8c9ccf97ac096dc
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 16.738s
+CPU time consumed: 7.473s
+Memory peak: 456.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-evicted-1-cat_and_date-candidate.service; invocation ID: 2ed207058d9f48b89f4b85741ad77914
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9.231s
+CPU time consumed: 6.171s
+Memory peak: 508.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-evicted-1-date1-candidate.service; invocation ID: a39d6782f92d4c00aa5a27e93708accc
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.648s
+CPU time consumed: 3.481s
+Memory peak: 256.0K
+Memory swap peak: 0B
+Running as unit: fission-date-index-20dc34eb34-date-pilot-evicted-1-unfiltered-candidate.service; invocation ID: 8228b440f4c24e5899e31acbcd132d73
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.483s
+CPU time consumed: 2.913s
+Memory peak: 420.0K
+Memory swap peak: 0B

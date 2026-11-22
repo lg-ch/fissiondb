@@ -1,0 +1,5 @@
+{
+  "note": "Build executed before adding post-write native/FTS5 validation to mutate. Reconstructed executed version; only mutate and unused import re differ; AST of all other functions/classes identical. Build report script_sha256 is the on-disk file at report emission, not an execution snapshot.",
+  "build_executed_sha256": "131f8c5bd2cac5a4aa1b93f9e9cf7fe65318cbc6a7d9ae8c5b2c824711325949",
+  "current_sha256": "becbedd5ac72e439cf62a07bb8c7650968689b69682105381e0fbefeb9d38e98"
+}

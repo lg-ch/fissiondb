@@ -1,0 +1,82 @@
+{
+  "kind": "independent_read_only_code_review",
+  "scope": "Public ordered-index API, logical-content/storage proof, hybrid A/B protocol, and post-search write-cost controller. No performance result audit at this stage.",
+  "blocking_findings": [],
+  "reviewed_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": "87d4c69386b0654ad84d2a220f12a71a334be27fcb7d7e69c9db0de6a020e90d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py": "db4d6aeee5057e3ed119fc5e6a7f3172c8be7e5deafe37c3f2c3539d02bd894a",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/text_bmw_native.c": "8e044660a3249cc75c37ee24ba3f8e3259bf35a362290a93225d6fa0ba01856d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/docs/TEXT_SEARCH.md": "422171633218b3b38d38e46bc89b700b73ed3e7941f2eb8137d3f718cf95801b",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_text_ordered_index.py": "53ad5eae019eb9afcf7808a4e537ec8f861bc61c1ed72415f528924cc1461573",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_date_index.py": "13f1879c61c8d38546bf86ed519b75e7e6012aa6024f16d863db4e812eaa5e90",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/measure_date_index.py": "848d2c80fad7711044a571968e4a30149916df1508bd231748d1419fdb9def22",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/test_date_index.py": "cb11b3e5ea0520758fd3000f3a1f084bb5ef9d30cc028f9e760957546ed6dffb",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/date_index_cost.py": "becbedd5ac72e439cf62a07bb8c7650968689b69682105381e0fbefeb9d38e98",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/test_date_index_cost.py": "5c3b7d99714048d012b3d27d112e502308643e46d495a829a4d63bda1e0b8cc3",
+    "/tmp/fission-date-write-controller-20261122.py": "a18aaeb2c76297870088b2e329231905b960751bcce1f3223390b276dde278a4",
+    "/tmp/fission-date-cost-build-20261122.py": "131f8c5bd2cac5a4aa1b93f9e9cf7fe65318cbc6a7d9ae8c5b2c824711325949",
+    "/tmp/fission-date-cost-script-provenance-20261122.json": "52f0cf7124ed632f9a758d874a6834854d7eda5c5b71ea1665ae34814836f28b"
+  },
+  "public_api_checks": [
+    "Explicit build only; opening and search do not automatically build the optional index.",
+    "Writer lease and BEGIN IMMEDIATE; direct COMMIT preserves logical generation, BMW projection and user_version.",
+    "Existing index validation checks table/type, exact field/key/doc_id order, uniqueness, partial-index flag, ascending order and BINARY collation.",
+    "Failures roll back; an exact existing index returns False without rebuilding.",
+    "SQLite maintains the index atomically through existing upsert/delete transactions; WAL readers retain their snapshots.",
+    "Public ordered SQL is unhinted, so databases without the optional index still work; exact eight-byte bounds and missing values retain their semantics.",
+    "Existing eligibility memory caps and rare-term fallback are unchanged."
+  ],
+  "proof_and_cost_checks": [
+    "The logical proof streams all physical tables, including documents, config, metadata, ordered values, FTS shadow tables and all BMW tables, in deterministic primary-key or rowid order.",
+    "Only the added index is excluded from schema comparison; generations and format metadata remain covered.",
+    "Build and explicit checkpoint timers exclude copying, opening and subsequent proof scans. Automatic checkpoint work within COMMIT remains part of build time.",
+    "Resource snapshots through after_checkpoint precede post-build proof and integrity scans.",
+    "dbstat index size, file allocation, page counts, free pages and WAL size are separate quantities.",
+    "Fresh copies are checked by hash and identity; 4096 real texts receive new stable IDs, 512 dates are updated, then 256 documents are deleted.",
+    "Measured writes include text, metadata and BMW maintenance. Append/update are batched; each delete is a separate transaction.",
+    "A deterministic expected-row hash verifies new text/date contents after mutation.",
+    "Sixteen native BMW/FTS5 comparisons follow the measured phases; IDs and scores are compared across four ABBA passes."
+  ],
+  "hybrid_protocol_checks": [
+    "Both variants share the indexed clone, Python sources, native and vector libraries, predicates, queries, exact references and budgets.",
+    "The baseline forces the primary B-tree with INDEXED BY sqlite_autoindex_ordered_values_1 only for ordered eligibility enumeration; candidate SQL is the public default.",
+    "EXPLAIN must show baseline SCAN and candidate covering SEARCH. NOT INDEXED is not assumed to force the intended plan.",
+    "O_DIRECT vector reads and buffered asynchronous metadata reads remain unchanged.",
+    "Manifests, source hashes and file identities are checked before and after passes; existing result files prohibit silent reruns.",
+    "ABBA order, fixed budgets and retention of slow queries support comparison without retuning."
+  ],
+  "write_controller_checks": [
+    "Four fresh copies run in scan/range/range/scan order, after an idle-service check before each worker.",
+    "Frozen source and native-library hashes are verified before and after every pass, including the final pass.",
+    "Reported script/native hashes must match the snapshot; variant, counts 4096/512/256 and sixteen validation queries are asserted.",
+    "Index presence is checked for each variant; document counts, generation, coherent BMW status, new-row hash and validation results must agree.",
+    "Workers enforce a decimal 1 GB cgroup, zero swap and CPU17; phase timers are monotonic and activity/resources are recorded."
+  ],
+  "build_script_provenance": {
+    "reconstructed_executed_version": "/tmp/fission-date-cost-build-20261122.py",
+    "reconstructed_sha256": "131f8c5bd2cac5a4aa1b93f9e9cf7fe65318cbc6a7d9ae8c5b2c824711325949",
+    "updated_write_version": "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/date_index_cost.py",
+    "updated_sha256": "becbedd5ac72e439cf62a07bb8c7650968689b69682105381e0fbefeb9d38e98",
+    "changed_function_or_class_asts": [
+      "mutate"
+    ],
+    "note": "The original build report hashes the on-disk script at report emission, not a source snapshot frozen at process start. The reconstructed pre-edit version is retained and explicitly labelled. Only mutate() and an unused import re differ; all clone/build/proof/helper function and class ASTs are identical. This documents the limitation without claiming that the whole script was frozen before the build."
+  },
+  "tests_run_by_reviewer": {
+    "path": "experiments/lexical_cascade/test_date_index_cost.py",
+    "passed": 12,
+    "reported_seconds": 0.17,
+    "scope": "Small temporary SQLite fixtures only; no benchmark data."
+  },
+  "heavy_jobs_started_by_reviewer": false,
+  "remaining_limits": [
+    "Code review does not assert completion of pending validation or write passes.",
+    "Index construction serializes writers and consumes index, temporary and WAL storage; no claim of zero contention.",
+    "Write measurements concern sequential text-store maintenance, not vector ingestion or concurrent search throughput.",
+    "Write variants intentionally differ in index state and allocation. Two passes per variant do not establish a universal overhead.",
+    "The 32 MiB eligibility limit applies per active query, separately from SQLite and other native allocations; sparse or broad cases may fall back.",
+    "Temporary/WAL peaks are sampled, so brief allocations may be missed; automatic checkpoint work can be included in commit time.",
+    "The historical 1M panel does not establish 100M performance or human RAG relevance."
+  ]
+}
