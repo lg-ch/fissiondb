@@ -1,0 +1,13 @@
+{
+  "state": "complete_verified",
+  "completed": [
+    "shared-0-s1",
+    "shared-1-s2",
+    "shared-2-s4",
+    "shared-3-s4",
+    "shared-4-s2",
+    "shared-5-s1",
+    "independent-s2",
+    "shared-s4-c1"
+  ]
+}

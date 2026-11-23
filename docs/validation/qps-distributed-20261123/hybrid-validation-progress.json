@@ -1,0 +1,23 @@
+{
+  "state": "complete_verified",
+  "completed": [
+    "hybrid-1000000000-0-unfiltered-s1",
+    "hybrid-1000000000-0-date1-s1",
+    "hybrid-1000000000-0-cat_and_date-s1",
+    "hybrid-1000000000-1-cat_and_date-s2",
+    "hybrid-1000000000-1-date1-s2",
+    "hybrid-1000000000-1-unfiltered-s2",
+    "hybrid-1000000000-2-unfiltered-s4",
+    "hybrid-1000000000-2-date1-s4",
+    "hybrid-1000000000-2-cat_and_date-s4",
+    "hybrid-1000000000-3-cat_and_date-s4",
+    "hybrid-1000000000-3-date1-s4",
+    "hybrid-1000000000-3-unfiltered-s4",
+    "hybrid-1000000000-4-unfiltered-s2",
+    "hybrid-1000000000-4-date1-s2",
+    "hybrid-1000000000-4-cat_and_date-s2",
+    "hybrid-1000000000-5-cat_and_date-s1",
+    "hybrid-1000000000-5-date1-s1",
+    "hybrid-1000000000-5-unfiltered-s1"
+  ]
+}

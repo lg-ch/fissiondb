@@ -54,6 +54,7 @@ class StaticCascadeQuery:
         self.fields, self._opened = {}, []
         self._cardinalities = {}
         self._handle, self._pages = None, None
+        self._shared = None
         self._lock = threading.Lock()
         self.category_maps = dict(category_maps or {})
         canonical = {1: 'int64', 2: 'float64', 3: 'timestamp'}
@@ -106,6 +107,11 @@ class StaticCascadeQuery:
                 self._pages = self.lib.sc_prefix_pages_open(self._handle, bytes(Path(pages)))
                 if not self._pages:
                     raise OSError('Cannot open prefix-page checksums')
+            # Metadata directories/checksums are immutable and have no scratch.
+            # Their last owner closes them before releasing its native context.
+            self.fields = MappingProxyType(self.fields)
+            self._shared = dict(lock=threading.Lock(), references=1,
+                                opened=self._opened, pages=self._pages)
         except BaseException:
             self.close()
             raise
@@ -198,6 +204,67 @@ class StaticCascadeQuery:
         finally:
             self._lock.release()
 
+    def fork(self):
+        """Create an independent search session sharing this immutable snapshot.
+
+        Each session has private IO/configuration and an extra 16 MiB of native
+        buffers, plus its bounded per-query scratch. Anchors, cell directories,
+        checksums and metadata directories are shared. Either parent or child
+        may close first. Budgets are copied and can subsequently differ; change
+        them only while that session is idle. No file contents are reread.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Cascade query is closed')
+            if not hasattr(self.lib, 'sc_fork'):
+                raise ValueError('This static library cannot create shared search sessions')
+            handle = self.lib.sc_fork(self._handle)
+            if not handle:
+                raise OSError('Cannot allocate a cascade search session')
+            try:
+                session = object.__new__(type(self))
+                session.__dict__ = self.__dict__.copy()
+                session._lock = threading.Lock()
+                session._handle = handle
+                session.index = session
+                with self._shared['lock']:
+                    self._shared['references'] += 1
+            except BaseException:
+                self.lib.sc_close(handle)
+                raise
+            return session
+
+    def session_memory(self):
+        """Native allocation counts, excluding scratch, Python and kernel rings.
+
+        shared_bytes is counted once for this snapshot, private_bytes once per
+        open session. These allocation counts are not a measured RSS/PSS limit.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Cascade query is closed')
+            if not hasattr(self.lib, 'sc_session_memory'):
+                raise ValueError('This static library has no session accounting')
+            values = (C.c_uint64 * 3)()
+            if self.lib.sc_session_memory(self._handle, values):
+                raise OSError('Cannot read session allocation counts')
+            metadata_bytes = 0
+            for handle, kind in self._opened:
+                info = (C.c_uint64 * 6)()
+                fn = self.lib.sc_category_info if kind == 'category' else self.lib.sc_range_info
+                if fn(handle, info):
+                    raise OSError('Cannot read metadata allocation counts')
+                metadata_bytes += int(info[4])
+            if self._pages:
+                info = (C.c_uint64 * 3)()
+                self.lib.sc_prefix_pages_info.argtypes = [C.c_void_p, C.POINTER(C.c_uint64)]
+                self.lib.sc_prefix_pages_info.restype = C.c_int
+                if self.lib.sc_prefix_pages_info(self._pages, info):
+                    raise OSError('Cannot read prefix-page allocation counts')
+                metadata_bytes += int(info[1])
+            return dict(shared_bytes=int(values[0]) + metadata_bytes,
+                        private_bytes=int(values[1]), sessions=int(values[2]))
+
     def iter_assignments(self):
         """Yield authenticated (doc_id, cell, position), one cell at a time.
 
@@ -260,15 +327,26 @@ class StaticCascadeQuery:
 
     def close(self):
         with self._lock:
-            if self._pages:
-                self.lib.sc_prefix_pages_close(self._pages)
-                self._pages = None
-            for handle, kind in self._opened:
-                (self.lib.sc_category_close if kind == 'category' else self.lib.sc_range_close)(handle)
-            self._opened.clear()
+            if self._shared is None:  # Partial construction, including old ABIs.
+                if self._pages:
+                    self.lib.sc_prefix_pages_close(self._pages)
+                    self._pages = None
+                for handle, kind in self._opened:
+                    (self.lib.sc_category_close if kind == 'category' else self.lib.sc_range_close)(handle)
+                self._opened.clear()
+            elif self._handle:
+                with self._shared['lock']:
+                    self._shared['references'] -= 1
+                    if self._shared['references'] == 0:
+                        if self._shared['pages']:
+                            self.lib.sc_prefix_pages_close(self._shared['pages'])
+                        for handle, kind in self._shared['opened']:
+                            (self.lib.sc_category_close if kind == 'category' else self.lib.sc_range_close)(handle)
+                        self._shared['opened'].clear()
             if self._handle:
                 self.lib.sc_close(self._handle)
                 self._handle = None
+            self._pages = None
 
     def __enter__(self):
         return self

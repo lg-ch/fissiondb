@@ -9,6 +9,7 @@ limits. The original base and its metadata columns must remain immutable.
 from __future__ import annotations
 
 from array import array
+from collections import deque
 from contextlib import contextmanager
 from dataclasses import dataclass
 import hashlib
@@ -71,17 +72,27 @@ class LiveHybridIndex:
     rows at a time and uses the base's exact f16 rerank kernel. This adapter is
     currently for the immutable 1024-dimensional cascade protocol.
 
-    The coordinator owns the write lease, not the lifetime of the supplied text
-    and vector handles. close() stops the worker, waits for active calls and
+    query_sessions opts into 1..text.readers concurrent searches (default 1).
+    Extra adapter fork() sessions share immutable data and own their scratch.
+    Each search pins its own SQLite snapshot; FIFO admission happens before any
+    reader lease. Active sessions are bounded, but waiting caller threads are
+    not. More sessions multiply native scratch, lexical eligibility and shadow
+    buffers (up to 32 MiB of shadows per session), not the immutable base. Query
+    budgets on the supplied adapter must be changed only between search passes.
+
+    The coordinator owns the write lease and its extra forked sessions, not the
+    lifetime of the supplied text and vector handles. close() stops the worker, waits for active calls and
     leaves any accepted pending journal durable for the next coordinator.
     """
     def __init__(self, text: TextIndex, vector_query, *, refresh_interval=60,
                  max_pending=4096, max_batch=256, max_delta_vectors=100000,
-                 max_shadow_assignments=4194304, start_worker=True):
+                 max_shadow_assignments=4194304, start_worker=True,
+                 query_sessions=1):
         import fcntl
         if not isinstance(text, TextIndex):
             raise TypeError('text must be a TextIndex')
         self.text, self.vector_query = text, vector_query
+        self.query_sessions = _integer(query_sessions, 1, text.readers, 'query_sessions')
         self.refresh_interval = float(refresh_interval)
         if not math.isfinite(self.refresh_interval) or not 60 <= self.refresh_interval <= 300:
             raise ValueError('refresh_interval must be between 60 and 300 seconds')
@@ -98,7 +109,10 @@ class LiveHybridIndex:
         self._worker = None
         self._worker_native_id = None
         self._failure = None
-        self._query_lock = threading.Lock()
+        self._available_queries = deque()
+        self._query_waiters = deque()
+        self._active_queries = 0
+        self._owned_queries = []
         self._token = object()
         self._file_lock = None
         self._binding = _json(vector_query.binding_fingerprint())
@@ -122,16 +136,89 @@ class LiveHybridIndex:
             if text._live_token is not None:
                 raise RuntimeError('TextIndex already has a live coordinator')
             text._live_token = self._token
+            self._initialize_query_sessions()
             self._initialize()
             if start_worker:
                 self._worker = threading.Thread(target=self._run, name='fission-live-publisher', daemon=True)
                 self._worker.start()
         except BaseException:
+            self._close_query_sessions()
             if text._live_token is self._token:
                 text._live_token = None
             if self._file_lock is not None:
                 self._file_lock.close()
             raise
+
+    def _initialize_query_sessions(self):
+        """Fork only scratch; the adapter owns shared immutable-state lifetime."""
+        self._available_queries.append(self.vector_query)
+        for _ in range(self.query_sessions-1):
+            fork = getattr(self.vector_query, 'fork', None)
+            if not callable(fork):
+                raise ValueError('Multiple query sessions require an adapter with shared-state fork()')
+            session = fork()
+            if session is self.vector_query or any(session is q for q in self._owned_queries):
+                raise ValueError('fork() must return a distinct query session')
+            self._owned_queries.append(session)
+            if (_json(session.binding_fingerprint()) != self._binding or
+                    session.rerank != self.vector_query.rerank):
+                raise ValueError('Forked query session differs from the immutable binding or budgets')
+            self._available_queries.append(session)
+
+    def _close_query_sessions(self):
+        first_error = None
+        for session in reversed(self._owned_queries):
+            try:
+                session.close()
+            except BaseException as exc:
+                first_error = first_error or exc
+        self._owned_queries.clear()
+        self._available_queries.clear()
+        return first_error
+
+    @contextmanager
+    def _query_session(self):
+        # FIFO admission bounds active scratch/SQLite snapshots, not the number
+        # of caller threads waiting. Queueing time is part of search latency.
+        started = time.perf_counter()
+        ticket = object()
+        session = None
+        with self._condition:
+            self._query_waiters.append(ticket)
+            self._condition.notify_all()
+            try:
+                while True:
+                    if self._closed:
+                        raise RuntimeError('LiveHybridIndex is closed')
+                    if self._query_waiters[0] is ticket and self._available_queries:
+                        session = self._available_queries.popleft()
+                        self._query_waiters.popleft()
+                        self._active_queries += 1
+                        self._condition.notify_all()
+                        break
+                    self._condition.wait()
+            except BaseException:
+                if ticket in self._query_waiters:
+                    self._query_waiters.remove(ticket)
+                if session is not None:
+                    self._available_queries.appendleft(session)
+                    self._active_queries -= 1
+                self._condition.notify_all()
+                raise
+        try:
+            # Query budgets are runtime settings, outside the immutable binding.
+            # As with a single adapter, callers must configure them between
+            # query passes, never mutate them concurrently with searches.
+            if session is not self.vector_query:
+                for name in ('probes', 'pool', 'rerank'):
+                    if hasattr(self.vector_query, name):
+                        setattr(session, name, getattr(self.vector_query, name))
+            yield session, (time.perf_counter()-started)*1000
+        finally:
+            with self._condition:
+                self._available_queries.append(session)
+                self._active_queries -= 1
+                self._condition.notify_all()
 
     def _initialize(self):
         with self.text._lease(True, _live_token=self._token) as c:
@@ -221,8 +308,8 @@ class LiveHybridIndex:
                 self._active -= 1
                 self._condition.notify_all()
 
-    def _check_binding(self):
-        if _json(self.vector_query.binding_fingerprint()) != self._binding:
+    def _check_binding(self, query=None):
+        if _json((self.vector_query if query is None else query).binding_fingerprint()) != self._binding:
             raise RuntimeError('Immutable vector binding changed')
 
     def prepare_base(self):
@@ -408,7 +495,9 @@ class LiveHybridIndex:
         with self._call():
             # Caller precondition errors must not poison an otherwise healthy
             # coordinator (e.g. an explicit publish before prepare_base()).
-            with self.text._lease() as c:
+            # Publication must not wait for a reader slot occupied by a long
+            # query. This small precondition check uses the sole writer handle.
+            with self.text._lease(True, _live_token=self._token) as c:
                 self._checked(c, writing=True)
             try:
                 _, seq = self._publish_batch()
@@ -437,7 +526,9 @@ class LiveHybridIndex:
         draining = False
         while not self._stop.is_set():
             try:
-                state = self.stats()
+                # A saturated reader pool must not stall the publication timer.
+                with self._call(), self.text._lease(True, _live_token=self._token) as c:
+                    state = self._status(c)
                 if not state['base_ready'] or not state['pending']:
                     draining = False
                     delay = self.refresh_interval
@@ -479,19 +570,28 @@ class LiveHybridIndex:
                 # notification loss; no condition is held while acquiring SQL.
                 self._condition.wait(min(0.2, remaining) if remaining is not None else 0.2)
 
-    def stats(self):
-        with self._call(), self.text._lease() as c:
-            state = self._checked(c, ready=False)
-            first = c.execute('SELECT accepted_at FROM live_operations WHERE seq>? '
-                              'ORDER BY seq LIMIT 1', (state['visible_seq'],)).fetchone()
-            state['oldest_pending_age'] = max(0.0, time.time()-first[0]) if first else 0.0
+    def _status(self, c):
+        state = self._checked(c, ready=False)
+        first = c.execute('SELECT accepted_at FROM live_operations WHERE seq>? '
+                          'ORDER BY seq LIMIT 1', (state['visible_seq'],)).fetchone()
+        state['oldest_pending_age'] = max(0.0, time.time()-first[0]) if first else 0.0
         state['base_ready'] = bool(state.pop('ready'))
         state['error'] = state['error'] or self._failure
+        return state
+
+    def stats(self):
+        with self._call(), self.text._lease() as c:
+            state = self._status(c)
+        with self._condition:
+            active, waiting = self._active_queries, len(self._query_waiters)
         return dict(state, worker_native_id=self._worker_native_id,
                     refresh_interval=self.refresh_interval, max_pending=self.max_pending,
                     max_batch=self.max_batch, max_delta_vectors=self.max_delta_vectors,
                     max_shadow_assignments=self.max_shadow_assignments,
-                    shadow_buffer_bytes=state['shadow_assignments']*8)
+                    shadow_buffer_bytes=state['shadow_assignments']*8,
+                    query_sessions=self.query_sessions, active_query_sessions=active,
+                    waiting_queries=waiting,
+                    max_concurrent_shadow_buffer_bytes=self.query_sessions*self.max_shadow_assignments*8)
 
     def search(self, vector, text, *, top_k=10, rank_window=100, lexical_window=None,
                where=None, rank_constant=60, mode='any', backend='auto'):
@@ -507,8 +607,8 @@ class LiveHybridIndex:
         lexical_window = rank_window if lexical_window is None else _integer(lexical_window, top_k, _MAX_RESULTS, 'lexical_window')
         rank_constant = _integer(rank_constant, 1, 1000000, 'rank_constant')
         started = time.perf_counter()
-        with self._call(), self._query_lock, self.text._lease() as c:
-            self._check_binding()
+        with self._call(), self._query_session() as (query, session_wait_ms), self.text._lease() as c:
+            self._check_binding(query)
             state = self._checked(c)
             lexical, lexical_scores, lexical_stats = self.text._search(c, text, lexical_window, where, mode, backend)
             shadow = array('Q', [0]) * state['shadow_assignments']
@@ -522,7 +622,7 @@ class LiveHybridIndex:
                 count += 1
             if count != len(shadow):
                 raise RuntimeError('Corrupt shadow count')
-            base_ids, base_scores, vector_stats = self.vector_query.search(
+            base_ids, base_scores, vector_stats = query.search(
                 vector, top_k=rank_window, where=where, excl_assignments=shadow)
             heap = []
             for doc, score in zip(base_ids, base_scores):
@@ -540,7 +640,7 @@ class LiveHybridIndex:
                 rows = cursor.fetchmany(256)
                 if not rows:
                     break
-                scores = self.vector_query.score_f16_batch(vector, b''.join(row[1] for row in rows))
+                scores = query.score_f16_batch(vector, b''.join(row[1] for row in rows))
                 if len(scores) != len(rows):
                     raise RuntimeError('Invalid vector scoring result count')
                 for (doc, _), score in zip(rows, scores):
@@ -559,8 +659,9 @@ class LiveHybridIndex:
             dense_ids, dense_scores = [-item[1] for item in dense], [item[0] for item in dense]
             ids, scores = reciprocal_rank_fusion((lexical, dense_ids), top_k=top_k,
                                                  rank_constant=rank_constant)
-            self._check_binding()
+            self._check_binding(query)
             return ids, scores, dict(total_ms=(time.perf_counter()-started)*1000,
+                session_wait_ms=session_wait_ms, query_sessions=self.query_sessions,
                 text=lexical_stats, vector=vector_stats, generation=state['generation'],
                 visible_seq=state['visible_seq'], accepted_seq=state['accepted_seq'],
                 lexical_ids=list(lexical), lexical_scores=list(lexical_scores),
@@ -585,9 +686,12 @@ class LiveHybridIndex:
         with self._condition:
             while self._active:
                 self._condition.wait()
+        session_error = self._close_query_sessions()
         if self.text._live_token is self._token:
             self.text._live_token = None
         self._file_lock.close()
+        if session_error is not None:
+            raise session_error
 
     def __enter__(self):
         return self

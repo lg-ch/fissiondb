@@ -62,7 +62,7 @@ int sc_range_info(void*ptr,uint64_t out[6]){
 }
 void*sc_range_open(void*index,const char*path){
     RcIndex*x=index;if(!x||x->m.magic!=SC_MAGIC||!path||!sr_little_endian())return NULL;
-    ScRange*c=calloc(1,sizeof(*c));if(!c)return NULL;c->fd=c->direct_fd=-1;c->owner=x;
+    ScRange*c=calloc(1,sizeof(*c));if(!c)return NULL;c->fd=c->direct_fd=-1;c->owner=sc_owner(x);
     struct stat before,after;c->fd=open(path,O_RDONLY|O_CLOEXEC);
     if(c->fd<0||fstat(c->fd,&before)||pg_read(c->fd,&c->h,sizeof(c->h),0))goto bad;
     ScRangeHeader*h=&c->h;
@@ -271,7 +271,7 @@ done:
 
 static int sr_compile(const ScRangePredicate*q,ScRangeCompiled*c,RcIndex*x){
     ScRange*column=q->column;uint32_t f=q->flags;
-    if(!column||column->owner!=x||column->h.magic!=SC_RANGE_MAGIC||q->reserved||
+    if(!column||column->owner!=sc_owner(x)||column->h.magic!=SC_RANGE_MAGIC||q->reserved||
        (f&~15u)||((f&SC_RANGE_LO_INC)&&!(f&SC_RANGE_LO))||
        ((f&SC_RANGE_HI_INC)&&!(f&SC_RANGE_HI)))return -1;
     *c=(ScRangeCompiled){.column=column,.flags=f};

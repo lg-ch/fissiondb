@@ -50,3 +50,6 @@ fissiondb-engine
 
 /docker-default.json
 /fissiondb-seccomp.json
+
+# Generated QPS runs contain private multi-GB SQLite copies; evidence is curated.
+/work/qps-20261123/

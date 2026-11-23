@@ -36,7 +36,7 @@ int sc_prefix_pages_info(void*ptr,uint64_t out[3]){
 }
 void*sc_prefix_pages_open(void*index,const char*path){
     RcIndex*x=index;if(!x||x->m.magic!=SC_MAGIC||!path)return NULL;
-    ScPrefixPages*p=calloc(1,sizeof(*p));if(!p)return NULL;p->owner=x;
+    ScPrefixPages*p=calloc(1,sizeof(*p));if(!p)return NULL;p->owner=sc_owner(x);
     int fd=open(path,O_RDONLY|O_CLOEXEC);struct stat sidecar,source,after;
     if(fd<0||fstat(fd,&sidecar)||fstat(x->prefix,&source)||pg_read(fd,&p->h,sizeof(p->h),0))goto bad;
     ScPrefixPageHeader*h=&p->h;

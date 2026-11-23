@@ -1,0 +1,35 @@
+{
+  "excluded_passes": [
+    {
+      "name": "shared-s4-c2-0",
+      "reason": "Concurrent source-file rehash by the quality audit overlapped approximately the first 7.23 seconds of this control measurement. Preserve the verified raw results, but exclude this pass from clean throughput/latency comparisons.",
+      "overlap_seconds": 7.230972
+    }
+  ],
+  "scope": "Performance comparison only; no result or source file is deleted or rewritten. The original summary.json includes all eight successful passes.",
+  "evidence": {
+    "source": "Coordinator rehash completion timestamp plus retrospectively sampled external Python CPU activity; physical disk interference is not established.",
+    "measurement_resource_bracket_utc": [
+      "2026-11-23T20:57:44.664461Z",
+      "2026-11-23T20:58:14.724283Z"
+    ],
+    "concurrent_rehash_finished_utc": "2026-11-23T20:57:51.895433Z",
+    "raw_report_sha256": "bdb2cd68ad79e26ae1caa590681447b162cc0cb92c06d45a38e1d5e533a40d2e",
+    "raw_window_qps": 40.4,
+    "raw_result_verified": true,
+    "raw_monotonic_window_started_ns": 2552992340948508,
+    "raw_monotonic_window_deadline_ns": 2553022340948508,
+    "activity_corroboration": {
+      "path": "activity.json",
+      "external_process_pid": "223279",
+      "comm": "python3",
+      "sampled_cpu_seconds": 5.09,
+      "sampled_physical_read_bytes": 0,
+      "first_sample_after_measurement_start_seconds": 3.1030495408922434,
+      "last_sample_after_measurement_start_seconds": 7.172960228752345,
+      "seen_in_subsequent_passes": false,
+      "qualification": "The external Python process is visible consuming approximately one core during the reported overlap. Physical read_bytes is zero in captured intervals; cached hashing can still consume CPU and memory bandwidth. The process comm alone does not identify its full command; task and completion timestamp attribution comes from the coordinator."
+    }
+  },
+  "comparison_policy": "The later shared-s4-c2-5 control and all subsequent 8/16-session passes remain eligible unless the independent activity audit discovers another overlapping workload. Do not remove high-latency passes solely because they are slower."
+}

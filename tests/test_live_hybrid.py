@@ -38,6 +38,21 @@ class FakeVectors:
         self.before_search = None
         self.binding = 'same-immutable-files'
         self.last_exclusions = None
+        self.closed = False
+        self.forks = []
+
+    def fork(self):
+        session = FakeVectors(self.docs, self.expected_text_generation, self.metadata,
+                              self.ordered_fields)
+        session.docs = self.docs
+        session.binding = self.binding
+        session.rerank = self.rerank
+        session.before_search = self.before_search
+        self.forks.append(session)
+        return session
+
+    def close(self):
+        self.closed = True
 
     def binding_fingerprint(self):
         return dict(binding=self.binding, generation=self.expected_text_generation,
@@ -87,6 +102,8 @@ class FakeVectors:
         return True
 
     def search(self, query, *, top_k, where, excl_assignments):
+        if self.closed:
+            raise RuntimeError('Fake vector session is closed')
         if self.before_search:
             self.before_search()
         self.last_exclusions = list(excl_assignments)
@@ -512,3 +529,201 @@ def test_empty_delta_filters_only_scan_delta_with_bounded_vm_work(tmp_path, wher
             assert any('SCAN postings' in row[3] for row in plan)
             assert all('SCAN documents' not in row[3] and 'SEARCH documents' not in row[3] for row in plan)
             assert not any('SCAN m' in row[3] or 'SCAN ov' in row[3] for row in plan)
+
+
+@pytest.mark.parametrize('worker', [False, True])
+def test_parallel_sessions_keep_complete_snapshots_without_blocking_writer(corpus, worker, monkeypatch):
+    t, q = corpus
+    with LiveHybridIndex(t, q, start_worker=worker, max_batch=1, query_sessions=t.readers) as live:
+        live.prepare_base()
+        baseline = search(live)
+        barrier = threading.Barrier(t.readers+1)
+        release, committed = threading.Event(), threading.Event()
+        used, outputs, errors = set(), [], []
+        for session in [q, *live._owned_queries]:
+            def block(session=session):
+                used.add(id(session))
+                barrier.wait(timeout=5)
+                assert release.wait(5)
+            session.before_search = block
+        original = t._commit
+        def commit(c, staged=None):
+            original(c, staged)
+            committed.set()
+        monkeypatch.setattr(t, '_commit', commit)
+        def reader():
+            try:
+                outputs.append(search(live))
+            except BaseException as exc:
+                errors.append(exc)
+        threads = [threading.Thread(target=reader) for _ in range(t.readers)]
+        for thread in threads:
+            thread.start()
+        try:
+            barrier.wait(timeout=5)
+            assert len(used) == t.readers
+            assert t._pool.empty()  # Every SQLite reader is pinned at generation 0.
+            receipt = live.submit_delete(0, operation_id='parallel-delete')
+            if not worker:
+                assert live.publish() == receipt.sequence
+            assert committed.wait(5)  # Must not need one of the occupied readers.
+        finally:
+            release.set()
+            for thread in threads:
+                thread.join(5)
+            for session in [q, *live._owned_queries]:
+                session.before_search = None
+        assert not errors and len(outputs) == t.readers
+        assert all(not thread.is_alive() for thread in threads)
+        assert all(row[:2] == baseline[:2] and row[2]['visible_seq'] == 0 for row in outputs)
+        following = search(live)
+        assert following[2]['visible_seq'] == receipt.sequence
+        assert 0 not in following[2]['dense_ids'] and 0 not in following[2]['lexical_ids']
+        assert following[2]['query_sessions'] == t.readers
+        assert all(0 <= row[2]['session_wait_ms'] <= row[2]['total_ms'] for row in outputs)
+        state = live.stats()
+        assert state['active_query_sessions'] == state['waiting_queries'] == 0
+        assert state['max_concurrent_shadow_buffer_bytes'] == t.readers*4194304*8
+        assert all(session.docs is q.docs for session in live._owned_queries)
+
+
+def test_session_admission_is_fifo_and_waits_before_taking_sqlite_reader(corpus):
+    t, q = corpus
+    with opened(corpus) as live:
+        events = [threading.Event() for _ in range(4)]
+        entered = [threading.Event() for _ in range(4)]
+        order, errors, results = [], [], []
+        def block():
+            number = int(threading.current_thread().name)
+            order.append(number)
+            entered[number].set()
+            assert events[number].wait(5)
+        q.before_search = block
+        def reader():
+            try:
+                results.append(search(live))
+            except BaseException as exc:
+                errors.append(exc)
+        threads = [threading.Thread(target=reader, name=str(i)) for i in range(4)]
+        threads[0].start()
+        try:
+            assert entered[0].wait(5)
+            for i in range(1, 4):
+                threads[i].start()
+                with live._condition:
+                    assert live._condition.wait_for(lambda: len(live._query_waiters) == i, timeout=5)
+                assert t._pool.qsize() == t.readers-1
+            assert live.stats()['waiting_queries'] == 3
+            for i in range(4):
+                assert entered[i].wait(5)
+                events[i].set()
+        finally:
+            for event in events:
+                event.set()
+            for thread in threads:
+                if thread.ident is not None:
+                    thread.join(5)
+            q.before_search = None
+        assert not errors and len(results) == 4 and order == [0, 1, 2, 3]
+        assert all(row[:2] == results[0][:2] for row in results)
+        assert live.stats()['waiting_queries'] == 0
+
+
+def test_session_failure_releases_slot_and_changes_no_generation(corpus):
+    t, q = corpus
+    with opened(corpus, query_sessions=2) as live:
+        before = live.stats()['generation']
+        fail = [True]
+        def once():
+            if fail[0]:
+                fail[0] = False
+                raise ValueError('injected query failure')
+        q.before_search = once
+        with pytest.raises(ValueError, match='injected query'):
+            search(live)
+        assert search(live)[0]
+        assert search(live)[0]
+        assert live.stats()['generation'] == before
+        assert live.stats()['active_query_sessions'] == live.stats()['waiting_queries'] == 0
+        assert live.stats()['error'] is None
+
+
+def test_close_cancels_queued_search_waits_active_and_closes_only_owned_forks(corpus):
+    t, q = corpus
+    live = opened(corpus, query_sessions=2)
+    barrier = threading.Barrier(3)
+    release, closed = threading.Event(), threading.Event()
+    outputs, errors = [], []
+    for session in [q, *live._owned_queries]:
+        def block():
+            barrier.wait(timeout=5)
+            assert release.wait(5)
+        session.before_search = block
+    owned = list(live._owned_queries)
+    def reader():
+        try:
+            outputs.append(search(live))
+        except BaseException as exc:
+            errors.append(exc)
+    threads = [threading.Thread(target=reader) for _ in range(3)]
+    for thread in threads[:2]:
+        thread.start()
+    closer = None
+    try:
+        barrier.wait(timeout=5)
+        threads[2].start()
+        with live._condition:
+            assert live._condition.wait_for(lambda: len(live._query_waiters) == 1, timeout=5)
+        closer = threading.Thread(target=lambda: (live.close(), closed.set()))
+        closer.start()
+        threads[2].join(5)
+        assert not threads[2].is_alive()
+        assert len(errors) == 1 and 'closed' in str(errors[0])
+        assert not closed.is_set() and not any(session.closed for session in owned)
+    finally:
+        release.set()
+        for thread in threads:
+            if thread.ident is not None:
+                thread.join(5)
+        if closer is not None:
+            closer.join(5)
+        live.close()
+        q.before_search = None
+    assert len(outputs) == 2 and closed.is_set()
+    assert all(session.closed for session in owned) and not q.closed
+    with LiveHybridIndex(t, q, start_worker=False) as reopened:
+        assert search(reopened)[0]
+
+
+def test_fork_failure_releases_new_sessions_and_does_not_claim_database(corpus, monkeypatch):
+    t, q = corpus
+    fork = q.fork
+    def fail_second():
+        if q.forks:
+            raise MemoryError('cannot allocate query scratch')
+        return fork()
+    monkeypatch.setattr(q, 'fork', fail_second)
+    with pytest.raises(MemoryError, match='scratch'):
+        LiveHybridIndex(t, q, start_worker=False, query_sessions=3)
+    assert len(q.forks) == 1 and q.forks[0].closed and not q.closed
+    assert t._live_token is None
+    with t._lease() as c:
+        assert c.execute("SELECT value FROM config WHERE key='live_hybrid_owner'").fetchone() is None
+    t.upsert(0, 'ordinary writer still permitted')
+
+
+def test_query_session_capacity_runtime_only_and_invalid_forks_rejected(corpus, monkeypatch):
+    t, q = corpus
+    with pytest.raises(ValueError, match='query_sessions'):
+        LiveHybridIndex(t, q, query_sessions=t.readers+1, start_worker=False)
+    with monkeypatch.context() as patch:
+        patch.setattr(q, 'fork', lambda: q)
+        with pytest.raises(ValueError, match='distinct'):
+            LiveHybridIndex(t, q, query_sessions=2, start_worker=False)
+        assert not q.closed
+    with opened(corpus, query_sessions=3) as live:
+        assert live.stats()['query_sessions'] == 3
+    assert all(session.closed for session in q.forks)
+    with LiveHybridIndex(t, q, query_sessions=1, start_worker=False) as live:
+        assert live.stats()['query_sessions'] == 1
+        assert search(live)[0]

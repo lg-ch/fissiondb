@@ -155,6 +155,11 @@ def bind(path, bits=256):
     from category_run import bind as category_bind, CategoryStats
     from run import Stats
     lib = category_bind(Path(path), bits)
+    if hasattr(lib, 'sc_fork'):
+        lib.sc_fork.argtypes = [C.c_void_p]
+        lib.sc_fork.restype = C.c_void_p
+        lib.sc_session_memory.argtypes = [C.c_void_p, C.POINTER(C.c_uint64)]
+        lib.sc_session_memory.restype = C.c_int
     lib.sc_range_build.argtypes = [C.c_void_p, C.c_char_p, C.c_char_p, C.c_char_p, C.c_uint32]
     lib.sc_range_build.restype = C.c_int
     lib.sc_range_open.argtypes = [C.c_void_p, C.c_char_p]

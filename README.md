@@ -171,6 +171,18 @@ eviction before every query. [Protocol, faster setting and scope](docs/validatio
 separate exact BM25, vector recall and hybrid agreement; these are not judged
 RAG relevance scores or a 100M-text benchmark.
 
+The immutable cascade now supports shared query sessions. `query_sessions=N`
+opts the live hybrid API into concurrent searches with independent SQLite
+snapshots and IO buffers; immutable anchors and metadata directories are shared.
+On MS MARCO 113.5M, four vector-only sessions on two GB10 cores measured
+**40.25 QPS, 98.42 ms median / 116.71 ms p95**, with unchanged **95.92% recall@10**
+and **741 MB peak total cgroup memory**, including opening and file cache.
+This is a local closed-loop measurement, not a network service latency SLA.
+[Concurrency, resource measurements and protocol](docs/validation/qps-distributed-20261123.md)
+describe repeats, IO variability and the separate hybrid workload.
+[Partition merging and replica design](docs/distributed-retrieval.md) distinguish
+the implemented score reducer from the network replication work still required.
+
 ## Scope
 
 - Dimensions 1–1024 are supported. Recall depends on the data, filters and search

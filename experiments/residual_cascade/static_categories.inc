@@ -66,7 +66,7 @@ void sc_category_close(void*ptr){ScCategory*c=ptr;if(!c)return;if(c->fd>=0)close
 int sc_category_info(void*ptr,uint64_t out[6]){ScCategory*c=ptr;if(!c||!out||c->h.magic!=SC_CAT_MAGIC)return -1;out[0]=c->h.N;out[1]=c->h.K;out[2]=c->h.C;out[3]=c->h.bytes;out[4]=scc_resident(c);out[5]=c->direct_fd>=0;return 0;}
 void*sc_category_open(void*index,const char*path){
     RcIndex*x=index;if(!x||x->m.magic!=SC_MAGIC||!path)return NULL;
-    ScCategory*c=calloc(1,sizeof(*c));if(!c)return NULL;c->fd=c->direct_fd=-1;c->owner=x;
+    ScCategory*c=calloc(1,sizeof(*c));if(!c)return NULL;c->fd=c->direct_fd=-1;c->owner=sc_owner(x);
     struct stat st;c->fd=open(path,O_RDONLY|O_CLOEXEC);
     if(c->fd<0||fstat(c->fd,&st)||pg_read(c->fd,&c->h,sizeof(c->h),0))goto bad;
     ScCatHeader*h=&c->h;
@@ -175,7 +175,7 @@ static int scc_plan_begin(ScCatPlan*p){
     const char*scalar=getenv("FISSIONDB_CATEGORY_SCALAR");p->scalar=scalar&&strcmp(scalar,"0")!=0;
     if((!p->n&&!p->range_plan&&!p->nexcluded)||p->n>8||(p->n&&(!p->columns||!p->lengths))||!p->stats)return -1;
     for(uint32_t f=0;f<p->n;f++){
-        ScCategory*c=p->columns[f];if(!c||c->owner!=x||c->h.magic!=SC_CAT_MAGIC||p->lengths[f]>65536||total>65536-p->lengths[f])return -1;
+        ScCategory*c=p->columns[f];if(!c||c->owner!=sc_owner(x)||c->h.magic!=SC_CAT_MAGIC||p->lengths[f]>65536||total>65536-p->lengths[f])return -1;
         p->stats->directory_bytes+=scc_resident(c);p->starts[f]=total;total+=p->lengths[f];
     }
     if(total&&!p->values)return -1;

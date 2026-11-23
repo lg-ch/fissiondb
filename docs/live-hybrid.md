@@ -89,7 +89,25 @@ The previous base version cannot occupy the prefix pool or be reintroduced by fu
 
 Details include raw `lexical_ids`, `lexical_scores`, `dense_ids`, `dense_scores`, `visible_seq`, `accepted_seq`, `generation`, base counters, delta scoring and exclusion allocation. The returned accepted sequence is from the same snapshot; it may lag a concurrently accepted request. `total_ms` includes serialization wait, SQLite filtering, base query, delta scan and fusion. `delta_ms` includes delta filter compilation/execution, streamed scoring and the final merge/fusion.
 
-The current native base handle supports one active search. The coordinator serializes queries before acquiring a reader connection, and includes that wait in total query latency. Publication does not take this search lock. WAL readers keep the previous complete snapshot while a publisher prepares and commits the next one. This does not remove disk, memory bandwidth or CPU contention.
+Each native base handle supports one active search. Set `query_sessions=N` on
+`LiveHybridIndex` to use a bounded pool of independent handles (default 1,
+maximum `text.readers`, itself at most 16). Extra sessions use
+`StaticCascadeQuery.fork()` to share immutable anchors, cell/metadata directories
+and checksums. Each owns its IO ring and two 8 MiB buffers, plus query scratch.
+`session_memory()` reports those native allocations separately from RSS/PSS.
+
+Admission is FIFO and happens before leasing a SQLite reader. Each active
+request pins its own complete snapshot. `session_wait_ms` measures admission
+wait, also included in `total_ms`. Active sessions are bounded; waiting caller
+threads are **not** bounded by this API, so a server must bound its admission
+queue separately. Configure query budgets only while the pool is idle.
+
+Publication does not acquire a query session or a reader slot: even when all
+readers are occupied, the single writer can publish the next generation. WAL
+readers retain their previous complete snapshot. This removes search
+serialization when multiple sessions are configured; it does not remove disk,
+memory-bandwidth or CPU contention. `query_sessions` is a runtime resource
+choice and can change on reopening without changing the persistent limits.
 
 ## Capacity, memory and lifecycle
 
@@ -102,9 +120,10 @@ Defaults and hard limits for this first implementation:
 | Latest delta vectors | 100,000 | 204.8 MB raw vector payload on disk, plus SQLite overhead |
 | Shadowed base assignments | 4,194,304 | At most 32 MiB of packed uint64 exclusions per active search |
 | Delta scoring batch | 256 vectors | 512 KiB of raw vectors per batch, plus bounded conversion/score buffers |
+| Active query sessions | 1 | Opt-in up to `text.readers`; 16 MiB private native IO buffers per session, plus scratch |
 
-Limits are persisted and must match on reopening. Lower limits are supported. Deleting a delta vector frees delta capacity; shadowed original base assignments remain excluded permanently. Multiple assignments for a single base document each consume an exclusion entry. The base map, delta, journal and revision history are on disk.
+Mutation limits are persisted and must match on reopening. Lower limits are supported. Deleting a delta vector frees delta capacity; shadowed original base assignments remain excluded permanently. Multiple assignments for a single base document each consume an exclusion entry. The base map, delta, journal and revision history are on disk.
 
 These figures are **not a total RSS/cgroup guarantee**. Add SQLite connection caches, native candidate/rerank buffers, lexical eligibility working memory, Python allocations and OS page cache. The exact delta scan grows with the number of eligible overlay vectors, so measure latency as the delta fills. Compaction, bounded long-term operation-history retention and integration with mutable cascade cells remain future work.
 
-`stats()` reports published and accepted sequences, current generation, pending count/bytes/age, current and reserved delta/shadow counts, publication time, worker native thread ID and error state. `close()` stops and joins the worker, waits for active API calls, and releases ownership. It leaves accepted pending operations durable for reopening; it does not implicitly publish them and does not close the supplied `TextIndex` or vector adapter. Close those handles after the coordinator.
+`stats()` reports published and accepted sequences, current generation, pending count/bytes/age, current and reserved delta/shadow counts, publication time, worker native thread ID and error state, plus configured/active query sessions and waiting callers. `close()` stops and joins the worker, cancels waiting searches, waits for active API calls, closes its extra sessions and releases ownership. It leaves accepted pending operations durable for reopening; it does not implicitly publish them and does not close the supplied `TextIndex` or vector adapter. Close those handles after the coordinator.

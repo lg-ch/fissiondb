@@ -1,0 +1,1908 @@
+{
+  "audit_kind": "read-only retrospective QPS variability; no benchmark rerun",
+  "verified": true,
+  "evidence_sha256": {
+    "work/qps-20261123/vector-validation/metrics.json": "6718ae26f057d4bf5a8c420eeb1802f0bff74a18d631875e4399ed850191ab08",
+    "work/qps-20261123/vector-validation/activity.json": "1a759ab39a3507728c9f803383d0f2b0bf5a3f573e336028827dc4602926d802",
+    "work/qps-20261123/vector-validation/snapshots.json": "34b9e8422054d73f7c7ebdae5a34fe5c45fd1a43568bf7e7014cd4cbea14ba7c",
+    "work/qps-20261123/vector-validation/summary.json": "803b07002c859730e12f2ebdead6f41a9a6fc9ace8649a6755a6f504b6a8c654",
+    "work/qps-20261123/vector-validation/plan.json": "ae778806cf9cb60e2bf077878155ae571d6ed5b9c43e679d9e710a229f0cc617",
+    "work/qps-20261123/vector-pilot/plan.json": "b1daad0124dde66f5cd5faa7de9e2d1c0c62a2dcf7884ad8017d4a8ab1673993"
+  },
+  "result_and_work_identity": {
+    "unique_queries": 600,
+    "repeated_result_and_counter_comparisons": 7095,
+    "exact_ids": true,
+    "exact_scores": true,
+    "exact_work_counters": true
+  },
+  "passes": {
+    "shared-0-s1": {
+      "configuration": {
+        "name": "shared-0-s1",
+        "sessions": 1,
+        "cpus": [
+          17
+        ],
+        "mode": "shared",
+        "seconds": 30
+      },
+      "window_qps": 20.266666666666666,
+      "completion_count": 609,
+      "unique_queries": 600,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.090064,
+          "p95": 0.1254432,
+          "mean": 0.09329142857142857,
+          "p99": 0.13554623999999996,
+          "maximum": 0.150784,
+          "count": 609
+        },
+        "execution_ms": {
+          "p50": 44.362475,
+          "p95": 80.1132048,
+          "mean": 49.185914642036124,
+          "p99": 87.78431687999999,
+          "maximum": 120.716196,
+          "count": 609
+        },
+        "return_ms": {
+          "p50": 0.022528,
+          "p95": 0.0372576,
+          "mean": 0.02673615106732348,
+          "p99": 0.041548159999999994,
+          "maximum": 0.958146,
+          "count": 609
+        },
+        "end_to_end_ms": {
+          "p50": 44.470363,
+          "p95": 80.24935260000001,
+          "mean": 49.305942221674876,
+          "p99": 87.94077291999999,
+          "maximum": 120.851012,
+          "count": 609
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 6.9769011953194155,
+        "read_ms": 18.57355245189322,
+        "score_ms": 19.45321276074364,
+        "rerank_ms": 4.068774875553175
+      },
+      "mean_native_bytes": 78814815.00164203,
+      "process_cpu_ms_per_query": 32.98817077175698,
+      "process_cpu_cores": 0.6688489544172808,
+      "physical_read_bytes_per_query": 78814815.00164203,
+      "physical_read_GB_per_second": 1.5980033258337603,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.921217,
+          "full": 0.673906
+        },
+        "io": {
+          "some": 9.848671,
+          "full": 9.847015
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 741003264,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524795904,
+      "temperature_c": {
+        "first": 53.85,
+        "last": 56.85,
+        "minimum": 53.85,
+        "maximum": 56.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.377104877028614,
+        "inferred_benchmark_process": {
+          "pid": "213943",
+          "name": "python3",
+          "sampled_cpu_seconds": 19.96,
+          "sampled_read_bytes": 47629811712,
+          "sampled_write_bytes": 868352,
+          "maximum_interval_cpu_cores": 0.7773911769402179
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.3123296441277043,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 5685248,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 3.7100000000000013,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.16728670896181902
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.69,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 1.1015770991889553
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.8700000000000012,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 2519040,
+            "maximum_interval_cpu_cores": 0.10818338705407002
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 1.0500000000000005,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.05901929600259209
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.19999999999999998,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 3162112,
+            "maximum_interval_cpu_cores": 0.05900912021131092
+          },
+          {
+            "pid": "3764799",
+            "name": "Isolated Web Co",
+            "sampled_cpu_seconds": 0.16,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.12787514133894953
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.09,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 4096,
+            "maximum_interval_cpu_cores": 0.03531552059325711
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.03,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.029509030089383145
+          }
+        ]
+      }
+    },
+    "shared-1-s2": {
+      "configuration": {
+        "name": "shared-1-s2",
+        "sessions": 2,
+        "cpus": [
+          17,
+          18
+        ],
+        "mode": "shared",
+        "seconds": 30
+      },
+      "window_qps": 29.3,
+      "completion_count": 881,
+      "unique_queries": 600,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.089024,
+          "p95": 0.1312,
+          "mean": 0.0817786799091941,
+          "p99": 0.4486828000000064,
+          "maximum": 1.996933,
+          "count": 881
+        },
+        "execution_ms": {
+          "p50": 65.707984,
+          "p95": 96.558877,
+          "mean": 68.09547958342792,
+          "p99": 110.94390100000004,
+          "maximum": 126.413943,
+          "count": 881
+        },
+        "return_ms": {
+          "p50": 0.030544,
+          "p95": 0.466145,
+          "mean": 0.10431079682179342,
+          "p99": 2.3820828000000014,
+          "maximum": 3.200903,
+          "count": 881
+        },
+        "end_to_end_ms": {
+          "p50": 65.924018,
+          "p95": 96.724526,
+          "mean": 68.28156906015892,
+          "p99": 111.12401640000003,
+          "maximum": 126.863384,
+          "count": 881
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 7.14262952977764,
+        "read_ms": 34.43372341939729,
+        "score_ms": 19.0974797812818,
+        "rerank_ms": 7.292103774972454
+      },
+      "mean_native_bytes": 78401884.69466515,
+      "process_cpu_ms_per_query": 33.93581952326901,
+      "process_cpu_cores": 0.9931688313468031,
+      "physical_read_bytes_per_query": 78401884.69466515,
+      "physical_read_GB_per_second": 2.294516805294661,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.927564,
+          "full": 0.715151
+        },
+        "io": {
+          "some": 15.036534,
+          "full": 15.027505
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 740593664,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524943360,
+      "temperature_c": {
+        "first": 56.85,
+        "last": 59.85,
+        "minimum": 56.85,
+        "maximum": 60.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.322056933306158,
+        "inferred_benchmark_process": {
+          "pid": "214190",
+          "name": "python3",
+          "sampled_cpu_seconds": 29.570000000000004,
+          "sampled_read_bytes": 68450775040,
+          "sampled_write_bytes": 1212416,
+          "maximum_interval_cpu_cores": 1.0896315981420008
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.2905300893672651,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 4333568,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 4.0600000000000005,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.2260859271457111
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.9500000000000013,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 2064384,
+            "maximum_interval_cpu_cores": 0.10814777013442815
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.7200000000000009,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.1276796266759146
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 1.0400000000000005,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.06884314180379261
+          },
+          {
+            "pid": "2949246",
+            "name": "firefox",
+            "sampled_cpu_seconds": 0.14,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 1458176,
+            "maximum_interval_cpu_cores": 0.08832803145247888
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.1,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 811008,
+            "maximum_interval_cpu_cores": 0.04915741945997942
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.06,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.029459687708909586
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.029999999999999995,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.02949445167598765
+          }
+        ]
+      }
+    },
+    "shared-2-s4": {
+      "configuration": {
+        "name": "shared-2-s4",
+        "sessions": 4,
+        "cpus": [
+          17,
+          18,
+          16,
+          19
+        ],
+        "mode": "shared",
+        "seconds": 30
+      },
+      "window_qps": 37.3,
+      "completion_count": 1123,
+      "unique_queries": 600,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.065232,
+          "p95": 0.24644899999999914,
+          "mean": 0.08713366785396261,
+          "p99": 0.5700493199999999,
+          "maximum": 1.658324,
+          "count": 1123
+        },
+        "execution_ms": {
+          "p50": 96.721328,
+          "p95": 159.96931809999995,
+          "mean": 106.66278385574354,
+          "p99": 187.35568741999998,
+          "maximum": 215.358355,
+          "count": 1123
+        },
+        "return_ms": {
+          "p50": 0.034864,
+          "p95": 1.1328675999999993,
+          "mean": 0.19367658771148707,
+          "p99": 2.78632316,
+          "maximum": 3.733001,
+          "count": 1123
+        },
+        "end_to_end_ms": {
+          "p50": 96.989935,
+          "p95": 160.74489759999992,
+          "mean": 106.943594111309,
+          "p99": 187.92885303999998,
+          "maximum": 215.493331,
+          "count": 1123
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 7.797141139250405,
+        "read_ms": 70.19142472860756,
+        "score_ms": 18.341698665652864,
+        "rerank_ms": 10.186647551460979
+      },
+      "mean_native_bytes": 78628519.32324132,
+      "process_cpu_ms_per_query": 36.382869100623324,
+      "process_cpu_cores": 1.3601635761362707,
+      "physical_read_bytes_per_query": 78628519.32324132,
+      "physical_read_GB_per_second": 2.939505615492196,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.924584,
+          "full": 0.805683
+        },
+        "io": {
+          "some": 19.718814,
+          "full": 19.708204
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 740597760,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524906496,
+      "temperature_c": {
+        "first": 60.85,
+        "last": 61.85,
+        "minimum": 60.85,
+        "maximum": 62.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.30676916614175,
+        "inferred_benchmark_process": {
+          "pid": "214412",
+          "name": "python3",
+          "sampled_cpu_seconds": 40.35,
+          "sampled_read_bytes": 87108976640,
+          "sampled_write_bytes": 1527808,
+          "maximum_interval_cpu_cores": 1.6486937916858035
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.3468898353058125,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 3342336,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 4.260000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.2001988746397629
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.86,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 1.1428475438066217
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.220000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 2801664,
+            "maximum_interval_cpu_cores": 0.1745675779432027
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 0.9400000000000002,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.06788391401136647
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.43000000000000005,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.0545996930835717
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.09,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.029127241640091117
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.06,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 540672,
+            "maximum_interval_cpu_cores": 0.05818621200974267
+          }
+        ]
+      }
+    },
+    "shared-3-s4": {
+      "configuration": {
+        "name": "shared-3-s4",
+        "sessions": 4,
+        "cpus": [
+          17,
+          18,
+          16,
+          19
+        ],
+        "mode": "shared",
+        "seconds": 30
+      },
+      "window_qps": 37.06666666666667,
+      "completion_count": 1116,
+      "unique_queries": 600,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.052031999999999995,
+          "p95": 0.16935624999999999,
+          "mean": 0.08143685304659498,
+          "p99": 0.5833897999999993,
+          "maximum": 1.516612,
+          "count": 1116
+        },
+        "execution_ms": {
+          "p50": 95.85900749999999,
+          "p95": 157.2433165,
+          "mean": 107.46020725448028,
+          "p99": 169.63103284999997,
+          "maximum": 199.671187,
+          "count": 1116
+        },
+        "return_ms": {
+          "p50": 0.034272,
+          "p95": 1.278247,
+          "mean": 0.20190900806451614,
+          "p99": 2.725795799999995,
+          "maximum": 4.240571,
+          "count": 1116
+        },
+        "end_to_end_ms": {
+          "p50": 96.473065,
+          "p95": 157.94378225,
+          "mean": 107.7435531155914,
+          "p99": 169.77951945,
+          "maximum": 199.717043,
+          "count": 1116
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 7.901738765846444,
+        "read_ms": 70.94154563727771,
+        "score_ms": 18.414269201644434,
+        "rerank_ms": 10.056086136448767
+      },
+      "mean_native_bytes": 78634930.92473118,
+      "process_cpu_ms_per_query": 36.47302419354839,
+      "process_cpu_cores": 1.3531174679620028,
+      "physical_read_bytes_per_query": 78634930.92473118,
+      "physical_read_GB_per_second": 2.917287529040722,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.904469,
+          "full": 0.793807
+        },
+        "io": {
+          "some": 19.791276,
+          "full": 19.780032
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 741179392,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524726272,
+      "temperature_c": {
+        "first": 61.85,
+        "last": 63.85,
+        "minimum": 61.85,
+        "maximum": 63.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.038138256408274,
+        "inferred_benchmark_process": {
+          "pid": "214702",
+          "name": "python3",
+          "sampled_cpu_seconds": 40.029999999999994,
+          "sampled_read_bytes": 86380290048,
+          "sampled_write_bytes": 1503232,
+          "maximum_interval_cpu_cores": 1.7102727187549087
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.31509621869735627,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 4759552,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 4.21,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.22723297450960586
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.4000000000000004,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 2793472,
+            "maximum_interval_cpu_cores": 0.2945212011143216
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.7400000000000007,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.13773230376037457
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 0.9800000000000004,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.07870417357735689
+          },
+          {
+            "pid": "2949246",
+            "name": "firefox",
+            "sampled_cpu_seconds": 0.19999999999999998,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 1531904,
+            "maximum_interval_cpu_cores": 0.10652788882537609
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.11000000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 430080,
+            "maximum_interval_cpu_cores": 0.06886615188018728
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.09999999999999999,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.02951406509150883
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.04,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 4096,
+            "maximum_interval_cpu_cores": 0.02948746066818808
+          }
+        ]
+      }
+    },
+    "shared-4-s2": {
+      "configuration": {
+        "name": "shared-4-s2",
+        "sessions": 2,
+        "cpus": [
+          17,
+          18
+        ],
+        "mode": "shared",
+        "seconds": 30
+      },
+      "window_qps": 30.1,
+      "completion_count": 905,
+      "unique_queries": 600,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.095025,
+          "p95": 0.1366248,
+          "mean": 0.08986622762430939,
+          "p99": 0.3896707600000002,
+          "maximum": 2.682263,
+          "count": 905
+        },
+        "execution_ms": {
+          "p50": 65.831207,
+          "p95": 77.75840459999999,
+          "mean": 66.13941516243094,
+          "p99": 84.42624400000003,
+          "maximum": 91.001302,
+          "count": 905
+        },
+        "return_ms": {
+          "p50": 0.031728,
+          "p95": 0.1618791999999999,
+          "mean": 0.08254159226519336,
+          "p99": 1.0358196000000015,
+          "maximum": 3.091048,
+          "count": 905
+        },
+        "end_to_end_ms": {
+          "p50": 65.983847,
+          "p95": 78.0749506,
+          "mean": 66.31182298232044,
+          "p99": 84.75939928000001,
+          "maximum": 91.088887,
+          "count": 905
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 7.315457229192744,
+        "read_ms": 32.352784531419445,
+        "score_ms": 19.308405981538044,
+        "rerank_ms": 7.024208639998462
+      },
+      "mean_native_bytes": 78444550.78895028,
+      "process_cpu_ms_per_query": 34.41090165745856,
+      "process_cpu_cores": 1.036933237347873,
+      "physical_read_bytes_per_query": 78444550.78895028,
+      "physical_read_GB_per_second": 2.3638369843254323,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.922079,
+          "full": 0.71317
+        },
+        "io": {
+          "some": 14.333656,
+          "full": 14.325293
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 740634624,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524922880,
+      "temperature_c": {
+        "first": 62.85,
+        "last": 62.85,
+        "minimum": 62.85,
+        "maximum": 62.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.284356656018645,
+        "inferred_benchmark_process": {
+          "pid": "214961",
+          "name": "python3",
+          "sampled_cpu_seconds": 30.869999999999997,
+          "sampled_read_bytes": 70350548992,
+          "sampled_write_bytes": 1249280,
+          "maximum_interval_cpu_cores": 1.0814663141437642
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.38645512621318573,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 2347008,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 4.580000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.2716179504139908
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 3.4299999999999984,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 1.2669390250480894
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.130000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 2342912,
+            "maximum_interval_cpu_cores": 0.15713972403697232
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 1.0900000000000005,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.05825269471659755
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.5200000000000002,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 4096,
+            "maximum_interval_cpu_cores": 0.04014218925933013
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.13,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.029481368883870304
+          },
+          {
+            "pid": "2949246",
+            "name": "firefox",
+            "sampled_cpu_seconds": 0.12,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.24085313555598073
+          },
+          {
+            "pid": "3335864",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 0.03,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.02910192325864187
+          },
+          {
+            "pid": "2950177",
+            "name": "Isolated Web Co",
+            "sampled_cpu_seconds": 0.02,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.04014218925933013
+          },
+          {
+            "pid": "193458",
+            "name": "gjs",
+            "sampled_cpu_seconds": 0.01,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.020071094629665064
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.01,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.020071094629665064
+          },
+          {
+            "pid": "3327408",
+            "name": "Isolated Web Co",
+            "sampled_cpu_seconds": 0.01,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.020071094629665064
+          },
+          {
+            "pid": "3327785",
+            "name": "Isolated Web Co",
+            "sampled_cpu_seconds": 0.01,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.020071094629665064
+          }
+        ]
+      }
+    },
+    "shared-5-s1": {
+      "configuration": {
+        "name": "shared-5-s1",
+        "sessions": 1,
+        "cpus": [
+          17
+        ],
+        "mode": "shared",
+        "seconds": 30
+      },
+      "window_qps": 14.1,
+      "completion_count": 424,
+      "unique_queries": 424,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.110521,
+          "p95": 0.1310586,
+          "mean": 0.10896838679245283,
+          "p99": 0.16778051999999996,
+          "maximum": 0.217184,
+          "count": 424
+        },
+        "execution_ms": {
+          "p50": 73.428476,
+          "p95": 86.35435154999999,
+          "mean": 70.64376548820755,
+          "p99": 92.81501875999994,
+          "maximum": 97.281065,
+          "count": 424
+        },
+        "return_ms": {
+          "p50": 0.03196,
+          "p95": 0.039512,
+          "mean": 0.03150689858490566,
+          "p99": 0.06008079999999998,
+          "maximum": 0.0744,
+          "count": 424
+        },
+        "end_to_end_ms": {
+          "p50": 73.56401249999999,
+          "p95": 86.50802195,
+          "mean": 70.78424077358491,
+          "p99": 92.94326339999995,
+          "maximum": 97.416809,
+          "count": 424
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 7.237467504897207,
+        "read_ms": 35.93655804193245,
+        "score_ms": 19.407937456976693,
+        "rerank_ms": 7.917103891102773
+      },
+      "mean_native_bytes": 78404366.49056605,
+      "process_cpu_ms_per_query": 33.87060849056604,
+      "process_cpu_cores": 0.4783778096098896,
+      "physical_read_bytes_per_query": 78404366.49056605,
+      "physical_read_GB_per_second": 1.107358585425319,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.760318,
+          "full": 0.546953
+        },
+        "io": {
+          "some": 15.593436,
+          "full": 15.58432
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 740970496,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524918784,
+      "temperature_c": {
+        "first": 62.85,
+        "last": 61.85,
+        "minimum": 61.85,
+        "maximum": 62.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.92487686825916,
+        "inferred_benchmark_process": {
+          "pid": "215179",
+          "name": "python3",
+          "sampled_cpu_seconds": 14.009999999999998,
+          "sampled_read_bytes": 32392306688,
+          "sampled_write_bytes": 618496,
+          "maximum_interval_cpu_cores": 0.7475361899578572
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.28692358118715866,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 2076672,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 4.04,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.19418139075114707
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.030000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 1875968,
+            "maximum_interval_cpu_cores": 0.11638088282225918
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.2800000000000002,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.1455950142188891
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 1.0000000000000004,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.048554078709936666
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.6900000000000003,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 4096,
+            "maximum_interval_cpu_cores": 0.038833048828979595
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.06,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.029127208612672057
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.06,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 196608,
+            "maximum_interval_cpu_cores": 0.05823800568755564
+          }
+        ]
+      }
+    },
+    "independent-s2": {
+      "configuration": {
+        "name": "independent-s2",
+        "sessions": 2,
+        "cpus": [
+          17,
+          18
+        ],
+        "mode": "independent",
+        "seconds": 30
+      },
+      "window_qps": 35.666666666666664,
+      "completion_count": 1072,
+      "unique_queries": 600,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.0536805,
+          "p95": 0.1239416,
+          "mean": 0.06393024253731343,
+          "p99": 0.14603478999999983,
+          "maximum": 2.947608,
+          "count": 1072
+        },
+        "execution_ms": {
+          "p50": 55.558287,
+          "p95": 62.374379399999995,
+          "mean": 55.81479968656716,
+          "p99": 66.70559664,
+          "maximum": 94.353235,
+          "count": 1072
+        },
+        "return_ms": {
+          "p50": 0.023544000000000002,
+          "p95": 0.8486569499999992,
+          "mean": 0.1402632537313433,
+          "p99": 3.007175289999999,
+          "maximum": 3.625353,
+          "count": 1072
+        },
+        "end_to_end_ms": {
+          "p50": 55.7843595,
+          "p95": 62.82228395,
+          "mean": 56.01899318283582,
+          "p99": 67.45381191999999,
+          "maximum": 94.482884,
+          "count": 1072
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 7.594302421185508,
+        "read_ms": 25.293436252359133,
+        "score_ms": 19.18450262742256,
+        "rerank_ms": 3.6366994425432004
+      },
+      "mean_native_bytes": 78614619.70149253,
+      "process_cpu_ms_per_query": 34.50572667910448,
+      "process_cpu_cores": 1.231392349165509,
+      "physical_read_bytes_per_query": 78614619.70149253,
+      "physical_read_GB_per_second": 2.8054891332457035,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 1.076193,
+          "full": 0.806295
+        },
+        "io": {
+          "some": 11.370242,
+          "full": 11.362827
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 975118336,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 758620160,
+      "temperature_c": {
+        "first": 61.85,
+        "last": 63.85,
+        "minimum": 61.85,
+        "maximum": 64.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.318650184664875,
+        "inferred_benchmark_process": {
+          "pid": "215426",
+          "name": "python3",
+          "sampled_cpu_seconds": 36.6,
+          "sampled_read_bytes": 83427991552,
+          "sampled_write_bytes": 1462272,
+          "maximum_interval_cpu_cores": 1.269038766321231
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.3572950920304722,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 5484544,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 4.23,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.23990645811192757
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.69,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 1.1805011779732382
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.070000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 2408448,
+            "maximum_interval_cpu_cores": 0.12610817866124804
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 1.1800000000000006,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.06800554599595408
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.41000000000000014,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.050373645689043275
+          },
+          {
+            "pid": "3764799",
+            "name": "Isolated Web Co",
+            "sampled_cpu_seconds": 0.25,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.12620360589758167
+          },
+          {
+            "pid": "2949246",
+            "name": "firefox",
+            "sampled_cpu_seconds": 0.21000000000000002,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 1613824,
+            "maximum_interval_cpu_cores": 0.09713645841046215
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.08,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.033582430459362184
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.07,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 1462272,
+            "maximum_interval_cpu_cores": 0.11753850660776766
+          }
+        ]
+      }
+    },
+    "shared-s4-c1": {
+      "configuration": {
+        "name": "shared-s4-c1",
+        "sessions": 4,
+        "cpus": [
+          17,
+          17,
+          17,
+          17
+        ],
+        "mode": "shared",
+        "seconds": 30
+      },
+      "window_qps": 29.2,
+      "completion_count": 880,
+      "unique_queries": 600,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.09008,
+          "p95": 0.44100994999999976,
+          "mean": 0.17151835227272727,
+          "p99": 2.9826964800000004,
+          "maximum": 5.994448,
+          "count": 880
+        },
+        "execution_ms": {
+          "p50": 136.0494185,
+          "p95": 153.72042944999998,
+          "mean": 136.04148405227272,
+          "p99": 164.83812553,
+          "maximum": 170.707612,
+          "count": 880
+        },
+        "return_ms": {
+          "p50": 0.030312,
+          "p95": 3.0481407999999997,
+          "mean": 0.36214551931818184,
+          "p99": 4.704608160000008,
+          "maximum": 8.167381,
+          "count": 880
+        },
+        "end_to_end_ms": {
+          "p50": 136.632868,
+          "p95": 154.44983374999998,
+          "mean": 136.57514792386363,
+          "p99": 164.89730169,
+          "maximum": 170.839276,
+          "count": 880
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 26.37712041681463,
+        "read_ms": 61.6778363189914,
+        "score_ms": 40.41417330015789,
+        "rerank_ms": 7.333500178293749
+      },
+      "mean_native_bytes": 78406516.36363636,
+      "process_cpu_ms_per_query": 33.775710227272725,
+      "process_cpu_cores": 0.9888669886453325,
+      "physical_read_bytes_per_query": 78406516.36363636,
+      "physical_read_GB_per_second": 2.2955436082606586,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 29.215452,
+          "full": 0.071106
+        },
+        "io": {
+          "some": 4.538907,
+          "full": 0.298266
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 740937728,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524853248,
+      "temperature_c": {
+        "first": 63.85,
+        "last": 63.85,
+        "minimum": 62.85,
+        "maximum": 63.85
+      },
+      "activity": {
+        "samples": 31,
+        "interval_seconds": 31.210115259047598,
+        "inferred_benchmark_process": {
+          "pid": "215720",
+          "name": "python3",
+          "sampled_cpu_seconds": 29.540000000000006,
+          "sampled_read_bytes": 68505526272,
+          "sampled_write_bytes": 1224704,
+          "maximum_interval_cpu_cores": 1.0013076119459379
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.3248946668679951,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 2945024,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 4.469999999999999,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.19437554399459347
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 2.0600000000000005,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 2629632,
+            "maximum_interval_cpu_cores": 0.11646200812519994
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.4900000000000007,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.12632963604410619
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 1.0700000000000003,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.06799400811567283
+          },
+          {
+            "pid": "213939",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.7000000000000002,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 4096,
+            "maximum_interval_cpu_cores": 0.05806630328952534
+          },
+          {
+            "pid": "3335864",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 0.24000000000000002,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.19422020928261916
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.04,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 294912,
+            "maximum_interval_cpu_cores": 0.03887065724434036
+          },
+          {
+            "pid": "2949246",
+            "name": "firefox",
+            "sampled_cpu_seconds": 0.03,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 16384,
+            "maximum_interval_cpu_cores": 0.029133031392392872
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.03,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.02913711339905171
+          },
+          {
+            "pid": "2950178",
+            "name": "Isolated Web Co",
+            "sampled_cpu_seconds": 0.01,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.02903315164476267
+          }
+        ]
+      }
+    }
+  },
+  "pilot_passes": {
+    "shared-0-s1": {
+      "configuration": {
+        "name": "shared-0-s1",
+        "sessions": 1,
+        "cpus": [
+          17
+        ],
+        "mode": "shared",
+        "seconds": 10
+      },
+      "window_qps": 22.8,
+      "completion_count": 229,
+      "unique_queries": 229,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.089264,
+          "p95": 0.1186276,
+          "mean": 0.09108955895196506,
+          "p99": 0.12841984,
+          "maximum": 0.134145,
+          "count": 229
+        },
+        "execution_ms": {
+          "p50": 43.487074,
+          "p95": 48.9442732,
+          "mean": 43.65045220087336,
+          "p99": 50.913915679999995,
+          "maximum": 57.295904,
+          "count": 229
+        },
+        "return_ms": {
+          "p50": 0.022256,
+          "p95": 0.033984,
+          "mean": 0.022959633187772926,
+          "p99": 0.03735744,
+          "maximum": 0.038368,
+          "count": 229
+        },
+        "end_to_end_ms": {
+          "p50": 43.611906,
+          "p95": 49.0309004,
+          "mean": 43.7645013930131,
+          "p99": 51.023739119999995,
+          "maximum": 57.436594,
+          "count": 229
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 6.995166266328903,
+        "read_ms": 13.829294614916806,
+        "score_ms": 19.518842736706464,
+        "rerank_ms": 3.200416319234923
+      },
+      "mean_native_bytes": 78518424.03493449,
+      "process_cpu_ms_per_query": 32.83373362445415,
+      "process_cpu_cores": 0.7498701242706859,
+      "physical_read_bytes_per_query": 78518424.03493449,
+      "physical_read_GB_per_second": 1.7932356113397563,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.311711,
+          "full": 0.225716
+        },
+        "io": {
+          "some": 2.479989,
+          "full": 2.47982
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 740851712,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524976128,
+      "temperature_c": {
+        "first": 52.85,
+        "last": 54.85,
+        "minimum": 52.85,
+        "maximum": 54.85
+      },
+      "activity": {
+        "samples": 12,
+        "interval_seconds": 11.397442278917879,
+        "inferred_benchmark_process": {
+          "pid": "213287",
+          "name": "python3",
+          "sampled_cpu_seconds": 7.630000000000001,
+          "sampled_read_bytes": 18203189248,
+          "sampled_write_bytes": 335872,
+          "maximum_interval_cpu_cores": 0.7774900688988323
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.3351629169525118,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 1765376,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.7199999999999998,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.20993610737772142
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 0.7000000000000002,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 1630208,
+            "maximum_interval_cpu_cores": 0.12780408152170586
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 0.56,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.07869927576778997
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 0.36,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.06997870245924048
+          },
+          {
+            "pid": "3764799",
+            "name": "Isolated Web Co",
+            "sampled_cpu_seconds": 0.30000000000000004,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.14760627057547127
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.09,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 131072,
+            "maximum_interval_cpu_cores": 0.02999087248253163
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.06999999999999999,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.043315747335456144
+          },
+          {
+            "pid": "213282",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.02,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 4096,
+            "maximum_interval_cpu_cores": 0.08663149467091229
+          }
+        ]
+      }
+    },
+    "shared-1-s4": {
+      "configuration": {
+        "name": "shared-1-s4",
+        "sessions": 4,
+        "cpus": [
+          17,
+          18,
+          16,
+          19
+        ],
+        "mode": "shared",
+        "seconds": 10
+      },
+      "window_qps": 45.2,
+      "completion_count": 456,
+      "unique_queries": 456,
+      "latency": {
+        "queue_ms": {
+          "p50": 0.026232,
+          "p95": 0.14247275,
+          "mean": 0.07187616885964912,
+          "p99": 0.5729929999999998,
+          "maximum": 3.004519,
+          "count": 456
+        },
+        "execution_ms": {
+          "p50": 86.3365325,
+          "p95": 104.07434475000001,
+          "mean": 87.55977803947368,
+          "p99": 109.01817294999998,
+          "maximum": 112.622623,
+          "count": 456
+        },
+        "return_ms": {
+          "p50": 0.027992000000000003,
+          "p95": 2.1042490000000003,
+          "mean": 0.2743295679824561,
+          "p99": 3.3706127999999986,
+          "maximum": 4.190026,
+          "count": 456
+        },
+        "end_to_end_ms": {
+          "p50": 86.5846845,
+          "p95": 104.61180675,
+          "mean": 87.9059837763158,
+          "p99": 109.63332249999999,
+          "maximum": 112.738353,
+          "count": 456
+        }
+      },
+      "mean_native_phases_ms": {
+        "route_ms": 7.980356983971178,
+        "read_ms": 56.14905234700755,
+        "score_ms": 18.30783181127749,
+        "rerank_ms": 4.975000392972377
+      },
+      "mean_native_bytes": 78507564.91228071,
+      "process_cpu_ms_per_query": 35.81390789473684,
+      "process_cpu_cores": 1.6277504464952115,
+      "physical_read_bytes_per_query": 78507564.91228071,
+      "physical_read_GB_per_second": 3.5681870913058513,
+      "cgroup_psi_seconds": {
+        "cpu": {
+          "some": 0.330966,
+          "full": 0.279995
+        },
+        "io": {
+          "some": 5.894528,
+          "full": 5.891413
+        },
+        "memory": {
+          "some": 0.0,
+          "full": 0.0
+        }
+      },
+      "cgroup_memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "peak_cgroup_bytes": 740884480,
+      "memory_limit_bytes": 999997440,
+      "swap_bytes": 0,
+      "peak_rss_bytes": 524812288,
+      "temperature_c": {
+        "first": 54.85,
+        "last": 57.85,
+        "minimum": 54.85,
+        "maximum": 57.85
+      },
+      "activity": {
+        "samples": 11,
+        "interval_seconds": 10.99056517984718,
+        "inferred_benchmark_process": {
+          "pid": "213376",
+          "name": "python3",
+          "sampled_cpu_seconds": 14.95,
+          "sampled_read_bytes": 32678150144,
+          "sampled_write_bytes": 569344,
+          "maximum_interval_cpu_cores": 1.67217101275379
+        },
+        "other_processes_sampled_mean_cpu_cores": 0.3248240596894981,
+        "other_processes_sampled_read_bytes": 0,
+        "other_processes_sampled_write_bytes": 430080,
+        "other_processes": [
+          {
+            "pid": "2947362",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 1.33,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.1798129354319041
+          },
+          {
+            "pid": "2947558",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 0.9000000000000001,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.17707184787056143
+          },
+          {
+            "pid": "2947316",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 0.7899999999999999,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 180224,
+            "maximum_interval_cpu_cores": 0.12786607789407403
+          },
+          {
+            "pid": "4667",
+            "name": "gnome-shell",
+            "sampled_cpu_seconds": 0.41000000000000003,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.06885410052515607
+          },
+          {
+            "pid": "2947693",
+            "name": "codex",
+            "sampled_cpu_seconds": 0.06,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 249856,
+            "maximum_interval_cpu_cores": 0.039349299526791434
+          },
+          {
+            "pid": "4530",
+            "name": "Xorg",
+            "sampled_cpu_seconds": 0.03,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.029508900225066886
+          },
+          {
+            "pid": "213282",
+            "name": "python3",
+            "sampled_cpu_seconds": 0.03,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.029507556437094008
+          },
+          {
+            "pid": "3335864",
+            "name": "ChatGPT",
+            "sampled_cpu_seconds": 0.02,
+            "sampled_read_bytes": 0,
+            "sampled_write_bytes": 0,
+            "maximum_interval_cpu_cores": 0.023976355085495483
+          }
+        ]
+      }
+    }
+  },
+  "matched_query_comparisons": {
+    "shared1_repeat": {
+      "distinct_common_queries": 424,
+      "query_weighting": "equal per query ID; average repetitions within each ID",
+      "first_mean_native_phases_ms": {
+        "route_ms": 6.954246625023068,
+        "read_ms": 14.394523562125439,
+        "score_ms": 19.374862189000506,
+        "rerank_ms": 3.216771069000352
+      },
+      "second_mean_native_phases_ms": {
+        "route_ms": 7.237467504897207,
+        "read_ms": 35.93655804193245,
+        "score_ms": 19.407937456976693,
+        "rerank_ms": 7.917103891102773
+      }
+    },
+    "shared2_repeat": {
+      "distinct_common_queries": 600,
+      "query_weighting": "equal per query ID; average repetitions within each ID",
+      "first_mean_native_phases_ms": {
+        "route_ms": 7.141027272144953,
+        "read_ms": 33.769992434183756,
+        "score_ms": 19.158528516292574,
+        "rerank_ms": 7.173306017319361
+      },
+      "second_mean_native_phases_ms": {
+        "route_ms": 7.309336653550466,
+        "read_ms": 32.55669737100601,
+        "score_ms": 19.36643624782562,
+        "rerank_ms": 7.0596896529197695
+      }
+    },
+    "shared4_repeat": {
+      "distinct_common_queries": 600,
+      "query_weighting": "equal per query ID; average repetitions within each ID",
+      "first_mean_native_phases_ms": {
+        "route_ms": 7.771705011924108,
+        "read_ms": 71.77229925155639,
+        "score_ms": 18.375485286712646,
+        "rerank_ms": 10.816466067234675
+      },
+      "second_mean_native_phases_ms": {
+        "route_ms": 7.9121301523844405,
+        "read_ms": 70.48969380140305,
+        "score_ms": 18.421473966836928,
+        "rerank_ms": 9.873302038113277
+      }
+    },
+    "shared2_vs_independent2": {
+      "distinct_common_queries": 600,
+      "query_weighting": "equal per query ID; average repetitions within each ID",
+      "first_mean_native_phases_ms": {
+        "route_ms": 7.309336653550466,
+        "read_ms": 32.55669737100601,
+        "score_ms": 19.36643624782562,
+        "rerank_ms": 7.0596896529197695
+      },
+      "second_mean_native_phases_ms": {
+        "route_ms": 7.592860828240712,
+        "read_ms": 25.29546084523201,
+        "score_ms": 19.203701649109522,
+        "rerank_ms": 3.6336833532651265
+      }
+    },
+    "pilot4_vs_validation4_first": {
+      "distinct_common_queries": 456,
+      "query_weighting": "equal per query ID; average repetitions within each ID",
+      "first_mean_native_phases_ms": {
+        "route_ms": 7.980356983971178,
+        "read_ms": 56.14905234700755,
+        "score_ms": 18.30783181127749,
+        "rerank_ms": 4.975000392972377
+      },
+      "second_mean_native_phases_ms": {
+        "route_ms": 7.845867025224786,
+        "read_ms": 66.69733848331268,
+        "score_ms": 18.2725357162325,
+        "rerank_ms": 8.73641717538499
+      }
+    }
+  },
+  "snapshot_service_sets": [
+    "fissiondb-console.service loaded active running /usr/bin/python3 -m fissiondb.console --root /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections --root /home/chatelet/FissionDB/work/categorical-10m --state /home/chatelet/.codex/worktrees/e079/FissionDB/work/console.json --load /home/chatelet/.codex/worktrees/e079/FissionDB/work/collections/playground --port 8090"
+  ],
+  "interpretation": [
+    "The shared1 slowdown is localized primarily in native read waits and rerank elapsed time. Score time and CPU time per query remain nearly stable, and physical bytes/query do not grow. This supports increased I/O service/wait time as the proximal bottleneck, not additional vector candidates or scoring work.",
+    "Native read_ms includes io_uring submit/wait intervals; rerank_ms includes vector reads plus float16 decoding/scoring. These are elapsed times, not a device-latency microbenchmark. Per-query CPU time includes the harness.",
+    "Sampled non-benchmark processes are primarily desktop/ChatGPT processes. No second high-volume reader or active Fission benchmark service appears in these samples. This is not proof of zero contention: monitor filters small deltas and cannot account for inaccessible, short-lived, or new processes until a second sample.",
+    "Recorded temperature rises with trial order. Thermal throttling is not established: shared2 improves in its later/hotter pass, and independent2 is faster at similarly high temperature. There is no SSD throttle counter, instantaneous CPU frequency, or controlled cool/hot repetition in these artifacts.",
+    "Pilot windows are 10 seconds versus 30 seconds in validation. They cover different finite subsets/repetitions of the query panel. Equal-query comparisons reduce query-mix bias but do not control disk internal state, trial order, temperature, or background scheduling.",
+    "Independent2 has only one pass, after the shared trials. Its higher observed QPS is real for that pass but does not establish an intrinsic speed advantage over shared sessions. Both use the same disk; this is not network replication.",
+    "Two shared2 and two shared4 passes are close; shared1 is more variable. Preserve the per-pass range rather than presenting the pooled QPS as an invariant production guarantee.",
+    "No memory-limit events, OOM, swap, or memory PSI are recorded during these vector passes. Cgroup CPU PSI is small for the distinct-core trials; the one-core/four-session diagnostic intentionally creates CPU contention."
+  ],
+  "limitations": [
+    "Activity counters cover the whole worker invocation (open, warmup, search), whereas process CPU/physical-byte metrics use the precisely bracketed measurement plus drain.",
+    "The inferred benchmark PID is the dominant sampled disk reader in each pass, corroborated by its per-pass lifetime and physical-read scale; activity captures comm names, not full command lines.",
+    "The generic NVMe temperature field reads hwmon1/temp1_input; no per-pass SMART throttle state or temperature limits were captured.",
+    "No device-level request latency, queue-depth trace, per-core scheduling trace, or actual CPU-clock samples exist here. A device/controller/firmware/thermal cause cannot be singled out retrospectively.",
+    "Exact score/ID/counter equality is checked across observed repeated queries. Each worker also checked historical reference IDs/scores and GT, as recorded by the verified campaign. This audit does not recompute the 113M ground truth."
+  ]
+}

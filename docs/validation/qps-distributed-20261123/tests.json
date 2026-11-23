@@ -1,0 +1,33 @@
+{
+  "native_regression": {
+    "passed": 336,
+    "skipped": 1,
+    "seconds": 68.71,
+    "evidence": "Tool-captured stdout, agent session36670; no pytest log file was saved",
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=scripts FISSIONDB_TEXT_NATIVE_LIBRARY=\"$PWD/libfission_text_bmw.so\" python3 -m pytest -q -x experiments/residual_cascade/test_static_cascade.py experiments/residual_cascade/test_static_categories.py experiments/residual_cascade/test_static_ranges.py experiments/residual_cascade/test_hybrid_api.py experiments/residual_cascade/test_static_live_mask.py experiments/residual_cascade/test_static_sessions.py"
+  },
+  "native_final_sessions": {
+    "passed": 16,
+    "seconds": 11.08,
+    "evidence": "Tool-captured stdout, agent session77221; overlaps earlier native regression",
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=scripts FISSIONDB_TEXT_NATIVE_LIBRARY=\"$PWD/libfission_text_bmw.so\" python3 -m pytest -q -x experiments/residual_cascade/test_static_sessions.py"
+  },
+  "live_unit": {
+    "passed": 28,
+    "log": "live-unit.log"
+  },
+  "live_integration": {
+    "passed": 10,
+    "log": "live-integration.log"
+  },
+  "federation": {
+    "passed": 18,
+    "seconds": 0.02,
+    "evidence": "Root tool-captured pytest stdout"
+  },
+  "qps_harness": {
+    "passed": 13,
+    "seconds": 0.14,
+    "evidence": "Agent tool-captured pytest stdout after TEMP guard correction"
+  }
+}

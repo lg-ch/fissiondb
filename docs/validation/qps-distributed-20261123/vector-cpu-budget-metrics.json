@@ -1,0 +1,84 @@
+{
+  "verified": true,
+  "source": "work/qps-20261123/vector-cpu-budget",
+  "groups": [
+    {
+      "mode": "shared",
+      "case": "vector113m",
+      "sessions": 4,
+      "cpu_cores": 2,
+      "passes": [
+        "shared-s4-c2-0",
+        "shared-s4-c2-1"
+      ],
+      "measured_window_seconds": 60,
+      "window_completions": 2415,
+      "window_qps": 40.25,
+      "per_pass_qps": [
+        40.5,
+        40.0
+      ],
+      "completed_including_drain": 2423,
+      "distinct_queries": 600,
+      "recall_at_10_unique_queries": 0.9591666666666667,
+      "latency": {
+        "queue_ms": {
+          "count": 2423,
+          "p50": 0.061936,
+          "p95": 0.224241,
+          "p99": 2.8576840200000007,
+          "mean": 0.13222406603384235,
+          "maximum": 3.888186
+        },
+        "execution_ms": {
+          "count": 2423,
+          "p50": 97.843068,
+          "p95": 115.70450410000001,
+          "p99": 123.26615516000003,
+          "mean": 98.61181695295089,
+          "maximum": 132.43292
+        },
+        "return_ms": {
+          "count": 2423,
+          "p50": 0.03712,
+          "p95": 3.0788553000000003,
+          "p99": 4.779198100000001,
+          "mean": 0.44520299628559634,
+          "maximum": 6.61221
+        },
+        "end_to_end_ms": {
+          "count": 2423,
+          "p50": 98.418925,
+          "p95": 116.71344040000001,
+          "p99": 124.60130810000007,
+          "mean": 99.18924401527033,
+          "maximum": 135.204032
+        }
+      },
+      "mean_process_cpu_cores": 1.3688945104184604,
+      "mean_cgroup_cpu_cores": 1.368895874515226,
+      "process_cpu_ms_per_query": 33.961373091209246,
+      "physical_MB_per_query": 78.71704126124638,
+      "physical_GB_per_second": 3.172878946016338,
+      "peak_process_rss_bytes": 525099008,
+      "sampled_query_rss_peak_bytes": 347820032,
+      "sampled_query_pss_peak_bytes": 332023808,
+      "total_cgroup_peak_bytes": 741289984,
+      "sampled_query_cgroup_peak_bytes": 564875264,
+      "max_limit_hits": 0,
+      "oom": 0,
+      "swap": 0,
+      "opening_seconds": [
+        0.3538662753999233,
+        0.3372099930420518
+      ]
+    }
+  ],
+  "caveats": [
+    "Closed-loop local completion throughput, not open-loop SLO capacity.",
+    "Latency includes drain requests; QPS excludes completions beyond the window.",
+    "Recall is deduplicated over queries actually observed; coverage is explicit.",
+    "Resource intervals exclude opening/warmup, include query drain and harness.",
+    "Peak RSS/cgroup includes opening; query-only RSS/PSS/cache peaks are sampled."
+  ]
+}

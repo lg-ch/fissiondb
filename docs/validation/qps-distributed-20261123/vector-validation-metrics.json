@@ -1,0 +1,362 @@
+{
+  "verified": true,
+  "source": "work/qps-20261123/vector-validation",
+  "groups": [
+    {
+      "mode": "shared",
+      "case": "vector113m",
+      "sessions": 1,
+      "cpu_cores": 1,
+      "passes": [
+        "shared-0-s1",
+        "shared-5-s1"
+      ],
+      "measured_window_seconds": 60,
+      "window_completions": 1031,
+      "window_qps": 17.183333333333334,
+      "per_pass_qps": [
+        20.266666666666666,
+        14.1
+      ],
+      "completed_including_drain": 1033,
+      "distinct_queries": 600,
+      "recall_at_10_unique_queries": 0.9591666666666667,
+      "latency": {
+        "queue_ms": {
+          "count": 1033,
+          "p50": 0.100624,
+          "p95": 0.1292708,
+          "p99": 0.14056927999999994,
+          "mean": 0.0997261142303969,
+          "maximum": 0.217184
+        },
+        "execution_ms": {
+          "count": 1033,
+          "p50": 48.224995,
+          "p95": 84.49724859999999,
+          "p99": 91.79498139999991,
+          "mean": 57.993396499515974,
+          "maximum": 120.716196
+        },
+        "return_ms": {
+          "count": 1033,
+          "p50": 0.027088,
+          "p95": 0.0383296,
+          "p99": 0.04942463999999992,
+          "mean": 0.02869432817037754,
+          "maximum": 0.958146
+        },
+        "end_to_end_ms": {
+          "count": 1033,
+          "p50": 48.343299,
+          "p95": 84.63571040000001,
+          "p99": 91.92432411999991,
+          "mean": 58.12181694191675,
+          "maximum": 120.851012
+        }
+      },
+      "mean_process_cpu_cores": 0.5736385611821159,
+      "mean_cgroup_cpu_cores": 0.5736395435843668,
+      "process_cpu_ms_per_query": 33.35037173281704,
+      "physical_MB_per_query": 78.64634436398839,
+      "physical_GB_per_second": 1.352745815987364,
+      "peak_process_rss_bytes": 524918784,
+      "sampled_query_rss_peak_bytes": 307138560,
+      "sampled_query_pss_peak_bytes": 291342336,
+      "total_cgroup_peak_bytes": 741003264,
+      "sampled_query_cgroup_peak_bytes": 522903552,
+      "max_limit_hits": 0,
+      "oom": 0,
+      "swap": 0,
+      "opening_seconds": [
+        0.34159497590735555,
+        0.4626692230813205
+      ]
+    },
+    {
+      "mode": "shared",
+      "case": "vector113m",
+      "sessions": 2,
+      "cpu_cores": 2,
+      "passes": [
+        "shared-1-s2",
+        "shared-4-s2"
+      ],
+      "measured_window_seconds": 60,
+      "window_completions": 1782,
+      "window_qps": 29.7,
+      "per_pass_qps": [
+        29.3,
+        30.1
+      ],
+      "completed_including_drain": 1786,
+      "distinct_queries": 600,
+      "recall_at_10_unique_queries": 0.9591666666666667,
+      "latency": {
+        "queue_ms": {
+          "count": 1786,
+          "p50": 0.09270400000000001,
+          "p95": 0.13380825,
+          "p99": 0.4264802000000036,
+          "mean": 0.08587679339305711,
+          "maximum": 2.682263
+        },
+        "execution_ms": {
+          "count": 1786,
+          "p50": 65.788347,
+          "p95": 84.6246405,
+          "p99": 106.74166775000002,
+          "mean": 67.10430472284435,
+          "maximum": 126.413943
+        },
+        "return_ms": {
+          "count": 1786,
+          "p50": 0.031272,
+          "p95": 0.20972875,
+          "p99": 1.9453906000000099,
+          "mean": 0.09327992889137737,
+          "maximum": 3.200903
+        },
+        "end_to_end_ms": {
+          "count": 1786,
+          "p50": 65.9608355,
+          "p95": 84.83144,
+          "p99": 106.88477975,
+          "mean": 67.28346144512878,
+          "maximum": 126.863384
+        }
+      },
+      "mean_process_cpu_cores": 1.015025404899158,
+      "mean_cgroup_cpu_cores": 1.0150284979007846,
+      "process_cpu_ms_per_query": 34.17655263157894,
+      "physical_MB_per_query": 78.42350441209408,
+      "physical_GB_per_second": 2.3291362993102185,
+      "peak_process_rss_bytes": 524943360,
+      "sampled_query_rss_peak_bytes": 322629632,
+      "sampled_query_pss_peak_bytes": 306833408,
+      "total_cgroup_peak_bytes": 740634624,
+      "sampled_query_cgroup_peak_bytes": 539025408,
+      "max_limit_hits": 0,
+      "oom": 0,
+      "swap": 0,
+      "opening_seconds": [
+        0.4666327307932079,
+        0.47411399194970727
+      ]
+    },
+    {
+      "mode": "shared",
+      "case": "vector113m",
+      "sessions": 4,
+      "cpu_cores": 4,
+      "passes": [
+        "shared-2-s4",
+        "shared-3-s4"
+      ],
+      "measured_window_seconds": 60,
+      "window_completions": 2231,
+      "window_qps": 37.18333333333333,
+      "per_pass_qps": [
+        37.3,
+        37.06666666666667
+      ],
+      "completed_including_drain": 2239,
+      "distinct_queries": 600,
+      "recall_at_10_unique_queries": 0.9591666666666667,
+      "latency": {
+        "queue_ms": {
+          "count": 2239,
+          "p50": 0.056336,
+          "p95": 0.19695779999999982,
+          "p99": 0.5757389199999995,
+          "mean": 0.08429416569897276,
+          "maximum": 1.658324
+        },
+        "execution_ms": {
+          "count": 2239,
+          "p50": 96.362928,
+          "p95": 159.08356949999998,
+          "p99": 179.97347953999994,
+          "mean": 107.06024902456454,
+          "maximum": 215.358355
+        },
+        "return_ms": {
+          "count": 2239,
+          "p50": 0.03456,
+          "p95": 1.2422621999999992,
+          "p99": 2.7839116399999986,
+          "mean": 0.19777992898615454,
+          "maximum": 4.240571
+        },
+        "end_to_end_ms": {
+          "count": 2239,
+          "p50": 96.775875,
+          "p95": 159.3643466,
+          "p99": 180.08944305999992,
+          "mean": 107.34232311924967,
+          "maximum": 215.493331
+        }
+      },
+      "mean_process_cpu_cores": 1.3566380279370653,
+      "mean_cgroup_cpu_cores": 1.3566405229232226,
+      "process_cpu_ms_per_query": 36.427805716837874,
+      "physical_MB_per_query": 78.63171510138454,
+      "physical_GB_per_second": 2.9283887077267368,
+      "peak_process_rss_bytes": 524906496,
+      "sampled_query_rss_peak_bytes": 348037120,
+      "sampled_query_pss_peak_bytes": 332257280,
+      "total_cgroup_peak_bytes": 741179392,
+      "sampled_query_cgroup_peak_bytes": 565174272,
+      "max_limit_hits": 0,
+      "oom": 0,
+      "swap": 0,
+      "opening_seconds": [
+        0.5525865247473121,
+        0.342285362072289
+      ]
+    },
+    {
+      "mode": "independent",
+      "case": "vector113m",
+      "sessions": 2,
+      "cpu_cores": 2,
+      "passes": [
+        "independent-s2"
+      ],
+      "measured_window_seconds": 30,
+      "window_completions": 1070,
+      "window_qps": 35.666666666666664,
+      "per_pass_qps": [
+        35.666666666666664
+      ],
+      "completed_including_drain": 1072,
+      "distinct_queries": 600,
+      "recall_at_10_unique_queries": 0.9591666666666667,
+      "latency": {
+        "queue_ms": {
+          "count": 1072,
+          "p50": 0.0536805,
+          "p95": 0.1239416,
+          "p99": 0.14603478999999983,
+          "mean": 0.06393024253731343,
+          "maximum": 2.947608
+        },
+        "execution_ms": {
+          "count": 1072,
+          "p50": 55.558287,
+          "p95": 62.374379399999995,
+          "p99": 66.70559664,
+          "mean": 55.81479968656716,
+          "maximum": 94.353235
+        },
+        "return_ms": {
+          "count": 1072,
+          "p50": 0.023544000000000002,
+          "p95": 0.8486569499999992,
+          "p99": 3.007175289999999,
+          "mean": 0.1402632537313433,
+          "maximum": 3.625353
+        },
+        "end_to_end_ms": {
+          "count": 1072,
+          "p50": 55.7843595,
+          "p95": 62.82228395,
+          "p99": 67.45381191999999,
+          "mean": 56.01899318283582,
+          "maximum": 94.482884
+        }
+      },
+      "mean_process_cpu_cores": 1.231392349165509,
+      "mean_cgroup_cpu_cores": 1.2313805313055122,
+      "process_cpu_ms_per_query": 34.50572667910448,
+      "physical_MB_per_query": 78.61461970149253,
+      "physical_GB_per_second": 2.8054891332457035,
+      "peak_process_rss_bytes": 758620160,
+      "sampled_query_rss_peak_bytes": 554876928,
+      "sampled_query_pss_peak_bytes": 539084800,
+      "total_cgroup_peak_bytes": 975118336,
+      "sampled_query_cgroup_peak_bytes": 771813376,
+      "max_limit_hits": 0,
+      "oom": 0,
+      "swap": 0,
+      "opening_seconds": [
+        0.5466707302257419
+      ]
+    },
+    {
+      "mode": "shared",
+      "case": "vector113m",
+      "sessions": 4,
+      "cpu_cores": 1,
+      "passes": [
+        "shared-s4-c1"
+      ],
+      "measured_window_seconds": 30,
+      "window_completions": 876,
+      "window_qps": 29.2,
+      "per_pass_qps": [
+        29.2
+      ],
+      "completed_including_drain": 880,
+      "distinct_queries": 600,
+      "recall_at_10_unique_queries": 0.9591666666666667,
+      "latency": {
+        "queue_ms": {
+          "count": 880,
+          "p50": 0.09008,
+          "p95": 0.44100994999999976,
+          "p99": 2.9826964800000004,
+          "mean": 0.17151835227272727,
+          "maximum": 5.994448
+        },
+        "execution_ms": {
+          "count": 880,
+          "p50": 136.0494185,
+          "p95": 153.72042944999998,
+          "p99": 164.83812553,
+          "mean": 136.04148405227272,
+          "maximum": 170.707612
+        },
+        "return_ms": {
+          "count": 880,
+          "p50": 0.030312,
+          "p95": 3.0481407999999997,
+          "p99": 4.704608160000008,
+          "mean": 0.36214551931818184,
+          "maximum": 8.167381
+        },
+        "end_to_end_ms": {
+          "count": 880,
+          "p50": 136.632868,
+          "p95": 154.44983374999998,
+          "p99": 164.89730169,
+          "mean": 136.57514792386363,
+          "maximum": 170.839276
+        }
+      },
+      "mean_process_cpu_cores": 0.9888669886453325,
+      "mean_cgroup_cpu_cores": 0.9888661568993237,
+      "process_cpu_ms_per_query": 33.775710227272725,
+      "physical_MB_per_query": 78.40651636363636,
+      "physical_GB_per_second": 2.2955436082606586,
+      "peak_process_rss_bytes": 524853248,
+      "sampled_query_rss_peak_bytes": 346238976,
+      "sampled_query_pss_peak_bytes": 330442752,
+      "total_cgroup_peak_bytes": 740937728,
+      "sampled_query_cgroup_peak_bytes": 562819072,
+      "max_limit_hits": 0,
+      "oom": 0,
+      "swap": 0,
+      "opening_seconds": [
+        0.3455258710309863
+      ]
+    }
+  ],
+  "caveats": [
+    "Closed-loop local completion throughput, not open-loop SLO capacity.",
+    "Latency includes drain requests; QPS excludes completions beyond the window.",
+    "Recall is deduplicated over queries actually observed; coverage is explicit.",
+    "Resource intervals exclude opening/warmup, include query drain and harness.",
+    "Peak RSS/cgroup includes opening; query-only RSS/PSS/cache peaks are sampled."
+  ]
+}

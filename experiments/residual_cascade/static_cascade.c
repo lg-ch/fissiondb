@@ -5,10 +5,63 @@
  * This is deliberately distinct from the live float32-log cascade format.
  */
 #include "residual_cascade.c"
+#include <stdatomic.h>
 #define SC_MAGIC UINT64_C(0x3143535441545352)
 
 uint32_t sc_bits(void){return RC_BITS;}
-void sc_close(void*ptr){rc_close(ptr);}
+/* The first member preserves the existing RcIndex ABI. Only immutable static
+ * handles use this wrapper; the live research adapter is deliberately separate.
+ * Each context owns its ring, fds, configuration and two aligned IO buffers.
+ * The original context keeps the shared arrays alive until the last close. */
+typedef struct {
+    RcIndex index;
+    RcIndex*owner;
+    _Atomic uint32_t references;
+    _Atomic uint32_t retired;
+} ScContext;
+static RcIndex*sc_owner(RcIndex*x){return x?((ScContext*)x)->owner:NULL;}
+static void sc_release_io(RcIndex*x){
+    if(x->ring_ok){io_uring_queue_exit(&x->ring);x->ring_ok=0;}
+    if(x->prefix>=0)close(x->prefix);if(x->suffix>=0)close(x->suffix);if(x->log>=0)close(x->log);
+    x->prefix=x->suffix=x->log=-1;
+    free(x->io[0]);free(x->io[1]);x->io[0]=x->io[1]=NULL;
+}
+void sc_close(void*ptr){
+    RcIndex*x=ptr;if(!x)return;RcIndex*owner=sc_owner(x);
+    sc_release_io(x);
+    if(x==owner)atomic_store_explicit(&((ScContext*)owner)->retired,1,memory_order_release);
+    if(x!=owner)free(x);
+    if(atomic_fetch_sub_explicit(&((ScContext*)owner)->references,1,memory_order_acq_rel)==1)rc_close(owner);
+}
+/* The source handle must be open and idle while forking, just as for IO
+ * reconfiguration. Other sessions may search/fork/close concurrently. */
+void*sc_fork(void*ptr){
+    RcIndex*source=ptr;if(!source||source->m.magic!=SC_MAGIC||!source->ring_ok)return NULL;
+    ScContext*context=calloc(1,sizeof(*context));if(!context)return NULL;
+    RcIndex*x=&context->index;*x=*source;
+    x->prefix=x->suffix=x->log=-1;x->ring_ok=0;x->io[0]=x->io[1]=NULL;
+    memset(&x->ring,0,sizeof(x->ring));
+    if(posix_memalign((void**)&x->io[0],4096,RC_BUFFER)||posix_memalign((void**)&x->io[1],4096,RC_BUFFER))goto bad;
+    x->prefix=fcntl(source->prefix,F_DUPFD_CLOEXEC,0);
+    x->suffix=fcntl(source->suffix,F_DUPFD_CLOEXEC,0);
+    x->log=fcntl(source->log,F_DUPFD_CLOEXEC,0);
+    if(x->prefix<0||x->suffix<0||x->log<0||io_uring_queue_init(RC_WIDTH,&x->ring,0))goto bad;
+    x->ring_ok=1;context->owner=sc_owner(source);
+    atomic_fetch_add_explicit(&((ScContext*)context->owner)->references,1,memory_order_relaxed);
+    return x;
+bad:sc_release_io(x);free(context);return NULL;
+}
+/* Allocation accounting excludes per-query scratch and kernel ring memory.
+ * Shared bytes are charged once per owner; private bytes once per live handle. */
+int sc_session_memory(void*ptr,uint64_t out[3]){
+    RcIndex*x=ptr;if(!x||!out||x->m.magic!=SC_MAGIC||!x->ring_ok)return -1;
+    RcIndex*owner=sc_owner(x);out[1]=sizeof(ScContext)+2*RC_BUFFER;
+    out[0]=owner->owned-out[1];
+    /* A closed original retains only this small ownership header while its
+     * children are alive; its buffers/ring/fds have already been released. */
+    if(atomic_load_explicit(&((ScContext*)owner)->retired,memory_order_acquire))out[0]+=sizeof(ScContext);
+    out[2]=atomic_load_explicit(&((ScContext*)owner)->references,memory_order_relaxed);return 0;
+}
 
 static int sc_same_stat(const struct stat*a,const struct stat*b){
     return a->st_dev==b->st_dev&&a->st_ino==b->st_ino&&a->st_size==b->st_size&&
@@ -173,7 +226,9 @@ static void sc_weights(RcIndex*x,uint32_t cell,const float*qn,const float*qr,RcW
 }
 
 void*sc_open(const char*out,const char*log_path){
-    RcIndex*x=calloc(1,sizeof(*x));if(!x)return NULL;x->prefix=x->suffix=x->log=-1;
+    ScContext*context=calloc(1,sizeof(*context));if(!context)return NULL;
+    RcIndex*x=&context->index;context->owner=x;atomic_init(&context->references,1);atomic_init(&context->retired,0);
+    x->prefix=x->suffix=x->log=-1;
     char path[4096];snprintf(path,sizeof(path),"%s/meta.bin",out);int fd=open(path,O_RDONLY);uint8_t*data=NULL;struct stat st;
     if(fd<0||fstat(fd,&st)||st.st_size<(off_t)(sizeof(RcMeta)+8))goto bad;
     data=malloc(st.st_size);if(!data||pg_read(fd,data,st.st_size,0))goto bad;close(fd);fd=-1;
@@ -208,7 +263,7 @@ void*sc_open(const char*out,const char*log_path){
        (uint64_t)st.st_size!=m->log_bytes||(uint64_t)st.st_dev!=m->log_device||(uint64_t)st.st_ino!=m->log_inode||
        io_uring_queue_init(RC_WIDTH,&x->ring,0))goto bad;
     x->ring_ok=1;x->prefix_scale=512.0f/RC_BITS;x->max_run_pages=32;
-    x->owned=sizeof(*x)+m->K*(sizeof(RcCell)+m->input+4)+m->suffix_bytes/4096*8+1024+2*RC_BUFFER;
+    x->owned=sizeof(*context)+m->K*(sizeof(RcCell)+m->input+4)+m->suffix_bytes/4096*8+1024+2*RC_BUFFER;
     return x;
 bad:if(fd>=0)close(fd);free(data);rc_close(x);return NULL;
 }
@@ -247,7 +302,7 @@ static void sc_prepare(RcIndex*x,const PgCandidate*routes,uint32_t n,uint32_t*ne
 
 static int sc_query_impl(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t top_k,uint32_t*out,float*values,RcStats*st,ScCatPlan*filter,ScPrefixPages*pages){
     RcIndex*x=ptr;if(!x||x->m.magic!=SC_MAGIC||!x->ring_ok||!q||!out||!values||!st||!probes||!pool||rr<10||pool<2*rr||pool>10000000||rr>1000000||!top_k||top_k>rr)return -1;
-    if(pages&&(!filter||pages->owner!=x))return -1;
+    if(pages&&(!filter||pages->owner!=sc_owner(x)))return -1;
     memset(st,0,sizeof(*st));double begin=now_ms();if(probes>x->m.K)probes=x->m.K;
     PgCandidate*routes=malloc((size_t)probes*sizeof(*routes));RcWeights*weights=malloc((size_t)probes*sizeof(*weights));
     RcCandidate*hits=malloc((size_t)pool*sizeof(*hits));RcSecondary*tails=malloc((size_t)pool*sizeof(*tails));RcNeed*needs=malloc((size_t)pool*2*sizeof(*needs));

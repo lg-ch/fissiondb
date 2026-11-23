@@ -154,3 +154,62 @@ def test_real_coordinator_reopens_with_published_and_pending_writes(real):
             assert reopened.publish() == pending.sequence
             after = query(reopened, q, 'publishedtoken')
             assert not after[2]['lexical_ids'] and 5000 not in after[2]['dense_ids']
+
+
+def test_real_pooled_queries_share_base_and_pin_independent_snapshots(real, monkeypatch):
+    previous, text, vector, q = real
+    previous.submit_upsert(5000, 'keyword pooledtoken', q,
+        {'group': 'group1', 'date': 1000, 'integer': 9999, 'float': 3.5},
+        operation_id='pool-insert')
+    previous.publish()
+    previous.close()
+    predicates = [None, {'group': 'group1'}, {'group': 'group1', 'date': {'gte': 1000, 'lt': 1001}}]
+    with LiveHybridIndex(text, vector, start_worker=False, query_sessions=text.readers) as live:
+        assert not live.prepare_base()
+        baselines = [query(live, q, 'pooledtoken', where) for where in predicates]
+        memory = [session.session_memory() for session in [vector, *live._owned_queries]]
+        assert all(item['shared_bytes'] == memory[0]['shared_bytes'] for item in memory)
+        assert all(item['sessions'] == text.readers for item in memory)
+        barrier = threading.Barrier(text.readers+1)
+        release = threading.Event()
+        outputs, errors = {}, []
+        with monkeypatch.context() as patch:
+            for session in [vector, *live._owned_queries]:
+                original = session.search
+                def blocking(*args, original=original, **kwargs):
+                    barrier.wait(timeout=10)
+                    assert release.wait(10)
+                    return original(*args, **kwargs)
+                patch.setattr(session, 'search', blocking)
+            def reader(ordinal):
+                try:
+                    outputs[ordinal] = query(live, q, 'pooledtoken', predicates[ordinal])
+                except BaseException as exc:
+                    errors.append(exc)
+            threads = [threading.Thread(target=reader, args=(i,)) for i in range(text.readers)]
+            for thread in threads:
+                thread.start()
+            try:
+                barrier.wait(timeout=10)
+                assert text._pool.empty()
+                receipt = live.submit_delete(5000, operation_id='pool-delete')
+                assert live.publish() == receipt.sequence
+            finally:
+                release.set()
+                for thread in threads:
+                    thread.join(10)
+            assert not errors and len(outputs) == text.readers
+            assert all(not thread.is_alive() for thread in threads)
+        for i, before in enumerate(baselines):
+            during = outputs[i]
+            assert during[:2] == before[:2]
+            for key in ('lexical_ids', 'lexical_scores', 'dense_ids', 'dense_scores', 'visible_seq', 'generation'):
+                assert during[2][key] == before[2][key]
+            after = query(live, q, 'pooledtoken', predicates[i])
+            assert after[2]['visible_seq'] == receipt.sequence
+            assert 5000 not in after[2]['lexical_ids'] and 5000 not in after[2]['dense_ids']
+            assert after[2]['query_sessions'] == text.readers
+        owned = list(live._owned_queries)
+    assert vector._handle and all(not session._handle for session in owned)
+    assert vector.session_memory()['sessions'] == 1
+    assert len(vector.search(q, top_k=10)[0]) > 0
