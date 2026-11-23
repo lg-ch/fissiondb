@@ -7,6 +7,8 @@ are rejected by TextIndex.hybrid_search's generation guard until explicitly
 rebound; this module does not provide cross-store transactions or live fission.
 """
 import ctypes as C
+import hashlib
+import json
 from pathlib import Path
 import struct
 import threading
@@ -31,6 +33,7 @@ class StaticCascadeQuery:
         self.directory = Path(directory).resolve()
         self.base = Path(base).resolve()
         self.expected_text_generation = integer(expected_text_generation)
+        self._binding_generation = self.expected_text_generation
         self.documents = integer(expected_documents)
         self.probes, self.pool, self.rerank = map(integer, (probes, pool, rerank))
         if self.expected_text_generation < 0 or self.documents < 1:
@@ -42,6 +45,7 @@ class StaticCascadeQuery:
         if len(header) != 96 or struct.unpack('<12Q', header)[5] != self.documents:
             raise ValueError('Vector corpus size does not match the binding')
         bits = struct.unpack('<12Q', header)[1]
+        self.cells = int(struct.unpack('<12Q', header)[2])
         self.lib = bind(Path(library), bits=bits)
         if not hasattr(self.lib, 'sc_query_where_k'):
             raise ValueError('Hybrid retrieval requires the variable-top-k cascade ABI')
@@ -64,6 +68,16 @@ class StaticCascadeQuery:
                 raise ValueError('Category mappings must be one-to-one')
         self.category_maps = MappingProxyType({name: MappingProxyType(dict(mapping))
             for name, mapping in self.category_maps.items()})
+        self._binding_files = {name: self.directory / name
+            for name in ('meta.bin', 'prefix.bin', 'suffix.bin')}
+        self._binding_files['base'] = self.base
+        self._binding_columns = {}
+        for name, (path, kind) in (columns or {}).items():
+            self._binding_files['column:' + name] = Path(path).resolve()
+            self._binding_columns[name] = kind if kind == 'category' else canonical[kind_id(kind)]
+        if pages is not None:
+            self._binding_files['prefix_pages'] = Path(pages).resolve()
+        self._binding_bits = int(bits)
         try:
             self._handle = self.lib.sc_open(bytes(self.directory), bytes(self.base))
             if not self._handle:
@@ -135,7 +149,40 @@ class StaticCascadeQuery:
             raise ValueError('Category existence requires a complete value mapping')
         return list(mapping)
 
-    def search(self, vector, *, top_k=10, where=None):
+    def binding_fingerprint(self):
+        """Small identity record for a verified immutable binding, not a content proof.
+
+        Rechecking stats detects ordinary replacement/writes. It does not hash
+        the large files or establish that text and vectors describe the same
+        documents. The recorded initial text generation never advances here.
+        """
+        files = {}
+        for name, path in sorted(self._binding_files.items()):
+            stat = path.stat()
+            files[name] = dict(path=str(path), device=stat.st_dev, inode=stat.st_ino,
+                               size=stat.st_size, mtime_ns=stat.st_mtime_ns)
+        with self._binding_files['meta.bin'].open('rb') as stream:
+            header = stream.read(96)
+        if len(header) != 96:
+            raise OSError('Immutable cascade header is truncated')
+        mappings = {}
+        for name, mapping in sorted(self.category_maps.items()):
+            entries = []
+            for key, code in mapping.items():
+                if key is not None and type(key) not in (str, int, float, bool):
+                    raise ValueError('Binding fingerprints require JSON scalar category keys')
+                try:
+                    encoded = json.dumps(key, allow_nan=False, ensure_ascii=False)
+                except (TypeError, ValueError):
+                    raise ValueError('Binding fingerprints require finite JSON category keys') from None
+                entries.append([type(key).__name__, encoded, int(code)])
+            mappings[name] = sorted(entries)
+        return dict(format=1, documents=self.documents, cells=self.cells, bits=self._binding_bits,
+                    initial_text_generation=self._binding_generation,
+                    metadata_header_sha256=hashlib.sha256(header).hexdigest(), files=files,
+                    fields=dict(sorted(self._binding_columns.items())), category_maps=mappings)
+
+    def search(self, vector, *, top_k=10, where=None, excl_assignments=None):
         if not self._lock.acquire(blocking=False):
             raise RuntimeError('An immutable cascade handle supports one search at a time')
         try:
@@ -143,12 +190,73 @@ class StaticCascadeQuery:
                 raise RuntimeError('Cascade query is closed')
             ids, scores, stats, metadata = search_where(self.lib, self._handle, vector,
                 self.fields, self._where(where), pages=self._pages, probes=self.probes,
-                pool=self.pool, rerank=self.rerank, top_k=top_k)
+                pool=self.pool, rerank=self.rerank, top_k=top_k,
+                excl_assignments=excl_assignments)
             details = {name: getattr(stats, name) for name, _ in stats._fields_}
             details['metadata'] = {name: getattr(metadata, name) for name, _ in metadata._fields_}
             return ids, scores, details
         finally:
             self._lock.release()
+
+    def iter_assignments(self):
+        """Yield authenticated (doc_id, cell, position), one cell at a time.
+
+        Intended only for explicit initial mapping construction, not query time.
+        No lock spans a yield; closing the adapter invalidates further reads.
+        """
+        import numpy as np
+        if not hasattr(self.lib, 'sc_assignment_cell'):
+            raise ValueError('This static library cannot enumerate assignments')
+        for cell in range(self.cells):
+            with self._lock:
+                if not self._handle:
+                    raise RuntimeError('Cascade query is closed')
+                count = self.lib.sc_assignment_cell(self._handle, cell, None, 0)
+                if count < 0:
+                    raise OSError('Cannot read immutable cell count')
+                ids = np.empty(count, dtype=np.uint32)
+                n = self.lib.sc_assignment_cell(self._handle, cell,
+                    ids.ctypes.data_as(C.POINTER(C.c_uint32)), count)
+                if n != count:
+                    raise OSError('Immutable assignment checksum or ID validation failed')
+            for position, doc in enumerate(ids):
+                yield int(doc), cell, position
+
+    @staticmethod
+    def _vector_input(vector):
+        import numpy as np
+        vector = np.ascontiguousarray(vector, dtype=np.float32)
+        if vector.shape != (1024,) or not np.isfinite(vector).all():
+            raise ValueError('Expected a finite 1024-dimensional vector')
+        return vector
+
+    def normalize_vector_f16(self, vector):
+        """Return 2048 bytes of normalized IEEE float16 for the live overlay."""
+        import numpy as np
+        vector = self._vector_input(vector)
+        if not hasattr(self.lib, 'sc_normalize_vector_f16'):
+            raise ValueError('This static library has no live vector helpers')
+        out = np.empty(1024, dtype=np.uint16)
+        if self.lib.sc_normalize_vector_f16(vector.ctypes.data, out.ctypes.data):
+            raise ValueError('Vector norm must be finite and nonzero')
+        return out.astype('<u2', copy=False).tobytes()
+
+    def score_f16_batch(self, vector, packed_vectors):
+        """Score at most 1024 packed f16 rows with the base rerank kernel."""
+        import numpy as np
+        vector = self._vector_input(vector)
+        if not hasattr(self.lib, 'sc_score_f16_batch'):
+            raise ValueError('This static library has no live vector helpers')
+        packed = memoryview(packed_vectors)
+        if not packed.c_contiguous or packed.nbytes % 2048 or packed.nbytes > 1024*2048:
+            raise ValueError('Packed vectors must contain at most 1024 complete f16 rows')
+        rows = np.frombuffer(packed, dtype='<u2')
+        if not rows.dtype.isnative:
+            rows = rows.astype(np.uint16)
+        scores = np.empty(packed.nbytes // 2048, dtype=np.float32)
+        if self.lib.sc_score_f16_batch(vector.ctypes.data, rows.ctypes.data, len(scores), scores.ctypes.data):
+            raise ValueError('Invalid query norm or non-finite packed vector')
+        return scores
 
     def close(self):
         with self._lock:

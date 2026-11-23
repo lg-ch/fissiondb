@@ -1,0 +1,737 @@
+{
+  "kind": "independent_live_integrity_audit",
+  "verified_integrity": true,
+  "entire_pilot_success": true,
+  "status": "complete",
+  "final_stage_complete": true,
+  "completed_stages": [
+    "baseline",
+    "live",
+    "oracle",
+    "final"
+  ],
+  "audited_at_utc": "2026-11-23T19:47:01.270671+00:00",
+  "runtime": "/home/chatelet/fission-live-hybrid-1m-20261123-validation",
+  "phase": "validation",
+  "cosine_recall_validated": null,
+  "oracle_metric_note": "Dedicated metrics audit owns dense metric alignment and quality.",
+  "baseline_pairs": 128,
+  "baseline_result_ids_scores_exact": true,
+  "baseline_work_io_counters_exact": true,
+  "baseline_allocation_differences": [
+    {
+      "row": 64,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 64,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 65,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 65,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 66,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 66,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 67,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 67,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 68,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 68,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 69,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 69,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 70,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 70,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 71,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 71,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 72,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 72,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 73,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 73,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 74,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 74,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 75,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 75,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 76,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 76,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 77,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 77,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 78,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 78,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 79,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 79,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 80,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 80,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 81,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 81,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 82,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 82,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 83,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 83,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 84,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 84,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 85,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 85,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 86,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 86,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 87,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 87,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 88,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 88,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 89,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 89,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 90,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 90,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 91,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 91,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 92,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 92,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 93,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 93,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 94,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 94,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 95,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 95,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 96,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 96,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 97,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 97,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 98,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 98,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 99,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 99,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 100,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 100,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 101,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 101,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 102,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 102,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 103,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 103,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 104,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 104,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 105,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 105,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 106,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 106,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 107,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 107,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 108,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 108,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 109,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 109,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 110,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 110,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 111,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 111,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 112,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 112,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 113,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 113,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 114,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 114,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 115,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 115,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 116,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 116,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 117,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 117,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 118,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 118,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 119,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 119,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 120,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 120,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 121,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 121,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 122,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 122,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 123,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 123,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 124,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 124,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 125,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 125,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 126,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 126,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 127,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 127,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    }
+  ],
+  "empty_overlay_queries": 16,
+  "empty_overlay_exact": true,
+  "operations": 6000,
+  "modified_ids": 3000,
+  "live_queries": 1534,
+  "final_queries": 640,
+  "reopen_ids_scores_branches_epoch_exact": true,
+  "partial_reopen_pairs_checked": 320,
+  "rrf_recomputed": 2446,
+  "metadata_membership_checks": 437657,
+  "canary_checks": 191,
+  "observed_generation_to_watermark": {
+    "3912": 0,
+    "3913": 256,
+    "3914": 512,
+    "3915": 768,
+    "3916": 1024,
+    "3917": 1280,
+    "3918": 1536,
+    "3919": 1792,
+    "3920": 2048,
+    "3921": 2304,
+    "3922": 2560,
+    "3923": 2816,
+    "3924": 3072,
+    "3925": 3328,
+    "3926": 3584,
+    "3927": 3840,
+    "3928": 4096,
+    "3929": 4352,
+    "3930": 4608,
+    "3931": 4864,
+    "3932": 5120,
+    "3933": 5376,
+    "3934": 5632,
+    "3935": 5888,
+    "3936": 5980,
+    "3937": 6000
+  },
+  "raw_metadata_documents_read": 37691,
+  "persisted_shadow_assignments": 1200,
+  "shadow_mapping_exact": true,
+  "delta_vectors": 2100,
+  "latest_payload_hashes_body_metadata_verified": true,
+  "all_accepted_published": true,
+  "latest_revisions_verified": true,
+  "published_journal_payloads_cleared": true,
+  "frozen_sources_verified": 131,
+  "immutable_source_identities_verified": 25,
+  "resources_latency_freshness": "Audited separately by protocol agent; no claims duplicated here.",
+  "native_oracle_alignment": {
+    "metric": "cosine-normalized-stored-f16",
+    "common_dense_scores_checked": 63658,
+    "maximum_absolute_error": 1.430511474609375e-06,
+    "tolerance": 5e-06,
+    "oracle_rrf_recomputed": 320,
+    "lexical_ids_scores_match_raw_fts5": true,
+    "note": "Stored rows normalized in frozen oracle; common-score equivalence checked, exhaustive scan not rerun by this audit."
+  },
+  "evidence_sha256": {
+    "plan.json": "1011c7a504c496670c0f48ba2cac879abf45aa154d6432c758568f66648744c4",
+    "summary.json": "805b2d3e9ac5f236bdf6b4f62f48f1ea4a8f27050a8871b5052564d4a18a46c9",
+    "progress.json": "ce9a5c6fb4bd2db2b52749cc7512290fd45930e77f0fe7e47f9916e8bb9f109c",
+    "baseline-old.jsonl": "076005df9610c0a41ba968514cb7ad6ea4739770fb5a20e0418cc28a508e676d",
+    "baseline-candidate.jsonl": "352c2c5c77f96de9b705e3dace260849939a54e313eb4e1435d9b020ed9d1fa7",
+    "empty-overlay.jsonl": "ebc8df14f4ff512716231519de1bb8b511b95bb4ec509d09a69a1ae1699e7179",
+    "operations.jsonl": "0904614c0fa46dcb45fe04730f17dd45333afa979fdcd214a6e31f8a017835e2",
+    "queries.jsonl": "bf6d9548d845bc952b2a76c6a5757131ecb86bf440716315c8dc843ba09daeb9",
+    "oracle.jsonl": "2f1b7bc72d51595a6306c6262610a716a4baf7f54012648f13731d5a277d55ac",
+    "final-0.jsonl": "f5854ff5e8949d9d05613872d09a9a65e5d40c58c8c58cd8e685a503cab7aec2",
+    "final-1.jsonl": "3fd874c5b31c3ec04453f89a0113afc45e66a5c2a1b2725486405eb641998242",
+    "run.log": "0d1721bce3e70eb9e570860a5e691bc85c9c92c2c944801c96e5f769571e2196"
+  },
+  "audit_script_sha256": "0b9e77cdaae0975014f21deaf1d78f825455c256065ae3beaaba5fb244b4ba24"
+}

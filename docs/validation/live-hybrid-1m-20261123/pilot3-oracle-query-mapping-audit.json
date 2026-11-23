@@ -1,0 +1,490 @@
+{
+  "verified": true,
+  "reference_rows": 80,
+  "panel_queries": 16,
+  "matrix_mapping": "ti % len(panel)",
+  "checks": [
+    {
+      "case": "unfiltered",
+      "query_id": "563799",
+      "matrix_row": 0,
+      "query_input_sha256": "3399936742322547b325a79079c3138287004367dff64f6bdbfcc210fbe7a349"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "3100625",
+      "matrix_row": 1,
+      "query_input_sha256": "f8cc0c0d97696dd235d8d18802f478816ed4a10280989aed03a148f13f37d70c"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "2031771",
+      "matrix_row": 2,
+      "query_input_sha256": "b8a19508912d563e2cac7791ca6796193402e4d68ce5bb89102888fafb1c67f6"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "842827",
+      "matrix_row": 3,
+      "query_input_sha256": "006128c15a7512d5a2dabf4eec2379366796f7fc72d0b025456344ff83cdd07d"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "3045412",
+      "matrix_row": 4,
+      "query_input_sha256": "f06fec919e69453aca63af735cd1949b33777a8a62b7304db9fe1adede36f217"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "816390",
+      "matrix_row": 5,
+      "query_input_sha256": "542a1afb93480d32ceba3f84437d52eec05bc12c10e828a9eb5d1ff1327bfdff"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "1108500",
+      "matrix_row": 6,
+      "query_input_sha256": "0d4b018f9e896ba6857a7108b5f5e5c21165b1108e21e19fe34ff7db3f70fba3"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "1116388",
+      "matrix_row": 7,
+      "query_input_sha256": "9f6c41312dfb91dc4be34751706e1fc8c6275551dd43e305213cb2586ed53164"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "854995",
+      "matrix_row": 8,
+      "query_input_sha256": "0c046f05964cf138717e5fc4b5b6a3b85551c1a359d1663eb28f92c1e48a8526"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "3047111",
+      "matrix_row": 9,
+      "query_input_sha256": "4b2f78f7e6eb1d6ee9e5d65742e1454aefc09d90bb25108e0812e59eda6e173b"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "1102843",
+      "matrix_row": 10,
+      "query_input_sha256": "d61191bba04a81b4e420b39d7f3592c74b899f7c4ffe4e291bd7f379932c53fb"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "2004810",
+      "matrix_row": 11,
+      "query_input_sha256": "30066f8e88ddaa79d0064fe24d0d9d13dbe2c2b83b3a3f4bc40bbd356e6a5237"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "3100013",
+      "matrix_row": 12,
+      "query_input_sha256": "2e28e22ba7bb42cf149db3cf5fb2b7346ed3c4d0aec4d3b0c8a59b9e2c545812"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "3100545",
+      "matrix_row": 13,
+      "query_input_sha256": "6a00a1e204aba6aa81f13f92b54a870bfd7e6371f9da6c645c9a8edce669d7b2"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "3100489",
+      "matrix_row": 14,
+      "query_input_sha256": "ba37261775e20a6e5dc1af41426871645a0cb1ca494288eac42bc31b49a79891"
+    },
+    {
+      "case": "unfiltered",
+      "query_id": "2029021",
+      "matrix_row": 15,
+      "query_input_sha256": "c3af9f61fcad614da89615ea1d436ef1d2cefb346d517832772c04b040526b59"
+    },
+    {
+      "case": "cat1",
+      "query_id": "563799",
+      "matrix_row": 0,
+      "query_input_sha256": "3399936742322547b325a79079c3138287004367dff64f6bdbfcc210fbe7a349"
+    },
+    {
+      "case": "cat1",
+      "query_id": "3100625",
+      "matrix_row": 1,
+      "query_input_sha256": "f8cc0c0d97696dd235d8d18802f478816ed4a10280989aed03a148f13f37d70c"
+    },
+    {
+      "case": "cat1",
+      "query_id": "2031771",
+      "matrix_row": 2,
+      "query_input_sha256": "b8a19508912d563e2cac7791ca6796193402e4d68ce5bb89102888fafb1c67f6"
+    },
+    {
+      "case": "cat1",
+      "query_id": "842827",
+      "matrix_row": 3,
+      "query_input_sha256": "006128c15a7512d5a2dabf4eec2379366796f7fc72d0b025456344ff83cdd07d"
+    },
+    {
+      "case": "cat1",
+      "query_id": "3045412",
+      "matrix_row": 4,
+      "query_input_sha256": "f06fec919e69453aca63af735cd1949b33777a8a62b7304db9fe1adede36f217"
+    },
+    {
+      "case": "cat1",
+      "query_id": "816390",
+      "matrix_row": 5,
+      "query_input_sha256": "542a1afb93480d32ceba3f84437d52eec05bc12c10e828a9eb5d1ff1327bfdff"
+    },
+    {
+      "case": "cat1",
+      "query_id": "1108500",
+      "matrix_row": 6,
+      "query_input_sha256": "0d4b018f9e896ba6857a7108b5f5e5c21165b1108e21e19fe34ff7db3f70fba3"
+    },
+    {
+      "case": "cat1",
+      "query_id": "1116388",
+      "matrix_row": 7,
+      "query_input_sha256": "9f6c41312dfb91dc4be34751706e1fc8c6275551dd43e305213cb2586ed53164"
+    },
+    {
+      "case": "cat1",
+      "query_id": "854995",
+      "matrix_row": 8,
+      "query_input_sha256": "0c046f05964cf138717e5fc4b5b6a3b85551c1a359d1663eb28f92c1e48a8526"
+    },
+    {
+      "case": "cat1",
+      "query_id": "3047111",
+      "matrix_row": 9,
+      "query_input_sha256": "4b2f78f7e6eb1d6ee9e5d65742e1454aefc09d90bb25108e0812e59eda6e173b"
+    },
+    {
+      "case": "cat1",
+      "query_id": "1102843",
+      "matrix_row": 10,
+      "query_input_sha256": "d61191bba04a81b4e420b39d7f3592c74b899f7c4ffe4e291bd7f379932c53fb"
+    },
+    {
+      "case": "cat1",
+      "query_id": "2004810",
+      "matrix_row": 11,
+      "query_input_sha256": "30066f8e88ddaa79d0064fe24d0d9d13dbe2c2b83b3a3f4bc40bbd356e6a5237"
+    },
+    {
+      "case": "cat1",
+      "query_id": "3100013",
+      "matrix_row": 12,
+      "query_input_sha256": "2e28e22ba7bb42cf149db3cf5fb2b7346ed3c4d0aec4d3b0c8a59b9e2c545812"
+    },
+    {
+      "case": "cat1",
+      "query_id": "3100545",
+      "matrix_row": 13,
+      "query_input_sha256": "6a00a1e204aba6aa81f13f92b54a870bfd7e6371f9da6c645c9a8edce669d7b2"
+    },
+    {
+      "case": "cat1",
+      "query_id": "3100489",
+      "matrix_row": 14,
+      "query_input_sha256": "ba37261775e20a6e5dc1af41426871645a0cb1ca494288eac42bc31b49a79891"
+    },
+    {
+      "case": "cat1",
+      "query_id": "2029021",
+      "matrix_row": 15,
+      "query_input_sha256": "c3af9f61fcad614da89615ea1d436ef1d2cefb346d517832772c04b040526b59"
+    },
+    {
+      "case": "date1",
+      "query_id": "563799",
+      "matrix_row": 0,
+      "query_input_sha256": "3399936742322547b325a79079c3138287004367dff64f6bdbfcc210fbe7a349"
+    },
+    {
+      "case": "date1",
+      "query_id": "3100625",
+      "matrix_row": 1,
+      "query_input_sha256": "f8cc0c0d97696dd235d8d18802f478816ed4a10280989aed03a148f13f37d70c"
+    },
+    {
+      "case": "date1",
+      "query_id": "2031771",
+      "matrix_row": 2,
+      "query_input_sha256": "b8a19508912d563e2cac7791ca6796193402e4d68ce5bb89102888fafb1c67f6"
+    },
+    {
+      "case": "date1",
+      "query_id": "842827",
+      "matrix_row": 3,
+      "query_input_sha256": "006128c15a7512d5a2dabf4eec2379366796f7fc72d0b025456344ff83cdd07d"
+    },
+    {
+      "case": "date1",
+      "query_id": "3045412",
+      "matrix_row": 4,
+      "query_input_sha256": "f06fec919e69453aca63af735cd1949b33777a8a62b7304db9fe1adede36f217"
+    },
+    {
+      "case": "date1",
+      "query_id": "816390",
+      "matrix_row": 5,
+      "query_input_sha256": "542a1afb93480d32ceba3f84437d52eec05bc12c10e828a9eb5d1ff1327bfdff"
+    },
+    {
+      "case": "date1",
+      "query_id": "1108500",
+      "matrix_row": 6,
+      "query_input_sha256": "0d4b018f9e896ba6857a7108b5f5e5c21165b1108e21e19fe34ff7db3f70fba3"
+    },
+    {
+      "case": "date1",
+      "query_id": "1116388",
+      "matrix_row": 7,
+      "query_input_sha256": "9f6c41312dfb91dc4be34751706e1fc8c6275551dd43e305213cb2586ed53164"
+    },
+    {
+      "case": "date1",
+      "query_id": "854995",
+      "matrix_row": 8,
+      "query_input_sha256": "0c046f05964cf138717e5fc4b5b6a3b85551c1a359d1663eb28f92c1e48a8526"
+    },
+    {
+      "case": "date1",
+      "query_id": "3047111",
+      "matrix_row": 9,
+      "query_input_sha256": "4b2f78f7e6eb1d6ee9e5d65742e1454aefc09d90bb25108e0812e59eda6e173b"
+    },
+    {
+      "case": "date1",
+      "query_id": "1102843",
+      "matrix_row": 10,
+      "query_input_sha256": "d61191bba04a81b4e420b39d7f3592c74b899f7c4ffe4e291bd7f379932c53fb"
+    },
+    {
+      "case": "date1",
+      "query_id": "2004810",
+      "matrix_row": 11,
+      "query_input_sha256": "30066f8e88ddaa79d0064fe24d0d9d13dbe2c2b83b3a3f4bc40bbd356e6a5237"
+    },
+    {
+      "case": "date1",
+      "query_id": "3100013",
+      "matrix_row": 12,
+      "query_input_sha256": "2e28e22ba7bb42cf149db3cf5fb2b7346ed3c4d0aec4d3b0c8a59b9e2c545812"
+    },
+    {
+      "case": "date1",
+      "query_id": "3100545",
+      "matrix_row": 13,
+      "query_input_sha256": "6a00a1e204aba6aa81f13f92b54a870bfd7e6371f9da6c645c9a8edce669d7b2"
+    },
+    {
+      "case": "date1",
+      "query_id": "3100489",
+      "matrix_row": 14,
+      "query_input_sha256": "ba37261775e20a6e5dc1af41426871645a0cb1ca494288eac42bc31b49a79891"
+    },
+    {
+      "case": "date1",
+      "query_id": "2029021",
+      "matrix_row": 15,
+      "query_input_sha256": "c3af9f61fcad614da89615ea1d436ef1d2cefb346d517832772c04b040526b59"
+    },
+    {
+      "case": "date01",
+      "query_id": "563799",
+      "matrix_row": 0,
+      "query_input_sha256": "3399936742322547b325a79079c3138287004367dff64f6bdbfcc210fbe7a349"
+    },
+    {
+      "case": "date01",
+      "query_id": "3100625",
+      "matrix_row": 1,
+      "query_input_sha256": "f8cc0c0d97696dd235d8d18802f478816ed4a10280989aed03a148f13f37d70c"
+    },
+    {
+      "case": "date01",
+      "query_id": "2031771",
+      "matrix_row": 2,
+      "query_input_sha256": "b8a19508912d563e2cac7791ca6796193402e4d68ce5bb89102888fafb1c67f6"
+    },
+    {
+      "case": "date01",
+      "query_id": "842827",
+      "matrix_row": 3,
+      "query_input_sha256": "006128c15a7512d5a2dabf4eec2379366796f7fc72d0b025456344ff83cdd07d"
+    },
+    {
+      "case": "date01",
+      "query_id": "3045412",
+      "matrix_row": 4,
+      "query_input_sha256": "f06fec919e69453aca63af735cd1949b33777a8a62b7304db9fe1adede36f217"
+    },
+    {
+      "case": "date01",
+      "query_id": "816390",
+      "matrix_row": 5,
+      "query_input_sha256": "542a1afb93480d32ceba3f84437d52eec05bc12c10e828a9eb5d1ff1327bfdff"
+    },
+    {
+      "case": "date01",
+      "query_id": "1108500",
+      "matrix_row": 6,
+      "query_input_sha256": "0d4b018f9e896ba6857a7108b5f5e5c21165b1108e21e19fe34ff7db3f70fba3"
+    },
+    {
+      "case": "date01",
+      "query_id": "1116388",
+      "matrix_row": 7,
+      "query_input_sha256": "9f6c41312dfb91dc4be34751706e1fc8c6275551dd43e305213cb2586ed53164"
+    },
+    {
+      "case": "date01",
+      "query_id": "854995",
+      "matrix_row": 8,
+      "query_input_sha256": "0c046f05964cf138717e5fc4b5b6a3b85551c1a359d1663eb28f92c1e48a8526"
+    },
+    {
+      "case": "date01",
+      "query_id": "3047111",
+      "matrix_row": 9,
+      "query_input_sha256": "4b2f78f7e6eb1d6ee9e5d65742e1454aefc09d90bb25108e0812e59eda6e173b"
+    },
+    {
+      "case": "date01",
+      "query_id": "1102843",
+      "matrix_row": 10,
+      "query_input_sha256": "d61191bba04a81b4e420b39d7f3592c74b899f7c4ffe4e291bd7f379932c53fb"
+    },
+    {
+      "case": "date01",
+      "query_id": "2004810",
+      "matrix_row": 11,
+      "query_input_sha256": "30066f8e88ddaa79d0064fe24d0d9d13dbe2c2b83b3a3f4bc40bbd356e6a5237"
+    },
+    {
+      "case": "date01",
+      "query_id": "3100013",
+      "matrix_row": 12,
+      "query_input_sha256": "2e28e22ba7bb42cf149db3cf5fb2b7346ed3c4d0aec4d3b0c8a59b9e2c545812"
+    },
+    {
+      "case": "date01",
+      "query_id": "3100545",
+      "matrix_row": 13,
+      "query_input_sha256": "6a00a1e204aba6aa81f13f92b54a870bfd7e6371f9da6c645c9a8edce669d7b2"
+    },
+    {
+      "case": "date01",
+      "query_id": "3100489",
+      "matrix_row": 14,
+      "query_input_sha256": "ba37261775e20a6e5dc1af41426871645a0cb1ca494288eac42bc31b49a79891"
+    },
+    {
+      "case": "date01",
+      "query_id": "2029021",
+      "matrix_row": 15,
+      "query_input_sha256": "c3af9f61fcad614da89615ea1d436ef1d2cefb346d517832772c04b040526b59"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "563799",
+      "matrix_row": 0,
+      "query_input_sha256": "3399936742322547b325a79079c3138287004367dff64f6bdbfcc210fbe7a349"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "3100625",
+      "matrix_row": 1,
+      "query_input_sha256": "f8cc0c0d97696dd235d8d18802f478816ed4a10280989aed03a148f13f37d70c"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "2031771",
+      "matrix_row": 2,
+      "query_input_sha256": "b8a19508912d563e2cac7791ca6796193402e4d68ce5bb89102888fafb1c67f6"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "842827",
+      "matrix_row": 3,
+      "query_input_sha256": "006128c15a7512d5a2dabf4eec2379366796f7fc72d0b025456344ff83cdd07d"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "3045412",
+      "matrix_row": 4,
+      "query_input_sha256": "f06fec919e69453aca63af735cd1949b33777a8a62b7304db9fe1adede36f217"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "816390",
+      "matrix_row": 5,
+      "query_input_sha256": "542a1afb93480d32ceba3f84437d52eec05bc12c10e828a9eb5d1ff1327bfdff"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "1108500",
+      "matrix_row": 6,
+      "query_input_sha256": "0d4b018f9e896ba6857a7108b5f5e5c21165b1108e21e19fe34ff7db3f70fba3"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "1116388",
+      "matrix_row": 7,
+      "query_input_sha256": "9f6c41312dfb91dc4be34751706e1fc8c6275551dd43e305213cb2586ed53164"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "854995",
+      "matrix_row": 8,
+      "query_input_sha256": "0c046f05964cf138717e5fc4b5b6a3b85551c1a359d1663eb28f92c1e48a8526"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "3047111",
+      "matrix_row": 9,
+      "query_input_sha256": "4b2f78f7e6eb1d6ee9e5d65742e1454aefc09d90bb25108e0812e59eda6e173b"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "1102843",
+      "matrix_row": 10,
+      "query_input_sha256": "d61191bba04a81b4e420b39d7f3592c74b899f7c4ffe4e291bd7f379932c53fb"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "2004810",
+      "matrix_row": 11,
+      "query_input_sha256": "30066f8e88ddaa79d0064fe24d0d9d13dbe2c2b83b3a3f4bc40bbd356e6a5237"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "3100013",
+      "matrix_row": 12,
+      "query_input_sha256": "2e28e22ba7bb42cf149db3cf5fb2b7346ed3c4d0aec4d3b0c8a59b9e2c545812"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "3100545",
+      "matrix_row": 13,
+      "query_input_sha256": "6a00a1e204aba6aa81f13f92b54a870bfd7e6371f9da6c645c9a8edce669d7b2"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "3100489",
+      "matrix_row": 14,
+      "query_input_sha256": "ba37261775e20a6e5dc1af41426871645a0cb1ca494288eac42bc31b49a79891"
+    },
+    {
+      "case": "cat_and_date",
+      "query_id": "2029021",
+      "matrix_row": 15,
+      "query_input_sha256": "c3af9f61fcad614da89615ea1d436ef1d2cefb346d517832772c04b040526b59"
+    }
+  ],
+  "final_epoch": 695,
+  "all_dense_ids_eligible_and_live": true
+}

@@ -1,0 +1,266 @@
+{
+  "kind": "independent_live_integrity_audit",
+  "verified_integrity": true,
+  "entire_pilot_success": false,
+  "status": "interrupted_failure",
+  "final_stage_complete": false,
+  "completed_stages": [
+    "baseline",
+    "live",
+    "oracle"
+  ],
+  "audited_at_utc": "2026-11-23T19:18:27.614646+00:00",
+  "runtime": "/home/chatelet/fission-live-hybrid-1m-20261123-pilot2",
+  "phase": "pilot",
+  "cosine_recall_validated": false,
+  "oracle_metric_note": "Pilot oracle used normalized-query dot stored-f16, without f16 row renormalization. Its recall values are not evidence for engine cosine recall. Dedicated metrics audit owns quality.",
+  "baseline_pairs": 32,
+  "baseline_result_ids_scores_exact": true,
+  "baseline_work_io_counters_exact": true,
+  "baseline_allocation_differences": [
+    {
+      "row": 16,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 16,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 17,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 17,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 18,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 18,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 19,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 19,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 20,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 20,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 21,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 21,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 22,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 22,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 23,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 23,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 24,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 24,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 25,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 25,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 26,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 26,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 27,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 27,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 28,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 28,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 29,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 29,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 30,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 30,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 31,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 31,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    }
+  ],
+  "empty_overlay_queries": 16,
+  "empty_overlay_exact": true,
+  "operations": 695,
+  "modified_ids": 349,
+  "live_queries": 22,
+  "final_queries": 21,
+  "reopen_ids_scores_branches_epoch_exact": null,
+  "partial_reopen_pairs_checked": 0,
+  "rrf_recomputed": 123,
+  "metadata_membership_checks": 12191,
+  "canary_checks": 2,
+  "observed_generation_to_watermark": {
+    "3912": 0,
+    "3913": 181,
+    "3914": 437,
+    "3915": 693,
+    "3916": 695
+  },
+  "raw_metadata_documents_read": 3276,
+  "persisted_shadow_assignments": 140,
+  "shadow_mapping_exact": true,
+  "delta_vectors": 245,
+  "latest_payload_hashes_body_metadata_verified": true,
+  "all_accepted_published": true,
+  "latest_revisions_verified": true,
+  "published_journal_payloads_cleared": true,
+  "frozen_sources_verified": 111,
+  "immutable_source_identities_verified": 25,
+  "resources_latency_freshness": "Audited separately by protocol agent; no claims duplicated here.",
+  "evidence_sha256": {
+    "plan.json": "6a1a33acc867099a6ddbc3c6419aee2015f136a7b32053490dddefd9c42bcf53",
+    "progress.json": "4b07394424cfd554eb46c47343dd260e61841eefbaeb01299d2318b421886f8f",
+    "baseline-old.jsonl": "ab7bade32dad1f4c216db59ffd787f7eec5b45b4cdac003e388b2f361bf640ed",
+    "baseline-candidate.jsonl": "5b4b50af802adb235f40d4a90859433f7a1d7d7c4a4cc2d3a90008f59471d46d",
+    "empty-overlay.jsonl": "ce59277ee78b3fd73c31e6e48eb0987a624bdf85f6e54c675c95b33ed45a5f3a",
+    "operations.jsonl": "21fa9832d002cc618f90894b2dde12e76a48938c92dc2082161c908b71223db5",
+    "queries.jsonl": "818b5285c5c5f94fb8143ce4208ce1bdcc22db2c1f13aa8a0af4b14e5f3ac9bf",
+    "oracle.jsonl": "c96da40be4ab12fec26c542bb2fa80509a1093be67483b1899161abdb331279d",
+    "final-0.jsonl": "a503382e2db94ee43c870b920b72f2dc70739e68fd47e6008cee70488ca0f006",
+    "run.log": "40262f2443dc8d84df894c8c3a8ca86fb1bb362abded7cfe0a6ea2b26297621d"
+  },
+  "audit_script_sha256": "a7c1034f2770a8265084b3435ad3b562c5e249356fc67e0c5b07be70891f6f85",
+  "failure_notes": [
+    "Parent intentionally terminated final stage after detecting excessive delta filter SQL latency (seconds, despite a small/empty delta).",
+    "Baseline/empty-overlay exactness, complete live watermark/payload checks and partial final rows are audited; no complete reopen validation."
+  ],
+  "observed_latency_failure": {
+    "unfiltered": {
+      "total_ms_max": 261.64967799559236,
+      "delta_ms_max": 10.421168990433216,
+      "native_vector_ms_max": 192.75786304473877,
+      "queries": 20
+    },
+    "cat1": {
+      "total_ms_max": 17408.518057782203,
+      "delta_ms_max": 17189.28113905713,
+      "native_vector_ms_max": 190.13781118392944,
+      "queries": 10
+    },
+    "date1": {
+      "total_ms_max": 8710.946541745216,
+      "delta_ms_max": 8478.216850198805,
+      "native_vector_ms_max": 175.54957485198975,
+      "queries": 3
+    },
+    "date01": {
+      "total_ms_max": 8822.485943324864,
+      "delta_ms_max": 8508.263107854873,
+      "native_vector_ms_max": 249.33808183670044,
+      "queries": 4
+    },
+    "cat_and_date": {
+      "total_ms_max": 10212.508511263877,
+      "delta_ms_max": 9703.41968582943,
+      "native_vector_ms_max": 292.559645652771,
+      "queries": 4
+    },
+    "canary": {
+      "total_ms_max": 182.60583095252514,
+      "delta_ms_max": 10.70215692743659,
+      "native_vector_ms_max": 179.98938608169556,
+      "queries": 2
+    }
+  }
+}

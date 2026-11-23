@@ -172,6 +172,17 @@ def bind(path, bits=256):
     if hasattr(lib, 'sc_query_where_k'):
         lib.sc_query_where_k.argtypes = lib.sc_query_where.argtypes[:5] + [C.c_uint32] + lib.sc_query_where.argtypes[5:]
         lib.sc_query_where_k.restype = C.c_int
+    if hasattr(lib, 'sc_query_where_masked_k'):
+        lib.sc_query_where_masked_k.argtypes = lib.sc_query_where_k.argtypes + [C.POINTER(C.c_uint64), C.c_uint32]
+        lib.sc_query_where_masked_k.restype = C.c_int
+    if hasattr(lib, 'sc_assignment_cell'):
+        lib.sc_assignment_cell.argtypes = [C.c_void_p, C.c_uint32, C.POINTER(C.c_uint32), C.c_uint32]
+        lib.sc_assignment_cell.restype = C.c_int
+    if hasattr(lib, 'sc_normalize_vector_f16'):
+        lib.sc_normalize_vector_f16.argtypes = [C.c_void_p, C.c_void_p]
+        lib.sc_normalize_vector_f16.restype = C.c_int
+        lib.sc_score_f16_batch.argtypes = [C.c_void_p, C.c_void_p, C.c_uint32, C.c_void_p]
+        lib.sc_score_f16_batch.restype = C.c_int
     if hasattr(lib, 'sc_query_k'):
         lib.sc_query_k.argtypes = [C.c_void_p, C.c_void_p] + [C.c_uint32] * 4 + [
             C.c_void_p, C.c_void_p, C.POINTER(Stats)]
@@ -179,13 +190,16 @@ def bind(path, bits=256):
     return lib
 
 
-def search_where(lib, index, query, fields, where, *, pages=None, probes=3072, pool=4000, rerank=400, top_k=10):
+def search_where(lib, index, query, fields, where, *, pages=None, probes=3072, pool=4000, rerank=400, top_k=10,
+                 excl_assignments=None):
     """Search with {name: (column_handle, type)} and an AND `where` dictionary.
 
     Type 'category' accepts an integer, a list, {'eq': code}, or {'in': codes}.
     Ordered types accept predicate()'s operators. Handles belong to this index.
     top_k may be any value in 1..rerank. Wider result windows do not increase
     the candidate pool or rerank reads; their retrieval recall must be measured.
+    excl_assignments is a strictly increasing uint64 sequence of (cell<<32)|slot,
+    at most 32 MiB; native validation rejects nonexistent or duplicate slots.
     """
     import numpy as np
     from category_run import CategoryStats
@@ -200,6 +214,17 @@ def search_where(lib, index, query, fields, where, *, pages=None, probes=3072, p
     query = np.ascontiguousarray(query, dtype=np.float32)
     if query.ndim != 1 or len(query) != 1024 or not np.isfinite(query).all():
         raise ValueError('This frozen adapter requires a finite 1024-dimensional query')
+    excluded = None
+    if excl_assignments is not None:
+        if not hasattr(excl_assignments, '__len__') or len(excl_assignments) > 4_194_304:
+            raise ValueError('Assignment exclusions require a bounded sequence of at most 32 MiB')
+        if len(excl_assignments):
+            raw = np.asarray(excl_assignments)
+            if raw.ndim != 1 or raw.dtype.kind not in 'iu' or (raw.dtype.kind == 'i' and raw.min() < 0):
+                raise ValueError('Assignment exclusions require nonnegative uint64 integers')
+            if not hasattr(lib, 'sc_query_where_masked_k'):
+                raise ValueError('This static library does not support assignment exclusions')
+            excluded = np.ascontiguousarray(raw, dtype=np.uint64)
     categories, values, lengths, ranges = [], [], [], []
     for name, condition in where.items():
         if name not in fields:
@@ -238,12 +263,16 @@ def search_where(lib, index, query, fields, where, *, pages=None, probes=3072, p
     stats, metadata = Stats(), CategoryStats()
     prefix = (index, query.ctypes.data, probes, pool, rerank)
     search = lib.sc_query_where
-    if top_k != 10:
+    if excluded is not None:
+        search = lib.sc_query_where_masked_k
+        prefix += (top_k,)
+    elif top_k != 10:
         search = lib.sc_query_where_k
         prefix += (top_k,)
+    tail = (() if excluded is None else (excluded.ctypes.data_as(C.POINTER(C.c_uint64)), len(excluded)))
     n = search(*prefix,
         cp, cv, cl, len(categories), rp, len(ranges), ids.ctypes.data, scores.ctypes.data,
-        C.byref(stats), C.byref(metadata), pages)
+        C.byref(stats), C.byref(metadata), pages, *tail)
     if n < 0:
         raise OSError('Static filtered search failed: ' + str(n))
     return ids[:n], scores[:n], stats, metadata

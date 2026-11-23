@@ -22,21 +22,67 @@ static int sc_same_stat(const struct stat*a,const struct stat*b){
  * Numeric ranges refine the category mask before the prefix candidate heap. */
 static int scf_plan_begin(ScCatPlan*p){
     if(scc_plan_begin(p))return -1;
-    return p->range_plan?sr_plan_begin(p):0;
+    if(p->range_plan&&sr_plan_begin(p))return -1;
+    /* Strictly ordered, validated exclusions contain each slot at most once.
+     * A fully shadowed cell must not consume the routing probe budget. */
+    if(p->nexcluded){
+        double begin=now_ms();
+        for(uint32_t first=0;first<p->nexcluded;){
+            uint32_t cell=(uint32_t)(p->excluded[first]>>32),end=first+1;
+            while(end<p->nexcluded&&(p->excluded[end]>>32)==cell)end++;
+            if(end-first==p->x->cells[cell].count&&p->eligible[cell]){
+                p->eligible[cell]=0;p->stats->eligible_cells--;
+            }
+            first=end;
+        }
+        p->stats->metadata_ns+=(uint64_t)((now_ms()-begin)*1e6);
+    }
+    return 0;
 }
 static int scf_batch_masks(ScCatPlan*p,const PgCandidate*routes,const RcBatch*b,uint32_t*offsets){
     uint64_t before=p->stats->matched_assignments;
     if(scc_batch_masks(p,routes,b,offsets))return -1;
-    if(!p->range_plan)return 0;
+    if(!p->range_plan&&!p->nexcluded)return 0;
     p->stats->matched_assignments=before;
-    if(sr_batch_masks(p,routes,b,offsets))return -1;
+    if(p->range_plan&&sr_batch_masks(p,routes,b,offsets))return -1;
     double start=now_ms();uint64_t matched=0;
     for(uint32_t i=0;i<b->count;i++){
-        uint32_t count=p->x->cells[routes[b->route[i]].id].count;
+        uint32_t cell=routes[b->route[i]].id,count=p->x->cells[cell].count;
+        uint64_t first=(uint64_t)cell<<32;uint32_t lo=0,hi=p->nexcluded;
+        while(lo<hi){uint32_t mid=lo+(hi-lo)/2;if(p->excluded[mid]<first)lo=mid+1;else hi=mid;}
+        for(uint32_t at=lo;at<p->nexcluded&&(p->excluded[at]>>32)==cell;at++)
+            p->mask[offsets[i]+(uint32_t)p->excluded[at]]=0;
         for(uint32_t j=0;j<count;j++)matched+=p->mask[offsets[i]+j];
     }
     p->stats->matched_assignments+=matched;
     p->stats->metadata_ns+=(uint64_t)((now_ms()-start)*1e6);
+    return 0;
+}
+
+/* Bounded helpers for an exact, disk-backed live overlay. Half conversion is
+ * round-to-nearest-even, independent of the process floating-point mode. */
+static uint16_t sc_f16(float value){
+    uint32_t bits;memcpy(&bits,&value,4);uint16_t sign=(bits>>16)&0x8000;
+    int e=(int)((bits>>23)&255)-112;uint32_t m=bits&0x7fffff;
+    if(e<=0){if(e<-10)return sign;m|=0x800000;unsigned shift=(unsigned)(14-e);
+        return sign|(uint16_t)((m+((UINT32_C(1)<<(shift-1))-1)+((m>>shift)&1))>>shift);}
+    m+=0xfff+((m>>13)&1);if(m&0x800000){m=0;e++;}
+    return sign|(uint16_t)((unsigned)e<<10)|(uint16_t)(m>>13);
+}
+int sc_normalize_vector_f16(const float*v,uint16_t*out){
+    if(!v||!out)return -1;float norm=0;
+    for(uint32_t d=0;d<1024;d++){if(!isfinite(v[d]))return -1;norm+=v[d]*v[d];}
+    if(!isfinite(norm)||norm<=0)return -1;
+    for(uint32_t d=0;d<1024;d++)out[d]=sc_f16(v[d]/sqrtf(norm));return 0;
+}
+int sc_score_f16_batch(const float*q,const uint16_t*rows,uint32_t n,float*out){
+    if(!q||n>1024||(n&&(!rows||!out)))return -1;
+    float norm=0,qn[1024],vf[1024];
+    for(uint32_t d=0;d<1024;d++){if(!isfinite(q[d]))return -1;norm+=q[d]*q[d];}
+    if(!isfinite(norm)||norm<=0)return -1;
+    for(uint32_t d=0;d<1024;d++)qn[d]=q[d]/sqrtf(norm);
+    for(uint64_t i=0;i<(uint64_t)n*1024;i++)if((rows[i]&0x7c00)==0x7c00)return -1;
+    for(uint32_t i=0;i<n;i++){row_f16_padded(rows+(size_t)i*1024,vf,1024,1024);out[i]=dotf(qn,vf,1024);}
     return 0;
 }
 
@@ -165,6 +211,23 @@ void*sc_open(const char*out,const char*log_path){
     x->owned=sizeof(*x)+m->K*(sizeof(RcCell)+m->input+4)+m->suffix_bytes/4096*8+1024+2*RC_BUFFER;
     return x;
 bad:if(fd>=0)close(fd);free(data);rc_close(x);return NULL;
+}
+
+/* Enumerate one immutable cell without materializing the corpus. A count-only
+ * call performs no IO; the data call authenticates every suffix page first. */
+int sc_assignment_cell(void*ptr,uint32_t cell,uint32_t*ids,uint32_t capacity){
+    RcIndex*x=ptr;if(!x||x->m.magic!=SC_MAGIC||cell>=x->m.K)return -1;
+    RcCell*c=x->cells+cell;if(!ids&&!capacity)return (int)c->count;
+    if(!ids||capacity<c->count)return -1;if(!c->count)return 0;
+    uint64_t bytes=rc_align((uint64_t)c->count*sizeof(RcSecondary));uint8_t*data=NULL;
+    if(bytes>SIZE_MAX||posix_memalign((void**)&data,4096,(size_t)bytes))return -2;
+    int result=-3;if(pg_read(x->suffix,data,(size_t)bytes,c->suffix))goto done;
+    for(uint64_t at=0;at<bytes;at+=4096){uint64_t page=(c->suffix+at)/4096;
+        if(XXH64(data+at,4096,page)!=x->checksums[page])goto done;}
+    const RcSecondary*r=(const RcSecondary*)data;
+    for(uint32_t i=0;i<c->count;i++)if(r[i].id>=x->m.N||r[i].offset!=8+(uint64_t)r[i].id*2048)goto done;
+    for(uint32_t i=0;i<c->count;i++)ids[i]=r[i].id;result=(int)c->count;
+done:free(data);return result;
 }
 
 /* Preserve native routing over empty cells, then omit only zero-byte reads. */
@@ -333,6 +396,32 @@ int sc_query_where_k(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32
     ScRangePlan ordered={.predicates=ranges,.count=nranges};
     ScCatPlan p={.x=ptr,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,
         .lengths=lengths,.stats=cstats,.range_plan=nranges?&ordered:NULL};
+    double begin=now_ms();
+    int result=sc_query_impl(ptr,q,probes,pool,rr,top_k,out,scores,stats,&p,pages);scc_plan_clear(&p);
+    if(stats)stats->total_ms=now_ms()-begin;return result;
+}
+
+/* Exclusions are assignment positions, applied in the same mask as metadata
+ * BEFORE the prefix pool and sparse page planner. The caller retains the array
+ * for this synchronous call. Empty overlays use the original entry point. */
+#define SC_EXCLUDED_MAX (UINT32_C(32)*1024*1024/sizeof(uint64_t))
+int sc_query_where_masked_k(void*ptr,const float*q,uint32_t probes,uint32_t pool,uint32_t rr,uint32_t top_k,
+                   void*const*columns,const uint32_t*values,const uint32_t*lengths,uint32_t nfields,
+                   const ScRangePredicate*ranges,uint32_t nranges,
+                   uint32_t*out,float*scores,RcStats*stats,ScCategoryStats*cstats,void*pages,
+                   const uint64_t*excluded,uint32_t nexcluded){
+    if(!nexcluded)return sc_query_where_k(ptr,q,probes,pool,rr,top_k,columns,values,lengths,nfields,
+        ranges,nranges,out,scores,stats,cstats,pages);
+    RcIndex*x=ptr;
+    if(!x||x->m.magic!=SC_MAGIC||!excluded||nexcluded>SC_EXCLUDED_MAX||!cstats||
+       nfields>8||nranges>8||nfields+nranges>8||(nranges&&!ranges))return -1;
+    for(uint32_t i=0;i<nexcluded;i++){
+        uint64_t v=excluded[i];uint32_t cell=(uint32_t)(v>>32),position=(uint32_t)v;
+        if(cell>=x->m.K||position>=x->cells[cell].count||(i&&v<=excluded[i-1]))return -1;
+    }
+    memset(cstats,0,sizeof(*cstats));ScRangePlan ordered={.predicates=ranges,.count=nranges};
+    ScCatPlan p={.x=x,.n=nfields,.columns=(ScCategory*const*)columns,.values=values,
+        .lengths=lengths,.stats=cstats,.range_plan=nranges?&ordered:NULL,.excluded=excluded,.nexcluded=nexcluded};
     double begin=now_ms();
     int result=sc_query_impl(ptr,q,probes,pool,rr,top_k,out,scores,stats,&p,pages);scc_plan_clear(&p);
     if(stats)stats->total_ms=now_ms()-begin;return result;

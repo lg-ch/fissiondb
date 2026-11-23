@@ -1,0 +1,41 @@
+{
+  "kind": "independent_final_supplement_integrity",
+  "verified": true,
+  "audit_time_utc": "2026-11-23T19:33:30.153702+00:00",
+  "runtime": "/home/chatelet/fission-live-hybrid-1m-20261123-pilot3/final-supplement",
+  "original_pilot_still_failed": true,
+  "original_failure_sha256": "eb77f9626616cf3e9f7665a49a8fe7cf32f16e6fe7b24512518fcb793fa42389",
+  "changed_plan_fields": [
+    "oracle_score_absolute_tolerance",
+    "output"
+  ],
+  "old_score_tolerance": 1e-06,
+  "new_score_tolerance": 5e-06,
+  "engine_source_library_hashes_unchanged": true,
+  "reference_input_copies_hash_identical": true,
+  "no_ingestion_replayed": true,
+  "final_queries": 160,
+  "reopen_pairs": 80,
+  "reopen_ids_scores_branches_watermark_exact": true,
+  "native_work_counter_checks": 1280,
+  "rrf_recomputed": 160,
+  "metadata_membership_checks": 33600,
+  "observed_watermark": 695,
+  "latest_delta_sha256_verified": 245,
+  "shadow_assignments_exact": 140,
+  "common_dense_scores_checked": 15844,
+  "maximum_absolute_native_oracle_error": 1.7881393432617188e-06,
+  "native_oracle_score_guard_passed": true,
+  "oracle_metric": "cosine-normalized-stored-f16",
+  "note": "Distinct supplemental final/reopen verification. Original1e-6 gate failure remains archived; no results or rankings were modified. Recall/latency/resource summaries are audited separately.",
+  "evidence_sha256": {
+    "plan.json": "51432f0200bf9148b285c1d5ff3db8a248fcf1a3db83a33618c271e7c2600e62",
+    "supplement.json": "482e794f9c8b8011697f6c9b563e9e4b9c2019ecceae7ab3feffb221dc8aeb00",
+    "final.json": "1b9043e561e210a1f692b9af4d378fff2def00bf8e5b122166358061fc8353d8",
+    "final-0.jsonl": "8520da8d2db969d181249ff0f9151eaa5855566dbcc38b718d129ed3acea51d6",
+    "final-1.jsonl": "d7feddc1f24fce61acd7ae6126173d2372b05fcda97cc847151fe58e4d42fa02",
+    "oracle.jsonl": "401f4d1c11faee80e34bc525574e689ceee4f46bc517ad8debbc1d0fae3fb9c6",
+    "operations.jsonl": "49f386aa76b47d2e70015be0a7baa077177c0a9708b17bc56726fc5679233145",
+    "run.log": "3501e14896e8f11c466200ad214abb00abfe1b34b0f2f69223653ea4fc9985da"
+  }
+}

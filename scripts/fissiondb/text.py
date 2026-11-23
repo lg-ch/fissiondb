@@ -134,6 +134,7 @@ class TextIndex:
         self._connections = []
         self._pool = queue.Queue(maxsize=readers)
         self._writer = None
+        self._live_token = None
         try:
             self._writer = self._connect(False)
             self._initialize(float_specs, ordered_fields)
@@ -210,6 +211,8 @@ class TextIndex:
             if set(requested) & set(saved):
                 raise ValueError('ordered_fields conflicts with FloatSpec')
             if requested != ordered:
+                if c.execute("SELECT 1 FROM config WHERE key='live_hybrid_owner'").fetchone():
+                    raise RuntimeError('Ordered schema is managed by LiveHybridIndex')
                 if c.execute('SELECT 1 FROM documents LIMIT 1').fetchone():
                     raise ValueError('ordered_fields may change only on an empty text index')
                 ordered = requested
@@ -240,7 +243,7 @@ class TextIndex:
             raise RuntimeError('Ordered metadata schema changed; reopen TextIndex')
 
     @contextmanager
-    def _lease(self, writing=False):
+    def _lease(self, writing=False, *, _live_token=None):
         with self._condition:
             if self._closed:
                 raise RuntimeError("TextIndex is closed")
@@ -249,7 +252,14 @@ class TextIndex:
         try:
             if writing:
                 with self._writer_lock:
-                    yield self._writer
+                    # The coordinator holds EX for its lifetime. Older open
+                    # handles must not slip a write between marker check and
+                    # BEGIN; SH spans the complete normal writer lease.
+                    if _live_token is not None and _live_token is self._live_token:
+                        yield self._writer
+                    else:
+                        with self._ordinary_write_access():
+                            yield self._writer
             else:
                 conn = self._pool.get()
                 conn.execute("BEGIN")
@@ -263,6 +273,27 @@ class TextIndex:
             with self._condition:
                 self._active -= 1
                 self._condition.notify_all()
+
+    @contextmanager
+    def _ordinary_write_access(self):
+        lock = None
+        try:
+            try:
+                import fcntl
+            except ImportError:
+                fcntl = None
+            if fcntl is not None:
+                lock = open(str(self.path) + '.live.lock', 'a+b')
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise RuntimeError('TextIndex writes are managed by LiveHybridIndex') from None
+            if self._writer.execute("SELECT 1 FROM config WHERE key='live_hybrid_owner'").fetchone():
+                raise RuntimeError('TextIndex writes are managed by LiveHybridIndex')
+            yield
+        finally:
+            if lock is not None:
+                lock.close()
 
     def _document(self, item):
         doc_id, text, metadata = item

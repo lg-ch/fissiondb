@@ -1,0 +1,299 @@
+{
+  "audit_kind": "initial_pilot_failed_before_live",
+  "audit_time_utc": "2026-11-23T19:09:13.054227+00:00",
+  "runtime_directory": "/home/chatelet/fission-live-hybrid-1m-20261123-pilot",
+  "whole_pilot_verified": false,
+  "status": "failed",
+  "failure": "Benchmark harness compared NumPy arrays with != inside if; ambiguous truth ValueError at bench_live_hybrid.py:202 after both baseline passes.",
+  "stages_reached": [
+    "baseline-old measurements",
+    "baseline-candidate measurements"
+  ],
+  "stages_not_reached": [
+    "live",
+    "oracle",
+    "final/reopen"
+  ],
+  "baseline": {
+    "raw_rows": 64,
+    "matched_pairs": 32,
+    "result_fields_checked": [
+      "case",
+      "query_id",
+      "ids",
+      "scores",
+      "lexical_ids",
+      "lexical_scores",
+      "dense_ids",
+      "dense_scores"
+    ],
+    "ids_scores_exact": true,
+    "result_mismatches": [],
+    "non_time_non_allocation_counters_exact": true,
+    "counter_mismatches": [],
+    "allocation_differences": [
+      [
+        16,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        16,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        17,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        17,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        18,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        18,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        19,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        19,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        20,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        20,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        21,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        21,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        22,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        22,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        23,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        23,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        24,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        24,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        25,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        25,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        26,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        26,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        27,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        27,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        28,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        28,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        29,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        29,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        30,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        30,
+        "vector.metadata.scratch_bytes",
+        16
+      ],
+      [
+        31,
+        "vector.owned_bytes",
+        16
+      ],
+      [
+        31,
+        "vector.metadata.scratch_bytes",
+        16
+      ]
+    ],
+    "allocation_note": "16 extra bytes in ScCatPlan for exclusions fields on filtered requests; no extra vector reads/scored candidates.",
+    "independent_rrf_recomputed": 64,
+    "rrf_mismatches": []
+  },
+  "resources": {
+    "cgroup_peak_bytes": 711634944,
+    "process_lifetime_maxrss_bytes": 517160960,
+    "memory_cap_bytes": 1000000000,
+    "kernel_memory_max_values": [
+      999997440
+    ],
+    "swap_disabled": true,
+    "no_oom": true,
+    "under_cap": true,
+    "note": "Use recorded cgroup counters, not systemd-run printed Memory peak256KiB."
+  },
+  "activity": {
+    "samples": 15,
+    "process_aggregate": {
+      "4667": {
+        "name": "gnome-shell",
+        "cpu_cores_max": 0.06884723293462766,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "2947362": {
+        "name": "ChatGPT",
+        "cpu_cores_max": 0.3048336732094978,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "2947558": {
+        "name": "ChatGPT",
+        "cpu_cores_max": 1.2193346928379911,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "2947693": {
+        "name": "codex",
+        "cpu_cores_max": 0.04849822796175412,
+        "read_bytes": 0,
+        "write_bytes": 2605056
+      },
+      "199577": {
+        "name": "python3",
+        "cpu_cores_max": 0.8358342652518487,
+        "read_bytes": 5013504000,
+        "write_bytes": 573440
+      },
+      "2947316": {
+        "name": "ChatGPT",
+        "cpu_cores_max": 0.06647947532495838,
+        "read_bytes": 0,
+        "write_bytes": 647168
+      },
+      "4530": {
+        "name": "Xorg",
+        "cpu_cores_max": 0.04025261371911067,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "199572": {
+        "name": "python3",
+        "cpu_cores_max": 0.06037892057866601,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "193458": {
+        "name": "gjs",
+        "cpu_cores_max": 0.020126306859555337,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "2950178": {
+        "name": "Isolated Web Co",
+        "cpu_cores_max": 0.020126306859555337,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      "3335521": {
+        "name": "Isolated Web Co",
+        "cpu_cores_max": 0.020126306859555337,
+        "read_bytes": 0,
+        "write_bytes": 0
+      }
+    },
+    "assessment": "Recorded samples show baseline Python worker and desktop/controller activity, no other heavy benchmark apparent. This is a sampled observation, not an exclusivity proof."
+  },
+  "frozen_source_files_verified": 111,
+  "frozen_source_mismatches": [],
+  "immutable_source_stat_mismatches": [],
+  "evidence_sha256": {
+    "plan.json": "0969f2b62db798e2daf5a3aaac4786992152a6caa1fb57303dbdf85e23ed6fa4",
+    "progress.json": "4414bfae5e1e01107f8264f65e51eca7c440bb30867e0a98e9869d0b66fa043e",
+    "baseline-old.json": "6cd544a6a24c053be2dd75470f0827aa122d35f966991655632d89bcf625e77e",
+    "baseline-candidate.json": "223ca172235931e6e48e1f342019387341fe72456a11f4abe1a44c6f038f3ca6",
+    "baseline-old.jsonl": "c7e865b37ad96d95cc059c8945084be1fdfe0b5932f539c797030333458ffb5c",
+    "baseline-candidate.jsonl": "beefc471f5b6ea6f2719806a1f4d74d5cd17c09c4ac0499692504a28c478085d",
+    "failure-baseline.json": "79f96962293d49497cb7df73ec945aad7c3e335638911058ba34248f995dd77e",
+    "activity.json": "d92c17e836dcc7105b3510802bed8e61fddc23b77cdf2ee57f4c1063d5d1f85c",
+    "snapshots.json": "31f73776bfc97b5ca590903b802d25a26391ca659435b6392f2335f0a98010e9",
+    "run.log": "b85bd17897f0b2aa27e2b51a481ee59b7fe7b4230aa958a27157e6934bdf9350"
+  }
+}

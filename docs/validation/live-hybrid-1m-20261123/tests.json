@@ -1,0 +1,15 @@
+{
+  "focused_distinct_tests": 99,
+  "combined_result": "98 passed, 1 optional native-library check skipped",
+  "optional_check_result": "1 passed after explicitly supplying the prebuilt cascade library",
+  "broader_native_regressions": "324 passed, 1 intentional skip (agent run)",
+  "text_regressions": "152 passed; the excluded native AnchorIndex integration test then passed outside sandbox",
+  "focused_command": "FISSIONDB_TEXT_NATIVE_LIBRARY=$PWD/libfission_text_bmw.so PYTHONPATH=scripts python3 -m pytest -q tests/test_live_hybrid.py tests/test_live_hybrid_integration.py experiments/residual_cascade/test_static_live_mask.py experiments/lexical_cascade/test_live_hybrid_bench.py",
+  "optional_command": "FISSION_TEST_CASCADE_LIBRARY=$PWD/build/live-hybrid-20261123/cascade256.so python3 -m pytest -q experiments/lexical_cascade/test_live_hybrid_bench.py::test_independent_cosine_matches_prebuilt_native_f16_helper",
+  "log_sha256": {
+    "final-tests.log": "131d98669d922ff5e87a593ab45b92fb6caa545fddbb06a92bb4b1bb954d28ac",
+    "native-oracle-test.log": "f4c77b58e2280613a49ba18da1c4a02d440e862c49a6c8fe5daaf277333ff99d",
+    "legacy-native-check.log": "99a24796443a1d07f66a424f8116a06a2079063af758e7d3c87801c191ad2ecd",
+    "text-regression-tests.log": "cd784357da968bb1d144db1eab60ea95544c579f38fb1129ed324c61d35d7619"
+  }
+}

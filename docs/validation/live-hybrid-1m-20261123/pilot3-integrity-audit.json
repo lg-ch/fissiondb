@@ -1,0 +1,277 @@
+{
+  "kind": "independent_live_integrity_audit",
+  "verified_integrity": true,
+  "entire_pilot_success": false,
+  "status": "interrupted_failure",
+  "final_stage_complete": false,
+  "completed_stages": [
+    "baseline",
+    "live",
+    "oracle"
+  ],
+  "audited_at_utc": "2026-11-23T19:26:19.262852+00:00",
+  "runtime": "/home/chatelet/fission-live-hybrid-1m-20261123-pilot3",
+  "phase": "pilot",
+  "cosine_recall_validated": false,
+  "oracle_metric_note": "Dedicated metrics audit owns dense metric alignment and quality.",
+  "baseline_pairs": 32,
+  "baseline_result_ids_scores_exact": true,
+  "baseline_work_io_counters_exact": true,
+  "baseline_allocation_differences": [
+    {
+      "row": 16,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 16,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 17,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 17,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 18,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 18,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 19,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 19,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 20,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 20,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 21,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 21,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 22,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 22,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 23,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 23,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 24,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 24,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 25,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 25,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 26,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 26,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 27,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 27,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 28,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 28,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 29,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 29,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 30,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 30,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    },
+    {
+      "row": 31,
+      "key": "vector.owned_bytes",
+      "delta": 16
+    },
+    {
+      "row": 31,
+      "key": "vector.metadata.scratch_bytes",
+      "delta": 16
+    }
+  ],
+  "empty_overlay_queries": 16,
+  "empty_overlay_exact": true,
+  "operations": 695,
+  "modified_ids": 349,
+  "live_queries": 540,
+  "final_queries": 0,
+  "reopen_ids_scores_branches_epoch_exact": null,
+  "partial_reopen_pairs_checked": 0,
+  "rrf_recomputed": 620,
+  "metadata_membership_checks": 110086,
+  "canary_checks": 67,
+  "observed_generation_to_watermark": {
+    "3912": 0,
+    "3913": 181,
+    "3914": 437,
+    "3915": 693
+  },
+  "raw_metadata_documents_read": 9062,
+  "persisted_shadow_assignments": 140,
+  "shadow_mapping_exact": true,
+  "delta_vectors": 245,
+  "latest_payload_hashes_body_metadata_verified": true,
+  "all_accepted_published": true,
+  "latest_revisions_verified": true,
+  "published_journal_payloads_cleared": true,
+  "frozen_sources_verified": 131,
+  "immutable_source_identities_verified": 25,
+  "resources_latency_freshness": "Audited separately by protocol agent; no claims duplicated here.",
+  "native_oracle_alignment": null,
+  "evidence_sha256": {
+    "plan.json": "89cd9583feb282824c7554496651366f66a0459fd8111f0d53ba4d1c88f5ecbe",
+    "progress.json": "c6920e436f484c4bcdd1cec0e4d1c100151dd2674d5d5843593975da74b99796",
+    "baseline-old.jsonl": "783eed93374630368b362d004bd02dbb78908c051208e247d45e6d79aa00a3d3",
+    "baseline-candidate.jsonl": "04b81de274a7f350ce9af47dd01453daa52df49c77546a1124b76c4220b1f638",
+    "empty-overlay.jsonl": "264e2e2976df6205c6ba2ceba2c646b71ef689b3684bfebef5b5888db5bbec17",
+    "operations.jsonl": "49f386aa76b47d2e70015be0a7baa077177c0a9708b17bc56726fc5679233145",
+    "queries.jsonl": "b91794dfd2845bdc5fdb7c6aa64ff29859958a4a07315c5f6ee86906c4c3df7a",
+    "oracle.jsonl": "401f4d1c11faee80e34bc525574e689ceee4f46bc517ad8debbc1d0fae3fb9c6",
+    "final-0.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.log": "6f56227e274f8778c986bcee2f3e88b473248ad855d0d52eb8c3b9ab5bf74cdc"
+  },
+  "audit_script_sha256": "0b9e77cdaae0975014f21deaf1d78f825455c256065ae3beaaba5fb244b4ba24",
+  "failure_notes": [
+    "RuntimeError('Native/independent cosine score difference exceeds declared float32 tolerance')",
+    "Baseline/empty-overlay exactness, complete live watermark/payload checks and any partial final rows are audited; no complete reopen validation."
+  ],
+  "observed_latency_by_case": {
+    "unfiltered": {
+      "total_ms_max": 544.8487210087478,
+      "delta_ms_max": 1.6160011291503906,
+      "native_vector_ms_max": 524.0982480049133,
+      "queries": 94
+    },
+    "cat1": {
+      "total_ms_max": 652.1047176793218,
+      "delta_ms_max": 1.1955690570175648,
+      "native_vector_ms_max": 624.7935433387756,
+      "queries": 95
+    },
+    "date1": {
+      "total_ms_max": 646.0108109749854,
+      "delta_ms_max": 1.2867357581853867,
+      "native_vector_ms_max": 612.692859172821,
+      "queries": 94
+    },
+    "date01": {
+      "total_ms_max": 572.4886110983789,
+      "delta_ms_max": 1.0904641821980476,
+      "native_vector_ms_max": 501.0791058540344,
+      "queries": 95
+    },
+    "cat_and_date": {
+      "total_ms_max": 1075.8082191459835,
+      "delta_ms_max": 3.9773457683622837,
+      "native_vector_ms_max": 1001.7721495628357,
+      "queries": 95
+    },
+    "canary": {
+      "total_ms_max": 869.7247570380569,
+      "delta_ms_max": 3.1677777878940105,
+      "native_vector_ms_max": 867.5481309890747,
+      "queries": 67
+    }
+  },
+  "native_score_diagnosis": {
+    "base_rows_directly_checked": 3,
+    "delta_rows_directly_checked": 3,
+    "ann_queries_executed": 0,
+    "base_helper_matches_recorded_scores_bit_exact": true,
+    "explanation": "Native sequential float32 row/query norm rounding and independent oracle float32 dot rounding can add in opposite directions. In the maximum inspected pair, native-vs-oracle difference1.4305e-6 splits into native-vs-f64 -5.7591e-7 and oracle-vs-f64 +8.5460e-7. No payload/ID/scorer mismatch found in these samples.",
+    "artifacts_sha256": {
+      "pilot3-native-score-diagnostic.json": "fde7222b54e12dbbc68f244b79088c139f0612ac2ad0ba41612e8fe47445b0fa",
+      "pilot3-delta-score-diagnostic.json": "5d6ef2819a9bd4920e3ccb6a70416cb5dfbf35a581e34cc6f400054c9c1220d2"
+    }
+  }
+}

@@ -41,6 +41,7 @@ typedef struct {
     uint32_t*sorted,*posting,starts[8],counts[8];uint8_t*eligible,*field,*mask,*payload,*lookup;
     size_t mask_capacity,payload_capacity,lookup_capacity;struct io_uring ring;int ring_ready,scalar;
     void*range_plan; /* Optional bounded ordered predicates; no document bitmap. */
+    const uint64_t*excluded;uint32_t nexcluded; /* Sorted (cell << 32) | slot. */
     ScCategoryStats*stats;uint64_t initial_scratch;
 } ScCatPlan;
 _Static_assert(sizeof(ScCatHeader)==72&&sizeof(ScCatCell)==32&&sizeof(ScCatValue)==16,"static categorical layout");
@@ -172,7 +173,7 @@ static int scc_plan_begin(ScCatPlan*p){
     SCC_PROFILE_RESET();SCC_PROFILE_BEGIN(profile_plan);
     double begin=now_ms();RcIndex*x=p->x;uint32_t K=x->m.K,total=0;
     const char*scalar=getenv("FISSIONDB_CATEGORY_SCALAR");p->scalar=scalar&&strcmp(scalar,"0")!=0;
-    if((!p->n&&!p->range_plan)||p->n>8||(p->n&&(!p->columns||!p->lengths))||!p->stats)return -1;
+    if((!p->n&&!p->range_plan&&!p->nexcluded)||p->n>8||(p->n&&(!p->columns||!p->lengths))||!p->stats)return -1;
     for(uint32_t f=0;f<p->n;f++){
         ScCategory*c=p->columns[f];if(!c||c->owner!=x||c->h.magic!=SC_CAT_MAGIC||p->lengths[f]>65536||total>65536-p->lengths[f])return -1;
         p->stats->directory_bytes+=scc_resident(c);p->starts[f]=total;total+=p->lengths[f];

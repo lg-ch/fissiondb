@@ -1,0 +1,312 @@
+{
+  "campaign_verified": false,
+  "status": "failed_stopped_before_final_completion",
+  "runtime": "/home/chatelet/fission-live-hybrid-1m-20261123-pilot2",
+  "progress": {
+    "state": "failed",
+    "completed": [
+      "baseline",
+      "live",
+      "oracle"
+    ],
+    "error": "FileNotFoundError(2, 'No such file or directory')"
+  },
+  "plan_sha256": "6a1a33acc867099a6ddbc3c6419aee2015f136a7b32053490dddefd9c42bcf53",
+  "source_unchanged": true,
+  "accepted_operations": 695,
+  "final_visible_seq": 695,
+  "concurrent_queries": 22,
+  "duration_seconds": 154.99809681391343,
+  "planned_arrival_seconds": 90.0,
+  "prepare_base_seconds": 14.365638137795031,
+  "ack_to_visible_upper_bound_seconds": {
+    "count": 695,
+    "mean": 13.318890311513364,
+    "p50": 8.66477079084143,
+    "p95": 49.64404754880814,
+    "p99": 58.8981226865202,
+    "maximum": 60.54391357814893
+  },
+  "freshness_report_matches_raw": true,
+  "max_pending": 256,
+  "resources_by_completed_stage": {
+    "baseline": {
+      "cgroup_peak_bytes": 712159232,
+      "rss_peak_bytes": 517013504,
+      "initial_eviction_seconds": 0.02790302410721779
+    },
+    "live": {
+      "cgroup_peak_bytes": 999997440,
+      "rss_peak_bytes": 485511168,
+      "initial_eviction_seconds": 0.008085920009762049
+    },
+    "oracle": {
+      "cgroup_peak_bytes": 304787456,
+      "rss_peak_bytes": 119799808,
+      "initial_eviction_seconds": 0.0447361352853477
+    }
+  },
+  "no_oom_or_swap_in_all_saved_observations": true,
+  "latency": {
+    "unfiltered": {
+      "wall_ms": {
+        "count": 4,
+        "mean": 235.86374311707914,
+        "p50": 232.84894414246082,
+        "p95": 257.8498979564756,
+        "p99": 260.889721987769,
+        "maximum": 261.64967799559236
+      },
+      "delta_ms": {
+        "count": 4,
+        "mean": 3.1263744458556175,
+        "p50": 0.8293334394693375,
+        "p95": 9.041756251826879,
+        "p99": 10.145286442711948,
+        "maximum": 10.421168990433216
+      },
+      "native_ms": {
+        "count": 4,
+        "mean": 184.69470071792603,
+        "p50": 183.02114701271057,
+        "p95": 191.4517323255539,
+        "p99": 192.4966369009018,
+        "maximum": 192.75786304473877
+      }
+    },
+    "cat1": {
+      "wall_ms": {
+        "count": 5,
+        "mean": 10690.350488759577,
+        "p50": 9082.537271082401,
+        "p95": 15750.816590432076,
+        "p99": 17076.977764312178,
+        "maximum": 17408.518057782203
+      },
+      "delta_ms": {
+        "count": 5,
+        "mean": 10445.159839093685,
+        "p50": 8830.311042722315,
+        "p95": 15526.15682221949,
+        "p99": 16856.656275689602,
+        "maximum": 17189.28113905713
+      },
+      "native_ms": {
+        "count": 5,
+        "mean": 187.13692359924318,
+        "p50": 187.16810417175293,
+        "p95": 189.59945373535157,
+        "p99": 190.03013969421386,
+        "maximum": 190.13781118392944
+      }
+    },
+    "date1": {
+      "wall_ms": {
+        "count": 3,
+        "mean": 8585.987135302275,
+        "p50": 8589.624423068017,
+        "p95": 8698.814329877496,
+        "p99": 8708.520099371672,
+        "maximum": 8710.946541745216
+      },
+      "delta_ms": {
+        "count": 3,
+        "mean": 8342.517098411918,
+        "p50": 8345.225383993238,
+        "p95": 8464.917703578249,
+        "p99": 8475.557020874694,
+        "maximum": 8478.216850198805
+      },
+      "native_ms": {
+        "count": 3,
+        "mean": 171.23187812169394,
+        "p50": 170.3147053718567,
+        "p95": 175.02608790397645,
+        "p99": 175.4448774623871,
+        "maximum": 175.54957485198975
+      }
+    },
+    "date01": {
+      "wall_ms": {
+        "count": 4,
+        "mean": 8631.43867510371,
+        "p50": 8608.56810794212,
+        "p95": 8803.80020821467,
+        "p99": 8818.748796302825,
+        "maximum": 8822.485943324864
+      },
+      "delta_ms": {
+        "count": 4,
+        "mean": 8321.69808843173,
+        "p50": 8318.051639012992,
+        "p95": 8497.562308912165,
+        "p99": 8506.122948066331,
+        "maximum": 8508.263107854873
+      },
+      "native_ms": {
+        "count": 4,
+        "mean": 223.695103764534,
+        "p50": 233.97634506225586,
+        "p95": 247.2615534543991,
+        "p99": 248.92277616024018,
+        "maximum": 249.33808183670044
+      }
+    },
+    "cat_and_date": {
+      "wall_ms": {
+        "count": 4,
+        "mean": 9948.468626127578,
+        "p50": 9925.499910488725,
+        "p95": 10193.78174834419,
+        "p99": 10208.76315867994,
+        "maximum": 10212.508511263877
+      },
+      "delta_ms": {
+        "count": 4,
+        "mean": 9431.101540103555,
+        "p50": 9409.049313282594,
+        "p95": 9682.854240620509,
+        "p99": 9699.306596787646,
+        "maximum": 9703.41968582943
+      },
+      "native_ms": {
+        "count": 4,
+        "mean": 288.9368509054184,
+        "p50": 289.11286544799805,
+        "p95": 292.2855278968811,
+        "p99": 292.504822101593,
+        "maximum": 292.559645652771
+      }
+    },
+    "canary": {
+      "wall_ms": {
+        "count": 2,
+        "mean": 182.08930152468383,
+        "p50": 182.08930152468383,
+        "p95": 182.554178009741,
+        "p99": 182.5955003639683,
+        "maximum": 182.60583095252514
+      },
+      "delta_ms": {
+        "count": 2,
+        "mean": 5.538645898923278,
+        "p50": 5.538645898923278,
+        "p95": 10.185805824585259,
+        "p99": 10.598886706866324,
+        "maximum": 10.70215692743659
+      },
+      "native_ms": {
+        "count": 2,
+        "mean": 175.2324686050415,
+        "p50": 175.2324686050415,
+        "p95": 179.51369433403016,
+        "p99": 179.89424773216248,
+        "maximum": 179.98938608169556
+      }
+    }
+  },
+  "empty_delta_samples": [
+    {
+      "ordinal": 0,
+      "case": "unfiltered",
+      "ms": 261.64967799559236,
+      "delta_ms": 0.42566191405057907,
+      "native_ms": 192.75786304473877,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 1,
+      "case": "cat1",
+      "ms": 8956.584636121988,
+      "delta_ms": 8693.648705724627,
+      "native_ms": 190.13781118392944,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 2,
+      "case": "date1",
+      "ms": 8457.390441093594,
+      "delta_ms": 8204.10906104371,
+      "native_ms": 170.3147053718567,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 3,
+      "case": "date01",
+      "ms": 8486.132541205734,
+      "delta_ms": 8142.425967846066,
+      "native_ms": 249.33808183670044,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 4,
+      "case": "cat_and_date",
+      "ms": 9730.366172268987,
+      "delta_ms": 9202.8878480196,
+      "native_ms": 290.7321939468384,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 5,
+      "case": "unfiltered",
+      "ms": 229.38007721677423,
+      "delta_ms": 0.4335828125476837,
+      "native_ms": 179.9786458015442,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 6,
+      "case": "cat1",
+      "ms": 8884.101757779717,
+      "delta_ms": 8638.898753095418,
+      "native_ms": 187.16810417175293,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 7,
+      "case": "canary",
+      "ms": 181.57277209684253,
+      "delta_ms": 0.3751348704099655,
+      "native_ms": 179.98938608169556,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 8,
+      "case": "date01",
+      "ms": 8519.221839960665,
+      "delta_ms": 8199.178829789162,
+      "native_ms": 235.4945592880249,
+      "delta_scored": 0,
+      "visible_seq": 0
+    },
+    {
+      "ordinal": 9,
+      "case": "cat_and_date",
+      "ms": 9763.336395844817,
+      "delta_ms": 9251.781908795238,
+      "native_ms": 284.9620270729065,
+      "delta_scored": 0,
+      "visible_seq": 0
+    }
+  ],
+  "quality_metric_aligned": false,
+  "quality_note": "Frozen pilot2 oracle used dot(normalized query, unnormalized stored f16). Native rerank renormalizes f16. This oracle is diagnostic only; no cosine recall success is claimed.",
+  "failures": [
+    "Filtered delta SQL scans whole documents even when the delta is empty; elapsed delta8\u201317s dwarfs170\u2013293ms native retrieval.",
+    "Parent intentionally stopped final stage; final/reopen validation incomplete.",
+    "Final dense GT metric not aligned with native cosine; corrected only in later sources, not this archive."
+  ],
+  "notes": [
+    "No first query or worst latency discarded. Only22 concurrent queries completed, so this pilot does not cover the full query/filter panel.",
+    "Freshness refers to695 durable mutations and publication upper bounds observed after stats().",
+    "Archived frozen sources/results not modified. Native agent separately audits exact IDs/payload/shadows."
+  ]
+}

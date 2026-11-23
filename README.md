@@ -145,6 +145,18 @@ exact int64, float64 and UTC timestamp comparisons for declared ordered fields.
 (RRF). Text and vectors use separate stores with matching document IDs; the
 static cascade adapter also checks the bound text generation.
 
+For a verified immutable 1024d cascade, the experimental `LiveHybridIndex`
+publishes insertions, replacements and deletions atomically across text,
+metadata and vectors. It uses a durable queue with a 60–300 second refresh
+interval; full batches trigger publication without waiting for that interval.
+The delta has explicit capacity limits; automatic compaction into the cascade
+is not implemented.
+[Live API, freshness and capacity limits](docs/live-hybrid.md).
+[Live mutation validation on 1M documents](docs/validation/live-hybrid-1m-20261123.md)
+covers 6,000 operations under a 1 GB total-memory cap, with a maximum observed
+acknowledgement-to-publication delay of 60.33 seconds. This is a finite test of
+the bounded overlay; see the report's workload and compaction limits.
+
 Build the optional scorer with `make text-native` (SQLite development headers
 required), then pass its path as `native_library` when opening `TextIndex`.
 The scorer is loaded explicitly; queries do not compile code.
