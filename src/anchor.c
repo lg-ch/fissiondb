@@ -2159,3 +2159,35 @@ done:
     free(vector); free(times); anchor_query_close(ctx); anchor_index_close(idx);
     return rc;
 }
+
+int anchor_index_fission_cells(AnchorIndex*i,uint32_t*c,uint32_t*s,int capacity){
+    return i?anchor_live_fission_cells(i->live,c,s,capacity):-1;
+}
+int anchor_index_vector(AnchorIndex*i,uint32_t id,float*out){
+    if(!i||!out||anchor_live_read_lock(i->live))return -1;
+    int dim=i->meta.dim,input=i->meta.input_dim,rc=-1;
+    uint64_t n=i->meta.n+anchor_live_count(i->live);
+    float*v=calloc((size_t)dim,4);uint16_t*raw=NULL;
+    if(!v||id>=n||anchor_live_is_deleted(i->live,id))goto done;
+    int replaced=anchor_live_override_vector(i->live,id,v);
+    if(replaced<0)goto done;
+    if(!replaced){
+        ssize_t got;
+        if((uint64_t)id<(uint64_t)i->meta.n){
+            raw=malloc((size_t)input*2);if(!raw)goto done;
+            do{got=pread(i->basefd,raw,(size_t)input*2,8+(uint64_t)id*input*2);}while(got<0&&errno==EINTR);
+            if(got!=(ssize_t)input*2)goto done;
+            row_f16_padded(raw,v,input,dim);
+        }else{
+            do{got=pread(anchor_live_rows_fd(i->live),v,(size_t)dim*4,((uint64_t)id-i->meta.n)*dim*4);}while(got<0&&errno==EINTR);
+            if(got!=(ssize_t)dim*4)goto done;
+        }
+    }
+    memcpy(out,v,(size_t)input*4);rc=0;
+done:free(v);free(raw);anchor_live_read_unlock(i->live);return rc;
+}
+
+int anchor_index_documents(AnchorIndex*i,uint64_t after,int limit,const char*const*keys,const int*groups,int ngroups,
+        uint32_t*ids,uint32_t*offsets,char*dst,int cap,uint64_t info[5]){
+    return i?anchor_live_documents(i->live,after,limit,keys,groups,ngroups,ids,offsets,dst,cap,info):-1;
+}

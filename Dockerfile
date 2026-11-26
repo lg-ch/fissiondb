@@ -1,6 +1,6 @@
 FROM python:3.11-slim-bookworm AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc make liburing-dev libroaring-dev libxxhash-dev libcurl4-openssl-dev \
+    gcc make liburing-dev libroaring-dev libxxhash-dev libcurl4-openssl-dev libsqlite3-dev \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY src/ src/

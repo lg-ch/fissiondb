@@ -20,6 +20,7 @@ s3 = ["boto3"]
 fissiondb-build = "fissiondb.cli:main"
 fissiondb-serve = "serve_anchors:main"
 fissiondb-calibrate = "fissiondb.calibration:main"
+fissiondb-console = "fissiondb.console:main"
 
 [project.urls]
 Repository = "https://github.com/lg-ch/FissionDB"
@@ -31,7 +32,7 @@ py-modules = ["serve_anchors", "check_anchor_s3"]
 
 [tool.setuptools.packages.find]
 where = ["scripts"]
-include = ["fissiondb"]
+include = ["fissiondb", "fissiondb.*"]
 
 [tool.setuptools.package-data]
-fissiondb = ["py.typed"]
+fissiondb = ["py.typed", "web/*.html", "web/*.js", "web/*.css"]

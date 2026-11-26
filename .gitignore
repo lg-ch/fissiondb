@@ -53,3 +53,5 @@ fissiondb-engine
 
 # Generated QPS runs contain private multi-GB SQLite copies; evidence is curated.
 /work/qps-20261123/
+
+/work/release-20261126/

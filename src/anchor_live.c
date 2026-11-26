@@ -712,3 +712,5 @@ int anchor_live_search(const AnchorLive* l,const uint32_t* cells,int ncells,cons
 }
 
 #include "anchor_live_backup.inc"
+
+#include "anchor_live_documents.inc"

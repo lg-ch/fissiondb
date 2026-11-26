@@ -129,4 +129,9 @@ int anchor_query_search_filtered(AnchorQuery* query, const float* vector, int to
     const uint32_t* allowed_ids, int nallowed, const char* const* keys,
     const int* group_lengths, int ngroups,
     uint32_t* ids, float* scores, AnchorStats* stats);
+/* Administrative snapshots: record counts and slots by cell, current vector,
+ * and bounded seek-paginated active document metadata. */
+int anchor_index_fission_cells(AnchorIndex*,uint32_t*,uint32_t*,int);
+int anchor_index_vector(AnchorIndex*,uint32_t,float*);
+int anchor_index_documents(AnchorIndex*,uint64_t,int,const char*const*,const int*,int,uint32_t*,uint32_t*,char*,int,uint64_t[5]);
 #endif

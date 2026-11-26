@@ -347,3 +347,16 @@ int anchor_live_fission_stats(AnchorLive*l,uint64_t v[8],double t[3]){
 #include "anchor_live_fission_ingest.inc"
 
 #include "anchor_live_fission_capacity.inc"
+
+/* Administrative snapshot: O(number of cells), never scans vector records. */
+int anchor_live_fission_cells(AnchorLive*l,uint32_t*counts,uint32_t*slots,int capacity){
+    if(!l||capacity<0||anchor_live_read_lock(l))return -1;
+    LiveFission*f=l->fission;int n=f?(int)f->K:-1;
+    if(f&&capacity>=n&&counts&&slots){
+        for(int k=0;k<n;k++){
+            const FissionCell*c=f->cells+k;counts[k]=c->count;
+            slots[k]=c->head==FISSION_NONE?0:(c->tail-c->head+1)*FISSION_CHUNK;
+        }
+    }
+    anchor_live_read_unlock(l);return n;
+}

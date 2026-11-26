@@ -14,6 +14,7 @@ SQLITE_EXTENSION_INIT1
 #include <time.h>
 
 #define BMW_MAGIC UINT32_C(0x314e4d42)
+#define BMW_GLOBAL_MAGIC UINT32_C(0x324e4d42)
 #define BMW_OUTPUT UINT32_C(0x314f4d42)
 #define BMW_FILTER_OUTPUT UINT32_C(0x324f4d42)
 #define BMW_END UINT64_C(4294967296)
@@ -40,7 +41,7 @@ typedef struct { const unsigned char *data; uint32_t size,type; } Param;
 typedef struct { double score; uint32_t doc; } Hit;
 typedef struct {
     const char *term; int term_bytes;
-    uint64_t doc,first,last,max_tf,min_tf,min_dl,max_dl,df;
+    uint64_t doc,first,last,max_tf,min_tf,min_dl,max_dl,df,score_df;
     sqlite3_int64 block_id;
     int count,pos,loaded;
     double idf,upper,block_upper;
@@ -72,6 +73,15 @@ static void put32(unsigned char*p,uint32_t v){for(int i=0;i<4;i++)p[i]=(unsigned
 static void put64(unsigned char*p,uint64_t v){for(int i=0;i<8;i++)p[i]=(unsigned char)(v>>(i*8));}
 static double getdouble(const unsigned char*p){uint64_t v=get64(p);double d;memcpy(&d,&v,8);return d;}
 static int fail(Query*q,const char*message){if(!q->error)q->error=message;return -1;}
+static int is_interrupted(sqlite3*db){
+    /* Headers before 3.41 do not expose this extension-API entry. A runtime
+     * version check alone would still emit an unresolved direct symbol. */
+#if SQLITE_VERSION_NUMBER >= 3041000
+    return sqlite3_libversion_number()>=3041000&&sqlite3_is_interrupted(db);
+#else
+    (void)db;return 0;
+#endif
+}
 static int sqlfail(Query*q){return fail(q,sqlite3_errmsg(q->db));}
 static int prepare(Query*q,sqlite3_stmt**s,const char*sql){
     const char *tail=NULL;
@@ -250,7 +260,7 @@ static void eligible_sift(uint32_t*a,size_t n,size_t root){
     }
 }
 static int eligibility_interrupted(Query*q){
-    return sqlite3_libversion_number()>=3041000&&sqlite3_is_interrupted(q->db)?fail(q,"interrupted"):0;
+    return is_interrupted(q->db)?fail(q,"interrupted"):0;
 }
 static int eligible_sort(Query*q,uint32_t*a,size_t n){
     /* In-place heapsort: libc qsort may use another array-sized allocation. */
@@ -382,7 +392,7 @@ static int allowed(Query*q,Cursor*hint,uint32_t doc,int*out){
 static int evaluate(Query*q){
     uint64_t iterations=0;
     for(;;){
-        if((++iterations&4095)==0&&sqlite3_libversion_number()>=3041000&&sqlite3_is_interrupted(q->db))return fail(q,"interrupted");
+        if((++iterations&4095)==0&&is_interrupted(q->db))return fail(q,"interrupted");
         uint64_t active=0;int order[BMW_TERMS],n=0;
         for(int i=0;i<q->cursor_count;i++)if(q->cursors[i].doc<BMW_END){active|=UINT64_C(1)<<i;int at=n++;while(at&&q->cursors[order[at-1]].doc>q->cursors[i].doc){order[at]=order[at-1];at--;}order[at]=i;}
         if(!n||(q->all&&n!=q->cursor_count))break;
@@ -437,13 +447,24 @@ static int setup(Query*q,int argc,sqlite3_value**argv){
     if(size<48||size>(int)BMW_INPUT||psize<4||psize>(int)BMW_INPUT||suffix_size>128*1024)return fail(q,"Invalid BMW input size");
     const unsigned char*data=sqlite3_value_blob(argv[0]);Reader r={data,data+size};const unsigned char*p;
     if(take(&r,48,&p))return fail(q,"Invalid BMW header");
-    if(get32(p)!=BMW_MAGIC)return fail(q,"Unsupported BMW protocol");
+    int global=get32(p)==BMW_GLOBAL_MAGIC;
+    if(get32(p)!=BMW_MAGIC&&!global)return fail(q,"Unsupported BMW protocol");
     q->all=(int)get32(p+4);q->top_k=(int)get32(p+8);q->phrase_count=(int)get32(p+12);q->format=(int)get32(p+16);
     q->denominator_fma=(int)get32(p+20);q->accumulator_fma=(int)get32(p+24);q->block_size=(int)get32(p+28);
     q->avgdl=getdouble(p+32);q->documents=get64(p+40);
     if(q->all<0||q->all>1||q->top_k<1||q->top_k>BMW_RESULTS||q->phrase_count<0||q->phrase_count>BMW_TERMS||
        q->format<3||q->format>4||q->denominator_fma<0||q->denominator_fma>1||q->accumulator_fma<0||q->accumulator_fma>1||
        q->block_size<16||q->block_size>BMW_BLOCK||q->documents>=BMW_END||!isfinite(q->avgdl)||q->avgdl<0)return fail(q,"Invalid BMW request configuration");
+    /* Preserve local N/DF for eligibility planning; global statistics only
+     * change scoring. Set avgdl before constructing ANY pruning bounds. */
+    uint64_t score_documents=q->documents,score_tokens=0;
+    if(global){
+        if(take(&r,16,&p))return fail(q,"Truncated global BMW statistics");
+        score_documents=get64(p);score_tokens=get64(p+8);
+        if(score_documents<q->documents||score_documents>INT64_MAX||score_tokens>INT64_MAX||
+           (!score_documents&&score_tokens))return fail(q,"Invalid global BMW statistics");
+        q->avgdl=score_documents?(double)score_tokens/(double)score_documents:0;
+    }
     q->cursors=calloc(BMW_TERMS,sizeof(*q->cursors));q->heap=calloc((size_t)q->top_k,sizeof(*q->heap));
     if(!q->cursors||!q->heap)return fail(q,"BMW allocation failed");
     q->cache_head=q->cache_tail=-1;
@@ -454,8 +475,14 @@ static int setup(Query*q,int argc,sqlite3_value**argv){
     int missing_all=0;
     for(int i=0;i<q->phrase_count;i++){
         if(take(&r,4,&p))return fail(q,"Truncated BMW term length");uint32_t length=get32(p);
+        uint64_t score_df=0;
+        if(global){
+            if(take(&r,8,&p))return fail(q,"Truncated global BMW DF");score_df=get64(p);
+            if(score_df>score_documents||(!score_tokens&&score_df))return fail(q,"Invalid global BMW DF");
+        }
         if(!length||length>16384||take(&r,length,&p)||memchr(p,0,length))return fail(q,"Invalid BMW term");
         int k;for(k=0;k<q->cursor_count;k++)if(q->cursors[k].term_bytes==(int)length&&!memcmp(q->cursors[k].term,p,length))break;
+        if(global&&k<q->cursor_count&&q->cursors[k].score_df!=score_df)return fail(q,"Inconsistent global BMW DF");
         if(k==q->cursor_count){
             sqlite3_stmt*s=q->term_stmt;if(reset(q,s)||bind_text(q,s,1,(const char*)p,(int)length))return -1;
             int rc=sqlite3_step(s);
@@ -463,8 +490,11 @@ static int setup(Query*q,int argc,sqlite3_value**argv){
             if(rc!=SQLITE_ROW)return sqlfail(q);
             uint64_t v[5];for(int j=0;j<5;j++)if(integer_column(q,s,j,v+j))return -1;
             if(!v[0]||v[0]>q->documents||q->avgdl<=0||extrema(q,v[1],v[2],v[3],v[4]))return fail(q,"Invalid BMW term statistics");
+            if(global&&score_df<v[0])return fail(q,"Global BMW DF is smaller than local DF");
+            if(!global)score_df=v[0];
             Cursor*c=q->cursors+k;c->term=(const char*)p;c->term_bytes=(int)length;c->df=v[0];
-            c->idf=log(((double)(q->documents-v[0])+.5)/((double)v[0]+.5));if(c->idf<=0)c->idf=1e-6;
+            c->score_df=score_df;
+            c->idf=log(((double)(score_documents-score_df)+.5)/((double)score_df+.5));if(c->idf<=0)c->idf=1e-6;
             c->upper=upper(q,v[1],v[2],v[3],v[4]);q->cursor_count++;
             if(header(q,c,0))return -1;
         }
@@ -550,6 +580,7 @@ int sqlite3_fissionbmw_init(sqlite3*db,char**error,const sqlite3_api_routines*ap
     if(rc==SQLITE_OK)rc=sqlite3_create_function_v2(db,"fission_bmw_search",4,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,query,NULL,NULL,NULL);
     if(rc==SQLITE_OK)rc=sqlite3_create_function_v2(db,"fission_bmw_version",0,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,version,NULL,NULL,NULL);
     if(rc==SQLITE_OK)rc=sqlite3_create_function_v2(db,"fission_bmw_filter_version",0,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,version,NULL,NULL,NULL);
+    if(rc==SQLITE_OK)rc=sqlite3_create_function_v2(db,"fission_bmw_global_version",0,SQLITE_UTF8|SQLITE_DIRECTONLY,NULL,version,NULL,NULL,NULL);
     return rc;
 }
 #ifdef _WIN32

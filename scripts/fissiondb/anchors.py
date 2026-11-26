@@ -23,6 +23,13 @@ from .metatypes import encode_meta, compile_where
 import numpy as np
 from ._anchor_native import _lib
 
+_lib.anchor_index_fission_cells.argtypes=[C.c_void_p,C.POINTER(C.c_uint32),C.POINTER(C.c_uint32),C.c_int]
+_lib.anchor_index_fission_cells.restype=C.c_int
+_lib.anchor_index_vector.argtypes=[C.c_void_p,C.c_uint32,C.POINTER(C.c_float)]
+_lib.anchor_index_vector.restype=C.c_int
+_lib.anchor_index_documents.argtypes=[C.c_void_p,C.c_uint64,C.c_int,C.POINTER(C.c_char_p),C.POINTER(C.c_int),C.c_int,
+    C.POINTER(C.c_uint32),C.POINTER(C.c_uint32),C.c_void_p,C.c_int,C.POINTER(C.c_uint64)]
+_lib.anchor_index_documents.restype=C.c_int
 _lib.anchor_integer_backend.argtypes = []
 _lib.anchor_integer_backend.restype = C.c_char_p
 
@@ -536,6 +543,73 @@ class AnchorIndex:
                 result['fission'].update(zip(('center_dim','center_bytes','center_allocated_bytes'),map(int,numbers[:3])))
                 result['residual_cache']=self._residual_cache_stats()
             return result
+
+    def cell_allocations(self):
+        """Published record counts and allocated record slots, one row per cell."""
+        with self._lock:
+            self._require_live()
+            for attempt in range(4):
+                count=_lib.anchor_index_fission_cells(self._handle,None,None,0)
+                if count<0:raise ValueError('Cell details require the fission engine')
+                counts=np.empty(count,dtype=np.uint32);slots=np.empty(count,dtype=np.uint32)
+                n=_lib.anchor_index_fission_cells(self._handle,counts.ctypes.data_as(C.POINTER(C.c_uint32)),slots.ctypes.data_as(C.POINTER(C.c_uint32)),count)
+                if 0<=n<=count:return counts[:n],slots[:n]
+            raise OSError('Cell topology changed repeatedly; retry the snapshot')
+
+    def documents(self, *, start_id=0, limit=50, where=None):
+        """A bounded, ID-ordered active-document page; no vector data is read.
+
+        Native tags do not retain original JSON types. Values are returned as
+        their stored strings; multivalues are lists, empty presence is [].
+        """
+        start_id=operator.index(start_id);limit=operator.index(limit)
+        if not 0<=start_id<=2**32 or not 1<=limit<=200:raise ValueError('Invalid document cursor or page size')
+        keys,lengths=[],[]
+        if where:
+            _fields(where)
+            regex=any(isinstance(v,tuple) and v and v[0]=='re' for v in where.values())
+            keys,lengths=compile_where(where,self.keys() if regex else None,self.float_specs)
+        if len(keys)>65536 or len(lengths)>256:raise ValueError('Too many filter values/fields')
+        encoded=[k.encode() for k in keys]
+        if any(b'\x00' in k for k in encoded):raise ValueError('Filter contains a NUL byte')
+        ckeys=(C.c_char_p*len(keys))(*encoded);groups=(C.c_int*len(lengths))(*lengths)
+        ids=(C.c_uint32*limit)();offsets=(C.c_uint32*(limit+1))();info=(C.c_uint64*5)()
+        capacity=65536
+        with self._lock:
+            self._require_live()
+            for attempt in range(4):
+                output=C.create_string_buffer(capacity)
+                n=_lib.anchor_index_documents(self._handle,start_id,limit,ckeys,groups,len(lengths),ids,offsets,output,capacity,info)
+                if n==-2:
+                    if info[4]>16*1024*1024:raise ValueError('Metadata page exceeds 16 MiB; reduce the page size')
+                    capacity=int(info[4]);continue
+                if n<0:raise OSError('Cannot browse native metadata')
+                wire=output.raw[:int(info[4])]
+                rows=[]
+                for i in range(n):
+                    tags=sorted(wire[offsets[i]:offsets[i+1]].decode().strip('\x00').split('\x00')) if offsets[i+1]>offsets[i] else []
+                    fields={}
+                    for key in tags:
+                        if key.endswith(':*'):fields.setdefault(key[:-2],[])
+                        elif '=' in key:
+                            field,value=key.split('=',1)
+                            if not re.search(r'\.b(?:3|6|9)$',field):fields.setdefault(field,[]).append(value)
+                    meta={field:values[0] if len(values)==1 else values for field,values in fields.items()}
+                    rows.append(dict(id=int(ids[i]),metadata=meta,raw_tags=tags))
+                return dict(rows=rows,start_id=start_id,next_cursor=int(info[1]),has_more=bool(info[2]),total=int(info[3]),
+                    metadata_encoding='native_tags',original_types_preserved=False)
+            raise OSError('Metadata changed repeatedly; retry the page')
+
+    def get_vector(self, doc_id):
+        """Return the current vector, including replacements; reject deleted IDs."""
+        doc_id=operator.index(doc_id)
+        if not 0<=doc_id<2**32-1:raise ValueError('Invalid document ID')
+        out=np.empty(self.dim,dtype=np.float32)
+        with self._lock:
+            self._require_live()
+            if _lib.anchor_index_vector(self._handle,doc_id,out.ctypes.data_as(C.POINTER(C.c_float))):
+                raise ValueError('Unknown/deleted document or vector read failed')
+        return out
 
     @property
     def maintenance_bytes(self):

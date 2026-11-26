@@ -79,4 +79,6 @@ roaring_bitmap_t* anchor_live_filter(const AnchorLive* live, const char* const* 
 int anchor_live_search(const AnchorLive* live, const uint32_t* cells, int ncells,
                        const float* unit_query, const roaring_bitmap_t* allowed,
                        uint32_t* ids, float* scores, int count, int capacity, uint64_t* entries, uint64_t* bytes);
+int anchor_live_fission_cells(AnchorLive*,uint32_t*,uint32_t*,int);
+int anchor_live_documents(AnchorLive*,uint64_t,int,const char*const*,const int*,int,uint32_t*,uint32_t*,char*,int,uint64_t[5]);
 #endif

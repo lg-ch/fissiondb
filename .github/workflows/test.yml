@@ -23,7 +23,7 @@ jobs:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
         run: make test
-      - name: Test frozen cascade top-k and hybrid range filtering
+      - name: Test cascade dimensions, shared sessions and hybrid filtering
         env:
           PYTHONPATH: scripts
           FISSIONDB_TEXT_NATIVE_LIBRARY: ${{ github.workspace }}/libfission_text_bmw.so
@@ -34,4 +34,24 @@ jobs:
           experiments/residual_cascade/test_static_topk.py
           experiments/residual_cascade/test_hybrid_api.py
           experiments/residual_cascade/test_range_api.py
-      - run: python -m build
+          experiments/residual_cascade/test_static_dimensions.py
+          experiments/residual_cascade/test_static_sessions.py
+      - name: Build source release and wheel from that source archive
+        run: |
+          python -m build --sdist
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/fissiondb-wheels" dist/*.tar.gz
+      - name: Install and exercise the shipped artifact outside the checkout
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -m venv "$RUNNER_TEMP/fissiondb-installed"
+          "$RUNNER_TEMP/fissiondb-installed/bin/python" -m pip install "$RUNNER_TEMP"/fissiondb-wheels/*.whl
+          mkdir -p "$RUNNER_TEMP/fissiondb-installed-tests"
+          cp tests/check_installed_components.py tests/installed_smoke.py tests/installed_console_smoke.py "$RUNNER_TEMP/fissiondb-installed-tests/"
+          cd "$RUNNER_TEMP/fissiondb-installed-tests"
+          "$RUNNER_TEMP/fissiondb-installed/bin/python" -I check_installed_components.py
+          "$RUNNER_TEMP/fissiondb-installed/bin/python" -I installed_smoke.py
+          "$RUNNER_TEMP/fissiondb-installed/bin/python" -I installed_console_smoke.py
+          "$RUNNER_TEMP/fissiondb-installed/bin/fissiondb-console" --help
+          "$RUNNER_TEMP/fissiondb-installed/bin/fissiondb-build" --help

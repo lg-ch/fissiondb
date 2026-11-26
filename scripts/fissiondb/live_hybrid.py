@@ -3,8 +3,9 @@
 The SQLite WAL is the sole publication boundary: text, global BM25 statistics,
 metadata, replacement f16 vectors, base shadows and visible sequence commit
 atomically. This is a bounded delta, not an indefinitely growing vector index.
-Compaction is not implemented: admission stops at the configured delta/shadow
-limits. The original base and its metadata columns must remain immutable.
+Admission stops at the configured delta/shadow limits. Mapped collections can
+be consolidated offline into a new directory with collection_compact.compact.
+The original base and its metadata columns must remain immutable.
 """
 from __future__ import annotations
 
@@ -70,7 +71,7 @@ class LiveHybridIndex:
     operations. Delta vectors and shadows have hard admission caps. The complete
     shadow array consumes at most 32 MiB per search; delta scoring streams 256
     rows at a time and uses the base's exact f16 rerank kernel. This adapter is
-    currently for the immutable 1024-dimensional cascade protocol.
+    for immutable 1..1024-dimensional cascade adapters.
 
     query_sessions opts into 1..text.readers concurrent searches (default 1).
     Extra adapter fork() sessions share immutable data and own their scratch.
@@ -92,6 +93,9 @@ class LiveHybridIndex:
         if not isinstance(text, TextIndex):
             raise TypeError('text must be a TextIndex')
         self.text, self.vector_query = text, vector_query
+        # Older third-party adapters implement the original 1024d protocol.
+        self.dimension = _integer(getattr(vector_query, 'dim', 1024), 1, 1024, 'vector dimension')
+        self.vector_bytes = self.dimension * 2
         self.query_sessions = _integer(query_sessions, 1, text.readers, 'query_sessions')
         self.refresh_interval = float(refresh_interval)
         if not math.isfinite(self.refresh_interval) or not 60 <= self.refresh_interval <= 300:
@@ -119,7 +123,7 @@ class LiveHybridIndex:
         self._limits = _json(dict(max_pending=self.max_pending, max_batch=self.max_batch,
             max_delta_vectors=self.max_delta_vectors,
             max_shadow_assignments=self.max_shadow_assignments,
-            refresh_interval=self.refresh_interval, vector_bytes=2048,
+            refresh_interval=self.refresh_interval, vector_bytes=self.vector_bytes,
             ordered_fields=dict(text.ordered_fields),
             float_specs={k: v.decimals for k, v in text.float_specs.items()}))
         if dict(text.ordered_fields) != dict(vector_query.index.ordered_fields):
@@ -248,7 +252,7 @@ class LiveHybridIndex:
                     c.execute('CREATE TABLE live_shadows (cell INTEGER NOT NULL, pos INTEGER NOT NULL, '
                               'PRIMARY KEY(cell,pos)) WITHOUT ROWID')
                     c.execute('CREATE TABLE live_vectors (doc_id INTEGER PRIMARY KEY REFERENCES documents(id) '
-                              'ON DELETE CASCADE, vector BLOB NOT NULL CHECK(length(vector)=2048))')
+                              f'ON DELETE CASCADE, vector BLOB NOT NULL CHECK(length(vector)={self.vector_bytes}))')
                     c.execute('CREATE TABLE live_revisions (doc_id INTEGER PRIMARY KEY, '
                               'accepted_revision INTEGER NOT NULL, visible_revision INTEGER NOT NULL, '
                               'accepted_exists INTEGER NOT NULL, base_count INTEGER NOT NULL)')
@@ -258,7 +262,7 @@ class LiveHybridIndex:
                               'vector BLOB, payload_bytes INTEGER NOT NULL)')
                     c.execute("INSERT INTO config VALUES ('live_hybrid_owner','1')")
                 else:
-                    if marker != ('1',):
+                    if marker not in (('1',), ('2',)):
                         raise ValueError('Unsupported live coordinator format')
                     saved = c.execute('SELECT binding,limits FROM live_state WHERE id=1').fetchone()
                     if saved != (self._binding, self._limits):
@@ -357,12 +361,12 @@ class LiveHybridIndex:
                       expected_revision=None):
         validated = self.text._document((doc_id, text, metadata))
         packed = self.vector_query.normalize_vector_f16(vector)
-        if not isinstance(packed, bytes) or len(packed) != 2048:
-            raise ValueError('Vector adapter must return exactly 2048 f16 bytes')
+        if not isinstance(packed, bytes) or len(packed) != self.vector_bytes:
+            raise ValueError(f'Vector adapter must return exactly {self.vector_bytes} f16 bytes')
         doc, body, keys, ordered, estimate = validated
         encoded = _json([keys, [(field, key.hex()) for field, key in sorted(ordered)]])
         return self._submit(doc, 'upsert', body, encoded, packed,
-                            estimate + 2048, operation_id, expected_revision)
+                            estimate + self.vector_bytes, operation_id, expected_revision)
 
     def submit_delete(self, doc_id, *, operation_id, expected_revision=None):
         doc_id = _integer(doc_id, 0, 2**32-2, 'document ID')
@@ -399,10 +403,21 @@ class LiveHybridIndex:
                     raise LiveConflict('expected_revision differs from the latest accepted revision')
                 if old_revision >= 2**63-2 or state['accepted_seq'] >= 2**63-2:
                     raise LiveBackpressure('Mutation sequence exhausted')
+                # Format 2 compaction preserves revisions/idempotency history,
+                # but marks their old base binding with -1 and clears the old
+                # overlay-presence bit. Reserve the NEW assignments only once,
+                # even if further writes arrive before publication.
+                first_in_base = revision is None or revision[2] == -1
+                if revision is not None and revision[2] < -1:
+                    raise RuntimeError('Invalid persisted base-assignment count')
                 base_count = (c.execute('SELECT count(*) FROM live_base_assignments WHERE doc_id=?',
-                                       (doc,)).fetchone()[0] if revision is None else revision[2])
+                                       (doc,)).fetchone()[0] if first_in_base else revision[2])
+                new_shadows = (c.execute('SELECT count(*) FROM live_base_assignments AS a '
+                    'WHERE a.doc_id=? AND NOT EXISTS (SELECT 1 FROM live_shadows AS s '
+                    'WHERE s.cell=a.cell AND s.pos=a.pos)', (doc,)).fetchone()[0]
+                    if first_in_base else 0)
                 delta = state['accepted_delta'] + int(kind == 'upsert') - (revision[1] if revision else 0)
-                shadows = state['accepted_shadows'] + (base_count if revision is None else 0)
+                shadows = state['accepted_shadows'] + new_shadows
                 if delta > self.max_delta_vectors or shadows > self.max_shadow_assignments:
                     raise LiveBackpressure('Live overlay limit reached; compaction is required')
                 seq, new_revision = state['accepted_seq']+1, old_revision+1
@@ -412,7 +427,7 @@ class LiveHybridIndex:
                            kind, body, metadata, vector, size))
                 c.execute('INSERT INTO live_revisions VALUES (?,?,0,?,?) ON CONFLICT(doc_id) '
                           'DO UPDATE SET accepted_revision=excluded.accepted_revision, '
-                          'accepted_exists=excluded.accepted_exists',
+                          'accepted_exists=excluded.accepted_exists,base_count=excluded.base_count',
                           (doc, new_revision, int(kind == 'upsert'), base_count))
                 c.execute('UPDATE live_state SET accepted_seq=?,pending=pending+1,'
                           'pending_bytes=pending_bytes+?,accepted_delta=?,accepted_shadows=? WHERE id=1',
@@ -445,7 +460,7 @@ class LiveHybridIndex:
                     if row is None:
                         break
                     number, doc, revision, kind, body, metadata, packed, size = row
-                    if count and used+size > min(self.text.batch_bytes+2048, 4*1024**2):
+                    if count and used+size > min(self.text.batch_bytes+self.vector_bytes, 4*1024**2):
                         break
                     exists = c.execute('SELECT 1 FROM live_vectors WHERE doc_id=?', (doc,)).fetchone() is not None
                     shadow_count += c.execute('INSERT OR IGNORE INTO live_shadows '
@@ -595,6 +610,15 @@ class LiveHybridIndex:
 
     def search(self, vector, text, *, top_k=10, rank_window=100, lexical_window=None,
                where=None, rank_constant=60, mode='any', backend='auto'):
+        """Search one pinned publication; all branches use the same snapshot."""
+        started = time.perf_counter()
+        with self._call(), self._query_session() as (query, wait), self.text._lease() as c:
+            return self._search_snapshot(c, query, wait, vector, text, top_k=top_k,
+                rank_window=rank_window, lexical_window=lexical_window, where=where,
+                rank_constant=rank_constant, mode=mode, backend=backend, _started=started)
+
+    def _search_snapshot(self, c, query, session_wait_ms, vector, text, *, top_k=10, rank_window=100, lexical_window=None,
+               where=None, rank_constant=60, mode='any', backend='auto', lexical_result=None, _started=None):
         """One pinned SQLite snapshot, global BM25, merged cosine, then RRF.
 
         Old base assignments are excluded BEFORE the prefix pool, even when the
@@ -606,70 +630,70 @@ class LiveHybridIndex:
         rank_window = _integer(rank_window, top_k, min(_MAX_RESULTS, self.vector_query.rerank), 'rank_window')
         lexical_window = rank_window if lexical_window is None else _integer(lexical_window, top_k, _MAX_RESULTS, 'lexical_window')
         rank_constant = _integer(rank_constant, 1, 1000000, 'rank_constant')
-        started = time.perf_counter()
-        with self._call(), self._query_session() as (query, session_wait_ms), self.text._lease() as c:
-            self._check_binding(query)
-            state = self._checked(c)
-            lexical, lexical_scores, lexical_stats = self.text._search(c, text, lexical_window, where, mode, backend)
-            shadow = array('Q', [0]) * state['shadow_assignments']
-            if shadow.itemsize != 8:
-                raise RuntimeError('The native exclusion ABI requires uint64')
-            count = 0
-            for cell, pos in c.execute('SELECT cell,pos FROM live_shadows ORDER BY cell,pos'):
-                if count >= len(shadow):
-                    raise RuntimeError('Corrupt shadow count')
-                shadow[count] = (cell << 32) | pos
-                count += 1
-            if count != len(shadow):
+        started = time.perf_counter() if _started is None else _started
+        self._check_binding(query)
+        state = self._checked(c)
+        lexical, lexical_scores, lexical_stats = (self.text._search(c, text, lexical_window, where, mode, backend)
+            if lexical_result is None else lexical_result)
+        shadow = array('Q', [0]) * state['shadow_assignments']
+        if shadow.itemsize != 8:
+            raise RuntimeError('The native exclusion ABI requires uint64')
+        count = 0
+        for cell, pos in c.execute('SELECT cell,pos FROM live_shadows ORDER BY cell,pos'):
+            if count >= len(shadow):
                 raise RuntimeError('Corrupt shadow count')
-            base_ids, base_scores, vector_stats = query.search(
-                vector, top_k=rank_window, where=where, excl_assignments=shadow)
-            heap = []
-            for doc, score in zip(base_ids, base_scores):
-                heapq.heappush(heap, (float(score), -int(doc)))
-            delta_started = time.perf_counter()
-            suffix, params = self.text._where(where)
-            # INTEGER PRIMARY KEY makes postings.rowid exactly doc_id. The
-            # filter compiler needs only that identity, not document bodies.
-            # Keeping live_vectors as the sole outer table prevents SQLite from
-            # scanning the immutable corpus even when the delta is empty.
-            cursor = c.execute('SELECT postings.doc_id,postings.vector '
-                               'FROM live_vectors AS postings WHERE 1' + suffix, params)
-            delta_scored = 0
-            while True:
-                rows = cursor.fetchmany(256)
-                if not rows:
-                    break
-                scores = query.score_f16_batch(vector, b''.join(row[1] for row in rows))
-                if len(scores) != len(rows):
-                    raise RuntimeError('Invalid vector scoring result count')
-                for (doc, _), score in zip(rows, scores):
-                    score = float(score)
-                    if not math.isfinite(score):
-                        raise RuntimeError('Non-finite vector score')
-                    item = (score, -doc)
-                    if len(heap) < rank_window:
-                        heapq.heappush(heap, item)
-                    elif item > heap[0]:
-                        heapq.heapreplace(heap, item)
-                delta_scored += len(rows)
-                if delta_scored > self.max_delta_vectors:
-                    raise RuntimeError('Corrupt delta vector count')
-            dense = sorted(heap, key=lambda item: (-item[0], -item[1]))
-            dense_ids, dense_scores = [-item[1] for item in dense], [item[0] for item in dense]
-            ids, scores = reciprocal_rank_fusion((lexical, dense_ids), top_k=top_k,
-                                                 rank_constant=rank_constant)
-            self._check_binding(query)
-            return ids, scores, dict(total_ms=(time.perf_counter()-started)*1000,
-                session_wait_ms=session_wait_ms, query_sessions=self.query_sessions,
-                text=lexical_stats, vector=vector_stats, generation=state['generation'],
-                visible_seq=state['visible_seq'], accepted_seq=state['accepted_seq'],
-                lexical_ids=list(lexical), lexical_scores=list(lexical_scores),
-                dense_ids=dense_ids, dense_scores=dense_scores,
-                delta_scored=delta_scored, delta_ms=(time.perf_counter()-delta_started)*1000,
-                shadow_assignments=count, shadow_buffer_bytes=count*8,
-                lexical_candidates=len(lexical), vector_candidates=len(dense),
-                rank_window=rank_window, lexical_window=lexical_window, rank_constant=rank_constant)
+            shadow[count] = (cell << 32) | pos
+            count += 1
+        if count != len(shadow):
+            raise RuntimeError('Corrupt shadow count')
+        base_ids, base_scores, vector_stats = query.search(
+            vector, top_k=rank_window, where=where, excl_assignments=shadow)
+        heap = []
+        for doc, score in zip(base_ids, base_scores):
+            heapq.heappush(heap, (float(score), -int(doc)))
+        delta_started = time.perf_counter()
+        suffix, params = self.text._where(where)
+        # INTEGER PRIMARY KEY makes postings.rowid exactly doc_id. The
+        # filter compiler needs only that identity, not document bodies.
+        # Keeping live_vectors as the sole outer table prevents SQLite from
+        # scanning the immutable corpus even when the delta is empty.
+        cursor = c.execute('SELECT postings.doc_id,postings.vector '
+                           'FROM live_vectors AS postings WHERE 1' + suffix, params)
+        delta_scored = 0
+        while True:
+            rows = cursor.fetchmany(256)
+            if not rows:
+                break
+            scores = query.score_f16_batch(vector, b''.join(row[1] for row in rows))
+            if len(scores) != len(rows):
+                raise RuntimeError('Invalid vector scoring result count')
+            for (doc, _), score in zip(rows, scores):
+                score = float(score)
+                if not math.isfinite(score):
+                    raise RuntimeError('Non-finite vector score')
+                item = (score, -doc)
+                if len(heap) < rank_window:
+                    heapq.heappush(heap, item)
+                elif item > heap[0]:
+                    heapq.heapreplace(heap, item)
+            delta_scored += len(rows)
+            if delta_scored > self.max_delta_vectors:
+                raise RuntimeError('Corrupt delta vector count')
+        dense = sorted(heap, key=lambda item: (-item[0], -item[1]))
+        dense_ids, dense_scores = [-item[1] for item in dense], [item[0] for item in dense]
+        ids, scores = reciprocal_rank_fusion((lexical, dense_ids), top_k=top_k,
+                                             rank_constant=rank_constant)
+        self._check_binding(query)
+        return ids, scores, dict(total_ms=(time.perf_counter()-started)*1000,
+            session_wait_ms=session_wait_ms, query_sessions=self.query_sessions,
+            text=lexical_stats, vector=vector_stats, generation=state['generation'],
+            visible_seq=state['visible_seq'], accepted_seq=state['accepted_seq'],
+            lexical_ids=list(lexical), lexical_scores=list(lexical_scores),
+            dense_ids=dense_ids, dense_scores=dense_scores,
+            delta_scored=delta_scored, delta_ms=(time.perf_counter()-delta_started)*1000,
+            shadow_assignments=count, shadow_buffer_bytes=count*8,
+            lexical_candidates=len(lexical), vector_candidates=len(dense),
+            rank_window=rank_window, lexical_window=lexical_window, rank_constant=rank_constant)
 
     hybrid_search = search
 
