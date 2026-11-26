@@ -1,0 +1,283 @@
+* Getting build dependencies for sdist...
+running egg_info
+writing scripts/fissiondb.egg-info/PKG-INFO
+writing dependency_links to scripts/fissiondb.egg-info/dependency_links.txt
+writing entry points to scripts/fissiondb.egg-info/entry_points.txt
+writing requirements to scripts/fissiondb.egg-info/requires.txt
+writing top-level names to scripts/fissiondb.egg-info/top_level.txt
+reading manifest file 'scripts/fissiondb.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+adding license file 'NOTICE'
+writing manifest file 'scripts/fissiondb.egg-info/SOURCES.txt'
+* Building sdist...
+running sdist
+running egg_info
+writing scripts/fissiondb.egg-info/PKG-INFO
+writing dependency_links to scripts/fissiondb.egg-info/dependency_links.txt
+writing entry points to scripts/fissiondb.egg-info/entry_points.txt
+writing requirements to scripts/fissiondb.egg-info/requires.txt
+writing top-level names to scripts/fissiondb.egg-info/top_level.txt
+reading manifest file 'scripts/fissiondb.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+adding license file 'NOTICE'
+writing manifest file 'scripts/fissiondb.egg-info/SOURCES.txt'
+running check
+creating fissiondb-0.3.0.dev0
+creating fissiondb-0.3.0.dev0/docs
+creating fissiondb-0.3.0.dev0/docs/images
+creating fissiondb-0.3.0.dev0/docs/validation
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/new-a
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/new-b
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/old-a
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/old-b
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+creating fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/superseded
+creating fissiondb-0.3.0.dev0/scripts
+creating fissiondb-0.3.0.dev0/scripts/fissiondb
+creating fissiondb-0.3.0.dev0/scripts/fissiondb.egg-info
+creating fissiondb-0.3.0.dev0/scripts/fissiondb/web
+creating fissiondb-0.3.0.dev0/src
+creating fissiondb-0.3.0.dev0/src/cascade
+creating fissiondb-0.3.0.dev0/tests
+copying files to fissiondb-0.3.0.dev0...
+copying .dockerignore -> fissiondb-0.3.0.dev0
+copying Dockerfile -> fissiondb-0.3.0.dev0
+copying LICENSE -> fissiondb-0.3.0.dev0
+copying MANIFEST.in -> fissiondb-0.3.0.dev0
+copying Makefile -> fissiondb-0.3.0.dev0
+copying NOTICE -> fissiondb-0.3.0.dev0
+copying README.md -> fissiondb-0.3.0.dev0
+copying pyproject.toml -> fissiondb-0.3.0.dev0
+copying setup.py -> fissiondb-0.3.0.dev0
+copying docs/ARCHITECTURE.md -> fissiondb-0.3.0.dev0/docs
+copying docs/BENCHMARKS.md -> fissiondb-0.3.0.dev0/docs
+copying docs/Collections.md -> fissiondb-0.3.0.dev0/docs
+copying docs/MAPPINGS_QUERY.md -> fissiondb-0.3.0.dev0/docs
+copying docs/OPERATIONS.md -> fissiondb-0.3.0.dev0/docs
+copying docs/RESIDUAL_RAM.md -> fissiondb-0.3.0.dev0/docs
+copying docs/TEXT_SEARCH.md -> fissiondb-0.3.0.dev0/docs
+copying docs/cascade-dimensions.md -> fissiondb-0.3.0.dev0/docs
+copying docs/console.md -> fissiondb-0.3.0.dev0/docs
+copying docs/distributed-retrieval.md -> fissiondb-0.3.0.dev0/docs
+copying docs/live-hybrid.md -> fissiondb-0.3.0.dev0/docs
+copying docs/release-roadmap.md -> fissiondb-0.3.0.dev0/docs
+copying docs/images/console-hybrid-int64.jpg -> fissiondb-0.3.0.dev0/docs/images
+copying docs/images/console.png -> fissiondb-0.3.0.dev0/docs/images
+copying docs/images/document-inspector.png -> fissiondb-0.3.0.dev0/docs/images
+copying docs/images/documents.png -> fissiondb-0.3.0.dev0/docs/images
+copying docs/validation/avx512-20260930.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/bm25-hybrid-1m-20261122.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/cascade-categories-113m-20261119.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/cascade-category-speed-113m-20261119.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/cascade-depth-10m-20261114.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/cascade-ranges-113m-20261122.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/cascade113m-20261117.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/contiguous-direct-20260927.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/hybrid-date-range-index-1m-20261122.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/hybrid-filter-eligibility-1m-20261122.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/hybrid-filters-1m-20261122.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/live-hybrid-1m-20261123.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/live-io-publication-20260926.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/live50k-native-centers-20260927.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/qps-distributed-20261123.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/release-integration-20261126.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/residual-ram-10m-20261025.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/retrieval-cascade-10m-20261114.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/x86-float-20260930.md -> fissiondb-0.3.0.dev0/docs/validation
+copying docs/validation/release-integration-20261126/abba-comparison.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126
+copying docs/validation/release-integration-20261126/abba-specialized-comparison.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126
+copying docs/validation/release-integration-20261126/analyze_host_activity.py -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126
+copying docs/validation/release-integration-20261126/artifact-inventory-pre-console-fixes.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126
+copying docs/validation/release-integration-20261126/evidence-index.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126
+copying docs/validation/release-integration-20261126/abba-cflags/comparison.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/host-activity-audit.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/host-activity.log.gz -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/independent-audit.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/new-a-service.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/new-b-service.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/old-a-service.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/old-b-service.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/services-after.txt -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/services-before.txt -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags
+copying docs/validation/release-integration-20261126/abba-cflags/new-a/report.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/new-a
+copying docs/validation/release-integration-20261126/abba-cflags/new-b/report.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/new-b
+copying docs/validation/release-integration-20261126/abba-cflags/old-a/report.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/old-a
+copying docs/validation/release-integration-20261126/abba-cflags/old-b/report.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/abba-cflags/old-b
+copying docs/validation/release-integration-20261126/logs/fission-kernel-python-flags.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/logs/fission-kernel-python-strict-overflow.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/logs/fission-release-cflags-tests.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/logs/fission-release-docker-smoke-cflags.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/logs/fission-release-installed-smoke-cflags.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/logs/fission-score-cell-dimensions-topk-tests.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/logs/fission-score-cell-kernel-tests.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/logs/fission-score-cell-pages-category-tests.log -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/logs
+copying docs/validation/release-integration-20261126/superseded/abba-comparison.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/superseded
+copying docs/validation/release-integration-20261126/superseded/abba-hoisted-comparison.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/superseded
+copying docs/validation/release-integration-20261126/superseded/abba-hoisted-host-activity-audit.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/superseded
+copying docs/validation/release-integration-20261126/superseded/abba-host-activity-audit.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/superseded
+copying docs/validation/release-integration-20261126/superseded/abba-specialized-comparison.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/superseded
+copying docs/validation/release-integration-20261126/superseded/abba-specialized-host-activity-audit.json -> fissiondb-0.3.0.dev0/docs/validation/release-integration-20261126/superseded
+copying scripts/allow_uring_seccomp.py -> fissiondb-0.3.0.dev0/scripts
+copying scripts/check_anchor_s3.py -> fissiondb-0.3.0.dev0/scripts
+copying scripts/serve_anchors.py -> fissiondb-0.3.0.dev0/scripts
+copying scripts/fissiondb/__init__.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/_anchor_native.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/_cascade_abi.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/_cascade_query.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/_cascade_ranges.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/_ordered_meta.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/_text_bmw.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/_text_bmw_native.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/adaptive.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/anchor_maintenance.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/anchors.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/backup.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/calibration.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/cascade.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/cli.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/client.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/collection.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/collection_backup.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/collection_compact.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/console.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/federation.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/ground_truth.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/live_hybrid.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/mapping.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/metatypes.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/multi_search.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/native.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/py.typed -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/query.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb/text.py -> fissiondb-0.3.0.dev0/scripts/fissiondb
+copying scripts/fissiondb.egg-info/PKG-INFO -> fissiondb-0.3.0.dev0/scripts/fissiondb.egg-info
+copying scripts/fissiondb.egg-info/SOURCES.txt -> fissiondb-0.3.0.dev0/scripts/fissiondb.egg-info
+copying scripts/fissiondb.egg-info/dependency_links.txt -> fissiondb-0.3.0.dev0/scripts/fissiondb.egg-info
+copying scripts/fissiondb.egg-info/entry_points.txt -> fissiondb-0.3.0.dev0/scripts/fissiondb.egg-info
+copying scripts/fissiondb.egg-info/requires.txt -> fissiondb-0.3.0.dev0/scripts/fissiondb.egg-info
+copying scripts/fissiondb.egg-info/top_level.txt -> fissiondb-0.3.0.dev0/scripts/fissiondb.egg-info
+copying scripts/fissiondb/web/app.js -> fissiondb-0.3.0.dev0/scripts/fissiondb/web
+copying scripts/fissiondb/web/documents.js -> fissiondb-0.3.0.dev0/scripts/fissiondb/web
+copying scripts/fissiondb/web/index.html -> fissiondb-0.3.0.dev0/scripts/fissiondb/web
+copying scripts/fissiondb/web/style.css -> fissiondb-0.3.0.dev0/scripts/fissiondb/web
+copying src/anchor.c -> fissiondb-0.3.0.dev0/src
+copying src/anchor.h -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live.c -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live.h -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_backup.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_documents.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_async.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_cache.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_capacity.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_centers.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_ingest.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_io.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_migrate.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_slots.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_fission_test.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_live_pack.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_main.c -> fissiondb-0.3.0.dev0/src
+copying src/anchor_residual.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_residual_build.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_residual_io.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_x86.inc -> fissiondb-0.3.0.dev0/src
+copying src/anchor_x86_float.inc -> fissiondb-0.3.0.dev0/src
+copying src/text_bmw_native.c -> fissiondb-0.3.0.dev0/src
+copying src/cascade/bonus.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/bonus_query.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/directory.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/io_optimized.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/page_graph.c -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/readonly_live.c -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/repack.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/residual_cascade.c -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/router.c -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/static_cascade.c -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/static_cascade_pages.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/static_categories.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/static_category_decode.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/static_prefix_pages.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying src/cascade/static_ranges.inc -> fissiondb-0.3.0.dev0/src/cascade
+copying tests/append_concurrency_case.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_live_regression.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_product_load.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_release_regression.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_residual_ram.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_text_bmw.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_text_bmw_live.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_text_memory.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_text_real.py -> fissiondb-0.3.0.dev0/tests
+copying tests/bench_x86_kernels.c -> fissiondb-0.3.0.dev0/tests
+copying tests/check_all_dimensions.py -> fissiondb-0.3.0.dev0/tests
+copying tests/check_installed_components.py -> fissiondb-0.3.0.dev0/tests
+copying tests/check_release_regression.py -> fissiondb-0.3.0.dev0/tests
+copying tests/check_x86_float.c -> fissiondb-0.3.0.dev0/tests
+copying tests/check_x86_kernels.c -> fissiondb-0.3.0.dev0/tests
+copying tests/fission_concurrency_case.py -> fissiondb-0.3.0.dev0/tests
+copying tests/fission_layout_fixture.py -> fissiondb-0.3.0.dev0/tests
+copying tests/installed_console_smoke.py -> fissiondb-0.3.0.dev0/tests
+copying tests/installed_smoke.py -> fissiondb-0.3.0.dev0/tests
+copying tests/make_live_regression_fixture.py -> fissiondb-0.3.0.dev0/tests
+copying tests/s3_range_regression.c -> fissiondb-0.3.0.dev0/tests
+copying tests/test_adaptive.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_anchor_compact.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_anchor_live.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_anchor_operations.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_anchor_residual.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_append_concurrency.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_calibration_delivery.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_cascade_kernel.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_collection.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_collection_backup.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_collection_compact.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_console.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_console_patterns.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_cpu_kernels.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_documents.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_federation.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_fission.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_fission_auto_capacity.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_fission_capacity.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_fission_center_width.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_fission_concurrency.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_fission_contiguous.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_fission_io.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_float_kernels.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_ground_truth.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_ingest_graph_benchmark_guard.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_ingest_graph_engine.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_ingest_graph_prototype.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_live_hybrid.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_live_hybrid_integration.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_mapping.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_multi_search.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_page_graph_math.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_page_graph_prototype.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_query_diagnostics.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_query_language.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_release_regression_gate.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_reliability.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_residual_dimensions.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_residual_ram.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_bmw.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_bmw_eligibility.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_bmw_global.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_bmw_live.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_bmw_native.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_filter_memory.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_filter_plan.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_ordered.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_ordered_index.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_text_real_stream.py -> fissiondb-0.3.0.dev0/tests
+copying tests/test_tq_scaling.py -> fissiondb-0.3.0.dev0/tests
+copying tests/text_bench_support.py -> fissiondb-0.3.0.dev0/tests
+Writing fissiondb-0.3.0.dev0/setup.cfg
+Creating tar archive
+removing 'fissiondb-0.3.0.dev0' (and everything under it)
+Successfully built fissiondb-0.3.0.dev0.tar.gz

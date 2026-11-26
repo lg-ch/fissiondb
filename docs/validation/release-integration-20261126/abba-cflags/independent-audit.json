@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "scope": "Read-only audit of four stored cflags passes; no query or kernel executed",
+  "total_query_records": 2400,
+  "per_pass": [
+    {
+      "pass": "old-a",
+      "queries": 600,
+      "raw_query_log_sha256": "7a7f8f3eb1f220153e71455bb8456f02e59d330dc4be5c001d074b9397bed25e"
+    },
+    {
+      "pass": "new-a",
+      "queries": 600,
+      "raw_query_log_sha256": "21e14b23d648de433abc91c0b10e4cd469a9537b87240205837a975d358afc3d"
+    },
+    {
+      "pass": "new-b",
+      "queries": 600,
+      "raw_query_log_sha256": "a0e80ac523d663d07148cd694b65954683f9af8289fad5f74550304ac1da363c"
+    },
+    {
+      "pass": "old-b",
+      "queries": 600,
+      "raw_query_log_sha256": "1f60be1f7d5e6efb5d15d28778707b5acb947dcb106a1c41c2bb49e361dd110c"
+    }
+  ],
+  "same_query_order_ids_scores_recall_and_work_counters": true,
+  "timings_scores_counters_finite": true,
+  "no_max_oom_or_swap": true,
+  "comparison_gate": {
+    "passed": true,
+    "failures": [],
+    "groups": {
+      "old": {
+        "queries": 1200,
+        "median_ms": 44.13415351882577,
+        "p95_ms": 49.9597922898829,
+        "score_mean_ms": 19.742584152619045,
+        "cpu_ms_per_query": 33.773669166666664,
+        "recall": 0.9591666666666667,
+        "rss_peak_bytes": 516038656,
+        "cgroup_peak_bytes": 731910144
+      },
+      "new": {
+        "queries": 1200,
+        "median_ms": 44.24508195370436,
+        "p95_ms": 49.501325003802776,
+        "score_mean_ms": 19.899739386638007,
+        "cpu_ms_per_query": 34.0549625,
+        "recall": 0.9591666666666667,
+        "rss_peak_bytes": 515817472,
+        "cgroup_peak_bytes": 731369472
+      }
+    },
+    "ratios": {
+      "median_ms": 1.0025134374636022,
+      "p95_ms": 0.9908232747762451,
+      "score_mean_ms": 1.0079602159881442,
+      "cpu_ms_per_query": 1.0083287762411957
+    },
+    "thresholds": {
+      "compute_ratio": 1.1,
+      "latency_ratio": 1.2
+    },
+    "note": "Fixed 113M protocol; CPU includes opening/harness, latency excludes opening. Thresholds are regression tolerances, not universal hardware guarantees."
+  },
+  "three_predecessor_gates_failed_and_retained": true,
+  "activity_note": "Desktop/server processes were active; no non-benchmark reads observed in pidstat samples. No causal attribution."
+}

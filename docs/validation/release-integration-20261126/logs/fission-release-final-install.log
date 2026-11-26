@@ -1,0 +1,8 @@
+WARNING: The directory '/home/chatelet/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /tmp/fission-release-final-wheels/fissiondb-0.3.0.dev0-cp312-cp312-linux_aarch64.whl
+Installing collected packages: fissiondb
+  Attempting uninstall: fissiondb
+    Found existing installation: fissiondb 0.3.0.dev0
+    Uninstalling fissiondb-0.3.0.dev0:
+      Successfully uninstalled fissiondb-0.3.0.dev0
+Successfully installed fissiondb-0.3.0.dev0

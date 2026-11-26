@@ -1,0 +1,4 @@
+.....................candidate kernel: historical=3.407ms current=3.391ms ratio=0.995; 1048576 prefix dots/pass
+.full scanner + heap: historical=6.490ms current=6.603ms ratio=1.017; 1048576 candidates, pool=4000
+.
+23 passed in 5.98s

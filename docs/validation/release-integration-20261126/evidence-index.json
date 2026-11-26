@@ -1,0 +1,255 @@
+{
+  "format": "fissiondb-release-evidence-v1",
+  "files": [
+    {
+      "path": "logs/fission-release-cflags-tests.log",
+      "source": "/tmp/fission-release-cflags-tests.log",
+      "bytes": 1421,
+      "sha256": "b0c4fabaab6cf73435712d9cab2ee252b3debfe9eaaab30e3a9638cebcdc3a77"
+    },
+    {
+      "path": "logs/fission-kernel-python-flags.log",
+      "source": "/tmp/fission-kernel-python-flags.log",
+      "bytes": 550,
+      "sha256": "87d30565ff29fb2644082e1766de196762693d8b59312e6aaf13fa226ee94e56"
+    },
+    {
+      "path": "logs/fission-kernel-python-strict-overflow.log",
+      "source": "/tmp/fission-kernel-python-strict-overflow.log",
+      "bytes": 571,
+      "sha256": "13e8ae413e076b230ff1e04bc7aad710e928882467dc7944bf3ce44c35f3f5cb"
+    },
+    {
+      "path": "logs/fission-release-installed-smoke-cflags.log",
+      "source": "/tmp/fission-release-installed-smoke-cflags.log",
+      "bytes": 306,
+      "sha256": "5bc5499fcb52a841ce57fa17165f2fcc14b4c61f99704073ba347aaa6864a77f"
+    },
+    {
+      "path": "logs/fission-release-docker-smoke-cflags.log",
+      "source": "/tmp/fission-release-docker-smoke-cflags.log",
+      "bytes": 796,
+      "sha256": "3eb1901afae9a9858b66759dcaa8544209a822a0c6284770625513ec38f6544e"
+    },
+    {
+      "path": "logs/fission-score-cell-dimensions-topk-tests.log",
+      "source": "/tmp/fission-score-cell-dimensions-topk-tests.log",
+      "bytes": 100,
+      "sha256": "a1d41213fce729624cae0122a373bbbacb26ceb46af103d523d26cff8f14fcc0"
+    },
+    {
+      "path": "logs/fission-score-cell-kernel-tests.log",
+      "source": "/tmp/fission-score-cell-kernel-tests.log",
+      "bytes": 233,
+      "sha256": "0324eab6638008fb34888f16a65e723c5f6bb040b83053bdd15a920dad75d09e"
+    },
+    {
+      "path": "logs/fission-score-cell-pages-category-tests.log",
+      "source": "/tmp/fission-score-cell-pages-category-tests.log",
+      "bytes": 100,
+      "sha256": "56f5035fc9bdbaf22e773b2653051cf64fa58b64daa548c356d9ff7196092841"
+    },
+    {
+      "path": "superseded/abba-comparison.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba/comparison.json",
+      "bytes": 1132,
+      "sha256": "dcd08c7f4aaea5f22a55d749043e5ad705d0de8d4cf8cc5228fcc8cdbb714e3f"
+    },
+    {
+      "path": "superseded/abba-host-activity-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba/host-activity-audit.json",
+      "bytes": 241268,
+      "sha256": "7c4ac4e3b6d5105e4739b22c14f55ac26bbad2e367c1599084aef7b9400ed362"
+    },
+    {
+      "path": "superseded/abba-specialized-comparison.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-specialized/comparison.json",
+      "bytes": 1121,
+      "sha256": "ac561a615153c8954a5fcb421ef6e89839921e32e6eba047ccc8834aabbc50d9"
+    },
+    {
+      "path": "superseded/abba-specialized-host-activity-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-specialized/host-activity-audit.json",
+      "bytes": 221505,
+      "sha256": "f04eaf7aeef539fa8fe648221cd7e1028f550134b33559b690c4ade229cdda56"
+    },
+    {
+      "path": "superseded/abba-hoisted-comparison.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-hoisted/comparison.json",
+      "bytes": 1115,
+      "sha256": "64a9b10c9ba1a85141b1df371429a61be79f973355838e72fcc03ee8ae83e1f1"
+    },
+    {
+      "path": "superseded/abba-hoisted-host-activity-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-hoisted/host-activity-audit.json",
+      "bytes": 229241,
+      "sha256": "953442518603f4b54b7138ef0aa03aa47573c4dc780d26b626e92380d98a8ae5"
+    },
+    {
+      "path": "abba-cflags/old-a/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/old-a/report.json",
+      "bytes": 13845,
+      "sha256": "70481ecc77b6dff657c20b6e4866ec97394b56fabf6b8249489190bfab9075c8"
+    },
+    {
+      "path": "abba-cflags/old-a-service.log",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/old-a-service.log",
+      "bytes": 297,
+      "sha256": "a4847cda1e5d86b6d6cb1d317d0b26a69965264737ca49c0b99f49b1b42be97f"
+    },
+    {
+      "path": "abba-cflags/new-a/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/new-a/report.json",
+      "bytes": 13851,
+      "sha256": "e06b87820fb8d8baa8731643e9dbfa01aa562e0e5a290f6e8a53d8929d86953d"
+    },
+    {
+      "path": "abba-cflags/new-a-service.log",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/new-a-service.log",
+      "bytes": 297,
+      "sha256": "3693f7270fb40c55f648adfc839593b28daa06b37fe8ef19412fd6ef53ec9d2c"
+    },
+    {
+      "path": "abba-cflags/new-b/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/new-b/report.json",
+      "bytes": 13850,
+      "sha256": "e5e2b0820f8677f96a2041fc1dd42c857eae150280ae513b439d599298b56bb5"
+    },
+    {
+      "path": "abba-cflags/new-b-service.log",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/new-b-service.log",
+      "bytes": 297,
+      "sha256": "9d1b5148d25b8568777911e493e2389ff8009e3bbd78290e65621a61da1db75e"
+    },
+    {
+      "path": "abba-cflags/old-b/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/old-b/report.json",
+      "bytes": 13846,
+      "sha256": "76115c8a06a7b43fe8aa9ebd85bbe8e7902315a6812f12140d261653e53c698a"
+    },
+    {
+      "path": "abba-cflags/old-b-service.log",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/old-b-service.log",
+      "bytes": 297,
+      "sha256": "8f74a9e36e1d41384827cf285484020b0acfd2048c14fd222cb50f86a90a0726"
+    },
+    {
+      "path": "abba-cflags/host-activity-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/host-activity-audit.json",
+      "bytes": 209566,
+      "sha256": "34f39d0f0249a6fa3dbe44e0bd641b9afb92301719044460c38549cdb2527a59"
+    },
+    {
+      "path": "abba-cflags/services-before.txt",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/services-before.txt",
+      "bytes": 712,
+      "sha256": "3f482a8edf39bb9ce5500d3637abf992b47561d9e5dfe3e46456be4b9a5f8dde"
+    },
+    {
+      "path": "abba-cflags/services-after.txt",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/services-after.txt",
+      "bytes": 712,
+      "sha256": "3f482a8edf39bb9ce5500d3637abf992b47561d9e5dfe3e46456be4b9a5f8dde"
+    },
+    {
+      "path": "abba-cflags/comparison.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/comparison.json",
+      "bytes": 1086,
+      "sha256": "ca13300f4ad0fd6465f485749672b1932079b3e39597b5629b28ee4970211ea8"
+    },
+    {
+      "path": "abba-cflags/host-activity.log.gz",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/host-activity.log",
+      "bytes": 17898,
+      "sha256": "3a58eae21f09c4cc8a1573620c83649779e893f5ea9a5737550a0cd7cba10c51",
+      "uncompressed_sha256": "42f411f12c9eb71e109024268bb7063f379c6cc3b09cf17d8ffa9b81d6b94b21"
+    },
+    {
+      "path": "analyze_host_activity.py",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/analyze_host_activity.py",
+      "bytes": 8506,
+      "sha256": "24b3bd0099df248a7c8fd8a28f4f7383300184f9ba1f34c79ae76b7b7e95793e"
+    },
+    {
+      "path": "artifact-inventory-pre-console-fixes.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/artifacts-cflags/inventory.json",
+      "bytes": 3746,
+      "sha256": "4abc3fbc2c5407b85190277414ca7f36735642cfa11f649b82f6277949dd5e0c"
+    },
+    {
+      "path": "abba-cflags/independent-audit.json",
+      "source": "Generated read-only from stored reports/query records",
+      "bytes": 2286,
+      "sha256": "9cc692f1277eb8680a06337fec2cd532eca34d230dbe82123fd43229d20697de"
+    },
+    {
+      "path": "abba-cflags/comparison-validated.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/abba-cflags/comparison-validated.json",
+      "bytes": 1086,
+      "sha256": "ca13300f4ad0fd6465f485749672b1932079b3e39597b5629b28ee4970211ea8"
+    },
+    {
+      "path": "logs/fission-release-gate-tests.log",
+      "source": "/tmp/fission-release-gate-tests.log",
+      "bytes": 99,
+      "sha256": "fa3902620285fb45730b5afca31f0513ca702a0bbfc59484ce029f5a9dc6ffd8"
+    },
+    {
+      "path": "artifact-inventory-final.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/artifacts-final/inventory.json",
+      "bytes": 5579,
+      "sha256": "315cad0aa4e9fb4bdd17200067aaa1041e3cee4fceb1312d94423da7eea20264"
+    },
+    {
+      "path": "final-runtime-equivalence.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/release-20261126/final-runtime-equivalence.json",
+      "bytes": 50635,
+      "sha256": "b841732838cff8b1c9e3ac8eae70220029b62118b1c2c7711a047dbd0b9511f4"
+    },
+    {
+      "path": "logs/fission-release-final-sdist.log",
+      "source": "/tmp/fission-release-final-sdist.log",
+      "bytes": 22516,
+      "sha256": "8b6af14f912b86dc6203f78b54cf83677280c05062f74c5bb693ec0c2d446959"
+    },
+    {
+      "path": "logs/fission-release-final-wheel.log",
+      "source": "/tmp/fission-release-final-wheel.log",
+      "bytes": 968,
+      "sha256": "5110272e27487a4ab6a0ae37c8159bbf0da0eda19eac47d93072d0421ba87a41"
+    },
+    {
+      "path": "logs/fission-release-final-install.log",
+      "source": "/tmp/fission-release-final-install.log",
+      "bytes": 627,
+      "sha256": "5a60a587b95e1970739eb6408c5d4b29ccab9bf858b6e0ed7cb19fae3edb8b83"
+    },
+    {
+      "path": "logs/fission-release-final-installed-smoke.log",
+      "source": "/tmp/fission-release-final-installed-smoke.log",
+      "bytes": 836,
+      "sha256": "929d829e08061f3e99ee4295b1abd6fd275425ba0a99362b5a617c70d7bb56c4"
+    },
+    {
+      "path": "logs/fission-release-docker-build-final.log.gz",
+      "source": "/tmp/fission-release-docker-build-final.log",
+      "bytes": 48651,
+      "sha256": "0cc5993789dcb3b9234accd5a610068b3f318852f924920697006a7baecf7803",
+      "uncompressed_bytes": 593536,
+      "uncompressed_sha256": "42481800bb778b8e26c44c04b2730724d8c55ace2f4ac7f694f2d70b6bf1c053"
+    },
+    {
+      "path": "logs/fission-release-docker-smoke-final.log",
+      "source": "/tmp/fission-release-docker-smoke-final.log",
+      "bytes": 796,
+      "sha256": "3eb1901afae9a9858b66759dcaa8544209a822a0c6284770625513ec38f6544e"
+    },
+    {
+      "path": "logs/fission-restore-atomic-tests.log",
+      "source": "/tmp/fission-restore-atomic-tests.log",
+      "bytes": 99,
+      "sha256": "a0d11c31393d57faf7e2302b3f0dc354c7ce1e04ab6d7dbb9e09205cb51b343f"
+    }
+  ],
+  "note": "Three failed predecessor campaigns retained. Final artifact inventory and ELF/runtime equivalence identify rebuilt console assets separately from the measured cflags library. No package or image published."
+}

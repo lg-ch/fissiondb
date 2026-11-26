@@ -1,0 +1,6 @@
+kernel compiler flags: ['-fno-strict-overflow', '-Wsign-compare', '-DNDEBUG', '-g', '-O2', '-Wall', '-O3', '-march=armv8.2-a+dotprod+fp16']
+.....................candidate kernel: historical=3.316ms current=3.341ms ratio=1.007; 1048576 prefix dots/pass; checksum=fffffffff5d7eaa0
+.full scanner + heap: historical=6.554ms current=6.687ms ratio=1.020; 1048576 candidates, pool=4000; checksum=8c8a48127e744443
+.routed weights: historical=6.968ms current=6.939ms ratio=0.996; 1536 anchors x 1024 dimensions; checksum=59dbae1eaaa320c3
+.
+24 passed in 7.60s

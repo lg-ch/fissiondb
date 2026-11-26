@@ -1,0 +1,242 @@
+# FissionDB local console
+
+The console is a buildless local UI backed by the C engine. It provides a
+persistent collection catalog, background load/unload/create/maintenance jobs,
+file sizes, native allocation counters, cell distributions and vector search.
+There are no frontend packages or external assets to install.
+
+## Run
+
+From a source checkout:
+
+```bash
+make -j2 product
+PYTHONPATH=scripts python3 -m fissiondb.console \
+  --root /data/collections --discover --port 8090
+```
+
+From an installed package:
+
+```bash
+fissiondb-console --root /data/collections --discover --port 8090
+```
+
+Open <http://127.0.0.1:8090>. Repeat `--root` for additional allowed directories.
+`--state /path/catalog.json` chooses the catalog file. `--load /path/collection`
+loads a collection in the background at startup. The console otherwise inventories
+collections without opening the native journal or populating their routing RAM.
+
+## Controls
+
+* Create an empty mapped collection in 1..1024 dimensions with typed metadata.
+* Register or discover existing current-format collection directories.
+* Load and unload the native engine, with background job states and errors.
+* Rename a catalog label; this does not rename its files.
+* Insert, replace or delete mapped documents and publish accepted mutations.
+* Inspect legacy anchor histograms and paginated cell details when available.
+* Insert 1..256 vectors, flush fissions or pack a legacy anchor overlay.
+* Remove an unloaded collection from the catalog while retaining its files.
+* Search mapped collections with vectors, BM25 or hybrid queries and typed
+  filters. Probe and rerank controls apply to the legacy anchor runtime.
+
+Mapped collections use `collection.json`, an immutable cascade and a bounded
+live reserve. Publication makes mutations searchable; it does not split cascade
+cells automatically. Renewing reserve capacity requires manual offline
+consolidation with `fissiondb-build compact`. The Cellules tab is only shown when
+the runtime supplies a cell distribution.
+
+Legacy anchor indexes use `meta.txt`, `anchors.bin`, `base.f16bin`, `live/`
+and `residual/`, and retain adaptive cell fission. An index can only have one open
+writer handle; do not load it simultaneously in this console and another engine
+process. The `fissiondb-serve` entry point serves legacy anchor indexes.
+Directory inspection remains possible while a collection is unloaded. The
+console is an administration process, not a new production ingestion scheduler.
+
+There is no text encoder in the console. A pasted vector must come from the
+same embedding model as the indexed vectors. Document-ID search uses the current
+stored vector, including vector updates, and rejects deleted IDs. That document
+can itself be the first result. The optional `where` JSON uses typed mapped
+filters or legacy tags according to the collection runtime.
+Returned IDs/scores are real engine results; document text is not
+invented when the collection stores only embeddings.
+
+## What the measurements mean
+
+**RAM tracked per index** is partial native allocation accounting, separate from
+process RSS. Mapped collections include shared native state and search buffers;
+SQLite caches, Python objects and allocator overhead remain additional. Legacy
+anchor accounting combines frozen-index and live-fission allocations, excluding
+metadata and request contexts. Used and allocated int8-center bytes are shown
+for legacy anchors. An unloaded index displays an
+em dash, not a claim that a loaded index needs zero memory.
+
+**RSS** is read from `/proc/self/status` for the whole console process. It includes
+all loaded indexes, Python and active requests. It cannot be attributed exactly
+to individual indexes and does not include the OS page cache. Unloading does not
+guarantee an immediate RSS drop because the allocator can retain freed pages.
+
+**Disk** distinguishes logical file length from allocated filesystem blocks
+(`st_blocks * 512`), grouped into residual codes, durable journal, vector rows,
+routing and other files. It counts the collection directory without following
+symlinks; external source datasets and categorical sidecars outside that directory
+are not included. Scans are cached for 15 seconds and invalidated by UI writes.
+
+**Legacy cells** report record assignments, including copies of a vector across cells.
+Counts and slots for a loaded legacy index come from a synchronized native snapshot
+and require O(number of cells) memory, not O(number of documents). An unloaded
+collection uses the persisted fission descriptor snapshot. Its allocated vector
+count comes from `live.rows` plus the frozen base, rather than the fission record
+counter, which also includes updates. Deleted IDs remain in this unloaded count.
+Cell descriptors and vector-row counts can come from different moments while an
+external process is writing; load the index for synchronized live measurements.
+
+**Search timing** displays engine time and wall time; legacy searches include
+construction of a temporary query context, while mapped searches reuse sessions.
+It excludes document-vector lookup and HTTP
+transport. The available OS/device cache is used; this interactive display is not
+a cold-cache benchmark. Direct IO and code-read counters are shown. Highly
+selective existing filters may use the engine's exact-filter path, so zero
+residual-code reads is a valid result.
+
+## Local access
+
+The default bind is loopback. Data APIs reject unexpected local Host headers,
+cross-origin mutations and non-JSON mutations. An optional `FISSIONDB_API_KEY`
+protects data APIs; the UI requests it and keeps it in browser session storage.
+A network bind requires an API key. Collection paths are resolved and restricted
+to the configured roots. Removing an entry never recursively deletes a directory.
+
+The UI shell is served by the same HTTP process as its API. Static assets are
+included in the Python package. No Node runtime or frontend build is required.
+
+## Validation
+
+`tests/test_console.py` exercises real creation, insertion, filtered search,
+current-vector retrieval after updates/deletes, cell snapshots, unload, catalog
+persistence, file accounting, path boundaries, API keys, and responsive inventory
+while a load job is blocked. Browser QA covers the real 10M cell histogram and
+pagination, a filtered Playground query, creation, insertion, unloading and
+catalog removal. The 10M index is registered but not loaded automatically.
+
+## Document discovery
+
+The **Documents** tab provides a paginated table with selectable metadata columns,
+a native JSON `where` filter, a starting-ID control and 25/50/100/200 row pages.
+Click a row to inspect its reconstructed metadata JSON, native tags and the first
+16 dimensions of its current vector. No document text is fabricated when only
+embeddings were stored. Unloaded indexes must first be loaded.
+
+The `AnchorIndex.documents(start_id=0, limit=50, where=None)` API seeks by ascending
+active document ID and skips deleted ranges using bitmap cardinalities. A small
+page bitmap intersects the existing tag postings. It does not scan vector rows
+or allocate a corpus-sized document array. The existing filters still use their
+ordinary temporary Roaring bitmap allocations. Metadata is reconstructed only
+for the selected page; browser state contains at most its current page.
+
+The existing tag encoding does not preserve original JSON types, the distinction
+between a singleton list and a scalar, or list order. Consequently values are
+returned as stored strings, multiple distinct values as a list, and presence-only
+fields as an empty list. Internal numeric range-bucket tags are hidden from the
+metadata columns but retained in the inspector's raw-tag view. No full original
+`_source` document can be recovered if it was never stored.
+
+Document API routes:
+
+* `POST /api/indexes/<id>/documents` with optional `start_id`, `limit`, and `where`.
+* `GET /api/indexes/<id>/documents/<doc_id>` for metadata and vector preview.
+
+Pagination is cursor-based and live; it is not a multi-request point-in-time
+snapshot. Concurrent updates may affect subsequent pages. The metadata buffer
+is capped at 16 MiB; exceptionally large pages must use a smaller row limit.
+Fields in the sidebar are those observed in pages read during the current view,
+with at most 200 retained field names and eight visible metadata columns.
+
+![Document table](images/documents.png)
+
+![Document inspector](images/document-inspector.png)
+
+## Mapped collections and index patterns
+
+The console now ships with the mapped `Collection` runtime as well as the
+legacy `AnchorIndex` reader. Creation with a mapping uses `Collection.create`;
+loading recognizes `collection.json` without opening it just to list indexes.
+The overview shows the mapping, pending mutations and accepted/published
+watermarks. Upsert and delete return durable receipts; **Publish changes**
+explicitly publishes the next batch. The playground supports vector, BM25 and
+hybrid retrieval with the collection's exact typed filters. Search budgets for
+this runtime are chosen at collection opening; the legacy budget controls are
+not silently applied to a different engine.
+
+The catalog filter is a case-sensitive name glob using `*` and `?`. Both rows
+and totals describe the resolved selection. Disk totals count each local
+`(device,inode)` once, including shared hardlinks; symlinks are not followed.
+Loaded native allocations are reported separately from total process RSS.
+SQLite containers include text, metadata and live vector payloads; their bytes
+are not falsely attributed to residual files or to independent RAM per index.
+
+`POST /api/search` accepts `pattern`, `mode`, `vector`/`text`, `where` and
+`top_k`. The default catalog permits two simultaneous searches globally and
+visits selected indexes sequentially within each search, bounding native
+contexts rather than creating a thread per index. At most 64 indexes may be
+selected. Each result includes `index`, `index_id`, document `id` and score.
+Same-model vector results merge by exact reranked score. Unknown embedding
+contracts, incompatible mappings, duplicate selected names and unavailable
+indexes fail explicitly. Requests that overlap on one index are serialized by
+its console lifecycle lock; this is an administration console, not a claim of
+maximum service QPS.
+
+`POST /api/query` accepts the small query language and parameters:
+
+```json
+{"query":"FROM \"news-*\" SEARCH VECTOR(vector=:v) WHERE category=\"science\" LIMIT 10",
+ "parameters":{"v":[0.1,0.2]}}
+```
+
+The vector in this abbreviated example must be replaced with a complete vector
+of the declared dimension. Mapped collections also support TEXT and HYBRID
+patterns. The coordinator pins every selected snapshot and sums document count,
+token count and query-term frequencies. Native BM25 uses these common statistics
+for both scoring and block bounds before selecting candidates. Hybrid retrieval
+merges the dense and lexical branches globally, then applies one RRF. Unsupported
+tokenization or an older native library fails explicitly rather than falling
+back to incomparable local scores. Per-index snapshots remain consistent through
+publication, but do not provide an atomic transaction spanning all collections.
+
+Browser editors send raw `parameters_json`, `document_json`, `where_json` or
+`vector_json` strings for server-side JSON parsing. This avoids rounding int64
+values through JavaScript `Number`. Responses render integers outside the safe
+JavaScript integer range as exact decimal strings. This is a display convention,
+not a change to the API's numeric types. Typed metadata is normalized, including
+UTC-microsecond timestamps; it is not a byte-for-byte original document export.
+
+## Physical deletion
+
+Removing an index from the catalog still retains its files. Physical deletion
+is a separate two-step operation:
+
+1. `POST /api/indexes/delete-preview` with `pattern` returns a five-minute token,
+   the exact index list and allocated disk bytes. Every selected index must be
+   unloaded, with no pending administration job.
+2. `POST /api/indexes/delete-confirm` with that token and `confirmation:"DELETE"`
+   deletes that frozen list. Indexes created later that also match the pattern
+   are not added to the selection.
+
+Tokens are single-use and bounded in number. Directory identity is rechecked,
+collection roots and overlapping registered directories are refused, and native
+writer locks are acquired before deleting any member. Deletion uses a temporary
+rename and verifies the moved inode before a symlink-safe recursive removal.
+A changed directory, an external writer or a missing lock fails explicitly.
+The operation is not an atomic transaction across directories: an IO failure
+can leave earlier deletions complete and a later deletion unfinished. Refresh
+the inventory and inspect a leftover `.fission-delete-*` directory after an
+interruption; do not treat it as a completed backup or silently remove it.
+
+Validation includes the real HTTP lifecycle, multi-index score merge, bounded
+admission, hardlink accounting, frozen deletion selection, path replacement,
+external writer exclusion and exact int64 editors. A skewed two-shard BM25 corpus
+matches one physical union in both IDs and exact scores, including metadata
+filters, live updates and missing terms. Browser QA used temporary
+64d mapped collections and verified both vector pattern search and a hybrid
+query filtered by `revision=9223372036854775807`.
+
+![Hybrid query with exact int64 filtering](images/console-hybrid-int64.jpg)

@@ -1,0 +1,10 @@
+WARNING: The directory '/home/chatelet/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /tmp/fission-release-final-sdist/fissiondb-0.3.0.dev0.tar.gz
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: fissiondb
+  Building wheel for fissiondb (pyproject.toml): started
+  Building wheel for fissiondb (pyproject.toml): finished with status 'done'
+  Created wheel for fissiondb: filename=fissiondb-0.3.0.dev0-cp312-cp312-linux_aarch64.whl size=7007543 sha256=d4e61f9b0fece01ce72d7652e803e993d5b64832e9a502c8faadbcfc3b63d04f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-qdfddsep/wheels/c4/f4/d7/547d8807358d6cec8cb3af8fd48d015c1c0f83a99c5cb72a40
+Successfully built fissiondb

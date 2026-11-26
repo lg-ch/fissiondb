@@ -1,0 +1,8 @@
+{"console_assets": "present", "installed_package": "/usr/local/lib/python3.11/site-packages/fissiondb", "native_variants": ["libfissiondb_cascade_32_32.so", "libfissiondb_cascade_64_64.so", "libfissiondb_cascade_128_128.so", "libfissiondb_cascade_256_256.so", "libfissiondb_cascade_128_512.so", "libfissiondb_cascade_256_512.so", "libfissiondb_cascade_384_512.so", "libfissiondb_cascade_512_512.so"]}
+residual512 2/2
+residual512 1/1
+static cascade cells 0/1
+{"installed_smoke": "passed", "native_variants": 8}
+residual512 2/2
+residual512 2/2
+{"assets": "served", "collections": 2, "dimensions": 768, "installed_console_smoke": "passed", "package": "/usr/local/lib/python3.11/site-packages/fissiondb", "query": "global-BM25 hybrid pattern with exact metadata", "typed_int64": 9223372036854775807}

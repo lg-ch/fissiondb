@@ -1,0 +1,7 @@
+Running as unit: fission-release113m-20261126-abba-cflags-old-b.service; invocation ID: 45c59d5e8e304737befc65a9065e88a8
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 27.060s
+CPU time consumed: 20.340s
+Memory peak: 512.0K
+Memory swap peak: 0B

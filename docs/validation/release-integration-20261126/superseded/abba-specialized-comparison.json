@@ -1,0 +1,40 @@
+{
+  "passed": false,
+  "failures": [
+    "p95_ms",
+    "score_mean_ms"
+  ],
+  "groups": {
+    "old": {
+      "queries": 1200,
+      "median_ms": 43.813782976940274,
+      "p95_ms": 49.65766705572605,
+      "score_mean_ms": 19.80173657735189,
+      "cpu_ms_per_query": 33.69766333333334,
+      "recall": 0.9591666666666667,
+      "rss_peak_bytes": 516149248,
+      "cgroup_peak_bytes": 731947008
+    },
+    "new": {
+      "queries": 1200,
+      "median_ms": 48.01193252205849,
+      "p95_ms": 85.30668821185827,
+      "score_mean_ms": 21.78383098602295,
+      "cpu_ms_per_query": 36.3165925,
+      "recall": 0.9591666666666667,
+      "rss_peak_bytes": 515813376,
+      "cgroup_peak_bytes": 731348992
+    }
+  },
+  "ratios": {
+    "median_ms": 1.095818011134253,
+    "p95_ms": 1.7178956094761104,
+    "score_mean_ms": 1.1000969991156264,
+    "cpu_ms_per_query": 1.0777184204364711
+  },
+  "thresholds": {
+    "compute_ratio": 1.1,
+    "latency_ratio": 1.2
+  },
+  "note": "Fixed 113M protocol; CPU includes opening/harness, latency excludes opening. Thresholds are regression tolerances, not universal hardware guarantees."
+}
