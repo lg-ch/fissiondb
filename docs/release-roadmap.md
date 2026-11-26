@@ -88,6 +88,11 @@ artifacts are local development outputs; no package or image was published.
 
 ## Subsequent scale qualification
 
+The [1B–5B preflight](validation/scale-1b-5b-preflight-20261126.md) records
+current storage capacity, mapped bulk-build and opening-memory blockers, the
+retained combined hybrid baseline and the new installed HTTP checks. The
+billion-scale campaign is prepared, not launched or qualified.
+
 Measure 1B in one index, then multiple indexes totalling up to 5B. Current native
 document IDs are uint32 with one reserved sentinel: a single 5B index needs a
 format/identity change. At 1024d float16, vectors alone require 2.048 TB per

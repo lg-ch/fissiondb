@@ -1,5 +1,6 @@
 """Global lexical statistics and one RRF over namespaced index results."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 import numpy as np
 import pytest
 
@@ -66,6 +67,66 @@ def test_hybrid_reduces_global_branches_before_one_rrf(corpus):
     result=search_collections(indexes,query(),rank_window=20,lexical_window=20)
     assert [(hit['index'],hit['id']) for hit in result['hits']]==expected
     np.testing.assert_array_equal([h['score'] for h in result['hits']],[totals[k] for k in expected])
+
+
+def test_hybrid_category_and_exact_timestamp_range_match_union_oracle(tmp_path):
+    # Adjacent microseconds above 2**53 must never collapse through float64.
+    lower, upper, revision = 2**53+1, 2**53+4, 2**63-1
+    schema = IndexMapping(64, 'filtered-multi-model', {
+        'body':'text', 'category':'keyword', 'published_at':'timestamp', 'revision':'int64'})
+    q = [1.0]+[0.0]*63
+    where = {'category':'news', 'published_at':{'gte':lower,'lt':upper},
+             'revision':{'eq':revision}}
+    with ExitStack() as stack:
+        indexes = {name:stack.enter_context(Collection.create(
+            tmp_path/name, schema, start_worker=False)) for name in ('left','right')}
+        union = stack.enter_context(TextIndex(tmp_path/'union.db', native_library=text_library(),
+            ordered_fields={'published_at':'timestamp','revision':'int64'}))
+        records, allowed, dense, tokens = [], set(), [], 0
+        for part,(name,index) in enumerate(indexes.items()):
+            dates = [lower-1, lower, upper-1, upper, None, lower, lower, upper+1]
+            for doc,date in enumerate(dates):
+                metadata = {'category':'other' if doc==5 else 'news',
+                            'revision':revision-1 if doc==6 else revision}
+                if date is not None: metadata['published_at'] = date
+                body = 'rare ' * ((1+doc%2) if doc in (1,2) else (20+part*20+doc))
+                vector = np.zeros(64,'f4')
+                vector[:2] = ((.6,.8) if doc==1 else (.8,.6) if doc==2 else (1,0))
+                index.upsert(doc, vector, dict(body=body,**metadata), operation_id=f'initial-{doc}')
+                records.append((part*1000+doc, body, metadata))
+                tokens += len(body.split())
+                if doc in (1,2):
+                    allowed.add((name,doc))
+                    dense.append((float(np.float16(vector[0])),name,doc))
+            index.publish()
+        union.upsert_batch(records)
+        union.rebuild_block_max()
+        union.build_ordered_index()
+
+        # FTS5 over the union is independent of shard BMW scoring/pruning.
+        lexical, lexical_scores, _ = union.search('rare', top_k=100, where=where, backend='fts5')
+        lexical_keys = [key_from_union(doc) for doc in lexical]
+        assert set(lexical_keys) == allowed
+        all_ids, all_scores, _ = union.search('rare', top_k=100, backend='fts5')
+        assert max(score for doc,score in zip(all_ids,all_scores)
+                   if key_from_union(doc) not in allowed) > max(lexical_scores)
+        dense.sort(key=lambda item:(-item[0],item[1],item[2]))
+        totals = {}
+        for ranking in (lexical_keys,[(name,doc) for _,name,doc in dense]):
+            for rank,key in enumerate(ranking,1): totals[key]=totals.get(key,0)+1/(60+rank)
+        expected = sorted(totals,key=lambda key:(-totals[key],key))
+        request = SearchQuery.from_dict({'index_pattern':'*','mode':'hybrid','text':'rare',
+                                        'vector':q,'where':where,'top_k':10})
+        result = search_collections(indexes,request,rank_window=100,lexical_window=100)
+        assert [(hit['index'],hit['id']) for hit in result['hits']] == expected
+        np.testing.assert_array_equal([hit['score'] for hit in result['hits']],
+                                      [totals[key] for key in expected])
+        assert result['stats']['global_bm25'] == {'documents':16,'tokens':tokens,'dfs':{'rare':16}}
+        lexical_truth = dict(zip(lexical_keys,lexical_scores))
+        for name,detail in result['stats']['snapshots'].items():
+            assert set(detail['dense_ids']) == set(detail['lexical_ids']) == {1,2}
+            for doc,score in zip(detail['lexical_ids'],detail['lexical_scores']):
+                assert score == lexical_truth[name,doc]
 
 
 def test_namespaces_and_concurrent_requests_do_not_duplicate_or_deadlock(corpus):

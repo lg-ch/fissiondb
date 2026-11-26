@@ -1,0 +1,18 @@
+{
+  "passed": 13,
+  "checks": [
+    "VECTOR existing-document validation",
+    "TEXT keeps both vector inputs optional after source change",
+    "TEXT disables vector source and hides vector inputs",
+    "HYBRID restores vector and text requirements",
+    "VECTOR restores vector-only requirements",
+    "TEXT submission requires no vector",
+    "Date and int64 filter JSON preserved verbatim",
+    "HYBRID submission keeps vector text and typed filters",
+    "vector multi-index score label",
+    "text multi-index score label",
+    "hybrid multi-index score label",
+    "Legacy vector input still required",
+    "Pattern example includes category/date hybrid DSL"
+  ]
+}

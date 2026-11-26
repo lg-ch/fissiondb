@@ -29,9 +29,12 @@ if (sys.prefix == sys.base_prefix and not options.allow_system_install) or not p
 def run():
     mapping = {'version': 1, 'vector': {'dimensions': 768, 'model': 'installed-http-smoke',
                                       'metric': 'cosine'},
-               'fields': {'body': 'text', 'category': 'keyword', 'revision': 'int64'}}
+               'fields': {'body': 'text', 'category': 'keyword', 'revision': 'int64',
+                          'published_at': 'timestamp'}}
     vector = [1.0] + [0.0] * 767
+    eligible_vector = [.6, .8] + [0.0] * 766
     revision = 2**63 - 1
+    lower, upper = 2**53+1, 2**53+4
     with TemporaryDirectory(prefix='fission-installed-http-') as directory:
         root = Path(directory)
         collections = root/'collections'
@@ -83,30 +86,49 @@ def run():
                 wait(created['job'])
                 key = indexes[name] = created['id']
                 receipt = api(f'/api/indexes/{key}/upsert', {
-                    'doc_id': 7, 'vector': vector, 'operation_id': 'initial-'+name,
+                    'doc_id': 7, 'vector': eligible_vector, 'operation_id': 'initial-'+name,
                     'document_json': json.dumps({'body': 'installed smoke', 'category': 'news',
-                                                 'revision': revision})})
+                                                 'revision': revision,
+                                                 'published_at': lower if name=='installed-a' else upper-1})})
                 assert receipt['sequence'] > 0 and receipt['accepted_at'] > 0 and not receipt['visible']
                 if name == 'installed-a':
                     # A neighboring int64 must not match through JS/double rounding.
                     api(f'/api/indexes/{key}/upsert', {
                         'doc_id': 8, 'vector': vector, 'operation_id': 'neighbor',
                         'document_json': json.dumps({'body': 'smoke smoke smoke', 'category': 'news',
-                                                     'revision': revision-1})})
+                                                     'revision': revision-1, 'published_at': lower})})
+                # Every decoy is more relevant to the vector/text query. Exact
+                # date boundaries, missing dates and category must exclude it.
+                for doc,date,category in ((9,lower-1,'news'),(10,upper,'news'),
+                                          (11,None,'news'),(12,lower,'other')):
+                    document = {'body':'smoke '*32,'category':category,'revision':revision}
+                    if date is not None: document['published_at'] = date
+                    api(f'/api/indexes/{key}/upsert', {
+                        'doc_id':doc,'vector':vector,'operation_id':f'decoy-{doc}',
+                        'document_json':json.dumps(document)})
                 wait(api(f'/api/indexes/{key}/flush', {}, expected=202)['job'])
 
-            result = api('/api/query', {
+            without_dates = api('/api/query', {
                 'query': 'FROM "installed-*" SEARCH HYBRID(text=:q, vector=:v) '
                          'WHERE category="news" AND revision=:r LIMIT 10',
-                'parameters_json': json.dumps({'q': 'smoke', 'v': vector, 'r': revision})})
+                'parameters_json': json.dumps({'q':'smoke','v':vector,'r':revision})})
+            assert without_dates['hits'][0]['id'] in (9,10,11)
+            assert {hit['id'] for hit in without_dates['hits']} == {7,9,10,11}
+            result = api('/api/query', {
+                'query': 'FROM "installed-*" SEARCH HYBRID(text=:q, vector=:v) '
+                         'WHERE category="news" AND revision=:r '
+                         'AND published_at>=:lo AND published_at<:hi LIMIT 10',
+                'parameters_json': json.dumps({'q': 'smoke', 'v': vector, 'r': revision,
+                                               'lo':lower,'hi':upper})})
             assert {(hit['index'], hit['index_id'], hit['id']) for hit in result['hits']} == {
                 (name, key, 7) for name, key in indexes.items()}
             assert result['mode'] == 'hybrid'
-            assert result['stats']['global_bm25']['documents'] == 3
+            assert result['stats']['global_bm25']['documents'] == 11
             assert all(hit['score'] > 0 for hit in result['hits'])
             for key in indexes.values():
                 document = api(f'/api/indexes/{key}/documents/7')
                 assert document['metadata']['revision'] == revision
+                assert document['metadata']['published_at'] in (lower,upper-1)
                 assert document['typed_metadata'] and document['dimension'] == 768
 
             resources = api('/api/indexes?pattern=installed-*')
@@ -114,7 +136,7 @@ def run():
             assert totals['indexes'] == totals['loaded'] == totals['tracked_indexes'] == 2
             assert totals['tracked_bytes'] > 0 and resources['process']['rss_bytes'] > 0
             assert totals['allocated_bytes'] > 0 and totals['logical_bytes'] > 0
-            assert sum(row['documents'] for row in resources['indexes']) == 3
+            assert sum(row['documents'] for row in resources['indexes']) == 11
             one = api('/api/indexes?pattern=installed-a')
             assert one['totals']['indexes'] == 1
             assert one['totals']['allocated_bytes'] <= totals['allocated_bytes']
@@ -136,7 +158,8 @@ def run():
                 catalog.close()
     return {'installed_console_smoke': 'passed', 'package': str(package),
             'dimensions': 768, 'collections': 2, 'typed_int64': revision,
-            'query': 'global-BM25 hybrid pattern with exact metadata', 'assets': 'served'}
+            'query': 'global-BM25 hybrid pattern with category, exact timestamp range and int64',
+            'timestamp_range': [lower,upper], 'assets': 'served'}
 
 
 if __name__ == '__main__':

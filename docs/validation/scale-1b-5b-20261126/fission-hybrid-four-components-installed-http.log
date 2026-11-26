@@ -1,0 +1,3 @@
+residual512 2/2
+residual512 2/2
+{"assets": "served", "collections": 2, "dimensions": 768, "installed_console_smoke": "passed", "package": "/tmp/fission-release-installed/lib/python3.12/site-packages/fissiondb", "query": "global-BM25 hybrid pattern with category, exact timestamp range and int64", "timestamp_range": [9007199254740993, 9007199254740996], "typed_int64": 9223372036854775807}

@@ -1,0 +1,221 @@
+{
+  "format": "fissiondb-scale-preflight-v1",
+  "date": "2026-11-26",
+  "source_commit": "727763f",
+  "status": "preparation-only",
+  "launch_ready": false,
+  "no_dataset_downloaded": true,
+  "existing_data_unchanged": true,
+  "storage_snapshot": [
+    {
+      "name": "gb10-local-nvme",
+      "path": "/home/chatelet",
+      "kind": "nvme",
+      "total_bytes": 3936289308672,
+      "used_bytes": 3407033769984,
+      "available_bytes": 329226403840
+    },
+    {
+      "name": "gb10-usb-ssd",
+      "path": "/media/chatelet/mangrove",
+      "kind": "usb-ssd",
+      "total_bytes": 7937286647808,
+      "used_bytes": 3491082371072,
+      "available_bytes": 4046110195712
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "1x1B-768d",
+      "shards": 1,
+      "documents_per_shard": 1000000000,
+      "dimensions": 768,
+      "assignments_per_document_hypothesis": 2,
+      "centers_per_shard_if_current_compaction_default": 651042,
+      "base_bytes_per_shard": 1536000000008,
+      "cascade_record_bytes_per_shard": 168000000000,
+      "vector_base_and_records_lower_bound_total": 1704000000008,
+      "per_shard_cell_padding_upper_bound_bytes": 5332033980,
+      "lower_bound_excludes": [
+        "cell_padding",
+        "routing_metadata",
+        "prefix_page_directories",
+        "text_and_BM25",
+        "scalar_columns",
+        "live_assignment_map",
+        "WAL",
+        "build_temporaries",
+        "independent_backups"
+      ],
+      "fits_current_nvme_even_before_exclusions": false,
+      "one_shard_base_and_records_fit_usb_before_exclusions": true,
+      "analytical_native_steady_bytes_before_alignment_scratch_and_metadata_fields": 727714984,
+      "analytical_open_peak_bytes_before_alignment_scratch_and_metadata_fields": 1438652752,
+      "builder_center_float32_plus_int8_bytes": 3333335040,
+      "estimates_are_not_measurements": true
+    },
+    {
+      "name": "5x1B-768d",
+      "shards": 5,
+      "documents_per_shard": 1000000000,
+      "dimensions": 768,
+      "assignments_per_document_hypothesis": 2,
+      "centers_per_shard_if_current_compaction_default": 651042,
+      "base_bytes_per_shard": 1536000000008,
+      "cascade_record_bytes_per_shard": 168000000000,
+      "vector_base_and_records_lower_bound_total": 8520000000040,
+      "per_shard_cell_padding_upper_bound_bytes": 5332033980,
+      "lower_bound_excludes": [
+        "cell_padding",
+        "routing_metadata",
+        "prefix_page_directories",
+        "text_and_BM25",
+        "scalar_columns",
+        "live_assignment_map",
+        "WAL",
+        "build_temporaries",
+        "independent_backups"
+      ],
+      "fits_current_nvme_even_before_exclusions": false,
+      "one_shard_base_and_records_fit_usb_before_exclusions": true,
+      "analytical_native_steady_bytes_before_alignment_scratch_and_metadata_fields": 727714984,
+      "analytical_open_peak_bytes_before_alignment_scratch_and_metadata_fields": 1438652752,
+      "builder_center_float32_plus_int8_bytes": 3333335040,
+      "estimates_are_not_measurements": true
+    },
+    {
+      "name": "1x1B-1024d",
+      "shards": 1,
+      "documents_per_shard": 1000000000,
+      "dimensions": 1024,
+      "assignments_per_document_hypothesis": 2,
+      "centers_per_shard_if_current_compaction_default": 488282,
+      "base_bytes_per_shard": 2048000000008,
+      "cascade_record_bytes_per_shard": 168000000000,
+      "vector_base_and_records_lower_bound_total": 2216000000008,
+      "per_shard_cell_padding_upper_bound_bytes": 3999029580,
+      "lower_bound_excludes": [
+        "cell_padding",
+        "routing_metadata",
+        "prefix_page_directories",
+        "text_and_BM25",
+        "scalar_columns",
+        "live_assignment_map",
+        "WAL",
+        "build_temporaries",
+        "independent_backups"
+      ],
+      "fits_current_nvme_even_before_exclusions": false,
+      "one_shard_base_and_records_fit_usb_before_exclusions": true,
+      "analytical_native_steady_bytes_before_alignment_scratch_and_metadata_fields": 721856136,
+      "analytical_open_peak_bytes_before_alignment_scratch_and_metadata_fields": 1426935056,
+      "builder_center_float32_plus_int8_bytes": 2500003840,
+      "estimates_are_not_measurements": true
+    },
+    {
+      "name": "5x1B-1024d",
+      "shards": 5,
+      "documents_per_shard": 1000000000,
+      "dimensions": 1024,
+      "assignments_per_document_hypothesis": 2,
+      "centers_per_shard_if_current_compaction_default": 488282,
+      "base_bytes_per_shard": 2048000000008,
+      "cascade_record_bytes_per_shard": 168000000000,
+      "vector_base_and_records_lower_bound_total": 11080000000040,
+      "per_shard_cell_padding_upper_bound_bytes": 3999029580,
+      "lower_bound_excludes": [
+        "cell_padding",
+        "routing_metadata",
+        "prefix_page_directories",
+        "text_and_BM25",
+        "scalar_columns",
+        "live_assignment_map",
+        "WAL",
+        "build_temporaries",
+        "independent_backups"
+      ],
+      "fits_current_nvme_even_before_exclusions": false,
+      "one_shard_base_and_records_fit_usb_before_exclusions": true,
+      "analytical_native_steady_bytes_before_alignment_scratch_and_metadata_fields": 721856136,
+      "analytical_open_peak_bytes_before_alignment_scratch_and_metadata_fields": 1426935056,
+      "builder_center_float32_plus_int8_bytes": 2500003840,
+      "estimates_are_not_measurements": true
+    }
+  ],
+  "gates": [
+    {
+      "id": "hybrid_integrated_baseline",
+      "state": "required",
+      "action": "Repeat historical combined vector/BM25/category/date workload with installed engine, identical query budgets and exact metric."
+    },
+    {
+      "id": "bulk_build",
+      "state": "blocked-in-current-api",
+      "action": "Provide streaming initial construction; avoid repeated 100k live deltas followed by full compaction, and qualify accelerated representative assignment."
+    },
+    {
+      "id": "open_memory",
+      "state": "blocked-for-1GB-at-current-defaults",
+      "action": "Remove full metadata duplication during opening and measure total cgroup memory including cache, text, filters and live delta."
+    },
+    {
+      "id": "storage",
+      "state": "blocked-for-all-NVMe",
+      "action": "Reserve or free explicitly identified storage after measuring complete pilot footprint; no deletions authorized by this plan."
+    },
+    {
+      "id": "corpus",
+      "state": "unselected",
+      "action": "Pin corpus revision, original vector/text/chunk correspondence, model/tokenizer and disjoint query/evaluation manifests. Do not relabel replicated 113M as independent 1B."
+    },
+    {
+      "id": "truth",
+      "state": "required",
+      "action": "Stream exact cosine over normalized served float16 vectors, exact filtered BM25 and defined global top-window RRF; separate relevance from ranking agreement."
+    },
+    {
+      "id": "5B_ids",
+      "state": "sharding-required",
+      "action": "Use independently identified indexes; current uint32 IDs cannot represent one 5B index. Measure aggregate resident RAM."
+    }
+  ],
+  "proposed_order": [
+    "combined-hybrid-baseline",
+    "streaming-build-and-opening-fixes",
+    "1M-complete-schema-pilot",
+    "10M-pilot",
+    "100M-pilot",
+    "1B-single-index",
+    "5x1B-local-pattern"
+  ],
+  "objectives": {
+    "search_total_memory_bytes_target_per_loaded_1B_index": 1000000000,
+    "memory_target_is_unproven": true,
+    "build_memory_budget_separate": true,
+    "nvme_direct_io": true,
+    "report": [
+      "recall10",
+      "recall100",
+      "hybrid_RRF_agreement10",
+      "delta_cosine",
+      "p50",
+      "p95",
+      "p99",
+      "phase_latency",
+      "physical_bytes",
+      "io_count",
+      "rss_peak",
+      "cgroup_peak",
+      "OOM_and_swap",
+      "ingestion_ack_rate",
+      "publication_delay",
+      "query_latency_during_ingestion"
+    ]
+  },
+  "four_component_validation": {
+    "multi_index_test_suite": "8 passed in 0.80s",
+    "installed_HTTP_smoke": "passed",
+    "installed_wheel_sha256": "d4e61f9b0fece01ce72d7652e803e993d5b64832e9a502c8faadbcfc3b63d04f",
+    "scope": "two 768d collections; vector + global BM25 + category + exact timestamp interval + int64; no new large-corpus latency measurement"
+  }
+}
