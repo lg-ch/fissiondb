@@ -274,6 +274,50 @@ class _Parser:
             raise QuerySyntaxError('Expected a literal or :parameter', token.start)
         return _unbound_scalar(value) if scalar else value
 
+    def predicates(self):
+        where = {}
+        count = 0
+        while True:
+            count += 1
+            if count > _MAX_PREDICATES:
+                raise ValueError('At most 64 predicates are supported')
+            if (self.current.kind == 'word' and str(self.current.value).upper() == 'EXISTS'
+                    and self.tokens[self.at + 1].kind == '('):
+                self.at += 1
+                self.require('(')
+                field = self.require('word').value
+                self.require(')')
+                op, value = 'exists', True
+            else:
+                field = self.require('word').value
+                if self.accept('word', 'IN'):
+                    if self.current.kind == 'parameter':
+                        value = self.value(scalar=False)
+                    else:
+                        self.require('(')
+                        value = []
+                        if self.current.kind != ')':
+                            while True:
+                                value.append(self.value())
+                                if len(value) > 256:
+                                    raise ValueError('IN accepts at most 256 values')
+                                if not self.accept(','):
+                                    break
+                        self.require(')')
+                    op = 'in'
+                else:
+                    token = self.require('operator')
+                    if token.value not in _OPERATORS:
+                        raise QuerySyntaxError('Unsupported comparison', token.start)
+                    op, value = _OPERATORS[token.value], self.value()
+            conditions = where.setdefault(field, {})
+            if op in conditions:
+                raise QuerySyntaxError('Repeated comparison for field ' + field, self.current.start)
+            conditions[op] = value
+            if not self.accept('word', 'AND'):
+                break
+        return _unbound_where(where)
+
     def parse(self):
         self.require('word', 'FROM')
         pattern = self.value()
@@ -294,48 +338,7 @@ class _Parser:
                 if not self.accept(','):
                     break
         self.require(')')
-        where = {}
-        if self.accept('word', 'WHERE'):
-            count = 0
-            while True:
-                count += 1
-                if count > _MAX_PREDICATES:
-                    raise ValueError('At most 64 predicates are supported')
-                if (self.current.kind == 'word' and str(self.current.value).upper() == 'EXISTS'
-                        and self.tokens[self.at + 1].kind == '('):
-                    self.at += 1
-                    self.require('(')
-                    field = self.require('word').value
-                    self.require(')')
-                    op, value = 'exists', True
-                else:
-                    field = self.require('word').value
-                    if self.accept('word', 'IN'):
-                        if self.current.kind == 'parameter':
-                            value = self.value(scalar=False)
-                        else:
-                            self.require('(')
-                            value = []
-                            if self.current.kind != ')':
-                                while True:
-                                    value.append(self.value())
-                                    if len(value) > 256:
-                                        raise ValueError('IN accepts at most 256 values')
-                                    if not self.accept(','):
-                                        break
-                            self.require(')')
-                        op = 'in'
-                    else:
-                        token = self.require('operator')
-                        if token.value not in _OPERATORS:
-                            raise QuerySyntaxError('Unsupported comparison', token.start)
-                        op, value = _OPERATORS[token.value], self.value()
-                conditions = where.setdefault(field, {})
-                if op in conditions:
-                    raise QuerySyntaxError('Repeated comparison for field ' + field, self.current.start)
-                conditions[op] = value
-                if not self.accept('word', 'AND'):
-                    break
+        where = self.predicates() if self.accept('word', 'WHERE') else {}
         top_k = 10
         if self.accept('word', 'LIMIT'):
             top_k = self.value()
@@ -355,3 +358,23 @@ def compile_query(source, parameters=None, *, mapping=None):
     """
     query = _Parser(source, {} if parameters is None else parameters).parse()
     return query.validated(mapping) if mapping is not None else query
+
+
+def compile_filter(source, parameters=None, *, mapping=None):
+    """Compile a bounded AND predicate fragment, with an optional WHERE prefix.
+
+    This reuses the search tokenizer, parameter binding and predicate parser.
+    No FROM/SEARCH/LIMIT clause or executable SQL is accepted. An empty fragment
+    is an unfiltered request; supplied but unused parameters remain errors.
+    """
+    parser = _Parser(source, {} if parameters is None else parameters)
+    prefixed = parser.accept('word', 'WHERE')
+    where = {} if parser.current.kind == 'end' and not prefixed else parser.predicates()
+    parser.require('end')
+    if set(parser.parameters) - parser.used:
+        raise ValueError('Unused query parameter: ' + next(iter(set(parser.parameters) - parser.used)))
+    if mapping is not None:
+        if not isinstance(mapping, IndexMapping):
+            raise TypeError('Expected IndexMapping')
+        return mapping.validate_where(where)
+    return where

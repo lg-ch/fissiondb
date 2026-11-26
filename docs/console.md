@@ -118,7 +118,57 @@ while a load job is blocked. Browser QA covers the real 10M cell histogram and
 pagination, a filtered Playground query, creation, insertion, unloading and
 catalog removal. The 10M index is registered but not loaded automatically.
 
-## Document discovery
+## Mappings, Console DSL and Discover
+
+The sidebar exposes three independent workspaces in addition to index management:
+
+* **Mappings** (`#mappings`) shows declared fields, types, required flags and the
+  vector contract for a name pattern. It works on unloaded indexes and reads only
+  mappings and small headers. Legacy indexes explicitly show an unknown model and
+  no typed mapping; no schema is inferred from their tags or vector dimension.
+* **Console DSL** (`#console`) keeps query text, raw JSON parameters and the last
+  response in memory while navigating. VECTOR, TEXT/BM25 and HYBRID examples,
+  Ctrl/Cmd+Enter, a result table and a JSON response panel use the real query API.
+  Parameters and vectors are not put in navigation URLs or browser storage.
+* **Discover** (`#discover`) browses documents by index pattern. A WHERE expression
+  and clickable filter chips are combined with AND on the server. The field list
+  selects table columns; a cell value can become a filter; the inspector opens a
+  complete document. Filters can be handed to the DSL console without executing
+  a search or generating an embedding implicitly.
+
+For example, select `articles-*` and enter:
+
+```text
+category = "science" AND published_at >= :since
+```
+
+with raw JSON parameters `{"since":"2026-11-01T00:00:00Z"}`. Field names and
+operators must match the declared mappings. Numeric chips use JSON literals;
+large integers and microsecond timestamps keep their exact decimal value.
+
+Discover requires explicitly loaded indexes. Mapped collections can be browsed
+across a pattern; a legacy index can be browsed alone, with string-tag equality or
+IN filters. Mixed legacy/mapped selections and unsupported legacy type operations
+fail explicitly. Browsing does not load the 10M benchmark or convert an index.
+
+`GET /api/mappings?pattern=articles-*` returns per-index mappings and aggregate
+field compatibility. `POST /api/documents/query` accepts `index_pattern`, `filter`,
+raw `parameters_json`, `filters` (`field`, `op`, raw `value_json`), `limit` (1..200)
+and an opaque `cursor`. The response includes rows, exact `filter_values`, fields,
+`next_cursor`, timing and scope. Pagination is by index name then document ID;
+it is live, not a snapshot spanning pages. Cursors bind the selection and filters.
+
+Only page counts are displayed: there is no hidden corpus count or facet scan.
+Mapped browsing has a shared SQLite instruction/time budget and a 2 MiB response
+budget; expensive filters fail with an explicit error rather than pretending an
+incomplete scan is a complete result. Legacy tag materialization has its existing
+native cost, disclosed by the response scope. These administration timings are
+not vector-retrieval benchmark measurements.
+
+Validation of these workspaces is recorded in
+[the console qualification](validation/console-discover-20261126.md).
+
+## Legacy Documents tab
 
 The **Documents** tab provides a paginated table with selectable metadata columns,
 a native JSON `where` filter, a starting-ID control and 25/50/100/200 row pages.

@@ -152,6 +152,7 @@ class Catalog:
         self.index_factory=index_factory;self.query_executor=query_executor
         self.search_slots=threading.BoundedSemaphore(max_searches)
         self.max_searches=max_searches;self.delete_plans={}
+        self.document_cursor_secret=os.urandom(32)
         self.pool=ThreadPoolExecutor(max_workers=2,thread_name_prefix='fission-admin')
         self.closing=False;self.started=time.time()
         if self.state_path.exists():
@@ -193,6 +194,14 @@ class Catalog:
                         disk_scope='Distinct local regular-file inodes; symlinks excluded',
                         ram_scope='Native allocations only; process RSS reported separately'),
             process=dict(rss_bytes=rss,pid=os.getpid(),uptime_seconds=time.time()-self.started,max_searches=self.max_searches))
+
+    def mappings(self,pattern='*'):
+        from .console_discover import mappings
+        return mappings(self,pattern)
+
+    def discover_query(self,request):
+        from .console_discover import documents
+        return documents(self,request,decode_json)
 
     def _idle(self,e):
         if e.index or e.state not in ('unloaded','error') or any(
@@ -586,7 +595,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             parts=urlsplit(self.path);path=unquote(parts.path)
-            static={'/':'index.html','/app.js':'app.js','/documents.js':'documents.js','/style.css':'style.css'}
+            static={'/':'index.html','/app.js':'app.js','/documents.js':'documents.js','/style.css':'style.css',
+                    '/workspace.js':'workspace.js','/workspace.css':'workspace.css',
+                    '/discover.js':'discover.js','/discover.css':'discover.css'}
             if path in static:
                 filename=static[path];types={'html':'text/html; charset=utf-8','js':'text/javascript; charset=utf-8','css':'text/css; charset=utf-8'}
                 self.reply(200,(WEB/filename).read_bytes(),types[filename.split('.')[-1]]);return
@@ -595,6 +606,9 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/indexes':
                 pattern=parse_qs(parts.query).get('pattern',['*'])[0]
                 self.reply(200,cat.inventory(pattern));return
+            if path=='/api/mappings':
+                pattern=parse_qs(parts.query).get('pattern',['*'])[0]
+                self.reply(200,cat.mappings(pattern));return
             document=re.fullmatch(r'/api/indexes/([a-f0-9]{16})/documents/(\d+)',path)
             if document:
                 entry=cat.get(document[1]);doc_id=int(document[2])
@@ -602,8 +616,11 @@ class Handler(BaseHTTPRequestHandler):
                     page=document_page(entry,{'start_id':doc_id,'limit':1})
                     if not page['rows'] or page['rows'][0]['id']!=doc_id:raise KeyError('Unknown or deleted document')
                     result=page['rows'][0]
+                    from .console_discover import _row
+                    typed=_row(entry,result,entry.index.mapping if (entry.path/'collection.json').is_file() else None)
                     result.update(dimension=entry.index.dim,vector_preview=entry.index.get_vector(doc_id)[:16].tolist(),
-                                  typed_metadata=(entry.path/'collection.json').is_file(),original_types_preserved=False)
+                                  typed_metadata=typed['typed_metadata'],filter_values=typed['filter_values'],
+                                  index=entry.name,index_id=entry.id,original_types_preserved=False)
                 self.reply(200,result);return
             match=re.fullmatch(r'/api/indexes/([a-f0-9]{16})',path)
             if match:
@@ -638,6 +655,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(200,cat.confirm_delete(body.get('token'),body.get('confirmation')));return
             if path=='/api/search':
                 self.reply(200,cat.search(body));return
+            if path=='/api/documents/query':
+                self.reply(200,cat.discover_query(body));return
             if path=='/api/query':
                 from .query import compile_query
                 compiled=compile_query(body.get('query'),parameters=body.get('parameters',{}))

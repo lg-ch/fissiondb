@@ -114,6 +114,9 @@ fissiondb-console --root "$(pwd)" --discover --port 8090
 ```
 
 Visit <http://127.0.0.1:8090>, load `demo-index`, and inspect or search it.
+The sidebar includes **Mappings**, a persistent **Console DSL**, and **Discover**
+with document tables, clickable filters and WHERE expressions over index patterns.
+
 Only one process owns a mapped collection at a time. The console supports typed
 creation, document mutations, index-name patterns, resource totals and an
 explicit preview/confirmation flow for physical index deletion.

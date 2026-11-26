@@ -44,7 +44,7 @@ def _string(value, name, limit):
 def validate_index_pattern(value):
     """A bounded name glob, never a filesystem expression or regular expression."""
     value = _string(value, 'index pattern', 256)
-    if not value or any(c.isspace() or ord(c) < 32 or c in '/\\[]' for c in value):
+    if not value or any((c.isspace() and c != ' ') or ord(c) < 32 or ord(c) == 127 or c in '/\\[]' for c in value):
         raise ValueError('An index pattern must be a name glob using only * and ? wildcards')
     return value
 

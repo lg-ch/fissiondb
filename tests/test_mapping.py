@@ -149,7 +149,8 @@ def test_mapping_immutable_and_limits(tmp_path):
     with pytest.raises(ValueError):
         IndexMapping.load(oversized)
     assert validate_index_pattern('articles-202?-*') == 'articles-202?-*'
-    for pattern in ('', '../*', 'a\\b', 'a[bc]', 'a b', 'x'*257):
+    assert validate_index_pattern('Qdrant · 10M') == 'Qdrant · 10M'
+    for pattern in ('', '../*', 'a\\b', 'a[bc]', 'a\tb', 'a\nb', 'a\x7fb', 'x'*257):
         with pytest.raises(ValueError):
             validate_index_pattern(pattern)
 
