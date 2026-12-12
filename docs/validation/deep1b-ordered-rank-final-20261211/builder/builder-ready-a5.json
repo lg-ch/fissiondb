@@ -1,0 +1,70 @@
+{
+  "files": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/ordered_rank/build.py": {
+      "bytes": 21630,
+      "sha256": "d006255db6e7f802630a1293950f08ac48309c6b4ac105a7746a68c0cb1a7302"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/ordered_rank/builder_core.c": {
+      "bytes": 3890,
+      "sha256": "5a81fc4211427f2000c6f0aaad2091abf2eb02c8c38dd1c44c2ccd56160f3eba"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/ordered_rank/format.h": {
+      "bytes": 2289,
+      "sha256": "b52df59f066f9827a635d98563d5e4d54258a5d6db51d6cc916245cfb48ffa86"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/ordered_rank/test_builder.py": {
+      "bytes": 8868,
+      "sha256": "fc2e5d0e34daeac7849c2ddf90936cdeba143a5bbb5afe0bf7b3cbc19c8db2d3"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder_core-a5.so": {
+      "bytes": 70192,
+      "sha256": "f67e296d20b019895b6922c907b8aac4db1a4ee9007be7eb3fb85ddfcf88942b"
+    }
+  },
+  "launch_argv": [
+    "python3",
+    "experiments/ordered_rank/build.py",
+    "--source",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/live/base-tags.bin",
+    "--output",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+    "--work-dir",
+    "work/production-scale-20261211/filtering/builder-a5",
+    "--field",
+    "published_at",
+    "--kind",
+    "timestamp",
+    "--expected-dictionary-count",
+    "365",
+    "--reserve-bytes",
+    "48000000000",
+    "--max-memory-bytes",
+    "4000000000",
+    "--max-output-bytes",
+    "1500000000",
+    "--helper",
+    "work/production-scale-20261211/filtering/builder_core-a5.so"
+  ],
+  "notes": [
+    "Parent launches only under 4 GB preparation service; no search measurements concurrent.",
+    "No vector or raw synthetic metadata reads. Exact leaves, presence and every canonical selected prefix verified before publication.",
+    "Failure preserves .partial and private work proof. Existing output/work directories refused.",
+    "One output payload only; no full-size duplicate temporary."
+  ],
+  "plan_report": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder-plan-a5/report.json",
+  "plan_report_sha256": "8dd882fcbd1aaeba943df744c6ac9778b1d6df55163162e39ca65e0fcf583272",
+  "production_build_started": false,
+  "status": "ready-for-parent-launch",
+  "tests": {
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "-q",
+      "experiments/ordered_rank/test_builder.py"
+    ],
+    "exit_code": 0,
+    "result": "10 passed in 0.41s"
+  },
+  "working_directory": "/home/chatelet/.codex/worktrees/0e30/FissionDB"
+}

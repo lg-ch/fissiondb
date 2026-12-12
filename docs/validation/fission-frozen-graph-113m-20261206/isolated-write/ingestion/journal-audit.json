@@ -1,0 +1,125 @@
+{
+  "status": "pass",
+  "scope": "every authoritative ingestion record, not only filter-eligible rows",
+  "base_n": 113520750,
+  "dimensions": 1024,
+  "insertions_verified": 65536,
+  "record_kind": 6,
+  "all_ids_contiguous": true,
+  "all_checksums_exact": true,
+  "all_metadata_exact": true,
+  "all_idempotency_tokens_and_payload_digests_exact": true,
+  "routing_previous_chains_exact": true,
+  "acknowledged_batches_verified": 256,
+  "journal_bytes": 323811832,
+  "journal_sha256": "858d87dbea03dab514eca0b4486e7e6b7c6afca688687bde91d37d4f4df8f64f",
+  "ledger_sha256": "9834fb3cf032dbacd899a574b2de96ae034526b576501b005b9e1d896f1ed109",
+  "header_hex": "4d4e475241564c3101000000000000006ed78ecfe7b4765a6e30c406000000000004000000000000400d0300000000000200000000000000d169da61bf70bf75",
+  "base_tags_header_sha256": "4cada379427768c439bf034094e58842ba7c5f3362f5791e6a02fc060d86afba",
+  "base_tags_binding": 8484624190272072145,
+  "normalized_vectors_bit_identical": 65536,
+  "normalization_tolerance_float32_ulps_per_coordinate": 2,
+  "maximum_normalized_coordinate_error": 0.0,
+  "stored_vectors_sha256": "d823204f25dbe0934b60284ef101a014d2c7191e8660dce6039949181bb3386f",
+  "reference_normalized_vectors_sha256": "d823204f25dbe0934b60284ef101a014d2c7191e8660dce6039949181bb3386f",
+  "metadata_records_sha256": "5cd50c2b18a97b34cb588fbcb82f646b9dac257685ebf829b375c44257099321",
+  "receipts_sha256": "db4e1c36c6883c2976a064dac4114c6497fcd20b0d16af751f4a97731a40c008",
+  "source_prefix_sha256": {
+    "base": "2535c222844d5e3b15fb3eb0c6f888830875d6c778b9a5530619fb23ae9e37e6",
+    "category": "adacca11c058ce729439f4bc7df05bace114d7401f3853448bcacb4b9b9a9717",
+    "dates": "cbf924d463e26d371efd76f5dfbf20c5f64892e7446a493ee0f31d2f3fe3f73a",
+    "valid": "7ab89333a64c684bdc749486ccc3f9cf4639b3e5feebfd2509f91d21ddb56327"
+  },
+  "source_prefix_rows": [
+    0,
+    65536
+  ],
+  "source_prefix_vector_hash_excludes_file_header": true,
+  "sources_before_and_after": {
+    "lock": {
+      "device": 66306,
+      "inode": 19536541,
+      "bytes": 0,
+      "mtime_ns": 1796571504283953534,
+      "ctime_ns": 1796571504283953534
+    },
+    "journal": {
+      "device": 66306,
+      "inode": 19536542,
+      "bytes": 323811832,
+      "mtime_ns": 1796571727588105120,
+      "ctime_ns": 1796571727588105120
+    },
+    "declaration": {
+      "device": 66306,
+      "inode": 19536544,
+      "bytes": 79,
+      "mtime_ns": 1796571504289097694,
+      "ctime_ns": 1796571504290953643
+    },
+    "base_tags": {
+      "device": 66306,
+      "inode": 19536546,
+      "bytes": 942435264,
+      "mtime_ns": 1796571504464277082,
+      "ctime_ns": 1796571504464277082
+    },
+    "base": {
+      "device": 66306,
+      "inode": 195333294,
+      "bytes": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "ctime_ns": 1789344445675668233
+    },
+    "category": {
+      "device": 66306,
+      "inode": 19170784,
+      "bytes": 454083000,
+      "mtime_ns": 1795119416199671358,
+      "ctime_ns": 1795119416199671358
+    },
+    "dates": {
+      "device": 66306,
+      "inode": 19171212,
+      "bytes": 908166000,
+      "mtime_ns": 1795333906597770676,
+      "ctime_ns": 1795333906597770676
+    },
+    "valid": {
+      "device": 66306,
+      "inode": 19171213,
+      "bytes": 113520750,
+      "mtime_ns": 1795333906598770666,
+      "ctime_ns": 1795333906598770666
+    },
+    "ledger": {
+      "device": 66306,
+      "inode": 19536556,
+      "bytes": 146767,
+      "mtime_ns": 1796571727599105261,
+      "ctime_ns": 1796571727599105261
+    }
+  },
+  "all_input_fds_read_only": true,
+  "exclusive_native_writer_excluded_by_shared_directory_and_journal_locks": true,
+  "block_rows": 256,
+  "head_array_bytes": 1600000,
+  "seconds": 4.143628126999829,
+  "memory": {
+    "rss_peak_bytes": 42909696,
+    "memory.max": 1999998976,
+    "memory.peak": 486088704,
+    "memory.current": 481447936,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "auditor_sha256": "02c269fb6e76173b499e5027b68b3ac22b9e0b295de4f7eed64a849b722392af"
+}

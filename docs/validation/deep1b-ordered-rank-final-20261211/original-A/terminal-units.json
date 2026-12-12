@@ -1,0 +1,41 @@
+{
+  "status": "complete",
+  "units": {
+    "fission-deep1b-nvme-20261211-a1-pass0.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "SubState": "exited",
+      "InvocationID": "00187e74174d47b6b10b1c6fb3495c8d"
+    },
+    "fission-deep1b-nvme-20261211-a1-pass1.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "SubState": "exited",
+      "InvocationID": "37339aeb915149d29d38bded7b2d4d57"
+    },
+    "fission-deep1b-nvme-20261211-a1-pass2.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "SubState": "exited",
+      "InvocationID": "86053427292d4f5a9a19c92cb07a8b62"
+    },
+    "fission-deep1b-nvme-20261211-a1-pass3.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "SubState": "exited",
+      "InvocationID": "54d52656eafc45b8887b7f5e8222584b"
+    },
+    "production-deep1b-nvme-campaign-20261211-a1.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "SubState": "exited",
+      "InvocationID": "3fcedcb574404266a268aefa6dd07642"
+    }
+  },
+  "time_ns": 1796972014945892817
+}

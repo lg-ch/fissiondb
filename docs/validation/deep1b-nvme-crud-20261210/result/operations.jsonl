@@ -1,0 +1,21 @@
+{"sequence": 0, "operation": "insert", "id": 1000000000, "metadata": {"bench_group2": "crud_1796942027811513431", "published_at": 9007199254753337}}
+{"sequence": 1, "operation": "insert_retry", "id": 1000000000}
+{"sequence": 2, "operation": "insert", "id": 1000000001, "metadata": {"bench_group2": "crud_1796942027811513431", "published_at": 9007199254753338}}
+{"sequence": 3, "operation": "update_live_vector_category_date", "id": 1000000000, "metadata": {"bench_group2": "crud_1796942027811513431_moved", "published_at": 9007199254753339}}
+{"sequence": 4, "operation": "conflicting_idempotency_payload_rejected", "id": 1000000000}
+{"sequence": 5, "operation": "update_base_vector_category_date", "id": 17, "metadata": {"bench_group2": "crud_1796942027811513431", "published_at": 9007199254753338}}
+{"sequence": 6, "operation": "remove_live_date", "id": 1000000001}
+{"sequence": 7, "operation": "restore_live_date", "id": 1000000001}
+{"sequence": 8, "operation": "same_base_metadata_replacement", "id": 23}
+{"sequence": 9, "operation": "broad_filter_base_vector_override", "id": 23}
+{"sequence": 10, "operation": "clear_base_metadata", "id": 23}
+{"sequence": 11, "operation": "delete", "id": 19}
+{"sequence": 12, "operation": "repeat_delete", "id": 19}
+{"sequence": 13, "operation": "delete", "id": 1000000000}
+{"sequence": 14, "operation": "repeat_delete", "id": 1000000000}
+{"sequence": 15, "operation": "update_deleted_rejected", "id": 1000000000}
+{"sequence": 16, "operation": "insert_bulk", "first": 1000000002, "count": 160}
+{"sequence": 17, "operation": "fission_drained", "stats": {"allocated_count": 1000000162, "deleted_count": 2, "maintenance_bytes": 5929, "journal_bytes": 231325, "idempotency_records": 162, "active_count": 1000000160, "ordered_fields": {"published_at": "timestamp"}, "fission": {"cells": 8, "splits": 6, "rewritten": 652, "records": 165, "largest_cell": 41, "owned_bytes": 2776, "arena_bytes": 602112, "max_cells": 300000, "split_total_ms": 0.980384886264801, "split_max_ms": 0.37156397104263306, "last_split_ms": 0.10144299268722534, "pending_cells": 0, "preparing": 0, "queries_during_prepare": 0, "delta_records": 0, "backpressure_waits": 0, "scratch_bytes": 0, "peak_scratch_bytes": 594948, "publishes": 6, "publish_total_ms": 0.0003999471664428711, "publish_max_ms": 0.0002079606056213379, "last_publish_ms": 1.5974044799804688e-05, "center_dim": 96, "center_bytes": 768, "center_allocated_bytes": 1536}, "residual_cache": {"budget_bytes": 0, "allocated_bytes": 0, "payload_bytes": 0, "valid_cells": 0, "cached_records": 0, "required_bytes": 27544, "required_records": 326}}}
+{"sequence": 18, "operation": "checkpoint"}
+{"sequence": 19, "operation": "insert_after_checkpoint", "id": 1000000162}
+{"sequence": 20, "operation": "reopen_validated", "stats": {"allocated_count": 1000000163, "deleted_count": 2, "maintenance_bytes": 5929, "journal_bytes": 232716, "idempotency_records": 163, "active_count": 1000000161, "ordered_fields": {"published_at": "timestamp"}, "fission": {"cells": 8, "splits": 6, "rewritten": 652, "records": 166, "largest_cell": 42, "owned_bytes": 2776, "arena_bytes": 602112, "max_cells": 300000, "split_total_ms": 0.0, "split_max_ms": 0.0, "last_split_ms": 0.0, "pending_cells": 0, "preparing": 0, "queries_during_prepare": 0, "delta_records": 0, "backpressure_waits": 0, "scratch_bytes": 0, "peak_scratch_bytes": 0, "publishes": 0, "publish_total_ms": 0.0, "publish_max_ms": 0.0, "last_publish_ms": 0.0, "center_dim": 96, "center_bytes": 768, "center_allocated_bytes": 1536}, "residual_cache": {"budget_bytes": 0, "allocated_bytes": 0, "payload_bytes": 0, "valid_cells": 0, "cached_records": 0, "required_bytes": 27712, "required_records": 328}}}

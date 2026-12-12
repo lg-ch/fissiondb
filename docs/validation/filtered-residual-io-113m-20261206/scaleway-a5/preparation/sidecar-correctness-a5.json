@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "tests": [
+    {
+      "test": "test_exact_page_selection_fallbacks_and_candidates",
+      "pass": true,
+      "seconds": 0.5207380669889972
+    },
+    {
+      "test": "test_live_vector_metadata_delete_and_reopen",
+      "pass": true,
+      "seconds": 0.4978432160569355
+    },
+    {
+      "test": "test_budget_fallback_retains_exactness",
+      "pass": true,
+      "seconds": 0.2544423110084608
+    },
+    {
+      "test": "corruption-header",
+      "pass": true,
+      "seconds": 0.18787254206836224
+    },
+    {
+      "test": "corruption-hashes",
+      "pass": true,
+      "seconds": 0.18018122599460185
+    },
+    {
+      "test": "corruption-id_page",
+      "pass": true,
+      "seconds": 0.19433782203122973
+    },
+    {
+      "test": "corruption-source",
+      "pass": true,
+      "seconds": 0.1907910630106926
+    },
+    {
+      "test": "corruption-after_open",
+      "pass": true,
+      "seconds": 0.19028371502645314
+    }
+  ],
+  "synthetic_fixture_only": true,
+  "counts_and_codes_generated_locally": true,
+  "no_latency_claim": true
+}

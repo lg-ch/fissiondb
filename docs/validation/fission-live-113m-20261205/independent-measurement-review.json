@@ -1,0 +1,956 @@
+{
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-05T21:44:28.529390+00:00",
+  "scope": "Independent arithmetic, panel/grid/selection and snapshot oracle reconstruction from persisted JSON/JSONL/NPZ only. No corpus/index opened, no native search performed. CRUD/recovery qualification excluded and pending separate final audit.",
+  "inputs": {
+    "config.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/config.json",
+      "bytes": 2053,
+      "sha256": "759cf17a28f94500f3d557f7dac217ee764ad9d0da86fdcf25642595513d4920"
+    },
+    "choice-before-validation.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/choice-before-validation.json",
+      "bytes": 5005,
+      "sha256": "06c5e16cea187c87b509807bb36cfdc6e9f1e95f73606d3686c56d0866dfaa11"
+    },
+    "calibration-native/report.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/calibration-native/report.json",
+      "bytes": 5005,
+      "sha256": "06c5e16cea187c87b509807bb36cfdc6e9f1e95f73606d3686c56d0866dfaa11"
+    },
+    "calibration-native/queries.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/calibration-native/queries.jsonl",
+      "bytes": 225452,
+      "sha256": "2e13ba007576607d5d7a428a4eb4744cb1ab9d6f94f1cc4bda677cd7ca301886"
+    },
+    "ingestion/report.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion/report.json",
+      "bytes": 2950,
+      "sha256": "601ec444246f701e4b0e788461e8557279d4982ba0483b3021970126172f4e5b"
+    },
+    "ingestion/batches.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion/batches.jsonl",
+      "bytes": 108215,
+      "sha256": "e1156b466209631701a8867d433ac58a2fd0059fb0c9a8c5fd1132091f180479"
+    },
+    "ingestion/queries.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion/queries.jsonl",
+      "bytes": 3324928,
+      "sha256": "073fa59c27389e455492ec747a993abbd4ae06caaa2d947ed0f1a99bd1477697"
+    },
+    "ingestion/audit.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion/audit.json",
+      "bytes": 1660,
+      "sha256": "8d85946b376ecd8577518f7d7def016a0bd7e6c40119c2157f141a6880803b26"
+    },
+    "ingestion/audited-queries.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion/audited-queries.jsonl",
+      "bytes": 675212,
+      "sha256": "8ff371830a0ec52e26875640e8f7ec88e8f1f186f171b378c5ad0774a2c179ec"
+    },
+    "ingestion/journal-audit.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion/journal-audit.json",
+      "bytes": 4158,
+      "sha256": "2cf33b524cada9fc908eee5320957fb2e9dfdb492e30c3cc099d9c307f152982"
+    },
+    "live-oracle.npz": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/live-oracle.npz",
+      "bytes": 920752,
+      "sha256": "7c83fdd8f65c613ffdff10d024e821c74394865fcdc78c77e16be47c2c8a6ede"
+    },
+    "live-oracle-proof.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/live-oracle-proof.json",
+      "bytes": 1728,
+      "sha256": "eb316ebf767998182d8fd1ef72cc451241acdc842df9c7a869fa40f419624336"
+    },
+    "native-truth-a1/native-truth.npz": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz",
+      "bytes": 1415474,
+      "sha256": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d"
+    },
+    "native-truth-a1/report.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/report.json",
+      "bytes": 35119,
+      "sha256": "ebe2884331b7b1d9ca4206e27fe25117e4dfb284aceffb85a3c96a63e0d8b377"
+    },
+    "launch-calibration-a2.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/launch-calibration-a2.json",
+      "bytes": 6262,
+      "sha256": "627eda1b1e853d8410853283166ffde478954e90d699b53da9053322519e0e11"
+    },
+    "launch-ingestion-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/launch-ingestion-a1.json",
+      "bytes": 6226,
+      "sha256": "f7171d6706261d857528107ddb34ffaa7ec41ae947e900f0f8dfa91b7eb19aea"
+    },
+    "ingestion-watchdog-amendment.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion-watchdog-amendment.json",
+      "bytes": 1012,
+      "sha256": "fa78981c0b0071fe9377b1f46287fc5cf1b860e9fce4bb5698e81daff6d41038"
+    },
+    "cases.json": {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+      "bytes": 38254,
+      "sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729"
+    }
+  },
+  "frozen_configuration": {
+    "config_identical_to_calibration_and_ingestion_launch_sha256": true,
+    "shared_source_manifest_entries_identical": 12,
+    "choice_identical_to_calibration_report": true,
+    "grid_combinations": 12,
+    "calibration_queries_per_combination": 16,
+    "calibration_validation_panels_disjoint": true,
+    "recomputed_grid": [
+      {
+        "probes": 1536,
+        "rerank": 400,
+        "recall10": 0.925,
+        "latency": {
+          "count": 16,
+          "median_ms": 101.40888349997113,
+          "p95_ms": 146.80283200050326,
+          "max_ms": 146.80283200050326
+        }
+      },
+      {
+        "probes": 1536,
+        "rerank": 800,
+        "recall10": 0.925,
+        "latency": {
+          "count": 16,
+          "median_ms": 99.8509675000605,
+          "p95_ms": 126.8044500002361,
+          "max_ms": 126.8044500002361
+        }
+      },
+      {
+        "probes": 1536,
+        "rerank": 1600,
+        "recall10": 0.925,
+        "latency": {
+          "count": 16,
+          "median_ms": 104.00239499949748,
+          "p95_ms": 138.92439899973397,
+          "max_ms": 138.92439899973397
+        }
+      },
+      {
+        "probes": 3072,
+        "rerank": 400,
+        "recall10": 0.9375,
+        "latency": {
+          "count": 16,
+          "median_ms": 164.48889700041036,
+          "p95_ms": 208.76057799978298,
+          "max_ms": 208.76057799978298
+        }
+      },
+      {
+        "probes": 3072,
+        "rerank": 800,
+        "recall10": 0.9375,
+        "latency": {
+          "count": 16,
+          "median_ms": 166.2227710003208,
+          "p95_ms": 209.63245399980224,
+          "max_ms": 209.63245399980224
+        }
+      },
+      {
+        "probes": 3072,
+        "rerank": 1600,
+        "recall10": 0.9375,
+        "latency": {
+          "count": 16,
+          "median_ms": 167.608377999386,
+          "p95_ms": 217.6831820006555,
+          "max_ms": 217.6831820006555
+        }
+      },
+      {
+        "probes": 6144,
+        "rerank": 400,
+        "recall10": 0.9625,
+        "latency": {
+          "count": 16,
+          "median_ms": 299.9087994999172,
+          "p95_ms": 378.3279630006291,
+          "max_ms": 378.3279630006291
+        }
+      },
+      {
+        "probes": 6144,
+        "rerank": 800,
+        "recall10": 0.9625,
+        "latency": {
+          "count": 16,
+          "median_ms": 298.89057399986996,
+          "p95_ms": 373.55469400063157,
+          "max_ms": 373.55469400063157
+        }
+      },
+      {
+        "probes": 6144,
+        "rerank": 1600,
+        "recall10": 0.9625,
+        "latency": {
+          "count": 16,
+          "median_ms": 300.3917565001757,
+          "p95_ms": 374.907532999714,
+          "max_ms": 374.907532999714
+        }
+      },
+      {
+        "probes": 12288,
+        "rerank": 400,
+        "recall10": 0.96875,
+        "latency": {
+          "count": 16,
+          "median_ms": 561.6736919996583,
+          "p95_ms": 689.5296969996707,
+          "max_ms": 689.5296969996707
+        }
+      },
+      {
+        "probes": 12288,
+        "rerank": 800,
+        "recall10": 0.96875,
+        "latency": {
+          "count": 16,
+          "median_ms": 562.7623605000736,
+          "p95_ms": 699.7634469998957,
+          "max_ms": 699.7634469998957
+        }
+      },
+      {
+        "probes": 12288,
+        "rerank": 1600,
+        "recall10": 0.96875,
+        "latency": {
+          "count": 16,
+          "median_ms": 566.5928845000963,
+          "p95_ms": 687.8467690003163,
+          "max_ms": 687.8467690003163
+        }
+      }
+    ],
+    "chosen": {
+      "probes": 12288,
+      "rerank": 400
+    },
+    "selection_branch": "No quality pass: highest calibration recall then lowest median, probes, rerank.",
+    "chosen_calibration_recall10": 0.96875,
+    "no_validation_adaptation_observed": true,
+    "raw_nprobe_verified_every_call": true,
+    "rerank_evidence": "Frozen source/choice and ingestion report; raw query rows do not separately log rerank."
+  },
+  "completeness": {
+    "inserted": 131072,
+    "ack_batches": 512,
+    "all_allocations_contiguous": true,
+    "total_query_calls": 2624,
+    "total_full_panel_cycles": 41,
+    "distinct_validation_queries": 64,
+    "during_ingestion_calls": 2588,
+    "during_ingestion_full_cycles": 40,
+    "during_ingestion_partial_cycle_calls": 28,
+    "tail_calls": 36,
+    "all_513_ack_snapshot_boundaries_observed": true,
+    "snapshot_min": 113520750,
+    "snapshot_max": 113651822,
+    "all_snapshot_cardinalities_match_exact_live_eligibility": true,
+    "per_query": [
+      {
+        "ordinal": 16,
+        "query_id": "3100533",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 17,
+        "query_id": "3015502",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 18,
+        "query_id": "693059",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 19,
+        "query_id": "917605",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 20,
+        "query_id": "3071509",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 21,
+        "query_id": "2052583",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 22,
+        "query_id": "1130665",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 23,
+        "query_id": "1133169",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 24,
+        "query_id": "323347",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 25,
+        "query_id": "292792",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 26,
+        "query_id": "1111577",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 0.9
+      },
+      {
+        "ordinal": 27,
+        "query_id": "276356",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 28,
+        "query_id": "576538",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 29,
+        "query_id": "2032626",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 30,
+        "query_id": "2034676",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 31,
+        "query_id": "3100335",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 32,
+        "query_id": "1135564",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 33,
+        "query_id": "1052210",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 34,
+        "query_id": "891781",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 35,
+        "query_id": "1109194",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 36,
+        "query_id": "1114847",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 37,
+        "query_id": "2040518",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 38,
+        "query_id": "717323",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 39,
+        "query_id": "2005861",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 40,
+        "query_id": "3100302",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 41,
+        "query_id": "1119637",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 42,
+        "query_id": "3089840",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 43,
+        "query_id": "315378",
+        "calls": 41,
+        "calls_during_ingestion": 41,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 44,
+        "query_id": "1104049",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 45,
+        "query_id": "2006929",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 46,
+        "query_id": "2012431",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 47,
+        "query_id": "2048377",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 48,
+        "query_id": "3081968",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 0.9
+      },
+      {
+        "ordinal": 49,
+        "query_id": "2010280",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 50,
+        "query_id": "1103153",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 0.9
+      },
+      {
+        "ordinal": 51,
+        "query_id": "1106986",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 52,
+        "query_id": "3100594",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 53,
+        "query_id": "67637",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 54,
+        "query_id": "1104024",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 55,
+        "query_id": "2048830",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 56,
+        "query_id": "964837",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 57,
+        "query_id": "3002409",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 58,
+        "query_id": "2002146",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 59,
+        "query_id": "126670",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 60,
+        "query_id": "3100282",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 61,
+        "query_id": "2051304",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 62,
+        "query_id": "3021100",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 63,
+        "query_id": "1120094",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 64,
+        "query_id": "3100325",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 65,
+        "query_id": "3055822",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 66,
+        "query_id": "2010057",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 0.8
+      },
+      {
+        "ordinal": 67,
+        "query_id": "2037251",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 68,
+        "query_id": "2036404",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 69,
+        "query_id": "2055737",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 70,
+        "query_id": "2029269",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 71,
+        "query_id": "3020401",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 0.9
+      },
+      {
+        "ordinal": 72,
+        "query_id": "3065726",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 73,
+        "query_id": "2039513",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 74,
+        "query_id": "2034771",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 75,
+        "query_id": "629937",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 76,
+        "query_id": "332000",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 77,
+        "query_id": "252915",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 78,
+        "query_id": "2055211",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 1.0
+      },
+      {
+        "ordinal": 79,
+        "query_id": "3100856",
+        "calls": 41,
+        "calls_during_ingestion": 40,
+        "mean_recall10": 0.9
+      }
+    ]
+  },
+  "latency_nearest_rank_p95": {
+    "all": {
+      "count": 2624,
+      "median_ms": 554.8510844996599,
+      "p95_ms": 648.4151049999127,
+      "max_ms": 700.5288459995427
+    },
+    "during_ingestion": {
+      "count": 2588,
+      "median_ms": 554.5605134993821,
+      "p95_ms": 648.4151049999127,
+      "max_ms": 700.5288459995427
+    },
+    "after_ingestion_tail": {
+      "count": 36,
+      "median_ms": 568.4171645002607,
+      "p95_ms": 650.1451129997804,
+      "max_ms": 659.882848000052
+    },
+    "batch_ack": {
+      "count": 512,
+      "median_ms": 2790.725642999405,
+      "p95_ms": 3270.858180000687,
+      "max_ms": 3779.5216560007248
+    }
+  },
+  "throughput": {
+    "offered_vectors_per_second": 1024,
+    "reported_producer_wall_seconds": 1442.808676527,
+    "vectors_per_reported_wall_second": 90.84503173040572,
+    "sum_ack_seconds_recomputed": 1442.0278751640044,
+    "vectors_per_sum_ack_second": 90.89422074111636,
+    "ledger_first_to_last_ack_seconds": 1440.6125044829996,
+    "ledger_interval_vectors_excluding_first_batch": 130816,
+    "vectors_per_ledger_interval_second": 90.80582015838232,
+    "timing_limit": "Exact producer start/end were not separately logged in ACK JSONL. Wall duration is supplied by report; sum-ACK and first-to-last ACK rates are independently recomputed."
+  },
+  "recall": {
+    "all": 0.9890625,
+    "during_ingestion": 0.9891421947449768,
+    "tail": 0.9833333333333334,
+    "all_audited_top10_ids_reproduced": true,
+    "snapshot_oracle_basis": "Certified native-normalized frozen top100 plus every eligible live candidate whose ID is below snapshot count, ordered by score descending then ID ascending. Frozen documents unchanged during insertion phase."
+  },
+  "live_top10_coverage": {
+    "all": {
+      "calls": 2624,
+      "calls_with_exact_live_top10": 32,
+      "calls_with_returned_live_top10": 32,
+      "exact_live_top10_occurrences": 32,
+      "returned_live_top10_occurrences": 32,
+      "correct_live_top10_occurrences": 32,
+      "live_top10_recall_when_present": 1.0,
+      "unique_exact_live_top10_ids": [
+        113575695,
+        113627846
+      ],
+      "unique_returned_live_top10_ids": [
+        113575695,
+        113627846
+      ],
+      "distinct_queries_with_exact_live_top10": 2
+    },
+    "during_ingestion": {
+      "calls": 2588,
+      "calls_with_exact_live_top10": 30,
+      "calls_with_returned_live_top10": 30,
+      "exact_live_top10_occurrences": 30,
+      "returned_live_top10_occurrences": 30,
+      "correct_live_top10_occurrences": 30,
+      "live_top10_recall_when_present": 1.0,
+      "unique_exact_live_top10_ids": [
+        113575695,
+        113627846
+      ],
+      "unique_returned_live_top10_ids": [
+        113575695,
+        113627846
+      ],
+      "distinct_queries_with_exact_live_top10": 2
+    },
+    "after_ingestion_tail": {
+      "calls": 36,
+      "calls_with_exact_live_top10": 2,
+      "calls_with_returned_live_top10": 2,
+      "exact_live_top10_occurrences": 2,
+      "returned_live_top10_occurrences": 2,
+      "correct_live_top10_occurrences": 2,
+      "live_top10_recall_when_present": 1.0,
+      "unique_exact_live_top10_ids": [
+        113575695,
+        113627846
+      ],
+      "unique_returned_live_top10_ids": [
+        113575695,
+        113627846
+      ],
+      "distinct_queries_with_exact_live_top10": 2
+    },
+    "by_live_id": [
+      {
+        "live_id": 113575695,
+        "source_id": 54945,
+        "query_ids": [
+          "2012431"
+        ],
+        "ordinals": [
+          46
+        ],
+        "sequences": [
+          1118,
+          1182,
+          1246,
+          1310,
+          1374,
+          1438,
+          1502,
+          1566,
+          1630,
+          1694,
+          1758,
+          1822,
+          1886,
+          1950,
+          2014,
+          2078,
+          2142,
+          2206,
+          2270,
+          2334,
+          2398,
+          2462,
+          2526,
+          2590
+        ],
+        "correctly_returned_occurrences": 24,
+        "first_snapshot_count": 113577070
+      },
+      {
+        "live_id": 113627846,
+        "source_id": 107096,
+        "query_ids": [
+          "2010280"
+        ],
+        "ordinals": [
+          49
+        ],
+        "sequences": [
+          2145,
+          2209,
+          2273,
+          2337,
+          2401,
+          2465,
+          2529,
+          2593
+        ],
+        "correctly_returned_occurrences": 8,
+        "first_snapshot_count": 113629294
+      }
+    ]
+  },
+  "top10_boundary_ambiguity": {
+    "threshold": 4e-06,
+    "threshold_basis": "Twice declared per-score validation tolerance 2e-6; conservative diagnostic, not a measured error bound for unreturned rows.",
+    "ambiguous_calls": 0,
+    "minimum_gap": 7.322727785386007e-05,
+    "minimum_example": {
+      "sequence": 52,
+      "ordinal": 68,
+      "query_id": "2036404",
+      "snapshot_count": 113523310,
+      "boundary_ids": [
+        73989362,
+        113088638
+      ],
+      "boundary_scores": [
+        0.563809650621431,
+        0.5637364233435771
+      ]
+    },
+    "exact_ties_at_boundary": 0
+  },
+  "fission_final_stats_from_report": {
+    "cells": 181,
+    "splits": 179,
+    "rewritten": 374727,
+    "records": 131072,
+    "largest_cell": 2043,
+    "owned_bytes": 300936,
+    "arena_bytes": 124809216,
+    "max_cells": 300000,
+    "split_total_ms": 217820.10635400284,
+    "split_max_ms": 3934.446401999332,
+    "last_split_ms": 607.1410819999874,
+    "pending_cells": 0,
+    "preparing": 0,
+    "queries_during_prepare": 386,
+    "delta_records": 1492,
+    "backpressure_waits": 0,
+    "scratch_bytes": 0,
+    "peak_scratch_bytes": 11811644,
+    "publishes": 179,
+    "publish_total_ms": 0.27038400061428547,
+    "publish_max_ms": 0.011071999557316303,
+    "last_publish_ms": 0.0006879996508359909,
+    "center_dim": 1024,
+    "center_bytes": 185344,
+    "center_allocated_bytes": 262144
+  },
+  "memory_from_ingestion_report": {
+    "rss_peak_bytes": 424648704,
+    "memory.max": 1999998976,
+    "memory.peak": 1999998976,
+    "memory.current": 1726726144,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 1877,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "memory_interpretation": "Peak reaches the rounded 2 GB cgroup limit; 1877 memory.max events indicate reclaim/pressure, with no OOM or swap. RSS alone does not include page cache.",
+  "target_checks": {
+    "dense_recall98_during_ingestion": true,
+    "served_p95_below400ms_during_ingestion": false,
+    "cgroup_peak_at_most2GB": true,
+    "joint_target_met": false
+  },
+  "limits": [
+    "41 repeated cycles are 64 distinct queries, not 2624 distinct queries.",
+    "Retained-cache trial only; opening, source reads, drain and oracle are outside served latency.",
+    "Only two distinct new IDs enter exact top10 in this panel: 32 observed calls demonstrate visibility but are limited coverage of semantic ranking for all 131072 inserts.",
+    "All-131072 metadata/vector correctness relies on the separate signed journal audit; this review only checks its provenance and internal agreement.",
+    "The adaptive live component grows from zero to 131072 rows beside a frozen 113520750-row base; this is not full-base repartitioning or a 1B measurement.",
+    "These results do not qualify CRUD, checkpoint/reopen or crash recovery; those require their separate final proof."
+  ],
+  "watchdog_extension_same_pid_and_invocation_verified": true
+}

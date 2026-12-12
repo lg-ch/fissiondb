@@ -1,0 +1,19 @@
+{
+  "unit": "fission-live4gb113m-run1-graph-only-oracle-20261206-a1.service",
+  "properties": {
+    "MainPID": "3403240",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:59:37 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-live4gb113m-run1-graph-only-oracle-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "f66ca26d63e34d298fd09f045a6fbd69"
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "created_ns": 1796589117048313346,
+  "scope": "Read-only ScalewayABBA,256measurements64distinctqueries, same source and candidates; no database or vector payload",
+  "files": [
+    {
+      "file": "scaleway-a5/report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/sidecar-comparison-a5-report.json",
+      "bytes": 21469,
+      "sha256": "06a7a3f81ba0fbee0639a3ad6d20cf2a3c82b5baa2189ceffdd9ef45f390efab"
+    },
+    {
+      "file": "scaleway-sidecar-a5-independent-audit-profile.json",
+      "source": "work/production-scale-20261206/scaleway/scaleway-sidecar-a5-independent-audit-profile.json",
+      "bytes": 1312,
+      "sha256": "bc1a714918b6646616c27ce96da8cef164dfec983b217507f956c0579f5de139"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/native-contract.json",
+      "bytes": 216,
+      "sha256": "d9f1979cfbbef11fea1a32f1cd63ff1e144236c0a0728f5a54bd5404b873fcd2"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/final-unit.json",
+      "bytes": 9268,
+      "sha256": "8fa1da937b79e1bce48560fce315834faba8d809cb7cd5463f8941f6e0b32c1e"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/baseline-report.json",
+      "bytes": 971,
+      "sha256": "f08f756f1c2318f217b96a0e1daa0428c88fa222b926f0b5aa9564d4aa0a6879"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/prepared-inputs.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/prepared-inputs.json",
+      "bytes": 7186,
+      "sha256": "b62e153968a30ba7c925dbc73b756fcee071039a2a05f98620c83141311018c0"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/terminal-unit-cgroup.json",
+      "bytes": 2654,
+      "sha256": "99287dd54874eee9ff2ae125101127cad1e343f8a1cd577c1f8a90c10c32d2ca"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/queries.jsonl",
+      "bytes": 100894,
+      "sha256": "ddf78de1e5e41ed5d96266f2176c4fbb70db666e412073d9043e97aebea1859d"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/launch.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/launch.json",
+      "bytes": 14419,
+      "sha256": "68f909052d345e7cecbf041833bc45b781d9ad6ebd3ca9df9048173d0b71c4e6"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/initialization.json",
+      "bytes": 616,
+      "sha256": "be8f580ce1725753dd94dead3fbb8f6e6854344b7ddd42f63104a8434e96b1f0"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/post-close.json",
+      "bytes": 377,
+      "sha256": "944afc3971914e3a94bf0f3836c7c0c69a98d7d4d0e2c7d85ca0ff3fb1a3674b"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/effective-limits-before.json",
+      "bytes": 412,
+      "sha256": "11576e8088a301ac5e07350a6415a985fe13d8c366a10188c0df2d6567d7b1d5"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/warmup.jsonl",
+      "bytes": 25174,
+      "sha256": "90c90e055b3358258880e0f92ef4709ae3d3f0d9a5a9b9d7befcec3f51b6d899"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/launch-result.json",
+      "bytes": 734,
+      "sha256": "d35700aee632c7b63e11211cb1c152449f1ab2b56cbb895b13f34687b0292eb3"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/config.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/config.json",
+      "bytes": 5389,
+      "sha256": "71bce832bc3b4286b92718c4003658525a483994513a8355270e100fb2f9c0d6"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/source-identities-before.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/source-identities-after.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-3/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-3/cache-pages-before-open.json",
+      "bytes": 2464,
+      "sha256": "028b0d00165abbaee1a1424d4c66cb7c56c142b31f12dec7b7659b1b38907a7f"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/native-contract.json",
+      "bytes": 215,
+      "sha256": "399156a952e558124363dc4e6b75fd8b0d968d010e36bfd44209235cf947e1dd"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/final-unit.json",
+      "bytes": 9269,
+      "sha256": "f443fbba716517bb51996afece5fbab9bbb54c11d4d89cf216c78a7fb9141c8c"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/baseline-report.json",
+      "bytes": 970,
+      "sha256": "6b8537a64f4e6201dc5e1c2dc2cee36b2b10f8c2dc4399b77b29f24384fcc10d"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/prepared-inputs.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/prepared-inputs.json",
+      "bytes": 7186,
+      "sha256": "14751eb58e49204f82103bf89f25d1937ab328e6ccaeb58cf395d3b03e0c156c"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/terminal-unit-cgroup.json",
+      "bytes": 2655,
+      "sha256": "4e6b8977e58b42bb13d11c1e94ab424d5a6063dc1beb451d9861aa60f2b7ba1c"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/queries.jsonl",
+      "bytes": 104354,
+      "sha256": "6f3038101c1a58e3d1a127d5999dd2ddd5f7c8d9d2786a37576ff581237b9338"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/launch.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/launch.json",
+      "bytes": 14414,
+      "sha256": "e1e612435f22f81ed4706fe3c4a10c7311bb1633810c44dcb2f1e698c9a4ac5e"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/initialization.json",
+      "bytes": 616,
+      "sha256": "f7ca05b42761c7f162b00bd9c1a8d9f390f846d5be91b09b59f355886b49f9dc"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/post-close.json",
+      "bytes": 377,
+      "sha256": "cc01fc859977c07425432d6984fe3e16611d0060c8971167f24462f0a2fb0945"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/effective-limits-before.json",
+      "bytes": 411,
+      "sha256": "d6abe9bc0c8c37a214a16c880abd1572ef6ab0548eefbb7bd692695b0839df9c"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/warmup.jsonl",
+      "bytes": 25951,
+      "sha256": "62ae244ed6348089fcf6d8263292b4fea1c1f3c111ac5e8620fbdbb49714217e"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/launch-result.json",
+      "bytes": 732,
+      "sha256": "d08c00f8bb581d68a2da124255e1cafdf22bc9b8d2c0a59f6ea220c02f8f53e2"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/config.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/config.json",
+      "bytes": 5385,
+      "sha256": "361965a58cb8805852be989c856885aaa6c7ea63bd2ab6a88426a452a751c25f"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/source-identities-before.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/source-identities-after.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-2/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-2/cache-pages-before-open.json",
+      "bytes": 2463,
+      "sha256": "a586f89c267635040890ca576e0c2763d880db281eed00cc1763a7900abbb3a1"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/native-contract.json",
+      "bytes": 215,
+      "sha256": "399156a952e558124363dc4e6b75fd8b0d968d010e36bfd44209235cf947e1dd"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/final-unit.json",
+      "bytes": 9269,
+      "sha256": "882a7db09c9e7572ee3559ecec761acf88a5fd692aa7deebd0ce0ff90c3195b1"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/baseline-report.json",
+      "bytes": 968,
+      "sha256": "8bbb421c68f71821b275ca284c54e975e57c931b4944ea6e69223a102873cf21"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/prepared-inputs.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/prepared-inputs.json",
+      "bytes": 7186,
+      "sha256": "1c1e045f02b30dbfa3e2db0b131dbb7da1724172ccfd468f5600931dc71e0572"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/terminal-unit-cgroup.json",
+      "bytes": 2655,
+      "sha256": "4b15b697bc55a3a88bf0bd7022652d6917dbc1eea73820bdf759ad83ac239191"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/queries.jsonl",
+      "bytes": 104364,
+      "sha256": "804997ff5e86ccffa3c544c3f78c1491f6159fafb6b0a06dea6b8d58d706a306"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/launch.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/launch.json",
+      "bytes": 14410,
+      "sha256": "c7495549d69e3ae2d129d7cb2c204db5e0ed9f084444c52f918550500bd014e6"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/initialization.json",
+      "bytes": 616,
+      "sha256": "c1331098ca6a047fe6ba9b4ecaaea9a353f29607aadec186eabe441922ef6043"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/post-close.json",
+      "bytes": 377,
+      "sha256": "2365ebf6686e862b9e8b7ba38fc1e9ef25ad8bcd1e799d8d231b9cfc86ab35fe"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/effective-limits-before.json",
+      "bytes": 411,
+      "sha256": "fa15c0d6841f114942b06ed38dfce9c9c7744ea77152f16094abffb3090fb8d5"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/warmup.jsonl",
+      "bytes": 25943,
+      "sha256": "9027e41e4cff46c7c4cbb9b9674dcd1cbd3583bb9b0cec8c9aaa3409a08f41d1"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/launch-result.json",
+      "bytes": 732,
+      "sha256": "da04fce9560fa40b9e94ba030b9a968eb276a668a651a4bbf0f702530b4c548c"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/config.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/config.json",
+      "bytes": 5385,
+      "sha256": "68c006b40906c9801bbabcab0b3385760895486db19c6c657c235bb4de5acdfd"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/source-identities-before.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/source-identities-after.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-on-a5-1/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-on-a5-1/cache-pages-before-open.json",
+      "bytes": 2466,
+      "sha256": "90416be646ecaa66b49e7bc4e714a81e413e5deb7d94f87da756acf782abba8b"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/native-contract.json",
+      "bytes": 216,
+      "sha256": "d9f1979cfbbef11fea1a32f1cd63ff1e144236c0a0728f5a54bd5404b873fcd2"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/final-unit.json",
+      "bytes": 9269,
+      "sha256": "e22607c5ffbf6fcd7d35a257e31539d24d3a9bbcc026ba23ebe9dc97e93eab80"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/baseline-report.json",
+      "bytes": 971,
+      "sha256": "178064526597c58ab9eb0e4b41a660d7d1231097e6c2cb09e49c1781cdc266e8"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/prepared-inputs.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/prepared-inputs.json",
+      "bytes": 7186,
+      "sha256": "7bbc8e3faed740ff26701ae12c4b662cf1639391f3dc9fbacae058191ae898e5"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/terminal-unit-cgroup.json",
+      "bytes": 2655,
+      "sha256": "9173d37bf24349236e9b0f53ed32c9dcaaec36fd47cb8fe03845a05665acbd61"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/queries.jsonl",
+      "bytes": 100894,
+      "sha256": "9cd31d9cddb89c183877dfebde75ad5546c0a6c4c23478b1b74c02cb2ba4cdf1"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/launch.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/launch.json",
+      "bytes": 14412,
+      "sha256": "eb18af4e7284d5f704d5a8b5b81ef0dcaabcec65c29eb9b007d5e4573c002aef"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/initialization.json",
+      "bytes": 616,
+      "sha256": "de9441a6d0b1368d4b4bda8b9bd6887305f76e0434581ca62c40215b6044a5e0"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/post-close.json",
+      "bytes": 377,
+      "sha256": "a82077c1e82a499652af217ff9f25a9d4bfe9e1a2d6c9826172f4ca1281dd4aa"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/effective-limits-before.json",
+      "bytes": 412,
+      "sha256": "72a75556d693654f51dc4b2097f452eafd33323beb0732a41108f73ecd51d684"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/warmup.jsonl",
+      "bytes": 25168,
+      "sha256": "dc9d4b732be01fcdeebad4df311f31ba6207186e05026d5473aa19a63b15247b"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/launch-result.json",
+      "bytes": 734,
+      "sha256": "a557c8e3ef11b2f8c1780dc393cfd81d4d9cf372d8be35959b13907efb6082da"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/config.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/config.json",
+      "bytes": 5389,
+      "sha256": "abd7d9261fb304fe2c4ef5864627e056fd73f76b98ae6c96779f27d3ec9dcba2"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/source-identities-before.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/source-identities-after.json",
+      "bytes": 2097,
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf"
+    },
+    {
+      "file": "scaleway-a5/baseline-ids-off-a5-0/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/baseline-ids-off-a5-0/cache-pages-before-open.json",
+      "bytes": 2462,
+      "sha256": "a470e88b48cdd680406342275c80c375725c5c9944edbaa1273062daa993d0f5"
+    },
+    {
+      "file": "scaleway-a5/preparation/sidecar-preparation-a5.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/native-sidecar-a5/sidecar-preparation-a5.json",
+      "bytes": 715,
+      "sha256": "255397377dfbac56ef08d346137fddcf3f85a774c5dc001a0259a9c0b4721ab4"
+    },
+    {
+      "file": "scaleway-a5/preparation/source-verification.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/native-sidecar-a5/source-verification.json",
+      "bytes": 6699,
+      "sha256": "5f72e9a0298abf46b32a63aece8ae9ded550f5122ae5849d092c757cbecb158e"
+    },
+    {
+      "file": "scaleway-a5/preparation/manifest.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/native-sidecar-a5/manifest.json",
+      "bytes": 3787,
+      "sha256": "281576d5c416e689da753334ac52a38739c6f99196586a2fd086a3d7c95aaed4"
+    },
+    {
+      "file": "scaleway-a5/preparation/sidecar-correctness-a5.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/native-sidecar-a5/sidecar-correctness-a5.json",
+      "bytes": 1069,
+      "sha256": "89e9867876134de3a12ef058012f56892baf2c3f7ae979417019ebf7574d9973"
+    },
+    {
+      "file": "scaleway-a5/sidecar-protocol-a5.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/sidecar-protocol-a5.json",
+      "bytes": 1537,
+      "sha256": "faa30830f3b099f01c326dbea9e337f942ad19ef0f463088002ac8a7fc86e490"
+    },
+    {
+      "file": "scaleway-a5/sidecar-a5-predeployment-v2.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/sidecar-a5-predeployment-v2.json",
+      "bytes": 1229,
+      "sha256": "d286e10ffe31467d1eccabccc523f84a2a9565155598dc87b89127ed27c9e767"
+    }
+  ]
+}

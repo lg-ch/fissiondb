@@ -1,0 +1,122 @@
+{
+  "status": "pass",
+  "checked_unix_ns": 1796507267665785439,
+  "immutable_source_identities_unchanged": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "device": 66306,
+      "inode": 195333294,
+      "bytes": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "ctime_ns": 1789344445675668233
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt",
+      "device": 66306,
+      "inode": 196870201,
+      "bytes": 43,
+      "mtime_ns": 1789509414037921585,
+      "ctime_ns": 1789509414037921585
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "device": 66306,
+      "inode": 196870169,
+      "bytes": 819200000,
+      "mtime_ns": 1789509413257085119,
+      "ctime_ns": 1789509413257085119
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "device": 66306,
+      "inode": 196870180,
+      "bytes": 1600008,
+      "mtime_ns": 1789509414034964097,
+      "ctime_ns": 1789509414034964097
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "device": 66306,
+      "inode": 196870193,
+      "bytes": 4096,
+      "mtime_ns": 1789509414037090389,
+      "ctime_ns": 1789509414037090389
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin",
+      "device": 66306,
+      "inode": 196870197,
+      "bytes": 29954363208,
+      "mtime_ns": 1789509413245014928,
+      "ctime_ns": 1789509413245014928
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.meta",
+      "device": 66306,
+      "inode": 196870175,
+      "bytes": 54,
+      "mtime_ns": 1789511367600019651,
+      "ctime_ns": 1794950857957715538
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "device": 66306,
+      "inode": 196870207,
+      "bytes": 16338743568,
+      "mtime_ns": 1789511367583019634,
+      "ctime_ns": 1794950857957715538
+    },
+    {
+      "path": "/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32",
+      "device": 66306,
+      "inode": 19170784,
+      "size": 454083000,
+      "mtime_ns": 1795119416199671358,
+      "ctime_ns": 1795119416199671358
+    },
+    {
+      "path": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64",
+      "device": 66306,
+      "inode": 19171212,
+      "size": 908166000,
+      "mtime_ns": 1795333906597770676,
+      "ctime_ns": 1795333906597770676
+    },
+    {
+      "path": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.valid8",
+      "device": 66306,
+      "inode": 19171213,
+      "size": 113520750,
+      "mtime_ns": 1795333906598770666,
+      "ctime_ns": 1795333906598770666
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+      "device": 66306,
+      "inode": 19173314,
+      "size": 38254,
+      "mtime_ns": 1795980107526166328,
+      "ctime_ns": 1795980107526166328
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/dense-truth.npz",
+      "device": 66306,
+      "inode": 19173362,
+      "size": 727830,
+      "mtime_ns": 1795980748886726657,
+      "ctime_ns": 1795980748886726657
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "device": 66306,
+      "inode": 195333294,
+      "size": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "ctime_ns": 1789344445675668233
+    }
+  ],
+  "native_library_and_23_dependencies_unchanged": true,
+  "base_tags_sha256": "1301a445231d6ed4b2bd263ba53e5bd1ac454bfac915e00044bd83b49017de89",
+  "truth_sha256": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d",
+  "source_validation": "Identity comparison for large original files, full SHA for new metadata and small code/reference artifacts; no new whole-vector hash scan."
+}

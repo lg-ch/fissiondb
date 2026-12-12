@@ -1,0 +1,47 @@
+{
+  "unit": "fission-runtime-extension-probe-20261205-a2-241224.service",
+  "test": "RuntimeMaxSec=3s to15s through drop-in and daemon-reload; sleep30 fixture only",
+  "before": {
+    "RuntimeMaxUSec": "3s",
+    "MainPID": "241226",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "ActiveEnterTimestampMonotonic": "4539116129",
+    "InvocationID": "584bcb59d3084b2ea9498b14a1cae5da"
+  },
+  "after_reload": {
+    "RuntimeMaxUSec": "15s",
+    "MainPID": "241226",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "ActiveEnterTimestampMonotonic": "4539116129",
+    "InvocationID": "584bcb59d3084b2ea9498b14a1cae5da"
+  },
+  "after_old_deadline": {
+    "RuntimeMaxUSec": "15s",
+    "MainPID": "241226",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "ActiveEnterTimestampMonotonic": "4539116129",
+    "InvocationID": "584bcb59d3084b2ea9498b14a1cae5da"
+  },
+  "after_new_deadline": {
+    "RuntimeMaxUSec": "15s",
+    "MainPID": "0",
+    "Result": "timeout",
+    "ExecMainStatus": "15",
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "ActiveEnterTimestampMonotonic": "4539116129",
+    "InvocationID": "584bcb59d3084b2ea9498b14a1cae5da"
+  },
+  "journal": "[ 4539.116244] promaxgb10-08ab systemd[10425]: Started fission-runtime-extension-probe-20261205-a2-241224.service - /usr/bin/sleep 30.\n[ 4554.225590] promaxgb10-08ab systemd[10425]: fission-runtime-extension-probe-20261205-a2-241224.service: Service reached runtime time limit. Stopping.\n[ 4554.226575] promaxgb10-08ab systemd[10425]: fission-runtime-extension-probe-20261205-a2-241224.service: Failed with result 'timeout'.\n",
+  "after_cleanup": "LoadState=not-found\nActiveState=inactive\n",
+  "drop_in_removed": true
+}

@@ -1,0 +1,23 @@
+{
+  "source": "work/production-scale-20261206/multiindex/benchmark-a1",
+  "source_sha256": "c77366bf41fbf8930ea2e9736564371de531f330bbd3ceba0c04d072ad54485a",
+  "query_sha256": "46109ea23b21804be1f72d9cb99fe361abfe6f83efd5e3629e89312a0d4b7f72",
+  "count": 32768,
+  "dimension": 64,
+  "distinct_queries": 64,
+  "hardware_affinity": [
+    5
+  ],
+  "hardware": {
+    "5": {
+      "cpu_capacity": "997",
+      "topology/core_id": "5",
+      "topology/cluster_id": "56",
+      "cpufreq/cpuinfo_max_freq": "3900000"
+    }
+  },
+  "oracle_seconds": 0.7767712119966745,
+  "policy": "per-index256/400 only; no validation retuning",
+  "workload": "64 queries x2 filters x4 repetitions per case; closed-loop; warm retained",
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/native-a1/libfission-generation.so"
+}

@@ -1,0 +1,11 @@
+{
+  "time_ns": 1796975375994515528,
+  "unit": "production-deep1b-crud-ordered-rank-20261211-a7.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "SubState": "exited",
+    "InvocationID": "330cffa2509f471abdd17f09f27f9531"
+  }
+}

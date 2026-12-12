@@ -1,0 +1,128 @@
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_multiwriter_batch_update_delete_and_replay ________________
+
+frozen_graph_engine = (PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/router.so'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/base.f16bin'))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-32/test_multiwriter_batch_update_0')
+
+    def test_multiwriter_batch_update_delete_and_replay(frozen_graph_engine, tmp_path):
+>       run_code(frozen_graph_engine,tmp_path,'''
+    with AnchorIndex(**kwargs) as idx:
+        assert prepare(idx._handle,64,16,128)==0
+        # These direct calls bypass the Python per-index writer lock and exercise
+        # mutable graph scratch with genuinely concurrent C callers.
+        _lib.anchor_index_insert.argtypes=[C.c_void_p,C.c_void_p,C.c_void_p,C.c_int,C.POINTER(C.c_uint32)]
+        def write(i):
+            doc=C.c_uint32();assert _lib.anchor_index_insert(idx._handle,x[i].ctypes.data,None,0,C.byref(doc))==0
+            return doc.value
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:ids=list(pool.map(write,range(32)))
+        assert sorted(ids)==list(range(5120,5152))
+        batch=idx.insert_batch(x[32:96],group_commit=True)
+        assert list(batch)==list(range(5152,5216))
+        idx.update(17,x[97],{'kind':'changed'});idx.delete(ids[7]);idx.delete(ids[7])
+        idx.set_metadata(ids[0],{'kind':'kept'})
+        s=snapshot(idx);assert s[0]==34 and s[1]==97 and s[5]==97 and s[6]==0,s
+        assert s[2]>0 and s[3]>0 and s[4]>0 and s[7]>=97*64,s
+        with idx.context(nprobe=64,rerank=6000) as query:
+            assert query.search(x[97],top_k=1)[0].tolist()==[17]
+            got=query.search(x[7],top_k=100)[0].tolist();assert ids[7] not in got
+        np.save(root/'ids.npy',ids)
+    with AnchorIndex(**kwargs) as idx:
+        assert snapshot(idx)[8]==0 # graph is derived and absent on reopen
+        assert idx.count==5216
+        with idx.context(nprobe=64,rerank=6000) as query:
+            assert query.search(x[97],top_k=1)[0].tolist()==[17]
+            for i in [0,31]:assert query.search(x[i],top_k=1)[0].tolist()==[ids[i]]
+            for i in [32,95]:assert query.search(x[i],top_k=1)[0].tolist()==[5120+i]
+            assert ids[7] not in query.search(x[7],top_k=100)[0]
+        assert prepare(idx._handle,64,16,128)==0
+        idx.compact()
+        with idx.context(nprobe=64,rerank=6000) as query:assert query.search(x[97],top_k=1)[0].tolist()==[17]
+    ''')
+
+tests/test_frozen_ingest_graph.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixture = (PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/router.so'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/base.f16bin'))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-32/test_multiwriter_batch_update_0')
+code = '\nwith AnchorIndex(**kwargs) as idx:\n    assert prepare(idx._handle,64,16,128)==0\n    # These direct calls bypass t...compact()\n    with idx.context(nprobe=64,rerank=6000) as query:assert query.search(x[97],top_k=1)[0].tolist()==[17]\n'
+args = ()
+library = PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/router.so')
+index = PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/index')
+base = PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/base.f16bin')
+
+    def run_code(fixture, tmp_path, code, *args):
+        library, index, base = fixture
+        env = dict(os.environ, PYTHONPATH=str(ROOT/'scripts'), FISSIONDB_ANCHOR_LIBRARY=str(library),
+                   OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', FISSIONDB_INGEST_THREADS='1')
+        result = subprocess.run([sys.executable, '-c', SETUP+code, str(tmp_path), str(index), str(base), *args],
+                                env=env, capture_output=True, text=True, timeout=120)
+>       assert result.returncode == 0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 38, in <module>
+E           File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 780, in context
+E             raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E         ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '-c', "\nimport concurrent.futures,ctypes as C,os,sys,numpy as np\nfrom pat...eters, memory limit or IO setup\')\nValueError: Cannot create context: invalid parameters, memory limit or IO setup\n').returncode
+
+tests/test_frozen_ingest_graph.py:73: AssertionError
+______________ test_unclosed_tail_and_invalid_batch_never_publish ______________
+
+frozen_graph_engine = (PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/router.so'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/base.f16bin'))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-32/test_unclosed_tail_and_invalid0')
+
+    def test_unclosed_tail_and_invalid_batch_never_publish(frozen_graph_engine, tmp_path):
+        run_code(frozen_graph_engine,tmp_path,'''
+    idx=AnchorIndex(**kwargs);assert prepare(idx._handle,64,16,128)==0
+    idx.insert_batch(x[:64],group_commit=True)
+    # Invoke native batch with a late NaN: some routes finish, no append occurs.
+    _lib.anchor_index_insert_batch.argtypes=[C.c_void_p,C.c_int,C.c_void_p,C.c_void_p,C.c_void_p,C.c_void_p,C.c_void_p,C.POINTER(C.c_uint32),C.POINTER(C.c_int)]
+    bad=x[64:68].copy();bad[-1,0]=np.nan;ids=(C.c_uint32*4)();committed=C.c_int(-1)
+    assert _lib.anchor_index_insert_batch(idx._handle,4,bad.ctypes.data,None,None,None,None,ids,C.byref(committed))==-1
+    assert committed.value==0 and idx.count==5184
+    idx.update(5,x[90],{'kind':'updated'});idx.delete(5121)
+    os._exit(0)
+    ''')
+>       run_code(frozen_graph_engine,tmp_path,'''
+    with AnchorIndex(**kwargs) as idx:
+        assert idx.count==5184 and snapshot(idx)[8]==0
+        with idx.context(nprobe=64,rerank=6000) as query:
+            assert query.search(x[90],top_k=1)[0].tolist()==[5]
+            assert query.search(x[63],top_k=1)[0].tolist()==[5183]
+            assert 5121 not in query.search(x[1],top_k=100)[0]
+    ''')
+
+tests/test_frozen_ingest_graph.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixture = (PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/router.so'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/base.f16bin'))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-32/test_unclosed_tail_and_invalid0')
+code = '\nwith AnchorIndex(**kwargs) as idx:\n    assert idx.count==5184 and snapshot(idx)[8]==0\n    with idx.context(nprobe...  assert query.search(x[63],top_k=1)[0].tolist()==[5183]\n        assert 5121 not in query.search(x[1],top_k=100)[0]\n'
+args = ()
+library = PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/router.so')
+index = PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/index')
+base = PosixPath('/tmp/pytest-of-chatelet/pytest-32/frozen-router0/base.f16bin')
+
+    def run_code(fixture, tmp_path, code, *args):
+        library, index, base = fixture
+        env = dict(os.environ, PYTHONPATH=str(ROOT/'scripts'), FISSIONDB_ANCHOR_LIBRARY=str(library),
+                   OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', FISSIONDB_INGEST_THREADS='1')
+        result = subprocess.run([sys.executable, '-c', SETUP+code, str(tmp_path), str(index), str(base), *args],
+                                env=env, capture_output=True, text=True, timeout=120)
+>       assert result.returncode == 0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 24, in <module>
+E           File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 780, in context
+E             raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E         ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '-c', "\nimport concurrent.futures,ctypes as C,os,sys,numpy as np\nfrom pat...eters, memory limit or IO setup\')\nValueError: Cannot create context: invalid parameters, memory limit or IO setup\n').returncode
+
+tests/test_frozen_ingest_graph.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_frozen_ingest_graph.py::test_multiwriter_batch_update_delete_and_replay
+FAILED tests/test_frozen_ingest_graph.py::test_unclosed_tail_and_invalid_batch_never_publish
+2 failed, 1 passed in 3.05s

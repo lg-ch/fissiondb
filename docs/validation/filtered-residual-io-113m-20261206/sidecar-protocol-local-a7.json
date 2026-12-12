@@ -1,0 +1,51 @@
+{
+  "time_ns": 1796589364312763637,
+  "scope": "Read-only exact sidecar I/O comparison after the steady SIMD worker and audit terminate. No production default change.",
+  "order": [
+    "off",
+    "on",
+    "on",
+    "off"
+  ],
+  "nprobe": 12288,
+  "rerank": 400,
+  "warmup_queries": 16,
+  "validation_queries": 64,
+  "same_frozen_cases_and_exact_oracles": true,
+  "memory_max": 4000000000,
+  "swap_max": 0,
+  "actual_affinity": [
+    5,
+    6
+  ],
+  "cpu_quota": "200000 100000",
+  "fresh_cgroup_each_pass": true,
+  "o_direct": true,
+  "native_context_memory": 1000000000,
+  "same_binary_both_modes": true,
+  "candidate_signature": "ordered routed ScId hash, pre-sort heap ScId hash, heap count, probe count",
+  "latency_includes": [
+    "exact metadata/filter compilation",
+    "sidecar ID reads/checks",
+    "selected code reads/scoring",
+    "exact vector rerank"
+  ],
+  "opening_copy_eviction_excluded_but_memory_included": true,
+  "gates": [
+    "no OOM/swap",
+    "source identities unchanged",
+    "same IDs/score bits/candidates/filter cardinality between all passes",
+    "64 unique frozen validation queries each pass"
+  ],
+  "no_adaptation_after_validation": true,
+  "source_archive_sha256": "f16398469ca6a53b03c1c0253ec1053b1f6e8ce030c035fe25eda9ee25b08384",
+  "cache_preparation": "Targeted POSIX_FADV_DONTNEED requested for every collection source, inside fresh cgroup; mincore zero required only when observable (owner or effective write access), otherwise residency explicitly unknown. No chmod/chown/global cache drop.",
+  "cache_probe_added_before_any_measurement_ns": 1796587402286126055,
+  "source_version": "a7",
+  "local_runner_version": "a7",
+  "memory_claim": "Observed cgroup peak including attributed cache; cannot certify complete cache charging for nonobservable sources",
+  "coalescence_max_gap_bytes": 16384,
+  "positions": "Retain only eligible record positions in original cell/record order during first scan; owned memory charged before I/O",
+  "counter8": "All requested code pages, including coalesced gaps",
+  "counter9": "Code pages not requested"
+}

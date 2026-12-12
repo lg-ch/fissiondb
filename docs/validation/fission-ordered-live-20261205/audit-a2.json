@@ -1,0 +1,29 @@
+{
+  "audited_utc": "2026-12-05T20:35:18.215723+00:00",
+  "status": "pass",
+  "git_head": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "scope": "native Fission synthetic functional evidence; not 113M/1B performance or recall",
+  "query_rows": 3059,
+  "distinct_acknowledged_prefixes": 431,
+  "first_prefix": 512,
+  "last_prefix": 110592,
+  "queries_at_final_size": 134,
+  "query_membership_unique_ids_finite_sorted_scores": true,
+  "recomputed_distribution": {
+    "count": 3059,
+    "p50_ms": 3.7652080000043497,
+    "p95_ms": 14.61212300000625,
+    "max_ms": 19.336641999871063
+  },
+  "query_rows_sha256": "110254379f4f4543ec88e996c536a9f83de1fa37cb9a905da848274d68820f29",
+  "source_and_loaded_binary_hashes_verified": 11,
+  "service_exit_success_verified": true,
+  "observed_cgroup_limits_and_no_oom_swap_verified": true,
+  "tests_passed": 176,
+  "limits": [
+    "One repeated synthetic query vector; no recall measurement.",
+    "Queries cover increasing acknowledged prefixes and final drain, not a fixed-size benchmark.",
+    "Memory peak was read after close/reopen and raw-evidence hashing, before final report serialization; post-exit systemd peak is unavailable.",
+    "The stress runner checks update/delete/reopen assertions; crash, HTTP and backup coverage comes from the test suite."
+  ]
+}

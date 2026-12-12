@@ -1,0 +1,135 @@
+{
+  "utc": "2026-12-06T16:42:05.505250+00:00",
+  "status": "reviewed-no-blocking-findings-for-bounded-pilot",
+  "reviewer": "generation_audit",
+  "scope": "Independent static review of experimental local two-bank generation publication, reader contract and timing. Not proof of sustained1000/s or15minfreshness. Native tests supplied by engine agent; independent pure helper/auditor tests executed here.",
+  "files": [
+    {
+      "path": "experiments/deferred_generation/format.inc",
+      "sha256": "cd0c92f7767adde8d748ede5dea1026b145e892c53dee2d978101155c2c260f3"
+    },
+    {
+      "path": "experiments/deferred_generation/open.inc",
+      "sha256": "26cf9e0eb3de8bfea6aa7af9522e5ab7dae883efa0617fb2a9d36f324009e5e0"
+    },
+    {
+      "path": "experiments/deferred_generation/export.inc",
+      "sha256": "34fff78468183a3fd1c2eaada0f95e4a9bfebe3bd34514d7eeb6f054814ce4de"
+    },
+    {
+      "path": "experiments/deferred_generation/README.md",
+      "sha256": "ef767362de41ea016327c4f9cb0277203ee4cee2ca8bd7ea313711d6580fce2e"
+    },
+    {
+      "path": "tests/test_deferred_generation.py",
+      "sha256": "fb20bbcf96ae2f430cf17b77428216ab7bcb716ab67b5bc7bbca7344c8a5068b"
+    },
+    {
+      "path": "src/anchor_live.c",
+      "sha256": "e05263e8930aa56e51936c34b062d207c05e7743b38174f38a18924a8a6aba43"
+    },
+    {
+      "path": "src/anchor_live_fission.inc",
+      "sha256": "4a768daab9f3c5c1fbafb713da52a40586b377fde66fc724c82bda6085e4cb20"
+    },
+    {
+      "path": "src/anchor_live_fission_capacity.inc",
+      "sha256": "940bca9e04ccc9c17d7919bf0f4618f1f52f7e76aa8d904bfb0bd1e74201cd88"
+    },
+    {
+      "path": "src/anchor_live_pack.inc",
+      "sha256": "395d25b00178aaa7430c5eef529a83da12b643c1139e7ba8faecccc37b1df49d"
+    },
+    {
+      "path": "src/anchor.c",
+      "sha256": "c162b12659700b749e6ac14bb8f281b3bd1e0478c4615e0a00c263684d423318"
+    },
+    {
+      "path": "src/anchor_live.h",
+      "sha256": "8ceb313a5868e18402da2a92ac876e8e8d6fab8ce61c3a0b9005f931cbec79ee"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/run.py",
+      "sha256": "85e7d3d6a3f09eb4e8d03f88409b8cabd4f60b51e72fbb6c942758d84ee9154f"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/reader.py",
+      "sha256": "2aafca3d2230b03c5417e0db197099a3ab1d4b9fb1e18f4b249d4bb1336b7525"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/generation.py",
+      "sha256": "c34229a028d116110059c5ca00d2e8c8a188b1c8e5673816ef0a956264d0b35e"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/protocol_helpers.py",
+      "sha256": "5c8bb177e8f88ba38a06cd1c6c537cb5b095de783b755c05d633d8a382815548"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/setup.py",
+      "sha256": "c0f158e93dd64547a9cdc8eb1b63ce277bb5394f12f99663dab4406e5f8c8493"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/launch.py",
+      "sha256": "21d722d97b58bbf898151a56ef2fba55da2e0af11a96933a56cfac64be8ce9b2"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/audit_trial.py",
+      "sha256": "c75affc0c9dc02a168cd6d5f4946331478b241f4bdbeaa173680eea4c7832052"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/test_audit_trial.py",
+      "sha256": "04fa806fa4feebb9c04cb65b0bfefde2ea007833e177d9b9f3d4c33fd70dee00"
+    }
+  ],
+  "checks": [
+    "writer->job->publish->live lock order prevents pressure-wait inversion",
+    "source/destination mutable inode aliases and hardlinks refused",
+    "old journal,code,state checksum validation before pending and mutation",
+    "pending durable before sealed payload mutation; fullfilefsync andsealrename+dirfsync before pendingremoval",
+    "strict prepared Fission load and readonlymutationreject; no reader worker, reroute orclosecheckpoint",
+    "old generation staysindependent until queriesfinish/close before bankreuse",
+    "original immutablebase-tags copied privately then shared betweenprivatebanks",
+    "one immutable offeredclock preservesarrivalqueue during blockedACK/export",
+    "memorylimitshared by parent andreader/loader children; openingandcacheincluded",
+    "fixedqueryparameters andpergeneration snapshotprefix logged"
+  ],
+  "limitations": [
+    "Local filesystem only; no networkreplica",
+    "Fullcodearena source+bank scans andoldhashverification remain",
+    "Fulllogicaljournal replay andderivedrowrewrite onreaderopen remain",
+    "Writer pauses during nativeexport; measured lockduration required",
+    "Nativepending failures preserve failedbank andrequire newdestination/recovery; no inplaceretriedfailedbank",
+    "Paced1000load is not measuredpeak>1000; finitepublishedthroughputincludeslastpublicationtail",
+    "Shorttrialcannotprove longtermboundedqueue or1Bmemorycapacity"
+  ],
+  "independent_tests": {
+    "protocol_helpers": {
+      "count": 10,
+      "result": "pass",
+      "evidence": "protocol-helper-tests.json"
+    },
+    "auditor_controls": {
+      "count": 10,
+      "result": "pass",
+      "command": "python3 -m pytest -q work/fission-delayed-publication-113m-20261206/test_audit_trial.py",
+      "stdout": ".......... [100%]\n10 passed in 0.14s\n",
+      "scenarios": [
+        "coherentbaseline",
+        "clockreset",
+        "earlyACK",
+        "mixedsnapshot",
+        "readerrebuild",
+        "earlybankreuse",
+        "OOM",
+        "sourcechange",
+        "falsevisiblerate",
+        "missingoracle"
+      ]
+    }
+  },
+  "followups": [
+    "Independent fulljournal andpergenerationnumericoracle remainsrequired after measurement",
+    "Runtime finalunit status+sourcehashes+memory+cgroup evidence required before auditpass",
+    "Percycle2sACKcatchupguard is experimental margin separate fromuser900sfreshness requirement"
+  ]
+}

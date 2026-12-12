@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/wheel-installed/fissiondb/libfissiondb_anchor.so",
+  "experimental_global_route": false,
+  "wheel_assets": [
+    "app.js",
+    "discover.css",
+    "discover.js",
+    "documents.js",
+    "index.html",
+    "style.css",
+    "vectors.css",
+    "vectors.js",
+    "workspace.css",
+    "workspace.js"
+  ],
+  "checks": [
+    "namespace IDs",
+    "pattern search",
+    "exact timestamp beyond2**53",
+    "int64max",
+    "vector+metadata update",
+    "context reuse after append",
+    "idempotent append",
+    "idempotent deletion",
+    "empty filter",
+    "reopen"
+  ]
+}

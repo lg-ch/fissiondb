@@ -1,0 +1,66 @@
+{
+  "status": "running",
+  "scope": "Private DEEP CRUD/fission qualification beside immutable measured artifacts.\n\nThis is functional validation using targeted predicates and ID constraints,\nnot ANN recall, throughput, served latency, or crash-recovery qualification.\nEvery mutation is confined to a fresh private overlay. Frozen vectors, index,\nresidual and measured metadata are read-only inputs, verified before/after.\n",
+  "count": 10000000,
+  "dimensions": 96,
+  "inputs": {
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/base.f16bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/base.f16bin",
+      "device": 2050,
+      "inode": 20709417,
+      "size": 1920000008,
+      "mtime_ns": 1796584564580705207,
+      "ctime_ns": 1796584564580705207
+    },
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/residual-a1/res512.bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/residual-a1/res512.bin",
+      "device": 2050,
+      "inode": 20709458,
+      "size": 1416413808,
+      "mtime_ns": 1796585701137882150,
+      "ctime_ns": 1796585701137882150
+    },
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/evaluation-a1/live/base-tags.bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/evaluation-a1/live/base-tags.bin",
+      "device": 2050,
+      "inode": 20774924,
+      "size": 45410838,
+      "mtime_ns": 1796586054067128713,
+      "ctime_ns": 1796586054111128682
+    }
+  },
+  "small_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/pilot10m-evaluation-a1/preparation.json": "67ca16641a5884afd7100958b4689b4764fee2cb49db19b964bd851534de62e4",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/meta.txt": "430f960f4b9479724911d16d04f43413803b07b784d7d6779a092f974ad93eb2",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/anchors.bin": "93962703c0b89db79d92e8c7f9d6bf3b932eeeb6ef563ef8bf9801cbe2f6bf53",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/offs.bin": "f893400f89a508c6828e0a508a985337389fab529954060ddc7c1668bac3c22a",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/scale.bin": "2ff12c8cfe35ade53b07ae3efe3a7a38ab3e20b4c02d013461abcc76a9f547aa",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/residual-a1/residual.meta": "438e14740a509d2b6a2ad0bfb88b04c97c73faa77dc9df167ec7e365ddfab8b1",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/evaluation-a1/live/ordered-fields.json": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/libfissiondb_anchor.so": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7"
+  },
+  "output": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/crud10m-a1",
+  "library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/libfissiondb_anchor.so",
+  "memory_max": 4000000000,
+  "nprobe": 1024,
+  "rerank": 400,
+  "bulk_count": 160,
+  "capacity": 64,
+  "source_code_sha256": "c14a797319c57f3be687d7c3404cf4bd47c935acf6d092f4f576bb195a29399f",
+  "initial_memory": {
+    "rss_peak_bytes": 34000896,
+    "memory.max": 3999997952,
+    "memory.peak": 19279872,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "started_ns": 1796586585838266821
+}

@@ -47,7 +47,7 @@ def decode_json(raw):
 def decode_text_fields(body):
     # Browsers send editor contents verbatim instead of passing exact integers
     # through JavaScript Number. The structured API remains available too.
-    for target in ('document','parameters','where','vector'):
+    for target in ('document','parameters','where','vector','metadata'):
         raw=target+'_json'
         if raw in body:
             if target in body:raise ValueError('Use only '+target+' or '+raw)
@@ -143,15 +143,19 @@ class Entry:
 
 
 class Catalog:
-    def __init__(self,roots,state,*,index_factory=None,query_executor=None,max_searches=2):
+    def __init__(self,roots,state,*,index_factory=None,query_executor=None,max_searches=2,search_workers=1,search_contexts=64):
         if type(max_searches) is not int or not 1<=max_searches<=16:
             raise ValueError('max_searches must be in [1,16]')
+        if type(search_workers) is not int or not 1<=search_workers<=16:raise ValueError('search_workers must be in [1,16]')
+        if type(search_contexts) is not int or not 1<=search_contexts<=256:raise ValueError('search_contexts must be in [1,256]')
+        self.search_workers=search_workers;self.search_contexts=search_contexts
         self.roots=[Path(r).resolve() for r in roots]
         if not self.roots:raise ValueError('At least one collection root is required')
         self.state_path=Path(state);self.entries={};self.jobs={};self.lock=threading.RLock()
         self.index_factory=index_factory;self.query_executor=query_executor
         self.search_slots=threading.BoundedSemaphore(max_searches)
         self.max_searches=max_searches;self.delete_plans={}
+        self.group_lock=threading.RLock();self.anchor_group=None;self.anchor_signature=None
         self.document_cursor_secret=os.urandom(32)
         self.pool=ThreadPoolExecutor(max_workers=2,thread_name_prefix='fission-admin')
         self.closing=False;self.started=time.time()
@@ -345,29 +349,39 @@ class Catalog:
             if mode!='vector':raise ValueError('This console backend supports vector search only; configure the text/hybrid runtime')
             if any((e.path/'collection.json').is_file() for e in entries):
                 raise ValueError('Convert legacy indexes before mixing collection engines in one search')
-            where=request.get('where')
-            if known and where:
-                where=known[0].validate_where(where)
-                if set(where)&set(known[0].ordered_fields):
-                    raise ValueError('Exact ordered filters require the mapped collection runtime')
-                where={k:(v['eq'] if 'eq' in v else v['in'] if 'in' in v else ('exists',)) for k,v in where.items()}
-            top=request.get('top_k',10);probes=request.get('nprobe');rerank=request.get('rerank',400)
-            if type(top) is not int or type(rerank) is not int or not 1<=top<=rerank<=10000:
-                raise ValueError('Invalid top_k or rerank budget')
-            if probes is not None and (type(probes) is not int or not 1<=probes<=65536):raise ValueError('Invalid probe budget')
-            from serve_anchors import native_where
-            began=time.perf_counter();hits=[];stats=[]
-            # One native context at a time per request: no unbounded fan-out.
-            for e in entries:
-                with e.guard:
-                    if not e.index or e.state!='loaded':raise ValueError('Load every selected index before searching')
-                    with e.index.context(nprobe=probes,rerank=rerank,threads=1) as query:
-                        ids,scores,detail=query.search(request['vector'],top_k=top,where=native_where(where))
-                hits.extend(dict(index=e.name,index_id=e.id,id=int(i),score=float(s)) for i,s in zip(ids,scores))
-                stats.append(dict(index_id=e.id,stats=detail))
-            hits.sort(key=lambda h:(-h['score'],h['index_id'],h['id']))
-            return dict(hits=hits[:top],indexes=[e.id for e in entries],stats=stats,wall_ms=(time.perf_counter()-began)*1000,mode=mode)
+            with self.group_lock:
+                if self.closing:raise ValueError('Console is stopping')
+                with self.lock:available=list(self.entries.values())
+                loaded=[e for e in available if e.index is not None and
+                        e.state=='loaded' and not (e.path/'collection.json').is_file()]
+                if any(e not in loaded for e in entries):
+                    raise ValueError('Load every selected index before searching')
+                if len({e.name for e in loaded})!=len(loaded):raise ValueError('Rename duplicate loaded index names before searching')
+                signature=tuple(sorted((e.id,e.name,id(e.index)) for e in loaded))
+                if self.anchor_signature!=signature:
+                    self._close_anchor_group()
+                    from .anchor_group import AnchorSearchGroup
+                    self.anchor_group=AnchorSearchGroup({e.name:e.index for e in loaded},
+                        mappings={e.name:self._mapping(e) for e in loaded},
+                        workers=self.search_workers,max_requests=self.max_searches,max_contexts=min(self.search_contexts,len(loaded)*self.search_workers))
+                    self.anchor_signature=signature
+                group=self.anchor_group
+                names={e.name:e.id for e in loaded}
+            # Unload may start here. The group's admission gate either retains
+            # all indexes until completion or rejects this request explicitly.
+            result=group.search(request['vector'],pattern=request.get('pattern','*'),
+                where=request.get('where') if known else anchor_where(entries[0],request.get('where')),top_k=request.get('top_k',10),
+                nprobe=request.get('nprobe'),rerank=request.get('rerank',400))
+            for hit in result['hits']:hit['index_id']=names[hit['index']]
+            result.update(indexes=[names[name] for name in result['indexes']],mode=mode)
+            return result
         finally:self.search_slots.release()
+
+    def _close_anchor_group(self):
+        # Caller holds group_lock. close() drains admitted requests before any
+        # underlying index can be unloaded, packed or flushed.
+        if self.anchor_group is not None:self.anchor_group.close()
+        self.anchor_group=None;self.anchor_signature=None
 
     def allowed(self,path):
         path=Path(path).expanduser().resolve()
@@ -419,6 +433,11 @@ class Catalog:
             mapping=self._mapping(e)
             result['mapping']=mapping.to_dict() if mapping is not None else None
             result['engine']='collection' if (e.path/'collection.json').is_file() else 'anchor'
+            result['visibility']='published' if result['engine']=='collection' else 'immediate'
+            result['ordered_fields']=dict(getattr(e.index,'ordered_fields',{})) if e.index else {}
+            result['capabilities']=dict(insert=True,update=True,delete=True,
+                custom_ids=result['engine']=='collection',publish=result['engine']=='collection',
+                deferred_replica=False)
             if e.index and e.state=='loaded':
                 native=e.index.stats();f=native.get('fission',{})
                 if result['engine']=='collection':
@@ -476,22 +495,24 @@ class Catalog:
                         from .collection import Collection
                         index=Collection(e.path)
                     else:index=AnchorIndex(e.path,e.path/'base.f16bin',live_dir=e.path/'live',residual_dir=e.path/'residual',auto_pack_bytes=0)
-                    with e.guard:e.index=index;e.state='loaded'
+                    with self.group_lock,e.guard:e.index=index;e.state='loaded'
                 elif action=='create':
                     e.state='creating'
                     from .anchors import AnchorIndex
                     if self.index_factory:index=self.index_factory(e.path,create=True,mapping=e.mapping,dim=int(body['dim']))
-                    elif e.mapping is not None:
+                    elif e.mapping is not None and body.get('engine')!='anchor':
                         from .collection import Collection
                         index=Collection.create(e.path,e.mapping)
-                    else:index=AnchorIndex.create(e.path,int(body['dim']),auto_pack_bytes=0)
+                    else:index=AnchorIndex.create(e.path,int(body['dim']),auto_pack_bytes=0,
+                        ordered_fields=dict(e.mapping.ordered_fields) if e.mapping else None)
                     if e.mapping is not None and not (e.path/'mapping.json').exists():
                         try:e.mapping.save(e.path/'mapping.json')
                         except BaseException:index.close();raise
-                    with e.guard:e.index=index;e.state='loaded'
+                    with self.group_lock,e.guard:e.index=index;e.state='loaded'
                 else:
-                    with e.guard:
+                    with self.group_lock,e.guard:
                         if not e.index:raise ValueError('Load the index first')
+                        self._close_anchor_group()
                         index=e.index
                         if action=='unload':e.index=None;e.state='unloading'
                         elif action in ('flush','pack'):e.state='flushing' if action=='flush' else 'packing'
@@ -518,6 +539,10 @@ class Catalog:
         name=str(body.get('name','')).strip()
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 _.-]{0,79}',name):raise ValueError('Use a short index name made of letters, digits, spaces, dots, dashes or underscores')
         mapping=IndexMapping.from_dict(body['mapping']) if 'mapping' in body else None
+        if body.get('engine') not in (None,'anchor','collection'):raise ValueError('Unknown collection engine')
+        if body.get('engine')=='collection' and mapping is None:raise ValueError('Mapped collections need a mapping')
+        if body.get('engine')=='anchor' and mapping and mapping.text_fields:
+            raise ValueError('Fission live accepts scalar metadata; use a mapped collection for full text')
         dim=body.get('dim',mapping.to_dict()['vector']['dimensions'] if mapping else None)
         if type(dim) is not int or not 1<=dim<=1024:raise ValueError('Dimension must be an integer in [1,1024]')
         if mapping is not None and dim!=mapping.to_dict()['vector']['dimensions']:
@@ -535,6 +560,7 @@ class Catalog:
     def close(self):
         with self.lock:self.closing=True
         self.pool.shutdown(wait=True)
+        with self.group_lock:self._close_anchor_group()
         for e in list(self.entries.values()):
             with e.guard:
                 if e.index:e.index.close();e.index=None
@@ -555,6 +581,40 @@ class ConsoleServer(ThreadingHTTPServer):
         finally:self.slots.release()
 
 
+def anchor_where(entry,where):
+    """Translate typed scalar predicates while retaining exact ordered fields."""
+    from serve_anchors import native_where
+    fields=getattr(entry.index,'ordered_fields',{})
+    mapping=entry.mapping
+    if mapping is None and (entry.path/'mapping.json').is_file():
+        from .mapping import IndexMapping
+        mapping=IndexMapping.load(entry.path/'mapping.json')
+    if mapping and where is not None:
+        where=mapping.validate_where(where)
+        for field in set(where)&set(mapping.ordered_fields):
+            if fields.get(field)!=mapping.ordered_fields[field]:raise ValueError('Native ordered metadata differs from mapping: '+field)
+        where={key:(value if key in fields else value['eq'] if 'eq' in value else
+                    value['in'] if 'in' in value else ('exists',)) for key,value in where.items()}
+    return native_where(where,ordered_fields=fields)
+
+
+def editable_document(entry,row):
+    """Return exact JSON for the editor; do not round integer metadata in JS."""
+    mapping=getattr(entry.index,'mapping',None) or entry.mapping
+    if mapping is None and (entry.path/'mapping.json').is_file():
+        from .mapping import IndexMapping
+        mapping=IndexMapping.load(entry.path/'mapping.json')
+    document=dict(row['metadata'])
+    if mapping:
+        if len(mapping.text_fields)>1:return None  # The combined body loses field boundaries.
+        if mapping.text_fields:document[mapping.text_fields[0]]=row.get('text','')
+        for field,spec in mapping.fields.items():
+            if spec.type=='boolean' and field in document and isinstance(document[field],str):
+                if document[field] not in ('true','false','True','False'):return None
+                document[field]=document[field].lower()=='true'
+    return json.dumps(document,ensure_ascii=False,allow_nan=False)
+
+
 def document_page(entry,body):
     if not entry.index or entry.state!='loaded':raise ValueError('Load the index and wait for maintenance first')
     start=body.get('start_id',0);limit=body.get('limit',50)
@@ -562,7 +622,7 @@ def document_page(entry,body):
     from serve_anchors import native_where
     began=time.perf_counter()
     mapped=(entry.path/'collection.json').is_file()
-    result=entry.index.documents(start_id=start,limit=limit,where=body.get('where') if mapped else native_where(body.get('where')))
+    result=entry.index.documents(start_id=start,limit=limit,where=body.get('where') if mapped else anchor_where(entry,body.get('where')))
     if mapped:
         result=dict(result,next_cursor=result.get('next_id'),has_more=result.get('next_id') is not None,
                     total=entry.index.count,typed_metadata=True,original_types_preserved=False)
@@ -597,7 +657,8 @@ class Handler(BaseHTTPRequestHandler):
             parts=urlsplit(self.path);path=unquote(parts.path)
             static={'/':'index.html','/app.js':'app.js','/documents.js':'documents.js','/style.css':'style.css',
                     '/workspace.js':'workspace.js','/workspace.css':'workspace.css',
-                    '/discover.js':'discover.js','/discover.css':'discover.css'}
+                    '/discover.js':'discover.js','/discover.css':'discover.css',
+                    '/vectors.js':'vectors.js','/vectors.css':'vectors.css'}
             if path in static:
                 filename=static[path];types={'html':'text/html; charset=utf-8','js':'text/javascript; charset=utf-8','css':'text/css; charset=utf-8'}
                 self.reply(200,(WEB/filename).read_bytes(),types[filename.split('.')[-1]]);return
@@ -621,6 +682,12 @@ class Handler(BaseHTTPRequestHandler):
                     result.update(dimension=entry.index.dim,vector_preview=entry.index.get_vector(doc_id)[:16].tolist(),
                                   typed_metadata=typed['typed_metadata'],filter_values=typed['filter_values'],
                                   index=entry.name,index_id=entry.id,original_types_preserved=False)
+                    if parse_qs(parts.query).get('vector')==['full']:
+                        result['vector']=entry.index.get_vector(doc_id).tolist()
+                        result['document_json']=editable_document(entry,result)
+                        result['editable_document']=result['document_json'] is not None
+                        if not result['editable_document']:
+                            result['edit_note']='The original fields cannot be reconstructed; provide a complete replacement document'
                 self.reply(200,result);return
             match=re.fullmatch(r'/api/indexes/([a-f0-9]{16})',path)
             if match:
@@ -663,7 +730,7 @@ class Handler(BaseHTTPRequestHandler):
                 request=compiled.to_dict()
                 request['pattern']=request.pop('index_pattern',request.get('pattern','*'))
                 self.reply(200,cat.search(request));return
-            m=re.fullmatch(r'/api/indexes/([a-f0-9]{16})/(load|unload|flush|pack|rename|remove|search|insert|documents|upsert|delete)',path)
+            m=re.fullmatch(r'/api/indexes/([a-f0-9]{16})/(load|unload|flush|pack|rename|remove|search|insert|documents|upsert|update|delete)',path)
             if not m:self.reply(404,{'error':'Unknown endpoint'});return
             e=cat.get(m[1]);action=m[2]
             if action in ('load','unload','flush','pack'):
@@ -681,19 +748,44 @@ class Handler(BaseHTTPRequestHandler):
                     result={'removed_from_catalog':True,'files_deleted':False}
                 elif action=='documents':
                     result=document_page(e,body)
-                elif action in ('upsert','delete'):
-                    if not e.index or e.state!='loaded' or not (e.path/'collection.json').is_file():
-                        raise ValueError('Load a mapped collection for document mutations')
-                    receipt=(e.index.delete(body['doc_id'],operation_id=body['operation_id']) if action=='delete' else
-                             e.index.upsert(body['doc_id'],body['vector'],body['document'],operation_id=body['operation_id']))
-                    e.disk_at=0;result=asdict(receipt) if is_dataclass(receipt) else receipt
+                elif action in ('upsert','update','delete'):
+                    if not e.index or e.state!='loaded':raise ValueError('Load the index and wait for maintenance first')
+                    doc_id=body.get('doc_id')
+                    if type(doc_id) is not int or not 0<=doc_id<2**32-1:raise ValueError('Invalid document ID')
+                    mapped=(e.path/'collection.json').is_file()
+                    if mapped:
+                        if action=='update':raise ValueError('Use upsert for a mapped collection')
+                        receipt=(e.index.delete(doc_id,operation_id=body['operation_id']) if action=='delete' else
+                                 e.index.upsert(doc_id,body['vector'],body['document'],operation_id=body['operation_id']))
+                        result=asdict(receipt) if is_dataclass(receipt) else receipt
+                    else:
+                        if action=='upsert':raise ValueError('Fission assigns IDs on insert; use update to replace an existing ID')
+                        if action=='delete':e.index.delete(doc_id)
+                        else:
+                            rows=e.index.documents(start_id=doc_id,limit=1)['rows']
+                            if not rows or rows[0]['id']!=doc_id:raise ValueError('Unknown or deleted document; insert a new document instead')
+                            metadata=body['document']
+                            mapping=cat._mapping(e)
+                            if mapping:
+                                metadata=mapping.validate_document(metadata)
+                                mapping.validate_vector(body['vector'])
+                            e.index.update(doc_id,body['vector'],metadata)
+                        result=dict(id=doc_id,durable=True,visible=True,visibility='immediate',operation=action)
+                    e.disk_at=0
                 elif action=='insert':
                     if not e.index or e.state!='loaded':raise ValueError('Load the index and wait for maintenance first')
                     if (e.path/'collection.json').is_file():raise ValueError('Use upsert with a document, vector and stable operation ID')
                     rows=body['vectors']
                     if not isinstance(rows,list) or not 1<=len(rows)<=256:raise ValueError('Insert 1..256 vectors per batch')
-                    ids=e.index.insert_batch(rows,body.get('metadata'),group_commit=True);e.disk_at=0
-                    result={'ids':ids.tolist()}
+                    metadata=body.get('metadata')
+                    mapping=cat._mapping(e)
+                    if mapping:
+                        metadata=[{} for _ in rows] if metadata is None else metadata
+                        if not isinstance(metadata,list):raise ValueError('Metadata must be an array')
+                        metadata=[mapping.validate_document(doc) for doc in metadata]
+                        for vector in rows:mapping.validate_vector(vector)
+                    ids=e.index.insert_batch(rows,metadata,idempotency_keys=body.get('idempotency_keys'),group_commit=True);e.disk_at=0
+                    result=dict(ids=ids.tolist(),durable=True,visible=True,visibility='immediate')
                 else:
                     if not e.index or e.state!='loaded':raise ValueError('Load the index and wait for maintenance first')
                     mapped=(e.path/'collection.json').is_file()
@@ -712,7 +804,7 @@ class Handler(BaseHTTPRequestHandler):
                             ids,scores,stats=e.index.search(vector=vector,text=body.get('text'),mode=mode,where=body.get('where'),top_k=top)
                         else:
                             with e.index.context(nprobe=probes,rerank=rerank,threads=1) as query:
-                                ids,scores,stats=query.search(vector,top_k=top,where=native_where(body.get('where')))
+                                ids,scores,stats=query.search(vector,top_k=top,where=anchor_where(e,body.get('where')))
                     finally:cat.search_slots.release()
                     result=dict(hits=[dict(id=int(i),score=float(s)) for i,s in zip(ids,scores)],stats=stats,
                                 wall_ms=(time.perf_counter()-started)*1000,includes_context_setup=not mapped,mode=mode)
@@ -726,7 +818,10 @@ def main():
     p.add_argument('--state',default=str(Path.home()/'.local/state/fissiondb/console.json'))
     p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=8090)
     p.add_argument('--discover',action='store_true');p.add_argument('--load',action='append',default=[])
-    a=p.parse_args();cat=Catalog(a.root,a.state)
+    p.add_argument('--search-workers',type=int,default=1,help='Global native pattern-search workers (1..16)')
+    p.add_argument('--search-contexts',type=int,default=64,help='Maximum cached native pattern-search contexts (1..256)')
+    p.add_argument('--max-searches',type=int,default=2,help='Maximum concurrent admitted requests (1..16)')
+    a=p.parse_args();cat=Catalog(a.root,a.state,search_workers=a.search_workers,search_contexts=a.search_contexts,max_searches=a.max_searches)
     if a.discover:cat.discover()
     for path in a.load:cat.job(cat.register(path),'load')
     server=ConsoleServer((a.host,a.port),cat,os.environ.get('FISSIONDB_API_KEY'))

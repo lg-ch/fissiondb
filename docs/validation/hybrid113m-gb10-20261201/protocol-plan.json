@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "created_utc": "2026-11-29",
+  "status": "Protocol and source inventory only; no full113M hybrid ground truth or benchmark launched by this task",
+  "scope": "Full113520750-document semantic+BM25+category+date validation on GB10 ARM and Scaleway EPYC AVX2; separate from the1M portability control",
+  "corpus": {
+    "documents": 113520750,
+    "dimension": 1024,
+    "stored_dtype": "float16",
+    "metric": "dot(normalized query, stored float16 document), matching current cascade reranker; not document-renormalized cosine",
+    "dataset_commit": "e78737fe92ac1b783211b705c12207ca75fcc9b7",
+    "base": {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "bytes": 232490496008,
+      "device": 66306,
+      "inode": 195333294,
+      "mtime_ns": 1789344445675668233
+    },
+    "base_sha256_historical": "ea524e78f48de11664acc2ae0558fd4f26c397f24700d5984fb389399e9584ea",
+    "cascade": {
+      "meta.bin": {
+        "path": "/home/chatelet/fission-cascade113m-20261117/cascade256/meta.bin",
+        "bytes": 233969072,
+        "device": 66306,
+        "inode": 19019215,
+        "mtime_ns": 1794951880369098293
+      },
+      "prefix.bin": {
+        "path": "/home/chatelet/fission-cascade113m-20261117/cascade256/prefix.bin",
+        "bytes": 8526471168,
+        "device": 66306,
+        "inode": 19019226,
+        "mtime_ns": 1794951879657080105
+      },
+      "suffix.bin": {
+        "path": "/home/chatelet/fission-cascade113m-20261117/cascade256/suffix.bin",
+        "bytes": 11248111616,
+        "device": 66306,
+        "inode": 19019230,
+        "mtime_ns": 1794951879657080105
+      }
+    },
+    "cells": 200000,
+    "remote_vector_root": "/home/ubuntu/fission-avx2-20261128/msmarco113m",
+    "remote_vectors_already_copied": true,
+    "document_id_space": "Global0-based fullbase row, range[0,113520750); every text rowid, raw metadata row and ANN result must use this same ID",
+    "text_source": "/root/mangrove-datasets/msmarco-e78737fe/passages_jsonl",
+    "text_alignment_gate": "Stream all60 shards, verify each shard count/global starts and every document body/ID mapping against the source alignment rules; freeze corpus-wide body/ID hashes. 1M cursor alignment is evidence for the method, not proof of the remaining112M rows."
+  },
+  "query_panel": {
+    "source": "/home/chatelet/fission-hybrid-filters-1m-20261122/panel.json",
+    "source_sha256": "19b46707929437d14a97d7db94363a00ec2fb1e6e658a57f7ed671bb3c8b7fa7",
+    "reuse": "Only query id,text,emb,split; remove1M-specific documents/preparation/present_qrels fields in new frozen manifest",
+    "queries": 80,
+    "calibration": 16,
+    "validation": 64,
+    "dimension": 1024,
+    "verified_now": {
+      "all_80_texts_equal_source": true,
+      "all_80_embeddings_equal_source": true,
+      "all_80_splits_equal_source": true,
+      "unique_query_ids": true,
+      "finite_nonzero_float32_vectors": true,
+      "original_query_source": "/root/mangrove-datasets/msmarco-e78737fe/queries_jsonl/queries.jsonl.gz",
+      "query_source_sha256": "78e4ea8df0ff355f5169bffc96a7828b4fdb2392eada0b11345ff2a118739d8d",
+      "split_path": "/root/mangrove-datasets/msmarco-e78737fe/query-split.json",
+      "split_sha256": "b630d1ee4007a5f89ac84bba6efc8b4b12e45eddd352cf3583bd00b5bbac38b2"
+    },
+    "ids": {
+      "calibration": [
+        "563799",
+        "3100625",
+        "2031771",
+        "842827",
+        "3045412",
+        "816390",
+        "1108500",
+        "1116388",
+        "854995",
+        "3047111",
+        "1102843",
+        "2004810",
+        "3100013",
+        "3100545",
+        "3100489",
+        "2029021"
+      ],
+      "validation": [
+        "3100533",
+        "3015502",
+        "693059",
+        "917605",
+        "3071509",
+        "2052583",
+        "1130665",
+        "1133169",
+        "323347",
+        "292792",
+        "1111577",
+        "276356",
+        "576538",
+        "2032626",
+        "2034676",
+        "3100335",
+        "1135564",
+        "1052210",
+        "891781",
+        "1109194",
+        "1114847",
+        "2040518",
+        "717323",
+        "2005861",
+        "3100302",
+        "1119637",
+        "3089840",
+        "315378",
+        "1104049",
+        "2006929",
+        "2012431",
+        "2048377",
+        "3081968",
+        "2010280",
+        "1103153",
+        "1106986",
+        "3100594",
+        "67637",
+        "1104024",
+        "2048830",
+        "964837",
+        "3002409",
+        "2002146",
+        "126670",
+        "3100282",
+        "2051304",
+        "3021100",
+        "1120094",
+        "3100325",
+        "3055822",
+        "2010057",
+        "2037251",
+        "2036404",
+        "2055737",
+        "2029269",
+        "3020401",
+        "3065726",
+        "2039513",
+        "2034771",
+        "629937",
+        "332000",
+        "252915",
+        "2055211",
+        "3100856"
+      ]
+    },
+    "validation_caveat": "Same64 real queries already used for1M studies; valid corpus-scale/crossarchitecture control, not a newly independent query holdout. Do not tune on these64 full113M outcomes.",
+    "workload600_alternative": "Do not use workload.npz as hybrid panel without independently joining its rows to published query text/embeddings. It contains vector GT top10, not a ready lexical oracle. The verified80-row panel removes that ambiguity.",
+    "qrels": "Optional relevance reporting only, requiring parent-document deduplication; qrels are not dense ANN ground truth and not exact RRF agreement."
+  },
+  "metadata": {
+    "origin": "Synthetic independent SplitMix64 attributes already built for all113520750 rows; not real MS MARCO categories or publication dates",
+    "fields": {
+      "bench_group2": {
+        "kind": "category",
+        "dtype": "<u4",
+        "path": "/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32",
+        "bytes": 454083000,
+        "sha256": "7b91dd006c3c0cd8fa40320978078d060797a0bc1fddf61f73c426c606187f59",
+        "presence_path": null,
+        "presence": "All rows present; 0xffffffff remains missing sentinel",
+        "category_map": {
+          "g0": 0,
+          "g1": 1
+        },
+        "native_path": "/home/chatelet/fission-cascade-categories-113m-20261119/columns/field-2.cat",
+        "native_bytes": 37860966,
+        "resident_directory_bytes": 6400136
+      },
+      "published_at": {
+        "kind": "timestamp",
+        "dtype": "<i8",
+        "path": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64",
+        "bytes": 908166000,
+        "sha256": "e912b6804f5f159464999e2983ed86e02e42d7984d7945cd5d4428d465c113dd",
+        "presence_path": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.valid8",
+        "presence_bytes": 113520750,
+        "presence_sha256": "c7a4d246a41d02c20d15a46f86c03a3881a782ca93c77f9e3f93cbd8476dd8b4",
+        "missing_count": 1134569,
+        "native_path": "/home/chatelet/fission-cascade-ranges-113m-20261122/columns/published_at.range",
+        "native_bytes": 1854067672,
+        "native_sha256": "e7b3fa3866f8a22a2dee9f699f91810b8276a36590393f17c19c8e390bab3597",
+        "resident_directory_bytes": 9600096
+      }
+    },
+    "generation_rules": {
+      "category": "Reuse existing full113M field-2.u32, seed1418746479442309006; never regenerate from1M local IDs",
+      "published_at": "946684800000000 + full113M field-10000.u32 *86400000000; 10000 day values",
+      "presence": "SplitMix64(global_document_id XOR9063801339898143489)%100 !=0",
+      "ordered_fields": {
+        "published_at": "timestamp"
+      }
+    },
+    "predicates": [
+      {
+        "id": "cat0-date100",
+        "where": {
+          "bench_group2": "g0",
+          "published_at": {
+            "gte": 1697760000000000,
+            "lt": 1706400000000000
+          }
+        },
+        "apply_to": "Half of the fixed80-query panel, selected by ordinal modulo2 independent of text/relevance",
+        "origin_case": "category-date",
+        "origin_predicate_index": 0,
+        "historical_eligible_count": 561625,
+        "historical_selectivity": 0.004947333417018474,
+        "eligible_count_status": "Recorded in old full113M exhaustive metadata study; recompute count and SHA256 of ascending <u4 eligible IDs before new full113M oracle",
+        "historical_truth_used_for": "Eligible count only; old top10 dense results are not reused"
+      },
+      {
+        "id": "cat1-date100",
+        "where": {
+          "bench_group2": "g1",
+          "published_at": {
+            "gte": 1429574400000000,
+            "lt": 1438214400000000
+          }
+        },
+        "apply_to": "Half of the fixed80-query panel, selected by ordinal modulo2 independent of text/relevance",
+        "origin_case": "category-date",
+        "origin_predicate_index": 1,
+        "historical_eligible_count": 561754,
+        "historical_selectivity": 0.0049484697731472,
+        "eligible_count_status": "Recorded in old full113M exhaustive metadata study; recompute count and SHA256 of ascending <u4 eligible IDs before new full113M oracle",
+        "historical_truth_used_for": "Eligible count only; old top10 dense results are not reused"
+      }
+    ],
+    "primary_case": "cat0-date100",
+    "secondary_case": "cat1-date100",
+    "predicate_requirements": [
+      "AND applied identically before top100 in semantic and lexical branches",
+      "Missing dates never match",
+      "Literal integer UTC microsecond bounds, inclusive gte and strict lt",
+      "Independent streamed raw-column evaluator produces eligible_count and ascending uint32 ID SHA256 for every case",
+      "Freeze raw field identities/hashes and both predicates before calibration"
+    ],
+    "sources": {
+      "category_manifest": {
+        "path": "/home/chatelet/fission-cascade-categories-113m-20261119/fields.json",
+        "sha256": "45b47949d1cf1043090e4d7e7adcd9b7c04ebe4dd4d658934660c9b1db2c0fdb"
+      },
+      "range_manifest": {
+        "path": "/home/chatelet/fission-cascade-ranges-113m-20261122/fields.json",
+        "sha256": "b1a59b18233a69962793e41daea02c2dbab8d670384b867ea8f2302936518a25"
+      },
+      "case_manifest": {
+        "path": "/home/chatelet/fission-cascade-ranges-113m-20261122/cases.json",
+        "sha256": "3fbffb191a6bd42beacd38f92ad944a855f0c0727efe885f62b377dd3135c6a4"
+      }
+    },
+    "case_assignment": {
+      "case_id": "cat_and_date",
+      "rule": "Frozen panel ordinal modulo2 alternates the two predicates: 8/8 calibration and32/32 validation. One semantic/BM25/RRF query per panel row, total80; not two independent80-query runs."
+    }
+  },
+  "exact_dense_reference": {
+    "implementation": "experiments/lexical_cascade/filtered_truth.py::exhaustive(base, queries, fields, cases, block_rows=8192, backend=\"cuda\")",
+    "readiness": "Reusable function supports arbitraryN and our raw category/timestamp fields. Its load_inputs/run CLI is fixture-specific and needs a dedicated113M orchestration manifest; do not point existing CLI at1M fixtures.",
+    "top_k": 100,
+    "corpus_rows_required": 113520750,
+    "queries": 80,
+    "cases": 1,
+    "scan": "Single sequential exhaustive pass over232490496008-byte fullbase, all80 query scores per8192-row block. Each query uses its frozen alternating category/date predicate; no ANN shortlist, cells or qrels.",
+    "arithmetic": "FP32 cuBLAS PEDANTIC, TF32 disabled, query normalization only; sampled independent CPUfloat64 error checked<=2e-6; ties score descending/document ID ascending",
+    "score_reference_validation": [
+      "Record max observed GPU vs float64 error and finite-vector checks",
+      "Check boundary score gaps; retain/report precision-sensitive ties rather than silently forcing ANN/ARM IDs into GT",
+      "Hash complete base/raw/presence streams; compare source identities before/after",
+      "Store IDs/scores/counts/eligible hashes, panel+fields+case hashes, arithmetic, source provenance, duration and resource counters"
+    ],
+    "gpu_dependency": "experiments/residual_cascade/category_truth.py::CudaPedantic using /usr/local/cuda/lib64/libcudart.so and libcublas.so on GB10; no GPU or GPU memory included in timed retrieval claim",
+    "cpu_fallback": "Same filtered_truth.exhaustive(...,backend=\"cpu\"), using float64 and exactly the same no-document-renormalization metric; BLOCK8192, BLAS threads explicitly bounded. scripts/fissiondb/ground_truth.py::exact_top_k is not drop-in because it renormalizes stored document vectors.",
+    "expected_compute_flops": 18599239680000,
+    "preparation_limits": {
+      "memory_max_bytes": 8000000000,
+      "swap_max_bytes": 0,
+      "separate_from_search_limit": true,
+      "block_rows": 8192,
+      "cpu_threads": 1,
+      "gpu_buffers_bytes": 36503552,
+      "host_vector_block_raw_bytes": 16777216,
+      "host_fp32_vector_block_bytes": 33554432,
+      "host_score_block_bytes": 2621440,
+      "note": "Buffer arithmetic excludes CUDA context, allocator, Python/NumPy and charged file cache; monitor actual RSS/cgroup throughout. No fullbase residency."
+    },
+    "cost_evidence": {
+      "historical_full113m_filtered_top10_cuda_seconds": 791.6550312158652,
+      "historical_queries": 80,
+      "historical_predicates": 6,
+      "historical_cgroup_peak_bytes": 1778589696,
+      "historical_maxrss_bytes": 805343232,
+      "historical_limit_bytes": 8000000000,
+      "source": "docs/validation/cascade-ranges-113m-20261122/truth.json",
+      "difference": "That oldrun renormalized document rows and top10; use only as cost evidence, never as current hybridGT.",
+      "historical1m_same_metric_top100_seconds": 8.405243447981775,
+      "linear113m_seconds_not_measurement": 954.1695401474772,
+      "planning_estimate_seconds": [
+        800,
+        1800
+      ],
+      "estimate_caveat": "Order of magnitude only, depending on metadata predicates, checksums and current NVMe load; not a promised duration. CPU fallback duration remains unmeasured."
+    }
+  },
+  "exact_lexical_reference": {
+    "implementation": "experiments/lexical_cascade/filtered_truth.py::RawFilteredFTS adapted to full113M snapshot and independently streamed eligible IDs",
+    "backend": "SQLite FTS5 bm25, all113520750 indexed documents contribute corpus statistics",
+    "top_k": 100,
+    "query_semantics": "Use identical _match(text,\"any\") tokenizer/expression as current public TextIndex; score=-rank, order rank ascending then globaldocumentID",
+    "filter_semantics": "WHERE postings MATCH ? AND EXISTS(SELECT1 FROM temp.allowed a WHERE a.id=postings.rowid) BEFORE ORDER BY rank,rowid LIMIT100. Do not postfilter an unfiltered top100 and do not rebuild FTS on only eligible documents.",
+    "preparation": "One file-backed TEMP table per frozen predicate, populated by bounded streaming rawmetadata checks and verified count/hash; no whole113M boolean-mask retention is needed. Temporary preparation may use8GB budget; never timed as retrieval.",
+    "snapshot_gate": "Full113M TextIndex.stats.documents exactly113520750, textgeneration recorded aftercomplete build; same orderedcoveringindex and documents/metadata onbothhosts; generation must NOT be hardcoded3912 from1M control. BMW rebuilt perarchitecture profile, corpus generation unchanged.",
+    "local_oracles": "Generate or verify exact FTS5 top100 on eachhost before timedpasses; report all ARM/x86 differences. NativeBMW must match its exact localFTS5 IDs/ranks/scores; do not reuse an ARM-only native projection or silentlyfallback.",
+    "cost": "FTS113M runtime/temp space unmeasured. Use pilot then explicitdeadline; preserve timeout/error, never remove slowqueries. All64 validation queries must have complete lexicalGT before acceptance."
+  },
+  "fusion_reference": {
+    "rank_window_dense": 100,
+    "rank_window_lexical": 100,
+    "rank_constant": 60,
+    "top_k": 10,
+    "formula": "Sum1/(60+one_based_rank) across lexical and dense branches, merge by sameglobalID, descending fusedscore then ascending ID",
+    "implementation": "experiments/lexical_cascade/bench_hybrid.py::rrf_reference",
+    "oracle": "Exact dense100 plus exact FTS5 BM25100 aftersamepredicate; exact relative to explicitly bounded100/100 fusion, not unbounded hybrid relevance",
+    "metrics": [
+      "semantic recall@10 and recall@100 vs exhaustive dense",
+      "nativeBMW exact agreement@100 with localFTS5",
+      "RRF exact-oracle agreement@10",
+      "returned predicate membership100%",
+      "ARM/x86 finalIDs/ranks, perbranchIDs/ranks, scoremaxerror and stage/IO/candidatecounters"
+    ],
+    "forbidden": [
+      "Reuse1M dense-truth.npz/reference.json asfull113MGT",
+      "Use old113M top10 cosineGT forcurrenttop100 rawf16metric",
+      "Call ANN result theexactreference",
+      "Report qrels NDCG/MRR asANN recall or RRFagreement"
+    ]
+  },
+  "calibration": {
+    "split": "Only16frozen calibration queries; sameconfiguration onbothhosts; do not choosehardware-specific recallsettings",
+    "grid_probes": [
+      1536,
+      3072,
+      6144
+    ],
+    "pool": 4000,
+    "rerank": 400,
+    "branch_windows": 100,
+    "rank_constant": 60,
+    "target": {
+      "mean_rrf_agreement_at10": 0.98,
+      "mean_semantic_recall_at10": 0.95
+    },
+    "selection": "One case cat_and_date. Choose smallest probe budget meeting both targets on all16 calibration queries; report eachpredicate subgroup of8 for transparency. Freeze configuration before64validation queries. If none passes, report target unmet at6144. Any additional pool/rerank tier must be declared and tested on calibration before opening validation; no post-holdout retuning.",
+    "historical_context": "6144 met98.125%semantic@10 foroldcategory/datepanel; notproof ofhybridtop100 quality.1536isfullunfilteredvectorbaseline.49152fromsparse1Mfixtureisnotautomaticallyportedto113M.",
+    "baseline": "Retain1536fixed-budget control and selectedconfiguration independently; do notpooldifferentbudgetsintoonepercentile",
+    "validation_policy": "All64queries retainedincludingmisses/outliers/timeouts; nofilter/queryselectionbyresults"
+  },
+  "measurement": {
+    "engine": "Current integrated fissiondb.text.TextIndex.hybrid_search + scripts/fissiondb/_cascade_query.py::StaticCascadeQuery",
+    "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+    "vector_io": "O_DIRECT forfull113M prefix/suffix/base, contiguouscells withoptionalverifiedprefixpages; samecelllayout/assignmentsonbothhosts",
+    "metadata_io": "Boundedbufferedmetadata; samecategory/datecolumnpayloads",
+    "cpu_threads": 1,
+    "cpu_affinity": "Oneexplicitphysicalcoreperhost; recordactualaffinity/CPUfreq/model/steal/backgroundIO",
+    "memory_max_bytes": 1000000000,
+    "swap_max_bytes": 0,
+    "cgroups": "Freshuniqueservice/cgroupforeachpass, nonceandlimitvalidated; no1GBclaimifparentgroupunboundedormultipasspeaksreused",
+    "sqlite_cache_bytes": 33554432,
+    "sqlite_readers": 4,
+    "passes": [
+      "retained-a",
+      "evicted-a",
+      "evicted-b",
+      "retained-b"
+    ],
+    "cache_policy": "Retainedusesboundedreuse; evictedflushesSQLitecachesandDONTNEEDtextdatabasebeforeeachquery. VectorO_DIRECTsameboth. NoSSDdevicecacheflushclaim.",
+    "query_order_seed": 221126,
+    "record": [
+      "fullqueryend-to-endmedian/p95/p99",
+      "lexical/vector/mergeCPUandwallbreakdown",
+      "logicalIO/physicalreadbytes andrequests",
+      "RSS andtotalcgroupcurrent/peakinclchargedcache",
+      "opening/preload/BMWrebuild separately",
+      "oom/swap/pressure/competingprocesses",
+      "perqueryIDs/scores/eligibility/GTagreement"
+    ],
+    "timing": "One actualhybridcall capturedbrancheswithoutsecondsearch; inputverification/preparation/cacheevictionoutsidequerytimer. Do notsumseparatecomponentbenchmarks ashybridlatency."
+  },
+  "copy_plan": {
+    "remote_private_root": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129",
+    "reuse_readonly_remote": [
+      "msmarco113m/base.f16bin",
+      "msmarco113m/cascade256/prefix.bin",
+      "msmarco113m/cascade256/suffix.bin"
+    ],
+    "copy_required": [
+      {
+        "source": "/home/chatelet/fission-cascade113m-20261117/cascade256/meta.bin",
+        "destination": "cascade256/meta.bin",
+        "bytes": 233969072,
+        "purpose": "Privatebindingonly; nevermutatereferencemeta"
+      },
+      {
+        "source": "/home/chatelet/fission-cascade-categories-113m-20261119/columns/field-2.cat",
+        "destination": "columns/bench_group2.cat",
+        "bytes": 37860966
+      },
+      {
+        "source": "/home/chatelet/fission-cascade-ranges-113m-20261122/columns/published_at.range",
+        "destination": "columns/published_at.rng",
+        "bytes": 1854067672
+      },
+      {
+        "source": "/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32",
+        "destination": "metadata/bench_group2.u32",
+        "bytes": 454083000
+      },
+      {
+        "source": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64",
+        "destination": "metadata/published_at.i64",
+        "bytes": 908166000
+      },
+      {
+        "source": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.valid8",
+        "destination": "metadata/published_at.present.u8",
+        "bytes": 113520750
+      },
+      {
+        "source": "/home/chatelet/fission-hybrid-filters-1m-20261122/panel.json",
+        "destination": "panel-source.json",
+        "bytes": 2621020
+      }
+    ],
+    "listed_payload_bytes_excluding_text_and_new_outputs": 3604288480,
+    "copy_after_creation": [
+      "frozen113Mpanel/cases/fields/manifests",
+      "full113Mdense-top100reference andprovenance",
+      "fullalignedtextsnapshotor60gzipshardsforremotebuild (parentownsstrategy)",
+      "codearchive andperhostlibrary hashes"
+    ],
+    "pages": {
+      "source_reference": "/home/chatelet/fission-cascade-category-speed-20261119/prefix-pages.bin",
+      "source_bytes": 16653352,
+      "action": "Rebuildnewprefix-pages-rebound.binafterprivatebinding; existingpagesbindoriginalmeta/prefixinode. No needtocopyoroverwriteoriginalpages."
+    },
+    "binding_safety": [
+      "VerifyalltransferredSHA256beforemutation",
+      "Useproductcollection_backup._rebind_filesonlyonprivatecopiedmeta/columns, withreadonlyexistingfullvectorpayloads",
+      "Verifycolumnpayloadbytesafter72andmetapayload96..-8unchangedbyrebind",
+      "BuildpageswithStaticCascadeQueryandsc_prefix_pages_buildonprivatepath",
+      "Freezeupdatedheaders,payloadhashes,library,DBgenerationandrowcountbeforesearch",
+      "Nevercopy1Msubsetprefix/suffixorlocal_to_globalmappingasfull113Mindex"
+    ],
+    "text_storage": "Parentowns26.919GBcompressedshardsandfull113Mtextbuildpilot; prior309-356GBlexicalestimateexcludestemporaries/WAL. Admissionrequiresactualpilot/free-spacecheck."
+  },
+  "pending_gates": [
+    "Independentfull113Mtext/vectoralignmentverified",
+    "Full113MFTS/BMWsnapshotbuiltandhashedwithalignedmetadata",
+    "Rawpredicatecounts/hashestestreamedandfrozen",
+    "Newfull113Mtop100denseGTcompletedandverified",
+    "ExactFTS5top100completedfor80querieswithalternatingpredicatesoneachhost",
+    "Calibrationselectedandfrozenusing16queriesonly",
+    "Privatecolumn/meta/pagebindingsverified",
+    "Timedsinglethread1GBABBAonbothhostscompletewithoutcompetingheavyjobs/OOM/swap"
+  ],
+  "source_code_sha256": {
+    "experiments/lexical_cascade/filtered_truth.py": "10e1a925db395ca661c54cfa823e2f06cab850bb9417a7411d527433694fcbf3",
+    "experiments/residual_cascade/category_truth.py": "7de900a794d75fa252722b371ff00aacb27885f6051d8d4690b84ee25cfd7a24",
+    "experiments/lexical_cascade/truth.py": "b067f7bbac176213c8e6f3023a056a7cd0deeca6585b86f5357b16b5ca1dfe38",
+    "experiments/lexical_cascade/bench_hybrid.py": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1",
+    "scripts/fissiondb/ground_truth.py": "b38612540ded5b99f83428428cf13a93d02e741b797a40c1ab72cd9494ee9284",
+    "scripts/fissiondb/_cascade_query.py": "d00b781232f58dfe44cb3af1a3a88ec5c70c460b97029be2b9b2c64fb4735743",
+    "scripts/fissiondb/text.py": "f53e75ad6e461e787ebc957fb59313a86207589da346debef6349c7d7709f21a"
+  },
+  "no_measurements_executed_by_this_plan": true,
+  "preparation_wrapper": {
+    "path": "work/scaleway-avx2-20261128/hybrid113m/prepare_truth.py",
+    "dense_cli": "python3 prepare_truth.py --dense --output ROOT --plan protocol-plan.json",
+    "lexical_cli": "python3 prepare_truth.py --lexical --output ROOT --text-db FULL113M_TEXT_DB --machine-label gb10|epyc [--expected-generation G --expected-database-sha256 SHA]",
+    "writes": "Only fresh outputs: panel/fields/cases, independent eligible u32files, dense NPZ/report/progress/code snapshot, and per-machine lexical references. All data sources readonly. Cgroup <=8GB and swap0 enforced; no benchmark launched by the wrapper.",
+    "metric": "dot(normalized query, storedfloat16 document), no document renormalization",
+    "helper_hash": "c331f15044791c50b806ecfeaa0f7b5dc3cb8234fab62278fbd633f9f27204ef",
+    "source_root": "Set FISSIONDB_SOURCE_ROOT to the full source checkout when the campaign script lives outside the worktree; imports and frozen project source snapshots use that root.",
+    "lexical_database_identity": "Per-machine reference stores database_identity (device/inode/size/mtime_ns), full SHA256 and sqlite_source_id after readonly FTS reference; timed queries verify identity without hashing the whole DB.",
+    "validated_without_corpus_run": [
+      "py_compile and CLI --help",
+      "Six-row independent filter/eligible/FTS helper smoke including missing values and strict date bounds",
+      "80 real query texts, embeddings and split verified against published local query source SHA256"
+    ]
+  }
+}

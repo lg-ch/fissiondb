@@ -1,0 +1,21 @@
+{
+  "unit": "fission-live4gb113m-run1-graph-only-journal-audit-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:59:31 CET",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 16:59:35 CET",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "5796389377654b50aea063045b49e85c"
+  },
+  "intentional_sigkill": false,
+  "terminal_memory_peak_not_used": "in-process cgroup memory.peak is authoritative"
+}

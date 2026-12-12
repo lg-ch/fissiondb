@@ -1,0 +1,21 @@
+{
+  "unit": "fission-frozen113m-run3-graph-journal-audit-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:24:09 CET",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 16:24:13 CET",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "716fdd5a14d24c72b6c0796c36371bc4"
+  },
+  "intentional_sigkill": false,
+  "terminal_memory_peak_not_used": "in-process cgroup memory.peak is authoritative"
+}

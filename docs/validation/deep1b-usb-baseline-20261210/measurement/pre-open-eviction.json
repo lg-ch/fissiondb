@@ -1,0 +1,6921 @@
+{
+  "status": "complete",
+  "method": "fsync readonly FD then POSIX_FADV_DONTNEED, targeted served files only",
+  "served_timer_excludes_this_phase": true,
+  "measurement_cgroup_includes_this_phase": true,
+  "files": [
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+      "before": {
+        "file_bytes": 192000000008,
+        "pages": 46875001,
+        "resident_pages": 465689,
+        "page_size": 4096,
+        "resident_page_bytes": 1907462144,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 192000000008,
+        "pages": 46875001,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/meta.txt",
+      "before": {
+        "file_bytes": 49,
+        "pages": 1,
+        "resident_pages": 1,
+        "page_size": 4096,
+        "resident_page_bytes": 4096,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 49,
+        "pages": 1,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/anchors.bin",
+      "before": {
+        "file_bytes": 268435456,
+        "pages": 65536,
+        "resident_pages": 65536,
+        "page_size": 4096,
+        "resident_page_bytes": 268435456,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 268435456,
+        "pages": 65536,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/offs.bin",
+      "before": {
+        "file_bytes": 4194312,
+        "pages": 1025,
+        "resident_pages": 1025,
+        "page_size": 4096,
+        "resident_page_bytes": 4198400,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 4194312,
+        "pages": 1025,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/scale.bin",
+      "before": {
+        "file_bytes": 512,
+        "pages": 1,
+        "resident_pages": 1,
+        "page_size": 4096,
+        "resident_page_bytes": 4096,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 512,
+        "pages": 1,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/residual.meta",
+      "before": {
+        "file_bytes": 70,
+        "pages": 1,
+        "resident_pages": 1,
+        "page_size": 4096,
+        "resident_page_bytes": 4096,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 70,
+        "pages": 1,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin",
+      "before": {
+        "file_bytes": 142343283744,
+        "pages": 34751779,
+        "resident_pages": 487680,
+        "page_size": 4096,
+        "resident_page_bytes": 1997537280,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 142343283744,
+        "pages": 34751779,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/base-tags.bin",
+      "before": {
+        "file_bytes": 4436576200,
+        "pages": 1083149,
+        "resident_pages": 1083149,
+        "page_size": 4096,
+        "resident_page_bytes": 4436578304,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 4436576200,
+        "pages": 1083149,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/live.log",
+      "before": {
+        "file_bytes": 64,
+        "pages": 1,
+        "resident_pages": 1,
+        "page_size": 4096,
+        "resident_page_bytes": 4096,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 64,
+        "pages": 1,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/ordered-fields.json",
+      "before": {
+        "file_bytes": 79,
+        "pages": 1,
+        "resident_pages": 1,
+        "page_size": 4096,
+        "resident_page_bytes": 4096,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      },
+      "after": {
+        "file_bytes": 79,
+        "pages": 1,
+        "resident_pages": 0,
+        "page_size": 4096,
+        "resident_page_bytes": 0,
+        "window_bytes": 1073741824,
+        "payload_read": false
+      }
+    }
+  ],
+  "readers_before": {
+    "status": "complete",
+    "uid": 1000,
+    "checked_processes": 563,
+    "uid_counts": {
+      "0": 362,
+      "998": 1,
+      "997": 1,
+      "116": 2,
+      "101": 2,
+      "117": 1,
+      "986": 1,
+      "991": 1,
+      "992": 1,
+      "103": 1,
+      "127": 2,
+      "112": 1,
+      "113": 1,
+      "109": 1,
+      "119": 1,
+      "999": 12,
+      "65532": 1,
+      "1001": 4,
+      "1000": 165,
+      "7": 1,
+      "123": 1
+    },
+    "readers": [],
+    "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-measure1b-20261210-a1.service",
+    "inaccessible_processes": [
+      {
+        "pid": 1,
+        "uid": 0,
+        "comm": "systemd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2,
+        "uid": 0,
+        "comm": "kthreadd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3,
+        "uid": 0,
+        "comm": "pool_workqueue_release",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 4,
+        "uid": 0,
+        "comm": "kworker/R-rcu_gp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 5,
+        "uid": 0,
+        "comm": "kworker/R-sync_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 6,
+        "uid": 0,
+        "comm": "kworker/R-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 7,
+        "uid": 0,
+        "comm": "kworker/R-slub_flushwq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 8,
+        "uid": 0,
+        "comm": "kworker/R-netns",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10,
+        "uid": 0,
+        "comm": "kworker/0:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 13,
+        "uid": 0,
+        "comm": "kworker/R-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 14,
+        "uid": 0,
+        "comm": "ksoftirqd/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 15,
+        "uid": 0,
+        "comm": "rcu_preempt",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 16,
+        "uid": 0,
+        "comm": "rcu_exp_par_gp_kthread_worker/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 17,
+        "uid": 0,
+        "comm": "rcu_exp_gp_kthread_worker",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 18,
+        "uid": 0,
+        "comm": "migration/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 19,
+        "uid": 0,
+        "comm": "idle_inject/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 20,
+        "uid": 0,
+        "comm": "cpuhp/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 21,
+        "uid": 0,
+        "comm": "cpuhp/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 22,
+        "uid": 0,
+        "comm": "idle_inject/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 23,
+        "uid": 0,
+        "comm": "migration/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 24,
+        "uid": 0,
+        "comm": "ksoftirqd/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 26,
+        "uid": 0,
+        "comm": "kworker/1:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 27,
+        "uid": 0,
+        "comm": "cpuhp/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 28,
+        "uid": 0,
+        "comm": "idle_inject/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 29,
+        "uid": 0,
+        "comm": "migration/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 30,
+        "uid": 0,
+        "comm": "ksoftirqd/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 32,
+        "uid": 0,
+        "comm": "kworker/2:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 33,
+        "uid": 0,
+        "comm": "cpuhp/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 34,
+        "uid": 0,
+        "comm": "idle_inject/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 35,
+        "uid": 0,
+        "comm": "migration/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 36,
+        "uid": 0,
+        "comm": "ksoftirqd/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 38,
+        "uid": 0,
+        "comm": "kworker/3:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 39,
+        "uid": 0,
+        "comm": "cpuhp/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 40,
+        "uid": 0,
+        "comm": "idle_inject/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 41,
+        "uid": 0,
+        "comm": "migration/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 42,
+        "uid": 0,
+        "comm": "ksoftirqd/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 44,
+        "uid": 0,
+        "comm": "kworker/4:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 45,
+        "uid": 0,
+        "comm": "cpuhp/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 46,
+        "uid": 0,
+        "comm": "idle_inject/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 47,
+        "uid": 0,
+        "comm": "migration/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 48,
+        "uid": 0,
+        "comm": "ksoftirqd/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 50,
+        "uid": 0,
+        "comm": "kworker/5:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 51,
+        "uid": 0,
+        "comm": "cpuhp/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 52,
+        "uid": 0,
+        "comm": "idle_inject/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 53,
+        "uid": 0,
+        "comm": "migration/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 54,
+        "uid": 0,
+        "comm": "ksoftirqd/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 56,
+        "uid": 0,
+        "comm": "kworker/6:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 57,
+        "uid": 0,
+        "comm": "cpuhp/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 58,
+        "uid": 0,
+        "comm": "idle_inject/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 59,
+        "uid": 0,
+        "comm": "migration/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 60,
+        "uid": 0,
+        "comm": "ksoftirqd/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 62,
+        "uid": 0,
+        "comm": "kworker/7:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 63,
+        "uid": 0,
+        "comm": "cpuhp/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 64,
+        "uid": 0,
+        "comm": "idle_inject/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 65,
+        "uid": 0,
+        "comm": "migration/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 66,
+        "uid": 0,
+        "comm": "ksoftirqd/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 68,
+        "uid": 0,
+        "comm": "kworker/8:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 69,
+        "uid": 0,
+        "comm": "cpuhp/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 70,
+        "uid": 0,
+        "comm": "idle_inject/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 71,
+        "uid": 0,
+        "comm": "migration/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 72,
+        "uid": 0,
+        "comm": "ksoftirqd/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 74,
+        "uid": 0,
+        "comm": "kworker/9:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 75,
+        "uid": 0,
+        "comm": "cpuhp/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 76,
+        "uid": 0,
+        "comm": "idle_inject/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 77,
+        "uid": 0,
+        "comm": "migration/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 78,
+        "uid": 0,
+        "comm": "ksoftirqd/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 80,
+        "uid": 0,
+        "comm": "kworker/10:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 81,
+        "uid": 0,
+        "comm": "rcu_exp_par_gp_kthread_worker/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 82,
+        "uid": 0,
+        "comm": "cpuhp/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 83,
+        "uid": 0,
+        "comm": "idle_inject/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 84,
+        "uid": 0,
+        "comm": "migration/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 85,
+        "uid": 0,
+        "comm": "ksoftirqd/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 87,
+        "uid": 0,
+        "comm": "kworker/11:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 88,
+        "uid": 0,
+        "comm": "cpuhp/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 89,
+        "uid": 0,
+        "comm": "idle_inject/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 90,
+        "uid": 0,
+        "comm": "migration/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 91,
+        "uid": 0,
+        "comm": "ksoftirqd/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 93,
+        "uid": 0,
+        "comm": "kworker/12:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 94,
+        "uid": 0,
+        "comm": "cpuhp/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 95,
+        "uid": 0,
+        "comm": "idle_inject/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 96,
+        "uid": 0,
+        "comm": "migration/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 97,
+        "uid": 0,
+        "comm": "ksoftirqd/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 99,
+        "uid": 0,
+        "comm": "kworker/13:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 100,
+        "uid": 0,
+        "comm": "cpuhp/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 101,
+        "uid": 0,
+        "comm": "idle_inject/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 102,
+        "uid": 0,
+        "comm": "migration/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 103,
+        "uid": 0,
+        "comm": "ksoftirqd/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 105,
+        "uid": 0,
+        "comm": "kworker/14:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 106,
+        "uid": 0,
+        "comm": "cpuhp/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 107,
+        "uid": 0,
+        "comm": "idle_inject/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 108,
+        "uid": 0,
+        "comm": "migration/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 109,
+        "uid": 0,
+        "comm": "ksoftirqd/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 111,
+        "uid": 0,
+        "comm": "kworker/15:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 112,
+        "uid": 0,
+        "comm": "cpuhp/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 113,
+        "uid": 0,
+        "comm": "idle_inject/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 114,
+        "uid": 0,
+        "comm": "migration/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 115,
+        "uid": 0,
+        "comm": "ksoftirqd/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 117,
+        "uid": 0,
+        "comm": "kworker/16:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 118,
+        "uid": 0,
+        "comm": "cpuhp/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 119,
+        "uid": 0,
+        "comm": "idle_inject/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 120,
+        "uid": 0,
+        "comm": "migration/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 121,
+        "uid": 0,
+        "comm": "ksoftirqd/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 123,
+        "uid": 0,
+        "comm": "kworker/17:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 124,
+        "uid": 0,
+        "comm": "cpuhp/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 125,
+        "uid": 0,
+        "comm": "idle_inject/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 126,
+        "uid": 0,
+        "comm": "migration/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 127,
+        "uid": 0,
+        "comm": "ksoftirqd/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 129,
+        "uid": 0,
+        "comm": "kworker/18:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 130,
+        "uid": 0,
+        "comm": "cpuhp/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 131,
+        "uid": 0,
+        "comm": "idle_inject/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 132,
+        "uid": 0,
+        "comm": "migration/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 133,
+        "uid": 0,
+        "comm": "ksoftirqd/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 135,
+        "uid": 0,
+        "comm": "kworker/19:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 139,
+        "uid": 0,
+        "comm": "kdevtmpfs",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 140,
+        "uid": 0,
+        "comm": "kworker/R-inet_frag_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 141,
+        "uid": 0,
+        "comm": "rcu_tasks_kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 142,
+        "uid": 0,
+        "comm": "rcu_tasks_rude_kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 143,
+        "uid": 0,
+        "comm": "rcu_tasks_trace_kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 144,
+        "uid": 0,
+        "comm": "kauditd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 145,
+        "uid": 0,
+        "comm": "khungtaskd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 146,
+        "uid": 0,
+        "comm": "oom_reaper",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 148,
+        "uid": 0,
+        "comm": "kworker/R-writeback",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 149,
+        "uid": 0,
+        "comm": "kcompactd0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 150,
+        "uid": 0,
+        "comm": "ksmd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 151,
+        "uid": 0,
+        "comm": "khugepaged",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 152,
+        "uid": 0,
+        "comm": "kworker/R-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 153,
+        "uid": 0,
+        "comm": "kworker/R-blkcg_punt_bio",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 154,
+        "uid": 0,
+        "comm": "kworker/R-kintegrityd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 157,
+        "uid": 0,
+        "comm": "kworker/u83:0-hci0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 159,
+        "uid": 0,
+        "comm": "kworker/0:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 160,
+        "uid": 0,
+        "comm": "kworker/R-tpm_dev_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 161,
+        "uid": 0,
+        "comm": "kworker/R-ata_sff",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 162,
+        "uid": 0,
+        "comm": "kworker/R-md",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 163,
+        "uid": 0,
+        "comm": "kworker/R-md_bitmap",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 164,
+        "uid": 0,
+        "comm": "kworker/R-edac-poller",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 166,
+        "uid": 0,
+        "comm": "kworker/R-devfreq_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 167,
+        "uid": 0,
+        "comm": "watchdogd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 169,
+        "uid": 0,
+        "comm": "kworker/R-quota_events_unbound",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 170,
+        "uid": 0,
+        "comm": "kworker/R-ffa_pcpu_irq_notification",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 171,
+        "uid": 0,
+        "comm": "kworker/19:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 173,
+        "uid": 0,
+        "comm": "kswapd0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 174,
+        "uid": 0,
+        "comm": "ecryptfs-kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 175,
+        "uid": 0,
+        "comm": "kworker/R-kthrotld",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 176,
+        "uid": 0,
+        "comm": "kworker/R-acpi_thermal_pm",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 181,
+        "uid": 0,
+        "comm": "hwrng",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 182,
+        "uid": 0,
+        "comm": "irq/29-arm-smmu-v3-evtq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 183,
+        "uid": 0,
+        "comm": "irq/30-arm-smmu-v3-priq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 185,
+        "uid": 0,
+        "comm": "irq/33-arm-smmu-v3-evtq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 186,
+        "uid": 0,
+        "comm": "irq/34-arm-smmu-v3-priq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 187,
+        "uid": 0,
+        "comm": "irq/37-arm-smmu-v3-evtq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 188,
+        "uid": 0,
+        "comm": "kworker/R-mld",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 189,
+        "uid": 0,
+        "comm": "kworker/R-ipv6_addrconf",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 190,
+        "uid": 0,
+        "comm": "kworker/6:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 191,
+        "uid": 0,
+        "comm": "kworker/R-kstrp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 199,
+        "uid": 0,
+        "comm": "kworker/u84:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 200,
+        "uid": 0,
+        "comm": "kworker/u85:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 205,
+        "uid": 0,
+        "comm": "irq/330-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 207,
+        "uid": 0,
+        "comm": "irq/333-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 208,
+        "uid": 0,
+        "comm": "irq/336-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 209,
+        "uid": 0,
+        "comm": "irq/335-pciehp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 210,
+        "uid": 0,
+        "comm": "irq/339-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 211,
+        "uid": 0,
+        "comm": "irq/338-pciehp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 212,
+        "uid": 0,
+        "comm": "irq/342-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 213,
+        "uid": 0,
+        "comm": "irq/341-pciehp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 214,
+        "uid": 0,
+        "comm": "irq/345-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 215,
+        "uid": 0,
+        "comm": "kworker/R-charger_manager",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 259,
+        "uid": 0,
+        "comm": "kworker/9:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 262,
+        "uid": 0,
+        "comm": "kworker/3:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 264,
+        "uid": 0,
+        "comm": "kworker/1:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 280,
+        "uid": 0,
+        "comm": "kworker/2:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 281,
+        "uid": 0,
+        "comm": "kworker/5:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 282,
+        "uid": 0,
+        "comm": "kworker/4:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 283,
+        "uid": 0,
+        "comm": "kworker/18:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 284,
+        "uid": 0,
+        "comm": "kworker/8:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 285,
+        "uid": 0,
+        "comm": "kworker/16:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 286,
+        "uid": 0,
+        "comm": "kworker/17:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 288,
+        "uid": 0,
+        "comm": "kworker/15:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 289,
+        "uid": 0,
+        "comm": "kworker/14:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 292,
+        "uid": 0,
+        "comm": "kworker/13:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 293,
+        "uid": 0,
+        "comm": "kworker/11:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 294,
+        "uid": 0,
+        "comm": "kworker/10:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 295,
+        "uid": 0,
+        "comm": "kworker/12:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 315,
+        "uid": 0,
+        "comm": "kworker/7:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 331,
+        "uid": 0,
+        "comm": "kworker/R-tls-strp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 371,
+        "uid": 0,
+        "comm": "kworker/R-nvme-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 391,
+        "uid": 0,
+        "comm": "kworker/R-nvme-reset-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 392,
+        "uid": 0,
+        "comm": "kworker/R-nvme-delete-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 393,
+        "uid": 0,
+        "comm": "kworker/R-nvme-auth-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 529,
+        "uid": 0,
+        "comm": "kworker/R-uas",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 530,
+        "uid": 0,
+        "comm": "scsi_eh_0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 531,
+        "uid": 0,
+        "comm": "kworker/R-scsi_tmf_0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 715,
+        "uid": 0,
+        "comm": "kworker/R-ib-comp-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 716,
+        "uid": 0,
+        "comm": "kworker/R-ib-comp-unb-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 717,
+        "uid": 0,
+        "comm": "kworker/R-ib_mcast",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 718,
+        "uid": 0,
+        "comm": "kworker/R-ib_nl_sa_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 757,
+        "uid": 0,
+        "comm": "kworker/R-raid5wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 830,
+        "uid": 0,
+        "comm": "jbd2/nvme0n1p2-8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 831,
+        "uid": 0,
+        "comm": "kworker/R-ext4-rsv-conversion",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 909,
+        "uid": 0,
+        "comm": "systemd-journal",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 938,
+        "uid": 0,
+        "comm": "kworker/R-rpciod",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 939,
+        "uid": 0,
+        "comm": "kworker/R-xprtiod",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 941,
+        "uid": 0,
+        "comm": "kworker/R-ipmi-msghandler-remove-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 943,
+        "uid": 0,
+        "comm": "kworker/R-kmpathd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 944,
+        "uid": 0,
+        "comm": "kworker/R-kmpath_handlerd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 952,
+        "uid": 0,
+        "comm": "multipathd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 955,
+        "uid": 0,
+        "comm": "systemd-udevd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 990,
+        "uid": 0,
+        "comm": "psimon",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1151,
+        "uid": 0,
+        "comm": "irq/195-pcie_hotplug",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1152,
+        "uid": 0,
+        "comm": "irq/196-pcie_hotplug",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1167,
+        "uid": 0,
+        "comm": "cppc_fie",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1249,
+        "uid": 0,
+        "comm": "kworker/R-cfg80211",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1365,
+        "uid": 0,
+        "comm": "nv_queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1366,
+        "uid": 0,
+        "comm": "nv_queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1367,
+        "uid": 0,
+        "comm": "nv_open_q",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1435,
+        "uid": 0,
+        "comm": "kworker/u83:2-hci0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1539,
+        "uid": 0,
+        "comm": "napi/phy0-0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1540,
+        "uid": 0,
+        "comm": "napi/phy0-0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1828,
+        "uid": 0,
+        "comm": "kworker/R-iw_cm_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1829,
+        "uid": 0,
+        "comm": "kworker/R-rdma_cm",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1837,
+        "uid": 0,
+        "comm": "kworker/R-iscsi_conn_cleanup",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1877,
+        "uid": 998,
+        "comm": "systemd-network",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2013,
+        "uid": 997,
+        "comm": "systemd-timesyn",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2029,
+        "uid": 0,
+        "comm": "blkmapd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2031,
+        "uid": 0,
+        "comm": "nfsdcld",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2124,
+        "uid": 0,
+        "comm": "accounts-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2126,
+        "uid": 116,
+        "comm": "avahi-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2127,
+        "uid": 0,
+        "comm": "bluetoothd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2128,
+        "uid": 101,
+        "comm": "dbus-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2129,
+        "uid": 0,
+        "comm": "dashboard-admin",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2130,
+        "uid": 117,
+        "comm": "dashboard-servi",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2134,
+        "uid": 0,
+        "comm": "fsidd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2136,
+        "uid": 986,
+        "comm": "gnome-remote-de",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2150,
+        "uid": 991,
+        "comm": "polkitd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2163,
+        "uid": 0,
+        "comm": "nvidia-persiste",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2168,
+        "uid": 0,
+        "comm": "rasdaemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2185,
+        "uid": 0,
+        "comm": "smartd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2192,
+        "uid": 0,
+        "comm": "switcheroo-cont",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2201,
+        "uid": 0,
+        "comm": "systemd-logind",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2205,
+        "uid": 0,
+        "comm": "udisksd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2228,
+        "uid": 116,
+        "comm": "avahi-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2229,
+        "uid": 0,
+        "comm": "NetworkManager",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2232,
+        "uid": 0,
+        "comm": "wpa_supplicant",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2298,
+        "uid": 992,
+        "comm": "systemd-resolve",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2310,
+        "uid": 103,
+        "comm": "rsyslogd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2375,
+        "uid": 0,
+        "comm": "ModemManager",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2583,
+        "uid": 0,
+        "comm": "mt76-tx phy0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2692,
+        "uid": 0,
+        "comm": "irq/399-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2694,
+        "uid": 0,
+        "comm": "irq/400-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2695,
+        "uid": 0,
+        "comm": "irq/401-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2696,
+        "uid": 0,
+        "comm": "irq/402-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2697,
+        "uid": 0,
+        "comm": "irq/403-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2698,
+        "uid": 0,
+        "comm": "irq/404-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2699,
+        "uid": 0,
+        "comm": "irq/405-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2700,
+        "uid": 0,
+        "comm": "irq/406-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2701,
+        "uid": 0,
+        "comm": "nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2702,
+        "uid": 0,
+        "comm": "nv_queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2703,
+        "uid": 0,
+        "comm": "nvidia-modeset/kthread_q",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2704,
+        "uid": 0,
+        "comm": "nvidia-modeset/deferred_close_kthread_q",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2706,
+        "uid": 127,
+        "comm": "lldpd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2711,
+        "uid": 0,
+        "comm": "rpc.idmapd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2728,
+        "uid": 0,
+        "comm": "run-cups-browse",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2733,
+        "uid": 0,
+        "comm": "run-cupsd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2750,
+        "uid": 0,
+        "comm": "containerd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2758,
+        "uid": 127,
+        "comm": "lldpd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2777,
+        "uid": 112,
+        "comm": "rpcbind",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2803,
+        "uid": 113,
+        "comm": "rpc.statd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2809,
+        "uid": 0,
+        "comm": "rpc.mountd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2810,
+        "uid": 0,
+        "comm": "cron",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3059,
+        "uid": 0,
+        "comm": "cupsd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3060,
+        "uid": 0,
+        "comm": "cups-proxyd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3065,
+        "uid": 0,
+        "comm": "run-cups-browse",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3069,
+        "uid": 0,
+        "comm": "dockerd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3074,
+        "uid": 0,
+        "comm": "lockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3122,
+        "uid": 0,
+        "comm": "gdm3",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3123,
+        "uid": 0,
+        "comm": "UVM global queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3124,
+        "uid": 0,
+        "comm": "UVM deferred release queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3125,
+        "uid": 0,
+        "comm": "UVM Tools Event Queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3147,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3148,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3149,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3150,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3151,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3152,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3153,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3154,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3227,
+        "uid": 109,
+        "comm": "rtkit-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3293,
+        "uid": 0,
+        "comm": "krfcommd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3868,
+        "uid": 119,
+        "comm": "colord",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4013,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4015,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4017,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4032,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4038,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4090,
+        "uid": 0,
+        "comm": "upowerd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4245,
+        "uid": 999,
+        "comm": "redis-server",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4252,
+        "uid": 65532,
+        "comm": "minio",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4263,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4272,
+        "uid": 1001,
+        "comm": "dumb-init",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4287,
+        "uid": 101,
+        "comm": "clickhouse-serv",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4572,
+        "uid": 0,
+        "comm": "docker-proxy",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4634,
+        "uid": 1001,
+        "comm": "MainThread",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4747,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4748,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4800,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4801,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4802,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4823,
+        "uid": 0,
+        "comm": "agetty",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5891,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5916,
+        "uid": 1001,
+        "comm": "dumb-init",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5951,
+        "uid": 0,
+        "comm": "docker-proxy",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5965,
+        "uid": 1001,
+        "comm": "next-server (v1",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 6091,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 6133,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 6305,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 9941,
+        "uid": 0,
+        "comm": "scsi_eh_1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 9942,
+        "uid": 0,
+        "comm": "kworker/R-scsi_tmf_1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 9943,
+        "uid": 0,
+        "comm": "usb-storage",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10039,
+        "uid": 0,
+        "comm": "scsi_eh_2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10040,
+        "uid": 0,
+        "comm": "kworker/R-scsi_tmf_2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10042,
+        "uid": 0,
+        "comm": "usb-storage",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10188,
+        "uid": 0,
+        "comm": "gdm-session-wor",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 10425,
+        "uid": 1000,
+        "comm": "systemd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 10429,
+        "uid": 1000,
+        "comm": "(sd-pam)",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 10552,
+        "uid": 0,
+        "comm": "fusermount3",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 11408,
+        "uid": 0,
+        "comm": "jbd2/sda2-8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 11409,
+        "uid": 0,
+        "comm": "kworker/R-ext4-rsv-conversion",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 100662,
+        "uid": 0,
+        "comm": "fwupd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2430681,
+        "uid": 0,
+        "comm": "psimon",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3015399,
+        "uid": 0,
+        "comm": "kworker/3:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3184469,
+        "uid": 0,
+        "comm": "kworker/10:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3322082,
+        "uid": 0,
+        "comm": "kworker/u82:1-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3336146,
+        "uid": 0,
+        "comm": "kworker/6:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3372237,
+        "uid": 0,
+        "comm": "kworker/14:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3382340,
+        "uid": 0,
+        "comm": "kworker/u82:3-flush-259:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3418489,
+        "uid": 0,
+        "comm": "kworker/12:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3462058,
+        "uid": 0,
+        "comm": "kworker/15:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3473121,
+        "uid": 0,
+        "comm": "kworker/u81:1-flush-8:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3482547,
+        "uid": 0,
+        "comm": "kworker/u80:2-mt76",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3498655,
+        "uid": 0,
+        "comm": "kworker/u80:0-mt76",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3515030,
+        "uid": 0,
+        "comm": "sleep",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3515984,
+        "uid": 0,
+        "comm": "kworker/17:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3518591,
+        "uid": 0,
+        "comm": "kworker/9:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3519811,
+        "uid": 0,
+        "comm": "kworker/4:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3527521,
+        "uid": 0,
+        "comm": "kworker/8:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3543002,
+        "uid": 0,
+        "comm": "kworker/u82:0-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3547883,
+        "uid": 0,
+        "comm": "kworker/2:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3548527,
+        "uid": 0,
+        "comm": "kworker/u81:0-ext4-rsv-conversion",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3566272,
+        "uid": 0,
+        "comm": "kworker/5:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3570483,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3580808,
+        "uid": 0,
+        "comm": "kworker/11:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3583646,
+        "uid": 0,
+        "comm": "kworker/u81:3-events_power_efficient",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3585519,
+        "uid": 0,
+        "comm": "kworker/1:1-mld",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3586061,
+        "uid": 0,
+        "comm": "kworker/18:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3586367,
+        "uid": 0,
+        "comm": "kworker/u82:2-flush-259:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3595112,
+        "uid": 0,
+        "comm": "kworker/7:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3597308,
+        "uid": 0,
+        "comm": "kworker/11:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3601820,
+        "uid": 0,
+        "comm": "kworker/19:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3602204,
+        "uid": 0,
+        "comm": "kworker/13:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3602970,
+        "uid": 0,
+        "comm": "kworker/0:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3604205,
+        "uid": 0,
+        "comm": "kworker/15:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3607907,
+        "uid": 0,
+        "comm": "kworker/18:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3609814,
+        "uid": 0,
+        "comm": "kworker/14:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3610469,
+        "uid": 0,
+        "comm": "kworker/9:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3610855,
+        "uid": 0,
+        "comm": "kworker/16:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3611049,
+        "uid": 0,
+        "comm": "kworker/2:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3611235,
+        "uid": 0,
+        "comm": "kworker/3:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3612495,
+        "uid": 0,
+        "comm": "kworker/4:0-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3612580,
+        "uid": 0,
+        "comm": "kworker/5:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3613953,
+        "uid": 0,
+        "comm": "kworker/u81:5-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3614393,
+        "uid": 0,
+        "comm": "kworker/17:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3614951,
+        "uid": 0,
+        "comm": "kworker/12:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3616008,
+        "uid": 0,
+        "comm": "kworker/7:1-cgroup_release",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3616281,
+        "uid": 0,
+        "comm": "kworker/8:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3618702,
+        "uid": 0,
+        "comm": "kworker/u82:4-writeback",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3618898,
+        "uid": 0,
+        "comm": "kworker/0:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3620127,
+        "uid": 0,
+        "comm": "kworker/6:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3620948,
+        "uid": 0,
+        "comm": "kworker/1:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3622529,
+        "uid": 0,
+        "comm": "kworker/19:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3623115,
+        "uid": 0,
+        "comm": "kworker/10:0-cgroup_free",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3623454,
+        "uid": 0,
+        "comm": "kworker/13:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3625509,
+        "uid": 0,
+        "comm": "kworker/16:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3629146,
+        "uid": 0,
+        "comm": "kworker/14:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3629552,
+        "uid": 0,
+        "comm": "kworker/5:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3629839,
+        "uid": 0,
+        "comm": "kworker/3:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3630414,
+        "uid": 0,
+        "comm": "kworker/18:0-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3630516,
+        "uid": 0,
+        "comm": "kworker/11:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3631639,
+        "uid": 0,
+        "comm": "kworker/u81:2-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3632937,
+        "uid": 0,
+        "comm": "kworker/9:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3634511,
+        "uid": 0,
+        "comm": "kworker/17:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3634514,
+        "uid": 0,
+        "comm": "kworker/12:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3634515,
+        "uid": 0,
+        "comm": "kworker/u80:1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3635058,
+        "uid": 0,
+        "comm": "kworker/7:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3639286,
+        "uid": 0,
+        "comm": "kworker/13:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3641102,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3641288,
+        "uid": 0,
+        "comm": "kworker/10:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3641821,
+        "uid": 0,
+        "comm": "kworker/6:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3913963,
+        "uid": 1000,
+        "comm": "ssh-agent",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4087353,
+        "uid": 0,
+        "comm": "snapd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4147088,
+        "uid": 0,
+        "comm": "cupsd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4147090,
+        "uid": 7,
+        "comm": "dbus",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4147091,
+        "uid": 123,
+        "comm": "cups-browsed",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      }
+    ],
+    "campaign_jobs": [],
+    "scope": "Point-in-time inspection of accessible process mappings/FDs, plus all readable named Fission service cgroups and native engine names",
+    "limitation": "Inaccessible mappings/FDs are not certified; no claim of global exclusion or continuous process inspection",
+    "paths": [
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/meta.txt",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/anchors.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/offs.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/scale.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/residual.meta",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/base-tags.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/live.log",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/ordered-fields.json"
+    ],
+    "payloads_read": false,
+    "command_lines_read": false,
+    "environments_read": false
+  },
+  "current_file": null,
+  "readers_after": {
+    "status": "complete",
+    "uid": 1000,
+    "checked_processes": 563,
+    "uid_counts": {
+      "0": 362,
+      "998": 1,
+      "997": 1,
+      "116": 2,
+      "101": 2,
+      "117": 1,
+      "986": 1,
+      "991": 1,
+      "992": 1,
+      "103": 1,
+      "127": 2,
+      "112": 1,
+      "113": 1,
+      "109": 1,
+      "119": 1,
+      "999": 12,
+      "65532": 1,
+      "1001": 4,
+      "1000": 165,
+      "7": 1,
+      "123": 1
+    },
+    "readers": [],
+    "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-measure1b-20261210-a1.service",
+    "inaccessible_processes": [
+      {
+        "pid": 1,
+        "uid": 0,
+        "comm": "systemd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2,
+        "uid": 0,
+        "comm": "kthreadd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3,
+        "uid": 0,
+        "comm": "pool_workqueue_release",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 4,
+        "uid": 0,
+        "comm": "kworker/R-rcu_gp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 5,
+        "uid": 0,
+        "comm": "kworker/R-sync_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 6,
+        "uid": 0,
+        "comm": "kworker/R-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 7,
+        "uid": 0,
+        "comm": "kworker/R-slub_flushwq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 8,
+        "uid": 0,
+        "comm": "kworker/R-netns",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10,
+        "uid": 0,
+        "comm": "kworker/0:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 13,
+        "uid": 0,
+        "comm": "kworker/R-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 14,
+        "uid": 0,
+        "comm": "ksoftirqd/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 15,
+        "uid": 0,
+        "comm": "rcu_preempt",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 16,
+        "uid": 0,
+        "comm": "rcu_exp_par_gp_kthread_worker/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 17,
+        "uid": 0,
+        "comm": "rcu_exp_gp_kthread_worker",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 18,
+        "uid": 0,
+        "comm": "migration/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 19,
+        "uid": 0,
+        "comm": "idle_inject/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 20,
+        "uid": 0,
+        "comm": "cpuhp/0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 21,
+        "uid": 0,
+        "comm": "cpuhp/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 22,
+        "uid": 0,
+        "comm": "idle_inject/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 23,
+        "uid": 0,
+        "comm": "migration/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 24,
+        "uid": 0,
+        "comm": "ksoftirqd/1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 26,
+        "uid": 0,
+        "comm": "kworker/1:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 27,
+        "uid": 0,
+        "comm": "cpuhp/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 28,
+        "uid": 0,
+        "comm": "idle_inject/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 29,
+        "uid": 0,
+        "comm": "migration/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 30,
+        "uid": 0,
+        "comm": "ksoftirqd/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 32,
+        "uid": 0,
+        "comm": "kworker/2:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 33,
+        "uid": 0,
+        "comm": "cpuhp/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 34,
+        "uid": 0,
+        "comm": "idle_inject/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 35,
+        "uid": 0,
+        "comm": "migration/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 36,
+        "uid": 0,
+        "comm": "ksoftirqd/3",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 38,
+        "uid": 0,
+        "comm": "kworker/3:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 39,
+        "uid": 0,
+        "comm": "cpuhp/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 40,
+        "uid": 0,
+        "comm": "idle_inject/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 41,
+        "uid": 0,
+        "comm": "migration/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 42,
+        "uid": 0,
+        "comm": "ksoftirqd/4",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 44,
+        "uid": 0,
+        "comm": "kworker/4:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 45,
+        "uid": 0,
+        "comm": "cpuhp/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 46,
+        "uid": 0,
+        "comm": "idle_inject/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 47,
+        "uid": 0,
+        "comm": "migration/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 48,
+        "uid": 0,
+        "comm": "ksoftirqd/5",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 50,
+        "uid": 0,
+        "comm": "kworker/5:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 51,
+        "uid": 0,
+        "comm": "cpuhp/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 52,
+        "uid": 0,
+        "comm": "idle_inject/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 53,
+        "uid": 0,
+        "comm": "migration/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 54,
+        "uid": 0,
+        "comm": "ksoftirqd/6",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 56,
+        "uid": 0,
+        "comm": "kworker/6:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 57,
+        "uid": 0,
+        "comm": "cpuhp/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 58,
+        "uid": 0,
+        "comm": "idle_inject/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 59,
+        "uid": 0,
+        "comm": "migration/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 60,
+        "uid": 0,
+        "comm": "ksoftirqd/7",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 62,
+        "uid": 0,
+        "comm": "kworker/7:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 63,
+        "uid": 0,
+        "comm": "cpuhp/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 64,
+        "uid": 0,
+        "comm": "idle_inject/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 65,
+        "uid": 0,
+        "comm": "migration/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 66,
+        "uid": 0,
+        "comm": "ksoftirqd/8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 68,
+        "uid": 0,
+        "comm": "kworker/8:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 69,
+        "uid": 0,
+        "comm": "cpuhp/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 70,
+        "uid": 0,
+        "comm": "idle_inject/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 71,
+        "uid": 0,
+        "comm": "migration/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 72,
+        "uid": 0,
+        "comm": "ksoftirqd/9",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 74,
+        "uid": 0,
+        "comm": "kworker/9:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 75,
+        "uid": 0,
+        "comm": "cpuhp/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 76,
+        "uid": 0,
+        "comm": "idle_inject/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 77,
+        "uid": 0,
+        "comm": "migration/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 78,
+        "uid": 0,
+        "comm": "ksoftirqd/10",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 80,
+        "uid": 0,
+        "comm": "kworker/10:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 81,
+        "uid": 0,
+        "comm": "rcu_exp_par_gp_kthread_worker/2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 82,
+        "uid": 0,
+        "comm": "cpuhp/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 83,
+        "uid": 0,
+        "comm": "idle_inject/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 84,
+        "uid": 0,
+        "comm": "migration/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 85,
+        "uid": 0,
+        "comm": "ksoftirqd/11",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 87,
+        "uid": 0,
+        "comm": "kworker/11:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 88,
+        "uid": 0,
+        "comm": "cpuhp/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 89,
+        "uid": 0,
+        "comm": "idle_inject/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 90,
+        "uid": 0,
+        "comm": "migration/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 91,
+        "uid": 0,
+        "comm": "ksoftirqd/12",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 93,
+        "uid": 0,
+        "comm": "kworker/12:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 94,
+        "uid": 0,
+        "comm": "cpuhp/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 95,
+        "uid": 0,
+        "comm": "idle_inject/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 96,
+        "uid": 0,
+        "comm": "migration/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 97,
+        "uid": 0,
+        "comm": "ksoftirqd/13",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 99,
+        "uid": 0,
+        "comm": "kworker/13:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 100,
+        "uid": 0,
+        "comm": "cpuhp/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 101,
+        "uid": 0,
+        "comm": "idle_inject/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 102,
+        "uid": 0,
+        "comm": "migration/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 103,
+        "uid": 0,
+        "comm": "ksoftirqd/14",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 105,
+        "uid": 0,
+        "comm": "kworker/14:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 106,
+        "uid": 0,
+        "comm": "cpuhp/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 107,
+        "uid": 0,
+        "comm": "idle_inject/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 108,
+        "uid": 0,
+        "comm": "migration/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 109,
+        "uid": 0,
+        "comm": "ksoftirqd/15",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 111,
+        "uid": 0,
+        "comm": "kworker/15:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 112,
+        "uid": 0,
+        "comm": "cpuhp/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 113,
+        "uid": 0,
+        "comm": "idle_inject/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 114,
+        "uid": 0,
+        "comm": "migration/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 115,
+        "uid": 0,
+        "comm": "ksoftirqd/16",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 117,
+        "uid": 0,
+        "comm": "kworker/16:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 118,
+        "uid": 0,
+        "comm": "cpuhp/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 119,
+        "uid": 0,
+        "comm": "idle_inject/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 120,
+        "uid": 0,
+        "comm": "migration/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 121,
+        "uid": 0,
+        "comm": "ksoftirqd/17",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 123,
+        "uid": 0,
+        "comm": "kworker/17:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 124,
+        "uid": 0,
+        "comm": "cpuhp/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 125,
+        "uid": 0,
+        "comm": "idle_inject/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 126,
+        "uid": 0,
+        "comm": "migration/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 127,
+        "uid": 0,
+        "comm": "ksoftirqd/18",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 129,
+        "uid": 0,
+        "comm": "kworker/18:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 130,
+        "uid": 0,
+        "comm": "cpuhp/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 131,
+        "uid": 0,
+        "comm": "idle_inject/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 132,
+        "uid": 0,
+        "comm": "migration/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 133,
+        "uid": 0,
+        "comm": "ksoftirqd/19",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 135,
+        "uid": 0,
+        "comm": "kworker/19:0H-events_highpri",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 139,
+        "uid": 0,
+        "comm": "kdevtmpfs",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 140,
+        "uid": 0,
+        "comm": "kworker/R-inet_frag_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 141,
+        "uid": 0,
+        "comm": "rcu_tasks_kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 142,
+        "uid": 0,
+        "comm": "rcu_tasks_rude_kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 143,
+        "uid": 0,
+        "comm": "rcu_tasks_trace_kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 144,
+        "uid": 0,
+        "comm": "kauditd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 145,
+        "uid": 0,
+        "comm": "khungtaskd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 146,
+        "uid": 0,
+        "comm": "oom_reaper",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 148,
+        "uid": 0,
+        "comm": "kworker/R-writeback",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 149,
+        "uid": 0,
+        "comm": "kcompactd0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 150,
+        "uid": 0,
+        "comm": "ksmd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 151,
+        "uid": 0,
+        "comm": "khugepaged",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 152,
+        "uid": 0,
+        "comm": "kworker/R-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 153,
+        "uid": 0,
+        "comm": "kworker/R-blkcg_punt_bio",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 154,
+        "uid": 0,
+        "comm": "kworker/R-kintegrityd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 157,
+        "uid": 0,
+        "comm": "kworker/u83:0-hci0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 159,
+        "uid": 0,
+        "comm": "kworker/0:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 160,
+        "uid": 0,
+        "comm": "kworker/R-tpm_dev_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 161,
+        "uid": 0,
+        "comm": "kworker/R-ata_sff",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 162,
+        "uid": 0,
+        "comm": "kworker/R-md",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 163,
+        "uid": 0,
+        "comm": "kworker/R-md_bitmap",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 164,
+        "uid": 0,
+        "comm": "kworker/R-edac-poller",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 166,
+        "uid": 0,
+        "comm": "kworker/R-devfreq_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 167,
+        "uid": 0,
+        "comm": "watchdogd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 169,
+        "uid": 0,
+        "comm": "kworker/R-quota_events_unbound",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 170,
+        "uid": 0,
+        "comm": "kworker/R-ffa_pcpu_irq_notification",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 171,
+        "uid": 0,
+        "comm": "kworker/19:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 173,
+        "uid": 0,
+        "comm": "kswapd0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 174,
+        "uid": 0,
+        "comm": "ecryptfs-kthread",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 175,
+        "uid": 0,
+        "comm": "kworker/R-kthrotld",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 176,
+        "uid": 0,
+        "comm": "kworker/R-acpi_thermal_pm",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 181,
+        "uid": 0,
+        "comm": "hwrng",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 182,
+        "uid": 0,
+        "comm": "irq/29-arm-smmu-v3-evtq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 183,
+        "uid": 0,
+        "comm": "irq/30-arm-smmu-v3-priq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 185,
+        "uid": 0,
+        "comm": "irq/33-arm-smmu-v3-evtq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 186,
+        "uid": 0,
+        "comm": "irq/34-arm-smmu-v3-priq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 187,
+        "uid": 0,
+        "comm": "irq/37-arm-smmu-v3-evtq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 188,
+        "uid": 0,
+        "comm": "kworker/R-mld",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 189,
+        "uid": 0,
+        "comm": "kworker/R-ipv6_addrconf",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 190,
+        "uid": 0,
+        "comm": "kworker/6:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 191,
+        "uid": 0,
+        "comm": "kworker/R-kstrp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 199,
+        "uid": 0,
+        "comm": "kworker/u84:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 200,
+        "uid": 0,
+        "comm": "kworker/u85:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 205,
+        "uid": 0,
+        "comm": "irq/330-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 207,
+        "uid": 0,
+        "comm": "irq/333-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 208,
+        "uid": 0,
+        "comm": "irq/336-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 209,
+        "uid": 0,
+        "comm": "irq/335-pciehp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 210,
+        "uid": 0,
+        "comm": "irq/339-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 211,
+        "uid": 0,
+        "comm": "irq/338-pciehp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 212,
+        "uid": 0,
+        "comm": "irq/342-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 213,
+        "uid": 0,
+        "comm": "irq/341-pciehp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 214,
+        "uid": 0,
+        "comm": "irq/345-aerdrv",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 215,
+        "uid": 0,
+        "comm": "kworker/R-charger_manager",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 259,
+        "uid": 0,
+        "comm": "kworker/9:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 262,
+        "uid": 0,
+        "comm": "kworker/3:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 264,
+        "uid": 0,
+        "comm": "kworker/1:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 280,
+        "uid": 0,
+        "comm": "kworker/2:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 281,
+        "uid": 0,
+        "comm": "kworker/5:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 282,
+        "uid": 0,
+        "comm": "kworker/4:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 283,
+        "uid": 0,
+        "comm": "kworker/18:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 284,
+        "uid": 0,
+        "comm": "kworker/8:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 285,
+        "uid": 0,
+        "comm": "kworker/16:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 286,
+        "uid": 0,
+        "comm": "kworker/17:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 288,
+        "uid": 0,
+        "comm": "kworker/15:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 289,
+        "uid": 0,
+        "comm": "kworker/14:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 292,
+        "uid": 0,
+        "comm": "kworker/13:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 293,
+        "uid": 0,
+        "comm": "kworker/11:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 294,
+        "uid": 0,
+        "comm": "kworker/10:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 295,
+        "uid": 0,
+        "comm": "kworker/12:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 315,
+        "uid": 0,
+        "comm": "kworker/7:1H-kblockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 331,
+        "uid": 0,
+        "comm": "kworker/R-tls-strp",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 371,
+        "uid": 0,
+        "comm": "kworker/R-nvme-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 391,
+        "uid": 0,
+        "comm": "kworker/R-nvme-reset-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 392,
+        "uid": 0,
+        "comm": "kworker/R-nvme-delete-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 393,
+        "uid": 0,
+        "comm": "kworker/R-nvme-auth-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 529,
+        "uid": 0,
+        "comm": "kworker/R-uas",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 530,
+        "uid": 0,
+        "comm": "scsi_eh_0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 531,
+        "uid": 0,
+        "comm": "kworker/R-scsi_tmf_0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 715,
+        "uid": 0,
+        "comm": "kworker/R-ib-comp-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 716,
+        "uid": 0,
+        "comm": "kworker/R-ib-comp-unb-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 717,
+        "uid": 0,
+        "comm": "kworker/R-ib_mcast",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 718,
+        "uid": 0,
+        "comm": "kworker/R-ib_nl_sa_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 757,
+        "uid": 0,
+        "comm": "kworker/R-raid5wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 830,
+        "uid": 0,
+        "comm": "jbd2/nvme0n1p2-8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 831,
+        "uid": 0,
+        "comm": "kworker/R-ext4-rsv-conversion",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 909,
+        "uid": 0,
+        "comm": "systemd-journal",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 938,
+        "uid": 0,
+        "comm": "kworker/R-rpciod",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 939,
+        "uid": 0,
+        "comm": "kworker/R-xprtiod",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 941,
+        "uid": 0,
+        "comm": "kworker/R-ipmi-msghandler-remove-wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 943,
+        "uid": 0,
+        "comm": "kworker/R-kmpathd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 944,
+        "uid": 0,
+        "comm": "kworker/R-kmpath_handlerd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 952,
+        "uid": 0,
+        "comm": "multipathd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 955,
+        "uid": 0,
+        "comm": "systemd-udevd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 990,
+        "uid": 0,
+        "comm": "psimon",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1151,
+        "uid": 0,
+        "comm": "irq/195-pcie_hotplug",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1152,
+        "uid": 0,
+        "comm": "irq/196-pcie_hotplug",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1167,
+        "uid": 0,
+        "comm": "cppc_fie",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1249,
+        "uid": 0,
+        "comm": "kworker/R-cfg80211",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1365,
+        "uid": 0,
+        "comm": "nv_queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1366,
+        "uid": 0,
+        "comm": "nv_queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1367,
+        "uid": 0,
+        "comm": "nv_open_q",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1435,
+        "uid": 0,
+        "comm": "kworker/u83:2-hci0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1539,
+        "uid": 0,
+        "comm": "napi/phy0-0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1540,
+        "uid": 0,
+        "comm": "napi/phy0-0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1828,
+        "uid": 0,
+        "comm": "kworker/R-iw_cm_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1829,
+        "uid": 0,
+        "comm": "kworker/R-rdma_cm",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1837,
+        "uid": 0,
+        "comm": "kworker/R-iscsi_conn_cleanup",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 1877,
+        "uid": 998,
+        "comm": "systemd-network",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2013,
+        "uid": 997,
+        "comm": "systemd-timesyn",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2029,
+        "uid": 0,
+        "comm": "blkmapd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2031,
+        "uid": 0,
+        "comm": "nfsdcld",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2124,
+        "uid": 0,
+        "comm": "accounts-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2126,
+        "uid": 116,
+        "comm": "avahi-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2127,
+        "uid": 0,
+        "comm": "bluetoothd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2128,
+        "uid": 101,
+        "comm": "dbus-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2129,
+        "uid": 0,
+        "comm": "dashboard-admin",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2130,
+        "uid": 117,
+        "comm": "dashboard-servi",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2134,
+        "uid": 0,
+        "comm": "fsidd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2136,
+        "uid": 986,
+        "comm": "gnome-remote-de",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2150,
+        "uid": 991,
+        "comm": "polkitd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2163,
+        "uid": 0,
+        "comm": "nvidia-persiste",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2168,
+        "uid": 0,
+        "comm": "rasdaemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2185,
+        "uid": 0,
+        "comm": "smartd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2192,
+        "uid": 0,
+        "comm": "switcheroo-cont",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2201,
+        "uid": 0,
+        "comm": "systemd-logind",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2205,
+        "uid": 0,
+        "comm": "udisksd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2228,
+        "uid": 116,
+        "comm": "avahi-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2229,
+        "uid": 0,
+        "comm": "NetworkManager",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2232,
+        "uid": 0,
+        "comm": "wpa_supplicant",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2298,
+        "uid": 992,
+        "comm": "systemd-resolve",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2310,
+        "uid": 103,
+        "comm": "rsyslogd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2375,
+        "uid": 0,
+        "comm": "ModemManager",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2583,
+        "uid": 0,
+        "comm": "mt76-tx phy0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2692,
+        "uid": 0,
+        "comm": "irq/399-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2694,
+        "uid": 0,
+        "comm": "irq/400-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2695,
+        "uid": 0,
+        "comm": "irq/401-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2696,
+        "uid": 0,
+        "comm": "irq/402-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2697,
+        "uid": 0,
+        "comm": "irq/403-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2698,
+        "uid": 0,
+        "comm": "irq/404-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2699,
+        "uid": 0,
+        "comm": "irq/405-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2700,
+        "uid": 0,
+        "comm": "irq/406-nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2701,
+        "uid": 0,
+        "comm": "nvidia",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2702,
+        "uid": 0,
+        "comm": "nv_queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2703,
+        "uid": 0,
+        "comm": "nvidia-modeset/kthread_q",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2704,
+        "uid": 0,
+        "comm": "nvidia-modeset/deferred_close_kthread_q",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 2706,
+        "uid": 127,
+        "comm": "lldpd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2711,
+        "uid": 0,
+        "comm": "rpc.idmapd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2728,
+        "uid": 0,
+        "comm": "run-cups-browse",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2733,
+        "uid": 0,
+        "comm": "run-cupsd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2750,
+        "uid": 0,
+        "comm": "containerd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2758,
+        "uid": 127,
+        "comm": "lldpd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2777,
+        "uid": 112,
+        "comm": "rpcbind",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2803,
+        "uid": 113,
+        "comm": "rpc.statd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2809,
+        "uid": 0,
+        "comm": "rpc.mountd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2810,
+        "uid": 0,
+        "comm": "cron",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3059,
+        "uid": 0,
+        "comm": "cupsd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3060,
+        "uid": 0,
+        "comm": "cups-proxyd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3065,
+        "uid": 0,
+        "comm": "run-cups-browse",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3069,
+        "uid": 0,
+        "comm": "dockerd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3074,
+        "uid": 0,
+        "comm": "lockd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3122,
+        "uid": 0,
+        "comm": "gdm3",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3123,
+        "uid": 0,
+        "comm": "UVM global queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3124,
+        "uid": 0,
+        "comm": "UVM deferred release queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3125,
+        "uid": 0,
+        "comm": "UVM Tools Event Queue",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3147,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3148,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3149,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3150,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3151,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3152,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3153,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3154,
+        "uid": 0,
+        "comm": "nfsd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3227,
+        "uid": 109,
+        "comm": "rtkit-daemon",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3293,
+        "uid": 0,
+        "comm": "krfcommd",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3868,
+        "uid": 119,
+        "comm": "colord",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4013,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4015,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4017,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4032,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4038,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4090,
+        "uid": 0,
+        "comm": "upowerd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4245,
+        "uid": 999,
+        "comm": "redis-server",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4252,
+        "uid": 65532,
+        "comm": "minio",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4263,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4272,
+        "uid": 1001,
+        "comm": "dumb-init",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4287,
+        "uid": 101,
+        "comm": "clickhouse-serv",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4572,
+        "uid": 0,
+        "comm": "docker-proxy",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4634,
+        "uid": 1001,
+        "comm": "MainThread",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4747,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4748,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4800,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4801,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4802,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4823,
+        "uid": 0,
+        "comm": "agetty",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5891,
+        "uid": 0,
+        "comm": "containerd-shim",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5916,
+        "uid": 1001,
+        "comm": "dumb-init",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5951,
+        "uid": 0,
+        "comm": "docker-proxy",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 5965,
+        "uid": 1001,
+        "comm": "next-server (v1",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 6091,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 6133,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 6305,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 9941,
+        "uid": 0,
+        "comm": "scsi_eh_1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 9942,
+        "uid": 0,
+        "comm": "kworker/R-scsi_tmf_1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 9943,
+        "uid": 0,
+        "comm": "usb-storage",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10039,
+        "uid": 0,
+        "comm": "scsi_eh_2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10040,
+        "uid": 0,
+        "comm": "kworker/R-scsi_tmf_2",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10042,
+        "uid": 0,
+        "comm": "usb-storage",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 10188,
+        "uid": 0,
+        "comm": "gdm-session-wor",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 10425,
+        "uid": 1000,
+        "comm": "systemd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 10429,
+        "uid": 1000,
+        "comm": "(sd-pam)",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 10552,
+        "uid": 0,
+        "comm": "fusermount3",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 11408,
+        "uid": 0,
+        "comm": "jbd2/sda2-8",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 11409,
+        "uid": 0,
+        "comm": "kworker/R-ext4-rsv-conversion",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 100662,
+        "uid": 0,
+        "comm": "fwupd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 2430681,
+        "uid": 0,
+        "comm": "psimon",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3015399,
+        "uid": 0,
+        "comm": "kworker/3:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3184469,
+        "uid": 0,
+        "comm": "kworker/10:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3322082,
+        "uid": 0,
+        "comm": "kworker/u82:1-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3336146,
+        "uid": 0,
+        "comm": "kworker/6:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3372237,
+        "uid": 0,
+        "comm": "kworker/14:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3382340,
+        "uid": 0,
+        "comm": "kworker/u82:3-flush-259:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3418489,
+        "uid": 0,
+        "comm": "kworker/12:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3462058,
+        "uid": 0,
+        "comm": "kworker/15:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3473121,
+        "uid": 0,
+        "comm": "kworker/u81:1-flush-259:0",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3482547,
+        "uid": 0,
+        "comm": "kworker/u80:2-mt76",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3498655,
+        "uid": 0,
+        "comm": "kworker/u80:0-mt76",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3515030,
+        "uid": 0,
+        "comm": "sleep",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3515984,
+        "uid": 0,
+        "comm": "kworker/17:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3518591,
+        "uid": 0,
+        "comm": "kworker/9:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3519811,
+        "uid": 0,
+        "comm": "kworker/4:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3527521,
+        "uid": 0,
+        "comm": "kworker/8:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3543002,
+        "uid": 0,
+        "comm": "kworker/u82:0-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3547883,
+        "uid": 0,
+        "comm": "kworker/2:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3548527,
+        "uid": 0,
+        "comm": "kworker/u81:0-events_power_efficient",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3566272,
+        "uid": 0,
+        "comm": "kworker/5:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3570483,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3580808,
+        "uid": 0,
+        "comm": "kworker/11:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3583646,
+        "uid": 0,
+        "comm": "kworker/u81:3-events_power_efficient",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3585519,
+        "uid": 0,
+        "comm": "kworker/1:1-mld",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3586061,
+        "uid": 0,
+        "comm": "kworker/18:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3586367,
+        "uid": 0,
+        "comm": "kworker/u82:2-events_unbound",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3595112,
+        "uid": 0,
+        "comm": "kworker/7:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3597308,
+        "uid": 0,
+        "comm": "kworker/11:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3601820,
+        "uid": 0,
+        "comm": "kworker/19:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3602204,
+        "uid": 0,
+        "comm": "kworker/13:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3602970,
+        "uid": 0,
+        "comm": "kworker/0:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3604205,
+        "uid": 0,
+        "comm": "kworker/15:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3607907,
+        "uid": 0,
+        "comm": "kworker/18:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3609814,
+        "uid": 0,
+        "comm": "kworker/14:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3610469,
+        "uid": 0,
+        "comm": "kworker/9:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3610855,
+        "uid": 0,
+        "comm": "kworker/16:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3611049,
+        "uid": 0,
+        "comm": "kworker/2:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3611235,
+        "uid": 0,
+        "comm": "kworker/3:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3612495,
+        "uid": 0,
+        "comm": "kworker/4:0-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3612580,
+        "uid": 0,
+        "comm": "kworker/5:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3613953,
+        "uid": 0,
+        "comm": "kworker/u81:5-events_power_efficient",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3614393,
+        "uid": 0,
+        "comm": "kworker/17:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3614951,
+        "uid": 0,
+        "comm": "kworker/12:1-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3616008,
+        "uid": 0,
+        "comm": "kworker/7:1-cgroup_release",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3616281,
+        "uid": 0,
+        "comm": "kworker/8:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3618702,
+        "uid": 0,
+        "comm": "kworker/u82:4-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3618898,
+        "uid": 0,
+        "comm": "kworker/0:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3620127,
+        "uid": 0,
+        "comm": "kworker/6:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3620948,
+        "uid": 0,
+        "comm": "kworker/1:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3622529,
+        "uid": 0,
+        "comm": "kworker/19:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3623115,
+        "uid": 0,
+        "comm": "kworker/10:0-cgroup_free",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3623454,
+        "uid": 0,
+        "comm": "kworker/13:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3625509,
+        "uid": 0,
+        "comm": "kworker/16:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3629146,
+        "uid": 0,
+        "comm": "kworker/14:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3629552,
+        "uid": 0,
+        "comm": "kworker/5:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3629839,
+        "uid": 0,
+        "comm": "kworker/3:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3630414,
+        "uid": 0,
+        "comm": "kworker/18:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3630516,
+        "uid": 0,
+        "comm": "kworker/11:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3631639,
+        "uid": 0,
+        "comm": "kworker/u81:2-kvfree_rcu_reclaim",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3632937,
+        "uid": 0,
+        "comm": "kworker/9:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3634511,
+        "uid": 0,
+        "comm": "kworker/17:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3634514,
+        "uid": 0,
+        "comm": "kworker/12:2-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3634515,
+        "uid": 0,
+        "comm": "kworker/u80:1",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3635058,
+        "uid": 0,
+        "comm": "kworker/7:2-mm_percpu_wq",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3639286,
+        "uid": 0,
+        "comm": "kworker/13:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3641102,
+        "uid": 999,
+        "comm": "postgres",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 3641288,
+        "uid": 0,
+        "comm": "kworker/10:1-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3641821,
+        "uid": 0,
+        "comm": "kworker/6:0-events",
+        "denied": [
+          "fd"
+        ]
+      },
+      {
+        "pid": 3913963,
+        "uid": 1000,
+        "comm": "ssh-agent",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4087353,
+        "uid": 0,
+        "comm": "snapd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4147088,
+        "uid": 0,
+        "comm": "cupsd",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4147090,
+        "uid": 7,
+        "comm": "dbus",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      },
+      {
+        "pid": 4147091,
+        "uid": 123,
+        "comm": "cups-browsed",
+        "denied": [
+          "maps",
+          "fd"
+        ]
+      }
+    ],
+    "campaign_jobs": [],
+    "scope": "Point-in-time inspection of accessible process mappings/FDs, plus all readable named Fission service cgroups and native engine names",
+    "limitation": "Inaccessible mappings/FDs are not certified; no claim of global exclusion or continuous process inspection",
+    "paths": [
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/meta.txt",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/anchors.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/offs.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/scale.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/residual.meta",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/base-tags.bin",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/live.log",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/ordered-fields.json"
+    ],
+    "payloads_read": false,
+    "command_lines_read": false,
+    "environments_read": false
+  },
+  "elapsed_seconds": 3.866945431975182,
+  "memory": {
+    "rss_peak_bytes": 53563392,
+    "memory.max": 3999997952,
+    "memory.peak": 38219776,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

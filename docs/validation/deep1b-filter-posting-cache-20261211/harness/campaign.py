@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Explicit, sequential ABBA runner; each pass uses a fresh capped systemd unit."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+import numpy as np
+
+from common import (NPROBE, ORDER, ROOT, TOTAL_MEMORY, WORK, baseline, helpers, hist, panel, parity,
+                    read, require, save, score_bits, sha, usb_rows, verify_binding, verify_sources,
+                    filter_novelty, novelty_summary, profile_summary, cache_summary, validate_cache)
+
+
+def unit(name):
+    properties = ('LoadState', 'ActiveState', 'SubState', 'MainPID', 'InvocationID', 'Result', 'ExecMainStatus',
+                  'MemoryMax', 'MemoryHigh', 'MemorySwapMax', 'MemoryPeak', 'CPUQuotaPerSecUSec',
+                  'ExecMainStartTimestampMonotonic', 'ExecMainExitTimestampMonotonic')
+    command = ['systemctl', '--user', 'show', name]
+    for prop in properties:
+        command.extend(['-p', prop])
+    result = subprocess.run(command, capture_output=True, text=True)
+    return dict(row.split('=', 1) for row in result.stdout.splitlines() if '=' in row)
+
+
+def raw(path):
+    return [json.loads(row) for row in Path(path).read_text().splitlines() if row]
+
+
+def audit(proof, output):
+    proof, output = Path(proof), Path(output)
+    contract = read(proof / 'contract.json'); binding = read(proof / 'binding.json')
+    baseline(); verify_sources(contract); verify_binding(binding)
+    helper = helpers(); cases, vectors, truth, eligible = panel(); reference = usb_rows()
+    state = read(output / 'state.json')
+    require(len(state['passes']) == 4, 'Campaign has not completed all four passes')
+    reports, all_validation, signatures = [], [], []
+    previous_exit = 0
+    for i, variant in enumerate(ORDER):
+        current = state['passes'][i]
+        require(current['pass_index'] == i and current['variant'] == variant and current['status'] == 'complete', 'Pass order/status differs')
+        actual = unit(current['unit'])
+        require(actual['MainPID'] == '0' and actual['SubState'] == 'exited' and actual['Result'] == 'success' and
+                actual['ExecMainStatus'] == '0' and actual['InvocationID'] == current['invocation'], 'Pass is not successfully closed')
+        require(int(actual['ExecMainStartTimestampMonotonic']) >= previous_exit > -1, 'Passes overlap')
+        previous_exit = int(actual['ExecMainExitTimestampMonotonic'])
+        folder = Path(current['output']); report = read(folder / 'report.json'); capture = read(folder / 'pass-contract.json')
+        require(sha(folder / 'report.json') == current['report_sha256'], 'Closed pass report changed')
+        require(report['status'] == 'complete' and report['variant'] == variant and report['pass_index'] == i,
+                'Failed or misidentified pass')
+        require(report['source_contract_sha256'] == capture['preparation_sha256'] == sha(proof / 'contract.json') and
+                report['binding_sha256'] == capture['binding_sha256'] == sha(proof / 'binding.json'), 'Pass contract/binding differs')
+        require(capture['native_library'] == contract['libraries'][variant] and capture['runtime'] == contract['banks'][i]['runtime'] and
+                capture['affinity'] == [5], 'Pass native/runtime/CPU differs')
+        rows = raw(folder / 'queries.jsonl')
+        expected = [('warmup', p) for p in range(16)] + [('validation', p) for p in range(64, 128)]
+        require([(row['phase'], row['position']) for row in rows] == expected, 'Warmup/validation panel or ordering differs')
+        measured = []; previous_mask_build = 0; seen_filters = {}
+        for sequence, row in enumerate(rows, 1):
+            pos = row['position']
+            require(row['query_id'] == cases[pos]['query_id'] and row['variant'] == variant and row['pass_index'] == i,
+                    'Raw query identity differs')
+            helper.validate_hits(row['ids'], row['scores'], row['stats'], cases[pos], eligible[pos], NPROBE)
+            require(row['score_bits'] == score_bits(row['scores']), 'Stored score bits differ')
+            parity(row, reference[row['query_id']])
+            require(row['recall'] == len(set(row['ids']) & set(map(int, truth[pos]))) / 10, 'Raw recall differs')
+            mask = row['mask']
+            require(mask['mask_queries'] == sequence and mask['last_selected_frozen'] == int(eligible[pos]) and
+                    mask['build_ns'] >= previous_mask_build and row['mask_build_ns_delta'] == mask['build_ns'] - previous_mask_build and
+                    mask['owned_bytes'] == mask['required_bytes'] > 0 and mask['budget_fallback_filtered_queries'] == 0,
+                    'Mask counters/delta/cardinality differ')
+            previous_mask_build = mask['build_ns']
+            require(row['filter_profile'] is not None and row['filter_profile']['version'] == 1, 'Profile version/availability differs')
+            validate_cache(row['filter_cache'], row['filter_profile'], variant == 'new')
+            require(row['filter_novelty'] == filter_novelty(cases[pos]['where'], row['phase'], seen_filters),
+                    'Filter novelty does not match actual search history')
+            if row['phase'] == 'validation':
+                measured.append(row)
+        require(len(measured) == 64 and len({row['query_id'] for row in measured}) == 64, 'Validation count/uniqueness differs')
+        summary = report['measured_summary']
+        require(summary['validation_queries'] == report['validation_rows'] == 64 and
+                summary['warmup_queries'] == 16 and report['total_rows'] == 80, 'Pass count summary differs')
+        require(summary['served_ms'] == hist(row['served_ms'] for row in measured) and
+                summary['recall'] == float(np.mean([row['recall'] for row in measured])), 'Pass aggregation differs')
+        require(summary['mask_build_ms'] == hist(row['mask_build_ns_delta'] / 1e6 for row in measured), 'Pass mask aggregation differs')
+        expected_profile = profile_summary(measured)
+        require(summary['filter_profile'] == expected_profile and summary['filter_cache'] == cache_summary(measured),
+                'Pass filter-profile/cache aggregation differs')
+        require(summary['validation_filter_novelty'] == novelty_summary(measured) and
+                summary['all_phase_filter_novelty'] == novelty_summary(rows), 'Novel/repeated filter aggregation differs')
+        require(summary['closed_loop']['requests'] == 64 and summary['closed_loop']['elapsed_seconds'] > 0 and
+                summary['closed_loop']['qps'] == 64 / summary['closed_loop']['elapsed_seconds'], 'Closed-loop QPS differs')
+        require(0 <= summary['score_max_absolute_error'] <= 2e-6, 'Post-timing score audit failed')
+        memory = read(folder / 'terminal-memory.json')
+        require(memory == report['memory'] and 0 < memory['memory.peak'] <= memory['memory.max'] <= TOTAL_MEMORY and
+                memory['memory.swap.current'] == memory['memory.swap.max'] == 0 and
+                all(memory['memory.events'][k] == 0 for k in ('oom', 'oom_kill', 'oom_group_kill')), 'Memory/swap/OOM contract differs')
+        eviction = read(folder / 'pre-open-eviction.json')
+        served = list(map(str, helper.served_files(contract['banks'][i]['runtime'])))
+        require(eviction['status'] == 'complete' and [r['path'] for r in eviction['files']] == served and
+                all(r['after']['resident_pages'] == 0 for r in eviction['files']), 'Cache admission differs')
+        for key in ('readers_before', 'readers_after'):
+            require(eviction[key]['status'] == 'complete' and eviction[key]['readers'] == eviction[key]['campaign_jobs'] == [], 'Reader admission differs')
+        signature = [(r['query_id'], r['ids'], r['score_bits'], r['stats']['entries'], r['stats']['bytes'],
+                      r['stats']['snapshot']['filter_cardinality'], r['stats']['snapshot']['journal_bytes']) for r in measured]
+        if signatures:
+            require(signature == signatures[0], 'Cross-pass IDs/score bits/candidates/filters differ')
+        signatures.append(signature); all_validation.extend(measured); reports.append(report)
+    grouped = {}
+    for variant in ('old', 'new'):
+        selected = [r for r in all_validation if r['variant'] == variant]
+        runs = [r for r in reports if r['variant'] == variant]
+        elapsed = sum(r['measured_summary']['closed_loop']['elapsed_seconds'] for r in runs)
+        grouped[variant] = dict(count=128, recall=float(np.mean([r['recall'] for r in selected])),
+                               served_ms=hist(r['served_ms'] for r in selected), closed_loop_qps=128 / elapsed,
+                               closed_loop_seconds=elapsed, max_rss_bytes=max(r['memory']['rss_peak_bytes'] for r in runs),
+                               max_cgroup_bytes=max(r['memory']['memory.peak'] for r in runs),
+                               mask_build_ms=hist(r['mask_build_ns_delta'] / 1e6 for r in selected),
+                               filter_profile=profile_summary(selected), filter_cache=cache_summary(selected),
+                               validation_filter_novelty=novelty_summary(selected))
+    result = dict(status='pass', count=1_000_000_000, dimensions=96, medium='NVMe', order=list(ORDER),
+                  validation_measurements=256, unique_validation_queries=64, warmup_measurements=64,
+                  no_recalibration=True, nprobe=2048, rerank=400, grouped=grouped,
+                  cross_pass_and_usb_ids_score_bits_candidates_filters_identical=True,
+                  median_speedup=grouped['old']['served_ms']['median'] / grouped['new']['served_ms']['median'],
+                  p95_speedup=grouped['old']['served_ms']['p95'] / grouped['new']['served_ms']['p95'],
+                  proof_sha256={str(proof / n): sha(proof / n) for n in ('contract.json', 'binding.json')},
+                  passes=state['passes'], created_ns=time.time_ns(),
+                  limitations=['Same64 validation queries reused for exact implementation/hardware comparison; no new unbiased ANN tuning claim',
+                               'Single-client sequential QPS, not live ingestion or distributed capacity',
+                               'Both variants expose profile v1; first predicate occurrence can reuse component postings and is not necessarily fully cold',
+                               'Candidate B adds a bounded 1GB immutable posting cache inside the unchanged 4GB total cap; A has no posting cache',
+                               'Reader exclusion is point-in-time and access-limited, with inaccessible processes disclosed'])
+    save(output / 'audit.json', result)
+    return result
+
+
+def perform(proof, output, prefix):
+    proof, output = Path(proof).absolute(), Path(output).absolute()
+    own_group = next(row.split(':', 2)[2] for row in Path('/proc/self/cgroup').read_text().splitlines() if row.startswith('0:'))
+    require(not any(part.startswith('fission-') and part.endswith('.service') for part in own_group.split('/')),
+            'Name the lightweight coordinator production-deep1b-nvme-campaign-*; sealed reader guard rejects other fission-* units')
+    require(re.fullmatch(r'fission-deep1b-nvme-[a-z0-9-]+', prefix), 'Unit prefix must identify this campaign')
+    require(not output.exists(), 'Campaign output exists; inspect preserved state instead of blind retry')
+    lock = (proof / 'campaign.lock').open('a')
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    contract = read(proof / 'contract.json'); binding = read(proof / 'binding.json')
+    baseline(); verify_sources(contract); verify_binding(binding)
+    for i in range(4):
+        require(unit(prefix + '-pass' + str(i) + '.service').get('LoadState') == 'not-found', 'Unit already exists')
+    output.mkdir(parents=True)
+    state = dict(status='running', proof=str(proof), contract_sha256=sha(proof / 'contract.json'), passes=[], started_ns=time.time_ns())
+    save(output / 'state.json', state)
+    try:
+        for i, variant in enumerate(ORDER):
+            folder = output / f'pass{i}-{variant}'
+            name = prefix + '-pass' + str(i) + '.service'
+            command = ['systemd-run', '--user', '--unit=' + name, '--property=RemainAfterExit=yes',
+                       '--property=MemoryMax=4000000000', '--property=MemorySwapMax=0', '--property=CPUQuota=100%',
+                       '--property=WorkingDirectory=' + str(ROOT), '--property=StandardOutput=append:' + str(output / f'pass{i}.log'),
+                       '--property=StandardError=append:' + str(output / f'pass{i}.log'), '--setenv=OMP_NUM_THREADS=1',
+                       '--setenv=OPENBLAS_NUM_THREADS=1', '--setenv=FISSIONDB_INGEST_THREADS=1', '--setenv=PYTHONUNBUFFERED=1',
+                       '--setenv=FISSIONDB_ANCHOR_LIBRARY=' + contract['libraries'][variant]['path'],
+                       '/usr/bin/taskset', '-c', '5', '/usr/bin/python3', str(WORK / 'worker.py'),
+                       '--proof', str(proof), '--pass-index', str(i), '--output', str(folder)]
+            entry = dict(pass_index=i, variant=variant, status='launching', unit=name, output=str(folder), command=command)
+            state['passes'].append(entry); save(output / 'state.json', state, replace=True)
+            launched = subprocess.run(command, capture_output=True, text=True)
+            current = unit(name)
+            save(output / f'launch-pass{i}.json', dict(command=command, returncode=launched.returncode, stdout=launched.stdout,
+                                                     stderr=launched.stderr, unit=current, time_ns=time.time_ns()))
+            require(launched.returncode == 0 and current.get('InvocationID'), 'Pass could not launch')
+            entry.update(status='running', invocation=current['InvocationID']); save(output / 'state.json', state, replace=True)
+            while int(current.get('MainPID', '0')):
+                time.sleep(2)
+                current = unit(name)
+                require(current['InvocationID'] == entry['invocation'], 'Worker restarted unexpectedly')
+            save(output / f'terminal-pass{i}.json', current)
+            require(current['Result'] == 'success' and current['ExecMainStatus'] == '0' and current['SubState'] == 'exited', 'Worker failed')
+            report = read(folder / 'report.json')
+            require(report['status'] == 'complete' and report['validation_rows'] == 64, 'Worker report incomplete')
+            entry.update(status='complete', report_sha256=sha(folder / 'report.json'), terminal=current)
+            save(output / 'state.json', state, replace=True)
+        state['status'] = 'measured'; save(output / 'state.json', state, replace=True)
+        result = audit(proof, output)
+        state.update(status='complete', audit_sha256=sha(output / 'audit.json'), finished_ns=time.time_ns())
+        save(output / 'state.json', state, replace=True)
+        return result
+    except BaseException as exc:
+        state.update(status='failed', error=repr(exc), failed_ns=time.time_ns())
+        save(output / 'state.json', state, replace=True)
+        raise
+    finally:
+        lock.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=('run', 'audit'))
+    parser.add_argument('--proof', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--unit-prefix')
+    args = parser.parse_args()
+    if args.mode == 'run':
+        parser.error('--unit-prefix is required for run') if not args.unit_prefix else None
+        result = perform(args.proof, args.output, args.unit_prefix)
+    else:
+        result = audit(args.proof, args.output)
+    print(json.dumps(result, allow_nan=False))

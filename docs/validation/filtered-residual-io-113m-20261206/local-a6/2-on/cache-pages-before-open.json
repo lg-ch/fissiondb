@@ -1,0 +1,152 @@
+{
+  "status": "targeted_eviction_requested_observable_sources_nonresident",
+  "inside_measured_cgroup": true,
+  "outside_served_timer": true,
+  "global_drop_caches": false,
+  "all_source_cache_residency_verified": false,
+  "memory_qualification": "cgroup peak observed; unobservable source cache cannot be certified fully charged to this fresh group",
+  "files": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "bytes": 232490496008,
+      "owner_uid": 0,
+      "effective_uid": 1000,
+      "mincore_observable": false,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": null,
+      "after_pages": null,
+      "attempts": [
+        null
+      ],
+      "eviction_requested": true,
+      "seconds": 0.04131259300629608,
+      "limitation": "Linux can_do_mincore masks residency for this non-owned read-only file; residency is unknown, never inferred zero"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+      "bytes": 942435264,
+      "owner_uid": 1000,
+      "effective_uid": 1000,
+      "mincore_observable": true,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": 230087,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "eviction_requested": true,
+      "seconds": 0.036561779998010024
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/sidecar-snapshot-a1/ids113m-local-a1.bin",
+      "bytes": 909487432,
+      "owner_uid": 1000,
+      "effective_uid": 1000,
+      "mincore_observable": true,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": 437,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "eviction_requested": true,
+      "seconds": 0.02118553000036627
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt",
+      "bytes": 43,
+      "owner_uid": 0,
+      "effective_uid": 1000,
+      "mincore_observable": false,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": null,
+      "after_pages": null,
+      "attempts": [
+        null
+      ],
+      "eviction_requested": true,
+      "seconds": 1.535999763291329e-05,
+      "limitation": "Linux can_do_mincore masks residency for this non-owned read-only file; residency is unknown, never inferred zero"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "bytes": 819200000,
+      "owner_uid": 0,
+      "effective_uid": 1000,
+      "mincore_observable": false,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": null,
+      "after_pages": null,
+      "attempts": [
+        null
+      ],
+      "eviction_requested": true,
+      "seconds": 0.0060073439963161945,
+      "limitation": "Linux can_do_mincore masks residency for this non-owned read-only file; residency is unknown, never inferred zero"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "bytes": 1600008,
+      "owner_uid": 0,
+      "effective_uid": 1000,
+      "mincore_observable": false,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": null,
+      "after_pages": null,
+      "attempts": [
+        null
+      ],
+      "eviction_requested": true,
+      "seconds": 5.001600948162377e-05,
+      "limitation": "Linux can_do_mincore masks residency for this non-owned read-only file; residency is unknown, never inferred zero"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "bytes": 4096,
+      "owner_uid": 0,
+      "effective_uid": 1000,
+      "mincore_observable": false,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": null,
+      "after_pages": null,
+      "attempts": [
+        null
+      ],
+      "eviction_requested": true,
+      "seconds": 6.479996955022216e-06,
+      "limitation": "Linux can_do_mincore masks residency for this non-owned read-only file; residency is unknown, never inferred zero"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.meta",
+      "bytes": 54,
+      "owner_uid": 0,
+      "effective_uid": 1000,
+      "mincore_observable": false,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": null,
+      "after_pages": null,
+      "attempts": [
+        null
+      ],
+      "eviction_requested": true,
+      "seconds": 5.4879928939044476e-06,
+      "limitation": "Linux can_do_mincore masks residency for this non-owned read-only file; residency is unknown, never inferred zero"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "bytes": 16338743568,
+      "owner_uid": 0,
+      "effective_uid": 1000,
+      "mincore_observable": false,
+      "mincore_policy": "owner-or-effective-write-access",
+      "before_pages": null,
+      "after_pages": null,
+      "attempts": [
+        null
+      ],
+      "eviction_requested": true,
+      "seconds": 3.887995262630284e-06,
+      "limitation": "Linux can_do_mincore masks residency for this non-owned read-only file; residency is unknown, never inferred zero"
+    }
+  ]
+}

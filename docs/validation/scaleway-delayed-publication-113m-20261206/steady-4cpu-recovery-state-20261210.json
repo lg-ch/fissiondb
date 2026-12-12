@@ -1,0 +1,8 @@
+{
+  "recovered_ns": 1796935799261567759,
+  "units": {
+    "fission-scaleway-delayed113m-steady-simd-4cpu-a1-20261206.service": "MainPID=0\nResult=success\nExecMainStatus=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nInvocationID=c68c120cfa9c4f228f3bc63800c886d0\n",
+    "production-scaleway-followup-steady-4cpu-20261206-a1.service": "MainPID=0\nResult=success\nExecMainStatus=0\nLoadState=loaded\nActiveState=active\nSubState=exited\nInvocationID=a16d6b83253a4392ba8c13b9da050d88\n"
+  },
+  "no_relaunch": true
+}

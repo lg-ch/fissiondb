@@ -1,0 +1,54 @@
+{
+  "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "total_bytes": 252505327245,
+  "files": {
+    "workload.npz": {
+      "source": "/root/mangrove-robust-calibration/workload.npz",
+      "size": 5180690,
+      "device": 66306,
+      "inode": 196745485,
+      "mtime_ns": 1789388691273470908,
+      "sha256": "cfc717722139d863ff06b7bd65d4e4eb7b83d77ad8ab5252f01c83e652848ce9"
+    },
+    "reference.jsonl": {
+      "source": "/home/chatelet/fission-cascade113m-20261117/results/final-cascade256-a.jsonl",
+      "size": 1098691,
+      "device": 66306,
+      "inode": 19019294,
+      "mtime_ns": 1794952200458071928,
+      "sha256": "15154c997a011c90e09927db838651287ba74c55cf8ffbb4f418574e7c03d1e5"
+    },
+    "cascade256/meta.bin": {
+      "source": "/home/chatelet/fission-cascade113m-20261117/cascade256/meta.bin",
+      "size": 233969072,
+      "device": 66306,
+      "inode": 19019215,
+      "mtime_ns": 1794951880369098293,
+      "sha256": "06de85cf8f22e6cf54a047d34e872f2fc4cac51f348e7053aa46573588c4e86e"
+    },
+    "cascade256/prefix.bin": {
+      "source": "/home/chatelet/fission-cascade113m-20261117/cascade256/prefix.bin",
+      "size": 8526471168,
+      "device": 66306,
+      "inode": 19019226,
+      "mtime_ns": 1794951879657080105,
+      "sha256": "b7f9e534b909c880ad201ab91288a30b905d85320843beaf4f0b786a533cdd98"
+    },
+    "cascade256/suffix.bin": {
+      "source": "/home/chatelet/fission-cascade113m-20261117/cascade256/suffix.bin",
+      "size": 11248111616,
+      "device": 66306,
+      "inode": 19019230,
+      "mtime_ns": 1794951879657080105,
+      "sha256": "d388fe5aad3437f1a13442f45cff278f660c9fa3732f2e6650c0265bc2b9d014"
+    },
+    "base.f16bin": {
+      "source": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "size": 232490496008,
+      "device": 66306,
+      "inode": 195333294,
+      "mtime_ns": 1789344445675668233,
+      "sha256": "ea524e78f48de11664acc2ae0558fd4f26c397f24700d5984fb389399e9584ea"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "tests": 5,
+  "pytest_output": "5 passed in 4.73s",
+  "scope": "small synthetic native correctness tests, no113M throughput claim",
+  "test_only_macro": "FISSIONDB_TEST_GENERATION_FAILURES",
+  "test_evidence": [
+    {
+      "path": "work/fission-deferred-generation-20261206/native-test-evidence/test_aliases_and_compaction_re0.json",
+      "sha256": "9d22755d6290fb60304fb1bd467ebcbdafb1cda6d62a28d6c5e4d07915c0948e"
+    },
+    {
+      "path": "work/fission-deferred-generation-20261206/native-test-evidence/test_failpoints_and_tamper_are0.json",
+      "sha256": "fcb53cc9f1de956766958e228ee92862029f3f0797bd710d4e4c93a088e4e7e8"
+    },
+    {
+      "path": "work/fission-deferred-generation-20261206/native-test-evidence/test_frozen_base_tags_and_larg0.json",
+      "sha256": "0b991bc592292b2ab915622be82a571a955cfffbc3467012f527d3f113f09660"
+    },
+    {
+      "path": "work/fission-deferred-generation-20261206/native-test-evidence/test_real_sigkill_during_publi0.json",
+      "sha256": "b0751634fad9efeafe59b8a0ef82d471d4d50c76a1e89c7ffb8ea34210d6451e"
+    },
+    {
+      "path": "work/fission-deferred-generation-20261206/native-test-evidence/test_rotating_banks_exact_crud0.json",
+      "sha256": "7e3a11856311da6073da9b46208f146933d61b0856473e31346ab880bfd77e1e"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tests/test_deferred_generation.py",
+      "sha256": "fb20bbcf96ae2f430cf17b77428216ab7bcb716ab67b5bc7bbca7344c8a5068b"
+    },
+    {
+      "path": "experiments/deferred_generation/README.md",
+      "sha256": "ef767362de41ea016327c4f9cb0277203ee4cee2ca8bd7ea313711d6580fce2e"
+    },
+    {
+      "path": "experiments/deferred_generation/export.inc",
+      "sha256": "34fff78468183a3fd1c2eaada0f95e4a9bfebe3bd34514d7eeb6f054814ce4de"
+    },
+    {
+      "path": "experiments/deferred_generation/format.inc",
+      "sha256": "cd0c92f7767adde8d748ede5dea1026b145e892c53dee2d978101155c2c260f3"
+    },
+    {
+      "path": "experiments/deferred_generation/open.inc",
+      "sha256": "26cf9e0eb3de8bfea6aa7af9522e5ab7dae883efa0617fb2a9d36f324009e5e0"
+    }
+  ],
+  "macro_off_library_sha256": "0ad97c2222ae2286f28dba51c0698954d1f45b6dee7e4cbe7fcc46f3294bd79a",
+  "prior_library_sha256": "0ad97c2222ae2286f28dba51c0698954d1f45b6dee7e4cbe7fcc46f3294bd79a",
+  "macro_off_byte_identical": true,
+  "earlier_harness_attempts": [
+    {
+      "outcome": "2 failed,1 passed",
+      "causes": [
+        "test referenced nonexistent fission_progress property",
+        "range test lacked ordered date schema"
+      ]
+    },
+    {
+      "outcome": "1 failed,2 passed",
+      "cause": "test copied schema file onto itself for source-directory alias case"
+    },
+    {
+      "outcome": "3 passed",
+      "note": "beforeaddingrealSIGKILLandfrozenbasetags cases"
+    }
+  ]
+}

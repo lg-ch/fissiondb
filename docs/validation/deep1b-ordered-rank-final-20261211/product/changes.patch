@@ -1,0 +1,213 @@
+--- a/scripts/fissiondb/anchors.py
++++ b/scripts/fissiondb/anchors.py
+@@ -124,6 +124,31 @@
+     _has_tag_prefix.argtypes = [C.c_void_p, C.c_char_p]
+     _has_tag_prefix.restype = C.c_int
+ 
++# Prefer stable public names when a future standard library exports them;
++# the validated serving profile exposes the same contracts as optional APIs.
++_ordered_rank_configure = (getattr(_lib, 'anchor_index_ordered_rank', None) or
++                           getattr(_lib, 'anchor_index_experimental_ordered_rank', None))
++_metadata_cache_configure = (getattr(_lib, 'anchor_index_cache_base_metadata', None) or
++                             getattr(_lib, 'anchor_index_experimental_filter_cache', None))
++if _ordered_rank_configure is not None:
++    _ordered_rank_configure.argtypes = [C.c_void_p, C.c_char_p, C.c_uint64]
++    _ordered_rank_configure.restype = C.c_int
++if _metadata_cache_configure is not None:
++    _metadata_cache_configure.argtypes = [C.c_void_p, C.c_uint64]
++    _metadata_cache_configure.restype = C.c_int
++
++_ordered_rank_threads_configure = (getattr(_lib, 'anchor_index_ordered_rank_threads', None) or
++                                   getattr(_lib, 'anchor_index_experimental_ordered_rank_threads', None))
++if _ordered_rank_threads_configure is not None:
++    _ordered_rank_threads_configure.argtypes = [C.c_void_p, C.c_int]
++    _ordered_rank_threads_configure.restype = C.c_int
++
++_ordered_rank_threads_getter = (getattr(_lib, 'anchor_index_ordered_rank_threads_get', None) or
++                               getattr(_lib, 'anchor_index_experimental_ordered_rank_threads_get', None))
++if _ordered_rank_threads_getter is not None:
++    _ordered_rank_threads_getter.argtypes = [C.c_void_p]
++    _ordered_rank_threads_getter.restype = C.c_int
++
+ _query_snapshot = getattr(_lib, 'anchor_query_snapshot', None)
+ if _query_snapshot is not None:
+     _query_snapshot.argtypes = [C.c_void_p, C.POINTER(C.c_uint64)]
+@@ -178,7 +203,9 @@
+     def __init__(self, directory, base_path=None, *, int8=True, live=False,
+                  live_dir=None, float_specs=None, ordered_fields=None, auto_compact_bytes=0, auto_compact_interval=30,
+                  residual_dir=None, auto_pack_bytes=None, auto_pack_interval=30,
+-                 fission_cell_capacity=None, fission_max_cells=300_000):
++                 fission_cell_capacity=None, fission_max_cells=300_000,
++                 ordered_rank_path=None, ordered_rank_memory_bytes=1_500_000_000,
++                 metadata_cache_bytes=0, ordered_rank_threads=1):
+         self.directory = Path(directory).resolve()
+         self.int8_mode = bool(int8)
+         self.base_path = Path(base_path).resolve() if base_path is not None else None
+@@ -189,6 +216,27 @@
+         self._packer = None
+         self._packing_lock = threading.Lock()
+         self.live_dir = None
++        self._ordered_rank_path = None
++        self._ordered_rank_limit = 0
++        self._ordered_rank_threads = 0
++        self._metadata_cache_budget = 0
++        ordered_rank_threads = operator.index(ordered_rank_threads)
++        if not 1 <= ordered_rank_threads <= 4:
++            raise ValueError('ordered_rank_threads must be in 1..4')
++        if ordered_rank_path is None and ordered_rank_threads != 1:
++            raise ValueError('ordered_rank_threads requires ordered_rank_path')
++        if ordered_rank_threads != 1 and _ordered_rank_threads_configure is None:
++            raise RuntimeError('Native library lacks explicit ordered-rank parallelism')
++        metadata_cache_bytes = operator.index(metadata_cache_bytes)
++        ordered_rank_memory_bytes = operator.index(ordered_rank_memory_bytes)
++        if not 0 <= metadata_cache_bytes <= 2**64-1 or not 0 <= ordered_rank_memory_bytes <= 2**64-1:
++            raise ValueError('Metadata memory budgets must be uint64 byte counts')
++        if (ordered_rank_path is not None or metadata_cache_bytes) and not (live or live_dir is not None):
++            raise ValueError('Base metadata acceleration requires live_dir with immutable base-tags.bin')
++        if ordered_rank_path is not None and _ordered_rank_configure is None:
++            raise RuntimeError('Native library lacks ordered-rank support; select a validated ordered-rank serving library with FISSIONDB_ANCHOR_LIBRARY before importing fissiondb')
++        if metadata_cache_bytes and _metadata_cache_configure is None:
++            raise RuntimeError('Native library lacks base-metadata cache support; select a validated serving library before importing fissiondb')
+         self.ordered_fields = MappingProxyType({})
+         if ordered_fields is not None:
+             from ._anchor_ordered import schema
+@@ -250,6 +298,16 @@
+         self.default_nprobe = min(int(metadata[0]), max(1, self.indexed_dim // 2))
+         if self.fission:self.default_nprobe=1536
+         self.memory_bytes = _lib.anchor_index_bytes(self._handle)
++        try:
++            if metadata_cache_bytes:
++                self.cache_base_metadata(metadata_cache_bytes)
++            if ordered_rank_path is not None:
++                self.use_ordered_rank(ordered_rank_path, memory_bytes=ordered_rank_memory_bytes)
++                if ordered_rank_threads != 1:
++                    self.set_ordered_rank_threads(ordered_rank_threads)
++        except BaseException:
++            self.close()
++            raise
+         if auto_pack_bytes is None:auto_pack_bytes=256*1024*1024 if self.fission else 0
+         if auto_compact_bytes:
+             from .anchor_maintenance import AutoCompactor
+@@ -362,6 +420,95 @@
+             if rc==-2:raise MemoryError('RAM code cache exceeds its budget or allocation failed')
+             if rc:raise OSError('Cannot load RAM code cache: IO failure or invalid index state')
+             return self._residual_cache_stats()
++
++    def cache_base_metadata(self, memory_bytes):
++        """Set the immutable posting-cache budget before creating contexts.
++
++        Zero disables it. Cached base payloads stay immutable; current live
++        metadata is applied on every query. This budget is separate from the
++        inclusive context allocation limit and does not cap process RSS.
++        """
++        memory_bytes = operator.index(memory_bytes)
++        if not 0 <= memory_bytes <= 2**64-1:
++            raise ValueError('memory_bytes must be a uint64 byte count')
++        if _metadata_cache_configure is None:
++            raise RuntimeError('Native library lacks base-metadata cache support')
++        with self._lock:
++            self._require_live()
++            if any(q._handle for q in self._contexts):
++                raise ValueError('Close query contexts before configuring metadata memory')
++            if _metadata_cache_configure(self._handle, memory_bytes):
++                raise OSError('Cannot configure immutable base metadata: base-tags.bin is required')
++            self._metadata_cache_budget = memory_bytes
++            self.memory_bytes = _lib.anchor_index_bytes(self._handle)
++
++    def use_ordered_rank(self, path, *, memory_bytes=1_500_000_000):
++        """Attach a verified readonly ordered-rank sidecar; None disables it.
++
++        Configure before contexts. Native activation verifies binding and
++        checksums; failure retains the previous sidecar. Mapping bytes are
++        counted in the shared index and in subsequent inclusive context limits.
++        """
++        memory_bytes = operator.index(memory_bytes)
++        if not 0 <= memory_bytes <= 2**64-1:
++            raise ValueError('memory_bytes must be a uint64 byte count')
++        if _ordered_rank_configure is None:
++            raise RuntimeError('Native library lacks ordered-rank support; select a validated serving library before importing fissiondb')
++        destination = None if path is None else Path(path).resolve(strict=True)
++        with self._lock:
++            self._require_live()
++            if any(q._handle for q in self._contexts):
++                raise ValueError('Close query contexts before attaching ordered-rank metadata')
++            encoded = None if destination is None else os.fsencode(destination)
++            if _ordered_rank_configure(self._handle, encoded, memory_bytes):
++                raise OSError('Cannot attach ordered-rank sidecar: budget, source binding, checksum or format mismatch')
++            self._ordered_rank_path = destination
++            self._ordered_rank_limit = memory_bytes if destination is not None else 0
++            self._ordered_rank_threads = 1 if destination is not None else 0
++            self.memory_bytes = _lib.anchor_index_bytes(self._handle)
++
++    def set_ordered_rank_threads(self, threads):
++        """Set 1..4 BSI workers before contexts; ANN/residual threads are unchanged."""
++        threads = operator.index(threads)
++        if not 1 <= threads <= 4:
++            raise ValueError('threads must be in 1..4')
++        if _ordered_rank_threads_configure is None:
++            raise RuntimeError('Native library lacks explicit ordered-rank parallelism')
++        with self._lock:
++            self._require_live()
++            if any(q._handle for q in self._contexts):
++                raise ValueError('Close query contexts before changing metadata worker count')
++            if _ordered_rank_threads_configure(self._handle, threads):
++                raise OSError('Attach a valid ordered-rank sidecar before configuring its workers')
++            self._ordered_rank_threads = threads
++
++    @property
++    def ordered_rank_threads(self):
++        """Current configured BSI workers, zero when no sidecar is attached."""
++        with self._lock:
++            if not self._handle:
++                raise RuntimeError('Index is closed')
++            if self._ordered_rank_path is None:
++                return 0
++            if _ordered_rank_threads_getter is not None:
++                value = _ordered_rank_threads_getter(self._handle)
++                if value < 1:
++                    raise OSError('Ordered-rank worker configuration unavailable')
++                self._ordered_rank_threads = value
++            return self._ordered_rank_threads
++
++    @property
++    def metadata_search_configuration(self):
++        """Explicit reservations plus current owned index bytes, not RSS."""
++        with self._lock:
++            if not self._handle:
++                raise RuntimeError('Index is closed')
++            self.memory_bytes = _lib.anchor_index_bytes(self._handle)
++            return dict(ordered_rank_path=str(self._ordered_rank_path) if self._ordered_rank_path else None,
++                        ordered_rank_limit_bytes=self._ordered_rank_limit,
++                        ordered_rank_threads=self._ordered_rank_threads,
++                        posting_cache_limit_bytes=self._metadata_cache_budget,
++                        index_owned_bytes=self.memory_bytes)
+ 
+     def flush_fission(self):
+         """Wait for pending splits while queries continue on published cells."""
+--- a/scripts/serve_anchors.py
++++ b/scripts/serve_anchors.py
+@@ -254,6 +254,13 @@
+     parser.add_argument('--auto-pack-interval', type=float, default=30)
+     parser.add_argument('--s3-url')
+     parser.add_argument('--residual-dir')
++    parser.add_argument('--ordered-rank-path', help='Verified ordered-rank sidecar; requires a capable serving library')
++    parser.add_argument('--ordered-rank-memory-bytes', type=int, default=1_500_000_000,
++                        help='Maximum shared sidecar mapping size; included in --memory-bytes')
++    parser.add_argument('--ordered-rank-threads', type=int, default=1,
++                        help='Explicit BSI workers 1..4; ANN/residual query remains single-threaded')
++    parser.add_argument('--metadata-cache-bytes', type=int, default=0,
++                        help='Separate immutable posting-cache reservation; default disabled')
+     parser.add_argument('--fission-cell-capacity',type=int,default=None,
+                         help='Enable live-cell splitting: 0 chooses max(64, 2*input dimension), or set 64..65536; saved thresholds are retained')
+     parser.add_argument('--fission-max-cells',type=int,default=300_000)
+@@ -280,6 +287,10 @@
+     with AnchorIndex(args.index, args.base, live_dir=args.live_dir, residual_dir=args.residual_dir,
+             float_specs={field: FloatSpec(decimals) for field, decimals in precisions.items()},
+             ordered_fields=ordered,
++            ordered_rank_path=args.ordered_rank_path,
++            ordered_rank_threads=args.ordered_rank_threads,
++            ordered_rank_memory_bytes=args.ordered_rank_memory_bytes,
++            metadata_cache_bytes=args.metadata_cache_bytes,
+             auto_compact_bytes=args.auto_compact_bytes,
+             auto_compact_interval=args.auto_compact_interval,
+             auto_pack_bytes=args.auto_pack_bytes,

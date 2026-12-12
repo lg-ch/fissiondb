@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-06T14:39:35.419407+00:00",
+  "scope": "Supplementary cases/truth hash captured during first baseline; launcher omitted cases hash. Prior GB10/native truth evidence pins same query panel.",
+  "files": [
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+      "sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+      "bytes": 38254,
+      "mtime_ns": 1795980107526166328,
+      "ctime_ns": 1795980107526166328
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz",
+      "sha256": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d",
+      "bytes": 1415474,
+      "mtime_ns": 1796505068627893711,
+      "ctime_ns": 1796505068627893711
+    }
+  ]
+}

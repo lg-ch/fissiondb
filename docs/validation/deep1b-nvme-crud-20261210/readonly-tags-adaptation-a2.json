@@ -1,0 +1,33 @@
+{
+  "status": "readonly_source_verified_and_small_admission_tests_pass",
+  "time_ns": 1796941155236818901,
+  "source_checks": [
+    {
+      "path": "work/production-scale-20261210/filtering/native-a2/src/anchor_live_base_tags.inc",
+      "sha256": "ceefc995a30cee2c9cce17acfbe4c1e1fdf1eee8450491a99a5f73d490336c20"
+    },
+    {
+      "path": "work/production-scale-20261210/filtering/native-a2/src/anchor_live.c",
+      "sha256": "b54be2063badb183e294b618f5bad841f1a8cbce306b85f11784de3ad579cef3"
+    },
+    {
+      "path": "work/production-scale-20261210/filtering/native-a2/src/anchor_live_pack.inc",
+      "sha256": "395d25b00178aaa7430c5eef529a83da12b643c1139e7ba8faecccc37b1df49d"
+    }
+  ],
+  "conclusions": [
+    "base_tags_open uses O_RDONLY|O_NOFOLLOW; immutable payload reads use read_all",
+    "Mutations only change private journal, rows, pack and Fission state; metadata_replaced hides old base tags",
+    "Backup can create base-tags.bin only in a new destination with O_EXCL, and is not invoked by this CRUD run"
+  ],
+  "prior_protocol_sha256": "9f4c7ca8f6a40e92e52e705c0486bf8d06cb4efcc032164590c31ee1073c25e7",
+  "changed_contract": "One additional readonly-tags hardlink created by preparation BEFORE ABBA ctime/nlink binding; private mutable overlay files and receipt. No new links or metadata copy/hash during CRUD.",
+  "tests": {
+    "command": "python3 -m unittest -v test_prepared_overlay.py",
+    "passed": 5,
+    "seconds": 0.003,
+    "native_calls": 0,
+    "corpus_reads": 0
+  },
+  "tests_source_sha256": "3bf3151870044c289cf5ffb46ce7b6b4832a7967f9ce5b4c14515e80c241e44f"
+}

@@ -1,0 +1,29 @@
+{
+  "captured_ns": 1796504218767520756,
+  "units": {
+    "fission-base-tags-113m-20261205-a1.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "572858368",
+      "MemoryMax": "2000000000",
+      "MemorySwapMax": "0",
+      "CPUAffinity": "5-6",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "584fbd49f053402ab9aece03786caeb5"
+    },
+    "fission-base-tags-verify-113m-20261205-a1.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "[not set]",
+      "MemoryMax": "2000000000",
+      "MemorySwapMax": "0",
+      "CPUAffinity": "5-6",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "ed2cb64a7c9944c58fbdd6053299f6cd"
+    }
+  }
+}

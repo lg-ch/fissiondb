@@ -1,0 +1,286 @@
+repository=/home/ubuntu/fission-avx2-20261128/source
+selected_cpu=0
+utc=2026-11-28T18:52:37Z
+
+Kernel
+Linux em-bold-mcnulty 6.8.0-146-generic #146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+Source provenance
+SOURCE_COMMIT=e807a4485a951f96b70bc35feb24b853b11c73de
+
+SOURCE_ARCHIVE_SHA256 (recorded during transfer)=b625f987d7779a931fa7d3996b140044f36ac62c20286f6a734bde9d9f08e157
+
+SHA-256 of source files before compilation
+4375fda40aa47b821ff14c32e7c5dfea322bd44b4d0692f188a57d127d479bcf LICENSE
+37c867def00a3bf48941665ba8404b903549eb6436d6ed681a5062b233ef702d MANIFEST.in
+6d24bb04d8d8a6ef63855f079928df4fe926097cf11d59daa0cfe402885b0ac9 Makefile
+4443b9eef5dd0855e9994f5a80b0bb0a516d5d724bed45268332480e733ae9ec README.md
+eea168f51508a80be1dd31629033d508ac55e1f92e1b4ff93903c07b6a409d25 pyproject.toml
+8fd896c008dde9c055193e4fbd78d7a251d224a380c7f98a63806cb239841ecf scripts/allow_uring_seccomp.py
+0d8b089287af6fca5254699c7d4a4bf552935981fdca1e253549d3f8a34dd5bb scripts/check_anchor_s3.py
+b97bcd2264e8df02164dc7fb7971c2f0280428f9c0440be076f27179f313d045 scripts/fissiondb/__init__.py
+858b982239cb8c071325d1777884b4d8e44c1a9422ab1295086a2376c0fd301a scripts/fissiondb/_anchor_native.py
+62ec11263774d2bcf1838fffd53af0eeb46275e93ea72cfb2780f9b4138d6e51 scripts/fissiondb/_cascade_abi.py
+d00b781232f58dfe44cb3af1a3a88ec5c70c460b97029be2b9b2c64fb4735743 scripts/fissiondb/_cascade_query.py
+984fc9565733bfeba92f02c98a4d83413167b360c99cab388674d4c07f3a5b75 scripts/fissiondb/_cascade_ranges.py
+7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b scripts/fissiondb/_ordered_meta.py
+a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7 scripts/fissiondb/_text_bmw.py
+e6c338040089f7963a53c53729d3beb9d98f07da6e7d1fc0b791dcc82f9eb4a3 scripts/fissiondb/_text_bmw_native.py
+14a4cc2db6b98b8e23acac76379f8ec0ff28b5652b852ab28f4831f48bf2dfa5 scripts/fissiondb/adaptive.py
+5cd2022e782800f2a235ed9508fbc8f6edae4876c54abd1032ba0c050f8bb6c3 scripts/fissiondb/anchor_maintenance.py
+fd1753dad3b9881df60eb51a20c166b5faba79feedcfbfff9634680a62159765 scripts/fissiondb/anchors.py
+d901814c115f285a3c076bd74057ffb1b876ac545bea2c1b51d8a6c2391f4002 scripts/fissiondb/backup.py
+34b9642c96a59669d0ba4ccab796d1addf012ad695273b5b007823c716cd918d scripts/fissiondb/calibration.py
+f52e4a22bee23bae640f62fac98be92dbc1e5baa0d9fdaa5a81105a906c4aa93 scripts/fissiondb/cascade.py
+168e5f46163a83d2d6947560e2e01b2b820e94a40a38ed6ba23a92d932822475 scripts/fissiondb/cli.py
+104cbe10ba7f30bc39097cd5a8a46ca0020746755137f63eadcf97660572be5c scripts/fissiondb/client.py
+e207ef292f6ae6c9177f6971dbdc46856e354bd8b4dae4fe28e8cf030a30040e scripts/fissiondb/collection.py
+6224b9a373bc51e8f76484f55754bd6ddcad6fbd22c48fedf83d52189007de34 scripts/fissiondb/collection_backup.py
+6b44b091a2a4ba5e4994ff25c051aaf02f2a7a3d49f06663469e1f473c3171c5 scripts/fissiondb/collection_compact.py
+f9fe33dd547e2fdafc00d58cfab81afd9400105f5b33436807654851542ffe6c scripts/fissiondb/console.py
+bca14ea6991e3cc162688831ebd6b203ef4e21c7896b53109e8a7819673dd165 scripts/fissiondb/console_discover.py
+a41d17f9315e94d083c8f0c3f361181895d1476caaac5bdc584ffb77360804a4 scripts/fissiondb/federation.py
+b38612540ded5b99f83428428cf13a93d02e741b797a40c1ab72cd9494ee9284 scripts/fissiondb/ground_truth.py
+20c1ac0b0056b3183949ac2297fbfe5363ff93fd9d16b5d06d35fedc078afd2c scripts/fissiondb/live_hybrid.py
+6ceb5871166b72ea8871f4a0c0499b8280a44e724df52a1de968c52a7aa1edd8 scripts/fissiondb/mapping.py
+5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c scripts/fissiondb/metatypes.py
+473cc388f861277baca3b3f636230000f9a14ead22e89319e7c9b4cd043ed37d scripts/fissiondb/multi_search.py
+e00db87f7574a2226695ae06fe65eef8897dab29cdc3ea321426f486a619efba scripts/fissiondb/native.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 scripts/fissiondb/py.typed
+4991e53e5d9144bf22c9e89b0723a8c52f07893169010b4e498f019aa9bd139c scripts/fissiondb/query.py
+f53e75ad6e461e787ebc957fb59313a86207589da346debef6349c7d7709f21a scripts/fissiondb/text.py
+ec7090671a739cedc6693addb3e28078157104e33074f0f499592e898056a1b2 scripts/fissiondb/web/app.js
+fef5b0b2e18856bc228ae6d77e3abe6a796498312a0cef0a0724e171cbf15b9e scripts/fissiondb/web/discover.css
+aff57fe076ccb01a84c256526dd304185e52e76013d8efe03f93a7f7f3fa2001 scripts/fissiondb/web/discover.js
+39a79256ea01566d7a5f75f09e30397beff5cf87f95c293c0b2ca83c79f7a3dc scripts/fissiondb/web/documents.js
+bc203ce6c74ddedcc583becbc4de96034304d182da91d50b8a88f91c98b4b2f8 scripts/fissiondb/web/index.html
+2d85f511445589b733a4c4c1d17861f8ddfb90fa536a6918b94bd36cfe09836c scripts/fissiondb/web/style.css
+6b27fc94df6300310bb387ff4bd4c74f74413e120827070eb7136e630e5383c1 scripts/fissiondb/web/workspace.css
+0e8092c35f157d2a0776cdfe465449214ebebf39786f575add4d9145ed0f43ae scripts/fissiondb/web/workspace.js
+7494369a3cefdbf781c4a45301dd044c36cdfb098d40b16aae77a9c15e3e0656 scripts/serve_anchors.py
+cc25146b66160a7e42c66663ecf1baa572f1a3a4cfe42be415ab95c0c5088fae setup.py
+05f63cc0cbb7aba0893d840e82d53947e5b482478100c4bfc5420f4615eedb04 src/anchor.c
+2de27b2142009b79d87cd64416eaa236ff2c6745d183cf2cfba0e7fa4c4d35c7 src/anchor.h
+c1deb6362e6e7a96429e1d4c5d1564655df6bbe808489a52dd26222a0a1af960 src/anchor_live.c
+ad2309d4d05738ee3511962f982a9a56074a41b293d06f25e846dc8fbec88603 src/anchor_live.h
+91889ada9e00c93c1e9988ac5d71bd4d5b73253f703846a3f19344f639c7d7f6 src/anchor_live_backup.inc
+448b695e66bd05cf73b0a4a221daac18612bfdd7b3c8597e401bec8deb0777ab src/anchor_live_documents.inc
+359db07d650cb934c8d28ad5acfbad45017987ee5821941a3717b09ca3bb60cc src/anchor_live_fission.inc
+057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9 src/anchor_live_fission_async.inc
+e26f59ea99db674cd1917658b6216320ebcbcc177335ba367c09a7b011187434 src/anchor_live_fission_cache.inc
+250555b2a4e41cf137c920a25f5a21bcee3856f998f76806b3261ba02776614f src/anchor_live_fission_capacity.inc
+3b4498b1f1dc22798521a82661b91389d8a5ed686df8e0d60d405eb93ee38922 src/anchor_live_fission_centers.inc
+8d9add6ad351b5286c1c7784a3683944ef39014c7a54243e2a85c02827597e6b src/anchor_live_fission_ingest.inc
+7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19 src/anchor_live_fission_io.inc
+daf30485157becf51531ca1f9baf6cac81e42d0f0230b185180610713b8a60f1 src/anchor_live_fission_migrate.inc
+c6fa962cd5e1f20f0e78166b93d576d05b06ea3b23f02f037d713c955b56d2f0 src/anchor_live_fission_slots.inc
+d62323a489bce0b8a8c65eddcaf418f3f9efa67a4947583445bb63e080da33c6 src/anchor_live_fission_test.inc
+13b5252585583b0a039e9e8cba73614d206513ca279185672668cd3e3e834a88 src/anchor_live_pack.inc
+750af6286d68fee8498f47284951beeea632d8935255df2845477b3b5035626b src/anchor_main.c
+c84827be7a37af6b0e10471b671f4a40ed7b83905d1a877e53395621ca5ec2f3 src/anchor_residual.inc
+6d1bcd4d05bcdec3e67795973e2af0996d187e99f2f38b01fa1ba5b274b39a17 src/anchor_residual_build.inc
+446782b6fab4c85838018ca8b66f202891c0d69fda79ce1ef88dc560c4766da3 src/anchor_residual_io.inc
+888173bdbcb92a0cf99b9e1674c47aea71b10f33449c97af872f03d8d31b5f97 src/anchor_x86.inc
+03681e62daf5bfd0bf21b629687987e4fe01f8b37c0a78a7d8a036e11bce3a21 src/anchor_x86_float.inc
+da28455a54643353d84340d247b7234da93a3c2577bf8cafdd8a8edfe0fd30e7 src/cascade/bonus.inc
+1386dc11a8574e61bb63c75f6573384e8b56aa427da9f0c0ec388cf26d21f08b src/cascade/bonus_query.inc
+0eec1e29ac200517335251c7356fd63f2f82f6760a3e85e032738a0d3d31b456 src/cascade/directory.inc
+260f9bb73b786702ad1de72acde911c515b9429800c9f1336353e50ecf9f7c36 src/cascade/io_optimized.inc
+f0237ad6ae8decea240486e86958e2b889ec06a3a878f82b02250083a7cb0a50 src/cascade/page_graph.c
+c1772b2d17f91ae7c4d090e9995f8092d70654c15817d79a78851c230e9c4a84 src/cascade/readonly_live.c
+725d744bcff41f8c704ba02bb9a66fde9ef66295ae947b26eeaed1126c725f91 src/cascade/repack.inc
+38eaba1096750a146cb9ca3cb34d5ec464ad0184f91d5ec0a0a338601dab40d4 src/cascade/residual_cascade.c
+a814942e67ea81fa9e720fb7d8d5e19a1a498ad4098b02b36be83cab4d6f98ea src/cascade/router.c
+e0be5ae54c5bab65b570723bd31fb43169924c372e08f503cc789075f9f24c6c src/cascade/static_cascade.c
+2d74467e494e661122362176b522649402e3d2517aed684cf5e55ef82a8c66ac src/cascade/static_cascade_pages.inc
+4c1b475d26bb67967dd0a6327a89c0d5e08ac558bdcd7812fb57f5a938bb9bb6 src/cascade/static_categories.inc
+bd47e31d2bb0170fca564006c8d5e861473521234668b2e0cc0488bc70370797 src/cascade/static_category_decode.inc
+ae3d3d895f8754043cc686769ebe6b29f315a78e3a8509efd1ad332fe1ef56be src/cascade/static_prefix_pages.inc
+1d6b3d516026053ff8c94ec61670739604037993fa8d8ff2d0535225bff6c550 src/cascade/static_ranges.inc
+9c10d54e71facba6c389656b66c2db45fdb87f6cb5feaba4ac73f3b9770765b4 src/text_bmw_native.c
+78a4b34d5c97a75377e98708d4a5d5445a33c58ffae3e31abfdcb7102d8d4c93 tests/append_concurrency_case.py
+f2fd6978d0004a7d56885b546635c3a6f7247d62fc84cdc82a39561cef379d62 tests/bench_live_regression.py
+6edfaa4a2de7a2d8e1cfd610720962dfe372f1117dfa5f58fb7e940e44832d0b tests/bench_product_load.py
+808f0c18ef1fec650ade8d38a96a98ae84ee22778de5f9ae09b5c21d80121d83 tests/bench_release_regression.py
+23862606b3753eb2b27619e6daf6e15c357517ca5486eca96af1e8ca812067d7 tests/bench_residual_ram.py
+597ea976778712b8484f18efd939f2464b2a91c7d3cf0ed151ae579ac640885c tests/bench_text_bmw.py
+da0b7d8d6e1935f812a560bf037364ed1224b309d6ff713e6fdab6840a3e7b66 tests/bench_text_bmw_live.py
+e4496634021d04fba8ae87bfcae51c71c09f0d4236825a4b7a7a86e537d1ecc2 tests/bench_text_memory.py
+6f64fb6252a39dc290971bfde14b63c19c0a7bf9449a7f713516009673b430f7 tests/bench_text_real.py
+be8aae9c5c12aa91d29bcea4b19661f2e54ebc9e1fc18c340cb895ddca7064f5 tests/bench_x86_kernels.c
+b0ef4bfdca0ba23e82f968eea483f1d8d7f46a32d0bedaecd606d584f5824c88 tests/check_all_dimensions.py
+9edc79d672729957165563f5e29b6d4e7a38d5ec4272420b5761900444521f82 tests/check_installed_components.py
+17ab20e2e0d01bf9f777eb8140f25289c26c5b89fee4a5af9da4c59b43b9246f tests/check_release_regression.py
+67f938554cc9a31db86b5f2f36fcdbccc00cbec2cff9d7ddff72f01542352281 tests/check_x86_float.c
+75d3fbffac133f2920537ed50cd534871bf47ea75a77ff0b41461eaafdc6226c tests/check_x86_kernels.c
+ec6ec105f02e7ac4ae572b322f0942ff95758142d3d25d7d81f12fec92f36e15 tests/fission_concurrency_case.py
+356631260759352a1d91c571e8159033823b9a7b5d5f517192d4c9aeaa3303cb tests/fission_layout_fixture.py
+f96f1ac80607589b193405aaaa0a6d9c0f45465b5c1bd28031fe92b77fa87450 tests/installed_console_smoke.py
+e83b9de7425469e04604f962bb0b6eb1e273ad91de99ff1d64f3de9094da0774 tests/installed_smoke.py
+41b699a0d7ac01a56778019f5c4294ba557c5bb654a1c791ea0bb860b4f467d6 tests/make_live_regression_fixture.py
+a7f3d29f5391949c8280c5b702e21ff0074168bf7e5b1902f1102878fd714c13 tests/s3_range_regression.c
+f4b3d7b673a93611e4c74afd636d8d00871131d5f6b99a18541e306230b88fa1 tests/test_adaptive.py
+f403b52365cc0dba48ea5e04c538ddf949ca1620d33effba5d8b1d2fad0bcc6c tests/test_anchor_compact.py
+1c1514faaa24df6547a50ab5ffad2453cf497baf6a0c08c47455444cd6639b02 tests/test_anchor_live.py
+7de3cf925eebe9ac9ccb30f4fa740700f4ea9acf94c1ff3aba703415f3d7392b tests/test_anchor_operations.py
+6a8e7adf5f75b98bfc30ed9ff27be01209d8fb263eb2b498082b367833f83a34 tests/test_anchor_residual.py
+9d41acb743f0252cdc4abc1ed8c063827cdb0f38717f2fb69f2736bec672a98c tests/test_append_concurrency.py
+06272e11d772be8b77c353ad98d99a8a4644eaeea7baa6f35e90c457aa54d2fd tests/test_calibration_delivery.py
+0795e42ce4780f44956bdbdfd45585757942e85de6ba276f7859bb6c742d5b98 tests/test_cascade_kernel.py
+77afde5c6f32790ec470e65d427290e11e78bd42121497831cbd7bfb3563f5e3 tests/test_collection.py
+3d3cda1059fcaa6f21ea40899d83c5fe879eb9e91acbc75c0e18b3347d7a316a tests/test_collection_backup.py
+34f53e3e75198985ac051c06a093a55c4ad65d945dab54a6417f3d97e8bf5113 tests/test_collection_compact.py
+74f92b3a3d12f1c3c9ba62fb8e75ef261ad5ef1cd1616431507aa0af3f6f43c6 tests/test_console.py
+86d868f2ddca98de13edf79af034e6b561ed00abf235b654da1db8abbc722ed1 tests/test_console_discover.py
+04007708b99eff4086582bbf9c83b87925b1c4512085a03493a6ca26977da815 tests/test_console_patterns.py
+474ed62f46cfd1ac7fac42b59279383bc2ed1b620e549413fd2bd5ce18e8b5a0 tests/test_cpu_kernels.py
+199388963aabdabb33392a64fc6c250957c249d4cdd0e8573f673b4a5bcd239e tests/test_discover_ui.cjs
+e0548cc443d494fb606c6e771e98442b08af2cd7b8616148220cf0bc565d4940 tests/test_documents.py
+ea650184106a8ffc20b920868045480bbb202a87e9c0a3cc64d889f5a635e577 tests/test_federation.py
+2a3ace99ed456ef5c03a01590790220bae18973e1d53db48c02552da4002a692 tests/test_fission.py
+1ef614c346195d83d1ce7c0473b6bb1fd4b4de49c4b3cd53e4383b2a9371f31a tests/test_fission_auto_capacity.py
+64d40ef62f9de0e4085424ed462e7f1cf334a12ce16b4dc9bd310c8294dcfe57 tests/test_fission_capacity.py
+bc7090b4945756cb3cf14d99b34c7874581285f7cfdf8313c1d1cc29e55c6b87 tests/test_fission_center_width.py
+c40641ef100a27ab34ca64a6cfe33b38485639678d79d6f1591cf4e43c0f2daf tests/test_fission_concurrency.py
+55dd5f7c2892ae81d75e4c384a699374a2d8e78bea239cd7aa8e8fa9f018e02a tests/test_fission_contiguous.py
+128d441f5836e586d8a86c1fa7f4190ca9a7a39647b9820ef4616ba847fe2cc7 tests/test_fission_io.py
+24229075583de9c85fad2df378209b2e16f8de5eb52fcba88bf5cd8efccb43c2 tests/test_float_kernels.py
+c6ee574b78fda2c334231bd7293bd7f5865206ee079c594fcdf1abc7a52021bb tests/test_ground_truth.py
+e6f4d815258bbaa999b40061c36bc6e1109b7b87d4a0ae98c2c34683bd2171b7 tests/test_ingest_graph_benchmark_guard.py
+4819f606da9a4b97adf072b38c685a24f33870e4b23bc3be1d15eca6ef474f65 tests/test_ingest_graph_engine.py
+6f9d2bda53ad64b60271f747beb14f939eff1a593fc39870479caa7763997e52 tests/test_ingest_graph_prototype.py
+8d57cdc7f34a353fe68f30c4f9a8ef1610d8ecfa855f5ad12236e4b08657a6b1 tests/test_live_hybrid.py
+0e5030809f52daaf6c32dd28ace8abbb7068e65471c7ba116534fa14367f69e4 tests/test_live_hybrid_integration.py
+217cd8a41b1e8826790a7113656a5e5064e8d0f15d4f58027f0e5b8b1449bd52 tests/test_mapping.py
+26cbd4e0668c281d0e8a4cded9cb143d38e78fc8a3b747a18d073ffb21ecc55c tests/test_multi_search.py
+ec376a24e58d18ad99d9fe85eca8932cb011e1f59a6f6ef003a99c08cce60f94 tests/test_page_graph_math.py
+cdec91b06a7046af34368c09f697c95e71228d511304f48faecfddb8c0522710 tests/test_page_graph_prototype.py
+a44811b08a14147df727487d9ab78d676d56b4483a7526b71f38b607374fd1ea tests/test_query_diagnostics.py
+409af7f717d9d3e16d953a6085c52a445f869cbfbcdf93514605db70ec8a8510 tests/test_query_filter.py
+22f16047d47e4452c5359694895943289e53d13ee489b65df721ffc7df12c510 tests/test_query_language.py
+dffd1804d2c6050bc93a4b4d5754df0b863e281505ade4b2d6bb4526082d0dc4 tests/test_release_regression_gate.py
+bf54e4acbe3ac7c30d547d0cc356e7b14286e23f21d1cd79cf19f37d19743234 tests/test_reliability.py
+ee4ab12f184460c863a3af4b1508514ffe5103360d1bf0117234845fbab246fc tests/test_residual_dimensions.py
+843d93a6ccd61aecea3f4291bb25687df391e0db2c922eebd59614e48fb40fae tests/test_residual_ram.py
+8b25676da314678a6260b005c1a69915af131d9421985627a6f7918c95705cce tests/test_text.py
+d2da5a70bbac1da22f4a46c71b98912106188b511696fc2c4f7cf8eee124d923 tests/test_text_bmw.py
+d1a150d6391bc9409572ebd5c47e70f255d380685d0e24323eeba76ddae06a86 tests/test_text_bmw_eligibility.py
+d250301f0deab42efcba1ba2a0a2aba8902f9e2413dad6904586182e5751a46b tests/test_text_bmw_global.py
+961626beb85f24e80a348c857b8056532a6a1f846a44d74d2e0560678e63ae37 tests/test_text_bmw_live.py
+6cb60a037c9ac978d476e3537ad3ecf4c92d76e8e70eca47f17bd7661a1b6f4a tests/test_text_bmw_native.py
+6fca62087477d8f77a0ec6abdf47c0e50154aa2698da84f6c03c389084a5ca58 tests/test_text_filter_memory.py
+d703d052dbbaaf29c5b1c7ce263e0f661089ade0ad3682ccdd52653a9ca02dbe tests/test_text_filter_plan.py
+d1d2b58c90247c9e26913407dd0d24fea005928a0c37d0c7df780c0ac48d014a tests/test_text_ordered.py
+53ad5eae019eb9afcf7808a4e537ec8f861bc61c1ed72415f528924cc1461573 tests/test_text_ordered_index.py
+9a18d366ed25d5f45da759f6d2d9f6c92e46df35d0c377d729733b366773c8e3 tests/test_text_real_stream.py
+29e2aa265b501a3df8a908215cbfd99bfeea30e26a1d5f76dbf2aa0b0bd5d3f4 tests/test_tq_scaling.py
+b5b88491a5e4649d84968cfcce01ca749341307c78a5a20cbfb7e914254fa38e tests/test_workspace_ui.cjs
+15619dad73199e5716b899c0e1c594a658deb6e92ffd4f166e13a03263b99acc tests/text_bench_support.py
+
+CPU model and flags
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           43 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 7232P 8-Core Processor
+CPU family:                              23
+Model:                                   49
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                0
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      72%
+CPU max MHz:                             3100.0000
+CPU min MHz:                             1500.0000
+BogoMIPS:                                6200.20
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip rdpid overflow_recov succor smca sev sev_es ibpb_exit_to_user
+Virtualization:                          AMD-V
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                32 MiB (4 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; untrained return thunk; SMT enabled with STIBP protection
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+CPU topology and clocks (MHz)
+CPU CORE SOCKET NODE ONLINE    MAXMHZ    MINMHZ       MHZ
+  0    0      0    0    yes 3100.0000 1500.0000 1500.0000
+  1    1      0    0    yes 3100.0000 1500.0000 1500.0000
+  2    2      0    0    yes 3100.0000 1500.0000 2384.2749
+  3    3      0    0    yes 3100.0000 1500.0000 2286.3521
+  4    4      0    0    yes 3100.0000 1500.0000 3100.0000
+  5    5      0    0    yes 3100.0000 1500.0000 2400.0000
+  6    6      0    0    yes 3100.0000 1500.0000 2400.0000
+  7    7      0    0    yes 3100.0000 1500.0000 2400.1001
+  8    0      0    0    yes 3100.0000 1500.0000 2081.4131
+  9    1      0    0    yes 3100.0000 1500.0000 1496.9900
+ 10    2      0    0    yes 3100.0000 1500.0000 1500.0000
+ 11    3      0    0    yes 3100.0000 1500.0000 1499.3060
+ 12    4      0    0    yes 3100.0000 1500.0000 3196.3330
+ 13    5      0    0    yes 3100.0000 1500.0000 2400.0000
+ 14    6      0    0    yes 3100.0000 1500.0000 2400.0000
+ 15    7      0    0    yes 3100.0000 1500.0000 2400.0000
+
+Selected CPU frequency policy (kHz where numeric)
+scaling_governor=schedutil
+scaling_driver=acpi-cpufreq
+scaling_cur_freq=1500000
+scaling_min_freq=1500000
+scaling_max_freq=3100000
+cpuinfo_min_freq=1500000
+cpuinfo_max_freq=3100000
+
+Block devices: intentionally no serial numbers
+NAME    MODEL                               SIZE ROTA TRAN
+nvme1n1 SAMSUNG MZVLB1T0HALR-00000 1024209543168    0 nvme
+nvme0n1 SAMSUNG MZVLB1T0HALR-00000 1024209543168    0 nvme
+
+Compilers
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+Build tools
+GNU Make 4.3
+Built for x86_64-pc-linux-gnu
+Copyright (C) 1988-2020 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Python 3.12.3
+
+Controls
+OMP_NUM_THREADS=1 OMP_THREAD_LIMIT=1 OMP_DYNAMIC=FALSE
+OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+FISSIONDB_INGEST_THREADS=1 FISSIONDB_DISABLE_AVX512=1
+FISSIONDB_ENABLE_AVX512_FLOAT=0 FISSIONDB_DISABLE_X86_FLOAT=0
+FISSIONDB_KERNEL_PYTHON_FLAGS=0 FISSIONDB_KERNEL_EXTRA_CFLAGS=(empty)
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1

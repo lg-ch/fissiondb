@@ -1,0 +1,5 @@
+{
+  "failpoints": 6,
+  "tamper_cases": 4,
+  "passed": true
+}

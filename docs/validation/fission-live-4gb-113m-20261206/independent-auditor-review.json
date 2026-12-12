@@ -1,0 +1,58 @@
+{
+  "status": "pass",
+  "scope": "Read-only implementation review and small helper tests; final campaign data are not yet available or audited",
+  "utc": "2026-12-06T15:25:48.343422+00:00",
+  "runner_review": {
+    "blocking_findings": [],
+    "controls": [
+      "two separate fresh4GB cgroups, swap0, CPU5/6",
+      "separate native-library processes",
+      "same final overlay, 64 validation and24 captured self-query inputs",
+      "no graph preparation or explicit mutation",
+      "journal SHA and logical counters before/after each child",
+      "ordered IDs, float32 score bits, snapshots and scan counters compared exactly",
+      "input hashes bound to original panel and captured CRUD vectors",
+      "diagnostic result separated from served latency and recall claims"
+    ]
+  },
+  "auditor_helper_tests": {
+    "status": "pass",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "checks": [
+      "both source dependency manifests and pinned macro-off binary-equivalence proof",
+      "mask positive path",
+      "mask fallback/count/allocation/timing negative paths rejected",
+      "each OOM event rejected",
+      "equal and unequal matched logical snapshot rows reported accurately",
+      "missing measured phase evidence yields incomplete, not pass or fabricated measurements"
+    ],
+    "latest_incomplete_missing_count": 79
+  },
+  "final_data_required": [
+    "all measured phase reports/raw traces and terminal service proofs",
+    "CRUD records, vector captures, query audits, SIGKILL/recovery proofs",
+    "same-overlay88-query comparison reports and raw child rows"
+  ],
+  "commands": {
+    "comparison": "python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/launch_same_snapshot.py",
+    "audit": "python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/audit_comparison.py --require-crud --require-same-snapshot --output /home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/independent-comparison-audit.json"
+  },
+  "files": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/audit_comparison.py": {
+      "bytes": 66709,
+      "sha256": "30db529f28557eb0ac9d45a568f7a92c13b63095871ed4d8df4ed897f3e08fd3"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/same_snapshot.py": {
+      "bytes": 7785,
+      "sha256": "bfe9ee8b423402a93bc504ef0ebfcdf668603e180e9e49d238035ea13a5f32b8"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/launch_same_snapshot.py": {
+      "bytes": 8879,
+      "sha256": "c9e23cb654f3160fa9ea4d25c846f82d8e1d0c41b97a97b92c115cd58dc10ced"
+    }
+  },
+  "no_benchmark_launched": true
+}

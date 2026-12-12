@@ -1,0 +1,144 @@
+{
+  "status": "ready_for_controller_sigkill",
+  "pid": 3404030,
+  "scope": "real 113M private overlay; concurrent insert/update/delete/metadata + exact snapshot audit",
+  "opening_seconds": 197.46454498,
+  "phase_seconds": 299.39837199,
+  "mutations": 94,
+  "sentinels": 94,
+  "overlap_queries": 105,
+  "served_latency": {
+    "count": 108,
+    "median_ms": 320.9806800005026,
+    "p95_ms": 377.7447949978523,
+    "max_ms": 441.50338201143313
+  },
+  "snapshot_audit": {
+    "queries": 108,
+    "recall10": 0.9907407407407407,
+    "ambiguous_numeric_boundaries": 0
+  },
+  "latency_during_mutation_phase": {
+    "count": 108,
+    "median_ms": 320.9806800005026,
+    "p95_ms": 377.7447949978523,
+    "max_ms": 441.50338201143313
+  },
+  "latency_overlapping_write_call": {
+    "count": 105,
+    "median_ms": 322.49954500002787,
+    "p95_ms": 377.7447949978523,
+    "max_ms": 441.50338201143313
+  },
+  "write_ack": {
+    "count": 94,
+    "median_ms": 283.578235,
+    "p95_ms": 535.446871,
+    "max_ms": 624.062004
+  },
+  "checkpoint_ms": 263.51477,
+  "browse_after_timed_reader_ms": 66427.196999,
+  "index": {
+    "allocated_count": 113586294,
+    "deleted_count": 8,
+    "maintenance_bytes": 214804,
+    "journal_bytes": 324066220,
+    "idempotency_records": 65544,
+    "active_count": 113586286,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 85,
+      "splits": 83,
+      "rewritten": 183572,
+      "records": 65585,
+      "largest_cell": 2041,
+      "owned_bytes": 150792,
+      "arena_bytes": 57802752,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 1024,
+      "center_bytes": 87040,
+      "center_allocated_bytes": 131072
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 11019672,
+      "required_records": 131170
+    }
+  },
+  "routing_preparation": {
+    "wall_seconds": 195.21833252700162,
+    "profile": {
+      "ef": 128,
+      "degree": 32,
+      "build_ef": 192
+    },
+    "stats": {
+      "calls": 0,
+      "rows": 0,
+      "normalization_ns": 0,
+      "route_ns": 0,
+      "append_ns": 0,
+      "graph_rows": 0,
+      "scan_rows": 0,
+      "graph_dots": 0,
+      "owned_bytes": 37141632,
+      "build_ns": 195218318671,
+      "build_calls": 1,
+      "route_lock_wait_ns": 0
+    }
+  },
+  "routing_stats": {
+    "calls": 53,
+    "rows": 53,
+    "normalization_ns": 164414,
+    "route_ns": 33030656,
+    "append_ns": 17183218173,
+    "graph_rows": 53,
+    "scan_rows": 0,
+    "graph_dots": 134448,
+    "owned_bytes": 37141632,
+    "build_ns": 195218318671,
+    "build_calls": 1,
+    "route_lock_wait_ns": 13680
+  },
+  "memory": {
+    "rss_peak_bytes": 459206656,
+    "memory.max": 3999997952,
+    "memory.peak": 2955522048,
+    "memory.current": 2955522048,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "ledger_sha256": "a707c8408c5e419d024e63b5485556b43d0c3728b56a97045a46277284b2d2b2",
+  "raw_queries_sha256": "82e9a03d0d51532b310ea60fee01747aa424b8ca9cbbaaa282a2e0aa88825769",
+  "oracle_boundary_tolerance": 3e-06,
+  "no_graceful_close": true
+}

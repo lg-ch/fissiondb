@@ -1,0 +1,1122 @@
+[
+  {
+    "query_id": 5001,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1711756800000000,
+    "upper": 1712361600000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1711756800000000,
+        "lt": 1712361600000000
+      }
+    }
+  },
+  {
+    "query_id": 8693,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1705017600000000,
+    "upper": 1707609600000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1705017600000000,
+        "lt": 1707609600000000
+      }
+    }
+  },
+  {
+    "query_id": 4357,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1723852800000000,
+    "upper": 1731628800000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1723852800000000,
+        "lt": 1731628800000000
+      }
+    }
+  },
+  {
+    "query_id": 8679,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1707696000000000,
+    "upper": 1723248000000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1707696000000000,
+        "lt": 1723248000000000
+      }
+    }
+  },
+  {
+    "query_id": 3816,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1734393600000000,
+    "upper": 1734998400000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1734393600000000,
+        "lt": 1734998400000000
+      }
+    }
+  },
+  {
+    "query_id": 7884,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1730937600000000,
+    "upper": 1733529600000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1730937600000000,
+        "lt": 1733529600000000
+      }
+    }
+  },
+  {
+    "query_id": 7313,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1708905600000000,
+    "upper": 1716681600000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1708905600000000,
+        "lt": 1716681600000000
+      }
+    }
+  },
+  {
+    "query_id": 4282,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1718755200000000,
+    "upper": 1734307200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1718755200000000,
+        "lt": 1734307200000000
+      }
+    }
+  },
+  {
+    "query_id": 9926,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1711238400000000,
+    "upper": 1711843200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1711238400000000,
+        "lt": 1711843200000000
+      }
+    }
+  },
+  {
+    "query_id": 780,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1715731200000000,
+    "upper": 1718323200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1715731200000000,
+        "lt": 1718323200000000
+      }
+    }
+  },
+  {
+    "query_id": 8270,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1709337600000000,
+    "upper": 1717113600000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1709337600000000,
+        "lt": 1717113600000000
+      }
+    }
+  },
+  {
+    "query_id": 2891,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1709856000000000,
+    "upper": 1725408000000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1709856000000000,
+        "lt": 1725408000000000
+      }
+    }
+  },
+  {
+    "query_id": 4217,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1712448000000000,
+    "upper": 1713052800000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1712448000000000,
+        "lt": 1713052800000000
+      }
+    }
+  },
+  {
+    "query_id": 2197,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1729814400000000,
+    "upper": 1732406400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1729814400000000,
+        "lt": 1732406400000000
+      }
+    }
+  },
+  {
+    "query_id": 8455,
+    "split": "calibration",
+    "category": 0,
+    "lower": 1714435200000000,
+    "upper": 1722211200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1714435200000000,
+        "lt": 1722211200000000
+      }
+    }
+  },
+  {
+    "query_id": 8330,
+    "split": "calibration",
+    "category": 1,
+    "lower": 1714435200000000,
+    "upper": 1729987200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1714435200000000,
+        "lt": 1729987200000000
+      }
+    }
+  },
+  {
+    "query_id": 5711,
+    "split": "validation",
+    "category": 0,
+    "lower": 1727222400000000,
+    "upper": 1727827200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1727222400000000,
+        "lt": 1727827200000000
+      }
+    }
+  },
+  {
+    "query_id": 9782,
+    "split": "validation",
+    "category": 1,
+    "lower": 1730851200000000,
+    "upper": 1733443200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1730851200000000,
+        "lt": 1733443200000000
+      }
+    }
+  },
+  {
+    "query_id": 980,
+    "split": "validation",
+    "category": 0,
+    "lower": 1717804800000000,
+    "upper": 1725580800000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1717804800000000,
+        "lt": 1725580800000000
+      }
+    }
+  },
+  {
+    "query_id": 561,
+    "split": "validation",
+    "category": 1,
+    "lower": 1719187200000000,
+    "upper": 1734739200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1719187200000000,
+        "lt": 1734739200000000
+      }
+    }
+  },
+  {
+    "query_id": 2358,
+    "split": "validation",
+    "category": 0,
+    "lower": 1732233600000000,
+    "upper": 1732838400000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1732233600000000,
+        "lt": 1732838400000000
+      }
+    }
+  },
+  {
+    "query_id": 3908,
+    "split": "validation",
+    "category": 1,
+    "lower": 1714435200000000,
+    "upper": 1717027200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1714435200000000,
+        "lt": 1717027200000000
+      }
+    }
+  },
+  {
+    "query_id": 9207,
+    "split": "validation",
+    "category": 0,
+    "lower": 1721606400000000,
+    "upper": 1729382400000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1721606400000000,
+        "lt": 1729382400000000
+      }
+    }
+  },
+  {
+    "query_id": 7127,
+    "split": "validation",
+    "category": 1,
+    "lower": 1705795200000000,
+    "upper": 1721347200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1705795200000000,
+        "lt": 1721347200000000
+      }
+    }
+  },
+  {
+    "query_id": 2835,
+    "split": "validation",
+    "category": 0,
+    "lower": 1717200000000000,
+    "upper": 1717804800000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1717200000000000,
+        "lt": 1717804800000000
+      }
+    }
+  },
+  {
+    "query_id": 7750,
+    "split": "validation",
+    "category": 1,
+    "lower": 1712707200000000,
+    "upper": 1715299200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1712707200000000,
+        "lt": 1715299200000000
+      }
+    }
+  },
+  {
+    "query_id": 3068,
+    "split": "validation",
+    "category": 0,
+    "lower": 1708387200000000,
+    "upper": 1716163200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1708387200000000,
+        "lt": 1716163200000000
+      }
+    }
+  },
+  {
+    "query_id": 7428,
+    "split": "validation",
+    "category": 1,
+    "lower": 1711843200000000,
+    "upper": 1727395200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1711843200000000,
+        "lt": 1727395200000000
+      }
+    }
+  },
+  {
+    "query_id": 4032,
+    "split": "validation",
+    "category": 0,
+    "lower": 1706227200000000,
+    "upper": 1706832000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1706227200000000,
+        "lt": 1706832000000000
+      }
+    }
+  },
+  {
+    "query_id": 7272,
+    "split": "validation",
+    "category": 1,
+    "lower": 1708905600000000,
+    "upper": 1711497600000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1708905600000000,
+        "lt": 1711497600000000
+      }
+    }
+  },
+  {
+    "query_id": 1193,
+    "split": "validation",
+    "category": 0,
+    "lower": 1704672000000000,
+    "upper": 1712448000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1704672000000000,
+        "lt": 1712448000000000
+      }
+    }
+  },
+  {
+    "query_id": 1651,
+    "split": "validation",
+    "category": 1,
+    "lower": 1714262400000000,
+    "upper": 1729814400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1714262400000000,
+        "lt": 1729814400000000
+      }
+    }
+  },
+  {
+    "query_id": 7424,
+    "split": "validation",
+    "category": 0,
+    "lower": 1709251200000000,
+    "upper": 1709856000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1709251200000000,
+        "lt": 1709856000000000
+      }
+    }
+  },
+  {
+    "query_id": 2711,
+    "split": "validation",
+    "category": 1,
+    "lower": 1725926400000000,
+    "upper": 1728518400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1725926400000000,
+        "lt": 1728518400000000
+      }
+    }
+  },
+  {
+    "query_id": 3759,
+    "split": "validation",
+    "category": 0,
+    "lower": 1705363200000000,
+    "upper": 1713139200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1705363200000000,
+        "lt": 1713139200000000
+      }
+    }
+  },
+  {
+    "query_id": 1974,
+    "split": "validation",
+    "category": 1,
+    "lower": 1712793600000000,
+    "upper": 1728345600000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1712793600000000,
+        "lt": 1728345600000000
+      }
+    }
+  },
+  {
+    "query_id": 4287,
+    "split": "validation",
+    "category": 0,
+    "lower": 1707350400000000,
+    "upper": 1707955200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1707350400000000,
+        "lt": 1707955200000000
+      }
+    }
+  },
+  {
+    "query_id": 7888,
+    "split": "validation",
+    "category": 1,
+    "lower": 1711152000000000,
+    "upper": 1713744000000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1711152000000000,
+        "lt": 1713744000000000
+      }
+    }
+  },
+  {
+    "query_id": 2863,
+    "split": "validation",
+    "category": 0,
+    "lower": 1718496000000000,
+    "upper": 1726272000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1718496000000000,
+        "lt": 1726272000000000
+      }
+    }
+  },
+  {
+    "query_id": 2299,
+    "split": "validation",
+    "category": 1,
+    "lower": 1707696000000000,
+    "upper": 1723248000000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1707696000000000,
+        "lt": 1723248000000000
+      }
+    }
+  },
+  {
+    "query_id": 2563,
+    "split": "validation",
+    "category": 0,
+    "lower": 1732147200000000,
+    "upper": 1732752000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1732147200000000,
+        "lt": 1732752000000000
+      }
+    }
+  },
+  {
+    "query_id": 4859,
+    "split": "validation",
+    "category": 1,
+    "lower": 1711411200000000,
+    "upper": 1714003200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1711411200000000,
+        "lt": 1714003200000000
+      }
+    }
+  },
+  {
+    "query_id": 7783,
+    "split": "validation",
+    "category": 0,
+    "lower": 1721865600000000,
+    "upper": 1729641600000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1721865600000000,
+        "lt": 1729641600000000
+      }
+    }
+  },
+  {
+    "query_id": 1507,
+    "split": "validation",
+    "category": 1,
+    "lower": 1710115200000000,
+    "upper": 1725667200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1710115200000000,
+        "lt": 1725667200000000
+      }
+    }
+  },
+  {
+    "query_id": 582,
+    "split": "validation",
+    "category": 0,
+    "lower": 1706227200000000,
+    "upper": 1706832000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1706227200000000,
+        "lt": 1706832000000000
+      }
+    }
+  },
+  {
+    "query_id": 9138,
+    "split": "validation",
+    "category": 1,
+    "lower": 1716422400000000,
+    "upper": 1719014400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1716422400000000,
+        "lt": 1719014400000000
+      }
+    }
+  },
+  {
+    "query_id": 5023,
+    "split": "validation",
+    "category": 0,
+    "lower": 1721952000000000,
+    "upper": 1729728000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1721952000000000,
+        "lt": 1729728000000000
+      }
+    }
+  },
+  {
+    "query_id": 5442,
+    "split": "validation",
+    "category": 1,
+    "lower": 1718496000000000,
+    "upper": 1734048000000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1718496000000000,
+        "lt": 1734048000000000
+      }
+    }
+  },
+  {
+    "query_id": 2445,
+    "split": "validation",
+    "category": 0,
+    "lower": 1728518400000000,
+    "upper": 1729123200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1728518400000000,
+        "lt": 1729123200000000
+      }
+    }
+  },
+  {
+    "query_id": 3552,
+    "split": "validation",
+    "category": 1,
+    "lower": 1718150400000000,
+    "upper": 1720742400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1718150400000000,
+        "lt": 1720742400000000
+      }
+    }
+  },
+  {
+    "query_id": 7377,
+    "split": "validation",
+    "category": 0,
+    "lower": 1712016000000000,
+    "upper": 1719792000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1712016000000000,
+        "lt": 1719792000000000
+      }
+    }
+  },
+  {
+    "query_id": 6436,
+    "split": "validation",
+    "category": 1,
+    "lower": 1706832000000000,
+    "upper": 1722384000000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1706832000000000,
+        "lt": 1722384000000000
+      }
+    }
+  },
+  {
+    "query_id": 2523,
+    "split": "validation",
+    "category": 0,
+    "lower": 1710374400000000,
+    "upper": 1710979200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1710374400000000,
+        "lt": 1710979200000000
+      }
+    }
+  },
+  {
+    "query_id": 5222,
+    "split": "validation",
+    "category": 1,
+    "lower": 1722988800000000,
+    "upper": 1725580800000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1722988800000000,
+        "lt": 1725580800000000
+      }
+    }
+  },
+  {
+    "query_id": 1492,
+    "split": "validation",
+    "category": 0,
+    "lower": 1717459200000000,
+    "upper": 1725235200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1717459200000000,
+        "lt": 1725235200000000
+      }
+    }
+  },
+  {
+    "query_id": 3705,
+    "split": "validation",
+    "category": 1,
+    "lower": 1707264000000000,
+    "upper": 1722816000000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1707264000000000,
+        "lt": 1722816000000000
+      }
+    }
+  },
+  {
+    "query_id": 274,
+    "split": "validation",
+    "category": 0,
+    "lower": 1727395200000000,
+    "upper": 1728000000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1727395200000000,
+        "lt": 1728000000000000
+      }
+    }
+  },
+  {
+    "query_id": 7163,
+    "split": "validation",
+    "category": 1,
+    "lower": 1712102400000000,
+    "upper": 1714694400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1712102400000000,
+        "lt": 1714694400000000
+      }
+    }
+  },
+  {
+    "query_id": 3102,
+    "split": "validation",
+    "category": 0,
+    "lower": 1710460800000000,
+    "upper": 1718236800000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1710460800000000,
+        "lt": 1718236800000000
+      }
+    }
+  },
+  {
+    "query_id": 7743,
+    "split": "validation",
+    "category": 1,
+    "lower": 1715558400000000,
+    "upper": 1731110400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1715558400000000,
+        "lt": 1731110400000000
+      }
+    }
+  },
+  {
+    "query_id": 8723,
+    "split": "validation",
+    "category": 0,
+    "lower": 1734912000000000,
+    "upper": 1735516800000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1734912000000000,
+        "lt": 1735516800000000
+      }
+    }
+  },
+  {
+    "query_id": 5651,
+    "split": "validation",
+    "category": 1,
+    "lower": 1705881600000000,
+    "upper": 1708473600000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1705881600000000,
+        "lt": 1708473600000000
+      }
+    }
+  },
+  {
+    "query_id": 5504,
+    "split": "validation",
+    "category": 0,
+    "lower": 1719446400000000,
+    "upper": 1727222400000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1719446400000000,
+        "lt": 1727222400000000
+      }
+    }
+  },
+  {
+    "query_id": 921,
+    "split": "validation",
+    "category": 1,
+    "lower": 1704067200000000,
+    "upper": 1719619200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1704067200000000,
+        "lt": 1719619200000000
+      }
+    }
+  },
+  {
+    "query_id": 7137,
+    "split": "validation",
+    "category": 0,
+    "lower": 1725148800000000,
+    "upper": 1725753600000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1725148800000000,
+        "lt": 1725753600000000
+      }
+    }
+  },
+  {
+    "query_id": 4028,
+    "split": "validation",
+    "category": 1,
+    "lower": 1728259200000000,
+    "upper": 1730851200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1728259200000000,
+        "lt": 1730851200000000
+      }
+    }
+  },
+  {
+    "query_id": 7730,
+    "split": "validation",
+    "category": 0,
+    "lower": 1724198400000000,
+    "upper": 1731974400000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1724198400000000,
+        "lt": 1731974400000000
+      }
+    }
+  },
+  {
+    "query_id": 9342,
+    "split": "validation",
+    "category": 1,
+    "lower": 1716249600000000,
+    "upper": 1731801600000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1716249600000000,
+        "lt": 1731801600000000
+      }
+    }
+  },
+  {
+    "query_id": 680,
+    "split": "validation",
+    "category": 0,
+    "lower": 1712707200000000,
+    "upper": 1713312000000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1712707200000000,
+        "lt": 1713312000000000
+      }
+    }
+  },
+  {
+    "query_id": 458,
+    "split": "validation",
+    "category": 1,
+    "lower": 1709942400000000,
+    "upper": 1712534400000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1709942400000000,
+        "lt": 1712534400000000
+      }
+    }
+  },
+  {
+    "query_id": 2481,
+    "split": "validation",
+    "category": 0,
+    "lower": 1714003200000000,
+    "upper": 1721779200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1714003200000000,
+        "lt": 1721779200000000
+      }
+    }
+  },
+  {
+    "query_id": 4119,
+    "split": "validation",
+    "category": 1,
+    "lower": 1715299200000000,
+    "upper": 1730851200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1715299200000000,
+        "lt": 1730851200000000
+      }
+    }
+  },
+  {
+    "query_id": 4162,
+    "split": "validation",
+    "category": 0,
+    "lower": 1733529600000000,
+    "upper": 1734134400000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1733529600000000,
+        "lt": 1734134400000000
+      }
+    }
+  },
+  {
+    "query_id": 7397,
+    "split": "validation",
+    "category": 1,
+    "lower": 1718236800000000,
+    "upper": 1720828800000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1718236800000000,
+        "lt": 1720828800000000
+      }
+    }
+  },
+  {
+    "query_id": 3771,
+    "split": "validation",
+    "category": 0,
+    "lower": 1711324800000000,
+    "upper": 1719100800000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1711324800000000,
+        "lt": 1719100800000000
+      }
+    }
+  },
+  {
+    "query_id": 6685,
+    "split": "validation",
+    "category": 1,
+    "lower": 1705363200000000,
+    "upper": 1720915200000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1705363200000000,
+        "lt": 1720915200000000
+      }
+    }
+  },
+  {
+    "query_id": 6065,
+    "split": "validation",
+    "category": 0,
+    "lower": 1725062400000000,
+    "upper": 1725667200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1725062400000000,
+        "lt": 1725667200000000
+      }
+    }
+  },
+  {
+    "query_id": 8100,
+    "split": "validation",
+    "category": 1,
+    "lower": 1728345600000000,
+    "upper": 1730937600000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1728345600000000,
+        "lt": 1730937600000000
+      }
+    }
+  },
+  {
+    "query_id": 2267,
+    "split": "validation",
+    "category": 0,
+    "lower": 1715299200000000,
+    "upper": 1723075200000000,
+    "where": {
+      "bench_group2": "g0",
+      "published_at": {
+        "gte": 1715299200000000,
+        "lt": 1723075200000000
+      }
+    }
+  },
+  {
+    "query_id": 7532,
+    "split": "validation",
+    "category": 1,
+    "lower": 1707868800000000,
+    "upper": 1723420800000000,
+    "where": {
+      "bench_group2": "g1",
+      "published_at": {
+        "gte": 1707868800000000,
+        "lt": 1723420800000000
+      }
+    }
+  }
+]

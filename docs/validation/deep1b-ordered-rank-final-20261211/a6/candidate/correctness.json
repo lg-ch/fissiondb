@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "library_sha256": "2effddeb953e447570305e37975aea906f2dd18f4c5e71398fad0582d05888f7",
+  "targeted_tests": {
+    "passed": 9,
+    "seconds": 4.19,
+    "host_execution": true,
+    "file": "tests/test_ordered_rank_parallel.py",
+    "log": "work/production-scale-20261211/filtering/tests-a6-attempt2.log"
+  },
+  "existing_regressions": {
+    "passed": 38,
+    "seconds": 14.5,
+    "report": "work/production-scale-20261211/filtering/existing-regression-a6-host/report.json"
+  },
+  "error_cleanup": {
+    "status": "pass",
+    "production_library_sha256": "2effddeb953e447570305e37975aea906f2dd18f4c5e71398fad0582d05888f7",
+    "compile_command": [
+      "cc",
+      "-O3",
+      "-march=armv8.2-a+dotprod+fp16",
+      "-fPIC",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter",
+      "-std=c11",
+      "-fopenmp",
+      "-DFISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK",
+      "-DFISSIONDB_EXPERIMENTAL_FROZEN_INGEST_GRAPH",
+      "-DFISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION",
+      "-DFISSIONDB_EXPERIMENTAL_FILTER_POSTING_CACHE",
+      "-DFISSIONDB_EXPERIMENTAL_FILTER_FUSION",
+      "-DFISSIONDB_EXPERIMENTAL_ORDERED_RANK",
+      "-DFISSIONDB_EXPERIMENTAL_ORDERED_RANK_PARALLEL",
+      "-DFISSIONDB_EXPERIMENTAL_ORDERED_RANK_DENSE",
+      "-DFISSIONDB_ORDERED_RANK_TEST_ALLOC_FAILURE=0",
+      "-c",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a6/src/anchor_live.c",
+      "-o",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/error-path-a6/anchor_live.o"
+    ],
+    "fault": "test-only ENOMEM at block0 with other blocks still evaluated; all returned containers freed beforeerror",
+    "failing_queries": 33,
+    "heap_owned_before": 26265280,
+    "heap_owned_after": 26265280,
+    "heap_growth_bytes": 0,
+    "library_sha256": "9c71c5f06b2bd9d989afcf11a80a2b5f607882a938e93936ad44df19548a2c5c"
+  },
+  "coverage": [
+    "Exact serial1vsparallel4 filter IDs and actualteam reporting",
+    "Two outputBITSETcontainers below4096values preserved by date/categoryAND; generic ARRAY/RUNcases unchanged",
+    "IDs/floatbits/candidates/snapshots/journal parity againstnative-a2 throughCRUD/Fission/reopen",
+    "Allprefixes,missing,extremebounds,mixed/discontinuousfallback,corruption,truncation,concurrentreaders",
+    "Injected fixture-onlyallocationfailure frees allworkercontainers: zero heapgrowth over30repeats afterwarmup; nativequeryclosedonerror"
+  ],
+  "attempts_preserved": [
+    "native-a6-parallel-only-attempt1",
+    "native-a6-source-stage-failed-attempt2"
+  ],
+  "limitations": [
+    "Noa6latencyclaimbeforemeasurement",
+    "Metadata replacements/deletions canstillconvert affectedblocks toARRAY",
+    "No4GBconcurrentclient guarantee"
+  ]
+}

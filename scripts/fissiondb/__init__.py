@@ -5,9 +5,13 @@ __version__ = '0.3.0.dev0'
 __all__ = ['Client', 'ServiceError', 'AnchorIndex', 'AnchorBatchError', 'IdempotencyConflict', 'integer_backend',
            'TextIndex', 'TextBatchError', 'TextFilterTooBroad', 'reciprocal_rank_fusion',
            'LiveHybridIndex', 'LiveReceipt', 'LiveBackpressure', 'LiveConflict',
-           'Collection', 'CascadeIndex', 'IndexMapping', 'SearchQuery', 'compile_query', 'search_collections']
+           'Collection', 'CascadeIndex', 'IndexMapping', 'SearchQuery', 'compile_query', 'search_collections',
+           'AnchorSearchGroup', 'ShardSearchError']
 
 def __getattr__(name):
+    if name in ('AnchorSearchGroup', 'ShardSearchError'):
+        from . import anchor_group
+        return getattr(anchor_group, name)
     if name == 'search_collections':
         from .multi_search import search_collections
         return search_collections

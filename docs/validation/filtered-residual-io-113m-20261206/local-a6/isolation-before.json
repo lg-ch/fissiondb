@@ -1,0 +1,32 @@
+{
+  "fission-deep1b-build1b-20261206-a3.service": {
+    "properties": {
+      "MainPID": "4098123",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-build1b-20261206-a3.service",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "8adb9ac0efbe4655bde6bcf2e0e607c7"
+    },
+    "cgroup_events": {
+      "populated": "1",
+      "frozen": "1"
+    }
+  },
+  "fission-deep1b-prepare1b-20261206-a1.service": {
+    "properties": {
+      "MainPID": "4148335",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-prepare1b-20261206-a1.service",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "fce0e7f040804c7b86983e5d20c92d97"
+    },
+    "cgroup_events": {
+      "populated": "1",
+      "frozen": "1"
+    }
+  }
+}

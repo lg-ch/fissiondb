@@ -1,0 +1,6 @@
+{
+  "checked_unix_ns": 1796506195313971828,
+  "running_fission_user_units": "UNIT                                           LOAD   ACTIVE SUB     DESCRIPTION\nfission-live113m-ingestion-20261205-a1.service loaded active running /usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingest.py\n\nLegend: LOAD   \u2192 Reflects whether the unit definition was properly loaded.\n        ACTIVE \u2192 The high-level unit activation state, i.e. generalization of SUB.\n        SUB    \u2192 The low-level unit activation state, values depend on unit type.\n\n1 loaded units listed.\nTo show all installed unit files use 'systemctl list-unit-files'.\n",
+  "active_worker_properties": "RuntimeMaxUSec=1h\nMainPID=230205\nExecMainStartTimestampMonotonic=4333709102\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/fission-live113m-ingestion-20261205-a1.service\nMemoryPeak=1999998976\nAllowedCPUs=5-6\nCPUAffinity=5-6\nActiveState=active\nSubState=running\nActiveEnterTimestampMonotonic=4333710019\nInvocationID=7283ec6dba68470799959c8d30d38176\n",
+  "scope": "Named fission user services only; this does not assert an otherwise idle host."
+}

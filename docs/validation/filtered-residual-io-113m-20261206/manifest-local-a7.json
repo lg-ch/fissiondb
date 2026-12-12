@@ -1,0 +1,432 @@
+{
+  "created_ns": 1796589648186535972,
+  "scope": "256GB10read-onlymeasurements,64distinctqueries, fixed16KiBgap and eligiblepositions; variantremainsdisabled",
+  "files": [
+    {
+      "file": "local-a7/report.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/report.json",
+      "sha256": "3d99c532821cc004fe3e718fd44bdc6a2bf0163bead4f10a8dbdb8a25578b9dc",
+      "bytes": 8691
+    },
+    {
+      "file": "local-a7/input-manifest.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/input-manifest.json",
+      "sha256": "2fa210f839a09f7dc3a60a525be3d30e1742c85ebde5b2c005b2350f3a301fbe",
+      "bytes": 17612
+    },
+    {
+      "file": "local-a7/origin-input-manifest.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/origin-input-manifest.json",
+      "sha256": "d2ac3f209bfbab5b6da887e6aadfe78d768867afb71dff91a21a63fc722d1ebb",
+      "bytes": 15840
+    },
+    {
+      "file": "local-a7/isolation-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/isolation-before.json",
+      "sha256": "1291dc50aa5e69d2585f5b90b26fe68edb8a53887fc27d91f914c546c642a39d",
+      "bytes": 967
+    },
+    {
+      "file": "local-a7/2-on/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/native-contract.json",
+      "sha256": "ba9a5448d177beedf81d59606e044257451f8552d0f6e22379a09970ed66ae0d",
+      "bytes": 219
+    },
+    {
+      "file": "local-a7/2-on/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/final-unit.json",
+      "sha256": "0219f7d3288b0c6925e099e0ab1b1c084c466c816740e79a32b6f3a88d6808c2",
+      "bytes": 196
+    },
+    {
+      "file": "local-a7/2-on/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/baseline-report.json",
+      "sha256": "2d46096a249014408839e89aa0ac1b6a460a99882035cb83cccc83bd7a19e95a",
+      "bytes": 971
+    },
+    {
+      "file": "local-a7/2-on/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/terminal-unit-cgroup.json",
+      "sha256": "bbde6c739f49cb8fb05646fd25566381f7126e3ea673833349345f847ae964b0",
+      "bytes": 614
+    },
+    {
+      "file": "local-a7/2-on/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/queries.jsonl",
+      "sha256": "b3504c4a91ac8aa2dd927f25d9bdb431a6e0c67fe8ec9e68ac91e7e04b2478e2",
+      "bytes": 104412
+    },
+    {
+      "file": "local-a7/2-on/launch.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/launch.json",
+      "sha256": "7a5d4dda6e312f93104870528ece25a3eae7f2d53c071b82ebed2de13bf00937",
+      "bytes": 2987
+    },
+    {
+      "file": "local-a7/2-on/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/initialization.json",
+      "sha256": "d9d3867897c0272af6e1f406df96f27a6bc6c1c8d20a79cc308fcb2e8cc9dae1",
+      "bytes": 614
+    },
+    {
+      "file": "local-a7/2-on/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/post-close.json",
+      "sha256": "f645795027280514f569e0ee4cb7e68e4941ddfbba77b08af56be166d159eb6c",
+      "bytes": 376
+    },
+    {
+      "file": "local-a7/2-on/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/effective-limits-before.json",
+      "sha256": "eb3e38c737d9bf4d96b97a701975977cad50d16124c4d1ea096fb61913d1ae0a",
+      "bytes": 607
+    },
+    {
+      "file": "local-a7/2-on/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/warmup.jsonl",
+      "sha256": "f829a5306cc95ddd39f39a4f3089a6f0c748fc9ccd7782a81d681c4dccdd6882",
+      "bytes": 25953
+    },
+    {
+      "file": "local-a7/2-on/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/launch-result.json",
+      "sha256": "4914868dc5be72e5b1d190fd677a57781fa7b1391dd9777ec817b0c0dc0d5d71",
+      "bytes": 307
+    },
+    {
+      "file": "local-a7/2-on/config.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/config.json",
+      "sha256": "e80178261b3411e6b3f264ed12cce219e0c624fc74ab14b71ca4a8af704a9107",
+      "bytes": 5614
+    },
+    {
+      "file": "local-a7/2-on/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/source-identities-before.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/2-on/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/source-identities-after.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/2-on/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/2-on/cache-pages-before-open.json",
+      "sha256": "66f32334d2775585a5aa91b7a6527766d2940aeb35cc0726f67cfceeb2f981a2",
+      "bytes": 5308
+    },
+    {
+      "file": "local-a7/1-on/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/native-contract.json",
+      "sha256": "ba9a5448d177beedf81d59606e044257451f8552d0f6e22379a09970ed66ae0d",
+      "bytes": 219
+    },
+    {
+      "file": "local-a7/1-on/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/final-unit.json",
+      "sha256": "2251b7df200f4d9276d794b5b22d45d3316d75e9d4a9c7ff367134776c4a431f",
+      "bytes": 196
+    },
+    {
+      "file": "local-a7/1-on/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/baseline-report.json",
+      "sha256": "fc06576ab500eb0f2675fbef7902ed9d787c6f6f5f73447b1332800c4f91f16e",
+      "bytes": 970
+    },
+    {
+      "file": "local-a7/1-on/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/terminal-unit-cgroup.json",
+      "sha256": "19bc85f9ad8827847816b73f3ebf1af6db4fc505ea4f34819ba6509571b75986",
+      "bytes": 614
+    },
+    {
+      "file": "local-a7/1-on/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/queries.jsonl",
+      "sha256": "ba3d6855b8acae651957f396672d22582b2285ed8febb4dd279391985bd02d2c",
+      "bytes": 104412
+    },
+    {
+      "file": "local-a7/1-on/launch.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/launch.json",
+      "sha256": "c4f17b5934eb5a302dd08bd5eb6eea81f94c9a26065953bb3d06f4ed59e6389e",
+      "bytes": 2987
+    },
+    {
+      "file": "local-a7/1-on/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/initialization.json",
+      "sha256": "5be43d3482e60a2990f80cb5834dcc77e9143c4e996ea8fcc01d2a3f2a32c9a8",
+      "bytes": 614
+    },
+    {
+      "file": "local-a7/1-on/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/post-close.json",
+      "sha256": "c7303b710a1aa9a63d717ca0f19314357fdae756305c8df85fae7e67560449d1",
+      "bytes": 376
+    },
+    {
+      "file": "local-a7/1-on/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/effective-limits-before.json",
+      "sha256": "e142c3a49e2eee2bcf4ffcbe8e77331f4e42dc0db085512b8fe5956bb534a9cc",
+      "bytes": 607
+    },
+    {
+      "file": "local-a7/1-on/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/warmup.jsonl",
+      "sha256": "15d876b599284487d1f55212811305819ed2eab99b474fcf754fb0d81168046b",
+      "bytes": 25957
+    },
+    {
+      "file": "local-a7/1-on/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/launch-result.json",
+      "sha256": "4feb7378fbf1032e31c96d0fbeeac9606042b2e5917ffeac3eceae9e95ecaf04",
+      "bytes": 307
+    },
+    {
+      "file": "local-a7/1-on/config.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/config.json",
+      "sha256": "ec20bc8b9b8ef32fa01d1462a832dc794149ff7cd8a405c1b00962f6de020bba",
+      "bytes": 5614
+    },
+    {
+      "file": "local-a7/1-on/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/source-identities-before.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/1-on/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/source-identities-after.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/1-on/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/1-on/cache-pages-before-open.json",
+      "sha256": "038f7b70ba3f11bc0ea0ca446debc097a6d0c06b0567a09e3e0fd4d6eb9358ca",
+      "bytes": 5305
+    },
+    {
+      "file": "local-a7/3-off/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/native-contract.json",
+      "sha256": "dab3bd6c637fcbec388979904b5c039c8c732f4c6c9e45f06a22d012649a13b8",
+      "bytes": 220
+    },
+    {
+      "file": "local-a7/3-off/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/final-unit.json",
+      "sha256": "01e521ef4d6ad7d42b0f5fca825b77db2b7e9912c3917ae497cbc883ac1e6975",
+      "bytes": 196
+    },
+    {
+      "file": "local-a7/3-off/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/baseline-report.json",
+      "sha256": "1739d5f8a7c520b5f2a00af6c2561d13685f1e4ac6d4dc0169268f1c10bfddfe",
+      "bytes": 970
+    },
+    {
+      "file": "local-a7/3-off/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/terminal-unit-cgroup.json",
+      "sha256": "98dae4c33adc2c7551d589a18c9d598c0f593c24f7ab5b74afc64d801716fe60",
+      "bytes": 615
+    },
+    {
+      "file": "local-a7/3-off/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/queries.jsonl",
+      "sha256": "4e6cca49125cbba8062b9b85ace7b164115b568a2413f8bc4c511cf015028dfb",
+      "bytes": 100853
+    },
+    {
+      "file": "local-a7/3-off/launch.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/launch.json",
+      "sha256": "1a90a2a6d8ef5db6ca00a0e1bb7a4beff73241aeabc95ae73e8954a2e1ba43c4",
+      "bytes": 2992
+    },
+    {
+      "file": "local-a7/3-off/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/initialization.json",
+      "sha256": "b59a4277c7476a17e954ada342b6b9cc8ed22ea9a68e3593630ca1d999e52b36",
+      "bytes": 614
+    },
+    {
+      "file": "local-a7/3-off/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/post-close.json",
+      "sha256": "16783603f4e71de840995b609917d2cb9a8bf8c19b40bcb20d4c2dce42b8482b",
+      "bytes": 376
+    },
+    {
+      "file": "local-a7/3-off/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/effective-limits-before.json",
+      "sha256": "e0d828caa0ad90686c47a90ee1ccf4a9e2b6cca1c954c0104e9b7e3142d46fcf",
+      "bytes": 608
+    },
+    {
+      "file": "local-a7/3-off/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/warmup.jsonl",
+      "sha256": "57b2f299f71fd970c99fc3050b3e1841550b9c4d2c76a079c8dd20ce7c49bc31",
+      "bytes": 25145
+    },
+    {
+      "file": "local-a7/3-off/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/launch-result.json",
+      "sha256": "56c0fa254cd2e627853bbe216908d1c5e2ea12437feeb702faf9f760aac7c59a",
+      "bytes": 308
+    },
+    {
+      "file": "local-a7/3-off/config.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/config.json",
+      "sha256": "016fb29b92c54adac6a183e6a9a00a14df788850518721d66e0ae6af90495688",
+      "bytes": 5617
+    },
+    {
+      "file": "local-a7/3-off/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/source-identities-before.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/3-off/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/source-identities-after.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/3-off/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/3-off/cache-pages-before-open.json",
+      "sha256": "efebb078aa8b29a965f7c9622c252b870e3f7ea031a1f123f3e4266be371eb7a",
+      "bytes": 5307
+    },
+    {
+      "file": "local-a7/0-off/native-contract.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/native-contract.json",
+      "sha256": "dab3bd6c637fcbec388979904b5c039c8c732f4c6c9e45f06a22d012649a13b8",
+      "bytes": 220
+    },
+    {
+      "file": "local-a7/0-off/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/final-unit.json",
+      "sha256": "e9ee7df44bb781b2ff6a1c475cd49a09f2f462f453fcd00878fcdf74d4b63b35",
+      "bytes": 196
+    },
+    {
+      "file": "local-a7/0-off/baseline-report.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/baseline-report.json",
+      "sha256": "f0f6726e8f9d44da24e0ade4e6718f750aa7912eb8d2c31741197667c3597b8b",
+      "bytes": 972
+    },
+    {
+      "file": "local-a7/0-off/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/terminal-unit-cgroup.json",
+      "sha256": "4fc6884143e08c86a9dd2032f9c1e346a4c96b699a4637906d8e5b22df5413f3",
+      "bytes": 615
+    },
+    {
+      "file": "local-a7/0-off/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/queries.jsonl",
+      "sha256": "61753bdefcb3abd6626f003f82ea4cca4e99cb00e83c1ca6756cc40e0605f68a",
+      "bytes": 100832
+    },
+    {
+      "file": "local-a7/0-off/launch.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/launch.json",
+      "sha256": "a1f13a251761d177b7acc8830851279a0954c1082757ada2f89337dbf887d5d2",
+      "bytes": 2992
+    },
+    {
+      "file": "local-a7/0-off/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/initialization.json",
+      "sha256": "3ce2426ccfa836ebb9c676ce5869f7515795e3e46f43227212332c1d051ea1d2",
+      "bytes": 614
+    },
+    {
+      "file": "local-a7/0-off/post-close.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/post-close.json",
+      "sha256": "17966bfe02644ec169fbb0e6a7c73a9f2729f429e2ffb6b674f760d7f0a56a96",
+      "bytes": 376
+    },
+    {
+      "file": "local-a7/0-off/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/effective-limits-before.json",
+      "sha256": "d6af41556c303bddcd5a95a7deb234f57a5828a1296b23563e71ca9a7f44850a",
+      "bytes": 608
+    },
+    {
+      "file": "local-a7/0-off/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/warmup.jsonl",
+      "sha256": "58b9efa7e0ee1104e3966a9d10806943a1897beb1066a80b2bef225c4d0ce76f",
+      "bytes": 25145
+    },
+    {
+      "file": "local-a7/0-off/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/launch-result.json",
+      "sha256": "3dfce887f39d5054e9ccea7a1ce1991ab48dab4d6465b153afbe447a8cf72eb1",
+      "bytes": 308
+    },
+    {
+      "file": "local-a7/0-off/config.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/config.json",
+      "sha256": "3757f8a5de1e57dbadfc7d8a477c929074b9cbc3f70b16b0b0c7e5ae6c61258d",
+      "bytes": 5617
+    },
+    {
+      "file": "local-a7/0-off/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/source-identities-before.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/0-off/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/source-identities-after.json",
+      "sha256": "f7e8e3c31378de095348150633c43446eb4bd0e1bf0a00e4df0056f52db376eb",
+      "bytes": 2101
+    },
+    {
+      "file": "local-a7/0-off/cache-pages-before-open.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/cache-pages-before-open.json",
+      "sha256": "56127b1092b0e0a0aa938d1a7d5122900814d9b7795986c0ab975361236eeac4",
+      "bytes": 5306
+    },
+    {
+      "file": "local-sidecar-a7-independent-audit-profile.json",
+      "source": "work/production-scale-20261206/scaleway/local-sidecar-a7-independent-audit-profile.json",
+      "sha256": "dcd92bb1a9dcbf11ccf76270866ad2c37727e6e9cca4203002cc672df12277da",
+      "bytes": 2055
+    },
+    {
+      "file": "sidecar-local-a7-ready.json",
+      "source": "work/production-scale-20261206/scaleway/sidecar-local-a7-ready.json",
+      "sha256": "ab5205d1bfbd725260e5eb2dc8ea60e28d157e372cf074137d52f6d8c681744e",
+      "bytes": 1145
+    },
+    {
+      "file": "sidecar-protocol-local-a7.json",
+      "source": "work/production-scale-20261206/scaleway/sidecar-protocol-local-a7.json",
+      "sha256": "cf6e6682245b74a9d7e89e9c029a5ff139c3ff635b4fa003abf664e8f3049eb8",
+      "bytes": 2088
+    },
+    {
+      "file": "local-a7/preparation/build-proof.json",
+      "source": "work/production-scale-20261206/scaleway/sidecar-snapshot-a7/build-proof.json",
+      "sha256": "473704e6edc57068741847ce6094034ae4737fe751e29255ed003696517d491a",
+      "bytes": 1138
+    },
+    {
+      "file": "local-a7/preparation/manifest.json",
+      "source": "work/production-scale-20261206/scaleway/sidecar-snapshot-a7/manifest.json",
+      "sha256": "02e7147495c07f0888ae8491573fea15d6c0cd5b5967a1d96f27c217baf131c7",
+      "bytes": 3879
+    },
+    {
+      "file": "local-a7/preparation/sidecar-correctness-a7.json",
+      "source": "work/production-scale-20261206/scaleway/sidecar-snapshot-a7/sidecar-correctness-a7.json",
+      "sha256": "0bc003bd5bad0fcd187d7087f0ee6e31c9b30ab9c06d2bb05ecc9983b0a05f59",
+      "bytes": 1326
+    },
+    {
+      "file": "sidecar-a7-review.json",
+      "source": "work/production-scale-20261206/console/filtered-residual-io-a7-review-20261206.json",
+      "sha256": "ba1bb61c4c09282ee6758d09e0e5b4330d3b4b6ae6deb25933b1097b4efad626",
+      "bytes": 1775
+    }
+  ]
+}

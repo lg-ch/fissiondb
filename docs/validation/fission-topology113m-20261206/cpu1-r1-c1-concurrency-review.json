@@ -1,0 +1,11 @@
+{
+  "status": "excluded_conservatively",
+  "reason": "Compilation of unrelated global-route library completed immediately before worker start; exact compilerPID lifetime not captured. Repeat this case in a demonstrably quiet slot; preserve original results.",
+  "compiler_file_window_utc": [
+    "2026-12-06T19:23:33.665072002Z",
+    "2026-12-06T19:23:36.820956864Z"
+  ],
+  "worker_start_local": "2026-12-06 20:23:37 CET",
+  "actual_overlap_proven": false,
+  "other_cases": "cpu2-r1-c2 starts later and is not implicated"
+}

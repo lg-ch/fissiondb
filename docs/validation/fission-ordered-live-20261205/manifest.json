@@ -1,0 +1,53 @@
+{
+  "scope": "Selected native Fission ordered live functional evidence, final synthetic run a2",
+  "created_utc": "2026-12-05T20:37:14.094813+00:00",
+  "files": [
+    {
+      "file": "report.json",
+      "bytes": 5871,
+      "sha256": "bbc7f7bc05130a351ae99f3af3bc5903ac4aeb79347f6891347538133cafe006"
+    },
+    {
+      "file": "queries.jsonl",
+      "bytes": 1178396,
+      "sha256": "110254379f4f4543ec88e996c536a9f83de1fa37cb9a905da848274d68820f29"
+    },
+    {
+      "file": "provenance.json",
+      "bytes": 2222,
+      "sha256": "a6c7c7d05498d7d32b7c3869d6298ce3796de215ecab89efb6e24e077edd9000"
+    },
+    {
+      "file": "service-a2.json",
+      "bytes": 538,
+      "sha256": "fa8b86b2728030333769f487c3dbd0a04751ca4ffa46a0b9c745e1098644afc7"
+    },
+    {
+      "file": "audit-a2.json",
+      "bytes": 1305,
+      "sha256": "e5c00a9e56e104d318b02f507229b5552018a348725564041bf2106c1680669f"
+    },
+    {
+      "file": "tests-final.log",
+      "bytes": 261,
+      "sha256": "aa90d14fb1e0d6a6056290a1b89ed4c4d102297ba9d06699b3fad4149f4a4b72"
+    },
+    {
+      "file": "build-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 6359,
+      "sha256": "74288e1fa26910cc517b46b4833ce5fe81fa076e8f0178005e04bfa9714db9b6"
+    }
+  ],
+  "excludes": [
+    "indexes",
+    "databases",
+    "native binaries",
+    "secrets"
+  ],
+  "manifest_excludes_itself": true
+}

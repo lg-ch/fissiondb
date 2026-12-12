@@ -1,0 +1,80 @@
+{
+  "status": "failed",
+  "error": "ValueError('Bound artifact changed: /media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/live.log')",
+  "terminal_error": "ValueError('Bound artifact changed: /media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/live.log')",
+  "scope": "Real DEEP1B96d capacity simulation, distinct from semantic113M1024d; no live-ingestion or multi-client capacity claim",
+  "validation_measurements": 128,
+  "calibrations": [
+    {
+      "nprobe": 128,
+      "rerank": 400,
+      "recall": 0.8859375,
+      "latency_ms": {
+        "count": 64,
+        "median": 1247.3359030263964,
+        "p95": 2728.2556309946813,
+        "maximum": 2906.1878279899247
+      }
+    },
+    {
+      "nprobe": 256,
+      "rerank": 400,
+      "recall": 0.9421875000000001,
+      "latency_ms": {
+        "count": 64,
+        "median": 1476.8724374880549,
+        "p95": 2912.2884120442905,
+        "maximum": 3259.3980510137044
+      }
+    },
+    {
+      "nprobe": 512,
+      "rerank": 400,
+      "recall": 0.96875,
+      "latency_ms": {
+        "count": 64,
+        "median": 2006.4308279834222,
+        "p95": 3546.4281419990584,
+        "maximum": 4786.200174014084
+      }
+    },
+    {
+      "nprobe": 1024,
+      "rerank": 400,
+      "recall": 0.9828125000000001,
+      "latency_ms": {
+        "count": 64,
+        "median": 2701.8650750105735,
+        "p95": 4450.639774964657,
+        "maximum": 5159.639170975424
+      }
+    },
+    {
+      "nprobe": 2048,
+      "rerank": 400,
+      "recall": 0.9906250000000001,
+      "latency_ms": {
+        "count": 64,
+        "median": 4166.4787715126295,
+        "p95": 6075.049876002595,
+        "maximum": 8274.217146041337
+      }
+    }
+  ],
+  "memory": {
+    "rss_peak_bytes": 758738944,
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 9869,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "memory_includes_open_audit_and_close": true
+}

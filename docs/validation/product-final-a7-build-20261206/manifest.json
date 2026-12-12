@@ -1,0 +1,15 @@
+{
+  "scope": "Final standard product rebuild after experimental sidecar a7 source freeze; no experimental macro enabled",
+  "files": [
+    {
+      "file": "before.json",
+      "sha256": "bea544bbe7d86913f1bd81bb3816be7611c93ca319e90b9a630634f779143183",
+      "bytes": 10629
+    },
+    {
+      "file": "report.json",
+      "sha256": "1dbe4087a3685ac5b0fff729d7998e0b55aa9ffee6853e24e10d31fea55892c4",
+      "bytes": 14054
+    }
+  ]
+}

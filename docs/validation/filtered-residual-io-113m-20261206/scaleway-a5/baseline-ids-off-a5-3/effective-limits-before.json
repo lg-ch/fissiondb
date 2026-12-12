@@ -1,0 +1,16 @@
+{
+  "pid": 1224385,
+  "affinity": [
+    5,
+    6
+  ],
+  "cgroup": "/system.slice/fission-scaleway-delayed113m-baseline-ids-off-a5-3-20261206.service",
+  "fields": {
+    "memory.max": "3999997952",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.max": "200000 100000",
+    "cpuset.cpus.effective": "5-6"
+  }
+}

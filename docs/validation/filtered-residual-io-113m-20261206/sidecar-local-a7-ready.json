@@ -1,0 +1,17 @@
+{
+  "time_ns": 1796589364315180849,
+  "preparation_only": true,
+  "files": {
+    "run_baseline_sidecar_a7.py": "59cb4e6c5df97261dcbbee9fed3e1d92dc649f3e8d086ae7ee137a36734337e7",
+    "cache_probe_a6.py": "3abb36e90fca76fb17f3a0d9231602baffacc59b5f8aa991631028c763505fc0",
+    "sidecar_local_worker_a7.py": "a186d89f2dadf9f74f7d4c1a4d5d4687d4bb07b56c64df1e7b306dc2bf02853b",
+    "sidecar-protocol-local-a7.json": "cf6e6682245b74a9d7e89e9c029a5ff139c3ff635b4fa003abf664e8f3049eb8",
+    "run_sidecar_local_a7.py": "323dcbac5a291c572e2a7d2a3a5e1be5b439fdebc89aed40feb58a4960e39a83"
+  },
+  "native_library_sha256": "8a6638b8180e80b8a7eb76951c7fa562f8f42eda1aa2e8f9043a595530cac0a7",
+  "snapshot_sha256": "f16398469ca6a53b03c1c0253ec1053b1f6e8ce030c035fe25eda9ee25b08384",
+  "isolated_actual_library_correctness_tests": 10,
+  "review": "production_console no correctness blocker; multi_index_runtime implementation10tests passed",
+  "initial_fixture_failure": "fixture-a1 build_residual failed inside sandbox; preserved. Identical native library fixture-a2 and all tests passed with normal io_uring access.",
+  "no_local_measurement_launched": true
+}

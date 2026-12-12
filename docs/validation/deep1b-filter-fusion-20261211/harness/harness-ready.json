@@ -1,0 +1,53 @@
+{
+  "status": "ready_for_root_controlled_preparation",
+  "comparison": "noninterleaved_reused_A_baseline",
+  "candidate_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a4/libfissiondb_anchor.so",
+  "candidate_library_sha256": "3e841f7642548b5ec8825a4206c16b250f4bf980da8160b568dd8ad0523e62bd",
+  "source_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a4/campaign.py": "54c2d1aecf1f7478bef08b160252ceb366b5a6b56659319afa0b2b41bd46c2c5",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a4/common.py": "29bad68753aa9a8935e5227c2ac204e4b0c880dffbe7e76cc3d881b6e976e16b",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a4/prepare.py": "3baee1964adabc2181b71f7afaf1b400bbb70b804c73d0fe067c3d89df30ea6d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a4/test_contract.py": "47ef8f022fa76ccb0f20a96b927b494bf37cfd7563c349dd8c2cb26997f0ca8a",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a4/worker.py": "1652f6ac5add103c2867610dcd9e9ed4043989b8b9dac9d24b2ecdd0d8c2faf6",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a4/README.md": "540b026c2cd16b44607daf2343f90d2a3bdb693eb236e412197d7ae9bd5e7291"
+  },
+  "proof_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/ready-a4.json": "d7ae4f5a802414d1df3b6019c91322edd26fe6050e701ed263050f4b16846154",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/correctness-a4.json": "c80ca0b80ad02c543f71fb56d603764238d9ca0d70cb19dd0a657a338bbe6f87",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a4/build.json": "e05cc819e78ee9d038f3db8f9dbea32fea64aff0dcb7f0d4ec6089e7a231ccd9",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/existing-regression-a4-host/report.json": "dbae268f81db74aa2c5b8930e833d367b2b204a23f44f07abf8fb9829a92bd6e"
+  },
+  "tests": {
+    "status": "pass",
+    "kind": "pure_contract_tests",
+    "passed": 13,
+    "failed": 0,
+    "seconds": 0.04,
+    "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 work/production-scale-20261211/nvme-filtering-a4/test_contract.py -v",
+    "python_syntax_files": 5
+  },
+  "run_pass_indices": [
+    1,
+    2
+  ],
+  "reused_A_pass_indices": [
+    0,
+    3
+  ],
+  "fusion": {
+    "api": "anchor_query_experimental_filter_fusion_stats",
+    "version": 1,
+    "field_count": 8,
+    "scratch_cap_bytes": 268435456,
+    "getter_after_successful_query": true,
+    "all_raw_rows_retained": true,
+    "measured_fused_groups_required": true,
+    "fallbacks_recorded": true
+  },
+  "runtime_contract_created": false,
+  "native_corpus_opened": false,
+  "benchmark_jobs_launched": false,
+  "runtime_payloads_hashed": false,
+  "runtime_payloads_copied": false,
+  "created_ns": 1796972550403279256
+}

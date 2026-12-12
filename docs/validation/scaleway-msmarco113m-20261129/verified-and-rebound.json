@@ -1,0 +1,41 @@
+{
+  "source_files_verified": {
+    "workload.npz": "cfc717722139d863ff06b7bd65d4e4eb7b83d77ad8ab5252f01c83e652848ce9",
+    "reference.jsonl": "15154c997a011c90e09927db838651287ba74c55cf8ffbb4f418574e7c03d1e5",
+    "cascade256/meta.bin": "06de85cf8f22e6cf54a047d34e872f2fc4cac51f348e7053aa46573588c4e86e",
+    "cascade256/prefix.bin": "b7f9e534b909c880ad201ab91288a30b905d85320843beaf4f0b786a533cdd98",
+    "cascade256/suffix.bin": "d388fe5aad3437f1a13442f45cff278f660c9fa3732f2e6650c0265bc2b9d014",
+    "base.f16bin": "ea524e78f48de11664acc2ae0558fd4f26c397f24700d5984fb389399e9584ea"
+  },
+  "before_header": [
+    3549772552636486482,
+    256,
+    200000,
+    1024,
+    1024,
+    113520750,
+    52,
+    8526471168,
+    11248111616,
+    232490496008,
+    66306,
+    195333294
+  ],
+  "after_header": [
+    3549772552636486482,
+    256,
+    200000,
+    1024,
+    1024,
+    113520750,
+    52,
+    8526471168,
+    11248111616,
+    232490496008,
+    2305,
+    50725165
+  ],
+  "metadata_payload_sha256": "fa6f91a8e809db4f76579118e215caeefc38b0d09422e52197cbba892a1865f3",
+  "metadata_after_sha256": "093cb1ef05af1f1349ef887748829c086a57c1e1580106651623381932d56621",
+  "only_local_file_binding_and_metadata_checksum_changed": true
+}

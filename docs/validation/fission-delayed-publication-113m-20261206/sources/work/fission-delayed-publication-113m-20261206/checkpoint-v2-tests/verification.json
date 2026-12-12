@@ -1,0 +1,83 @@
+{
+  "status": "pass",
+  "tested_at_utc": "2026-12-06T16:52:44.495948+00:00",
+  "command": "FISSIONDB_GENERATION_TEST_EVIDENCE=<checkpoint-v2-tests/evidence> PYTHONPATH=scripts taskset -c 7 pytest -q tests/test_deferred_generation_checkpoint.py",
+  "result": "2 passed in 0.48s",
+  "test_scope": "Small native64d synthetic correctness, not113M performance. Executed only after pilot-a1 terminal success. Existing sealed native-a1binary used, no recompilation.",
+  "native_library": {
+    "path": "work/fission-delayed-publication-113m-20261206/native-a1/libfission-generation.so",
+    "sha256": "32416876923f2fe68307afaff3c892a265312e037c9efecc572cd182ec7728ab"
+  },
+  "files": [
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/run_v2.py",
+      "sha256": "a2993ce9d8a41d4e46d3e5315cb68f35a9578b4a99917a9b619ddd145fe1b683"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/setup_v2.py",
+      "sha256": "4142bafe827f4f1680091094c17a8b4f1b43ec3dc69cfbc837945a8441c27f75"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/protocol_v2.json",
+      "sha256": "7e8ab38313f67e018e96baf5aca5b085cd406302c5ddbf4de85c395c13f7f98b"
+    },
+    {
+      "path": "tests/test_deferred_generation_checkpoint.py",
+      "sha256": "e14f6caa7dd33e42c837c3a1ec4d0cfc6d1d373886c819022473658cb08976a9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/checkpoint-v2-tests/evidence/test_sigkill_after_checkpoint_0.json",
+      "sha256": "2be4dd22542acda17f340be5d19917336bb9fcddab7ae658adac0ab39a4c1c42"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/checkpoint-v2-tests/evidence/test_source_checkpoint_reuses_0.json",
+      "sha256": "8952ad938cbf6da38b1d0c4b07b42d22f6099d4bb5669888f46153a047a1330b"
+    }
+  ],
+  "unchanged_pilot_runner_sources": [
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/generation.py",
+      "sha256": "c34229a028d116110059c5ca00d2e8c8a188b1c8e5673816ef0a956264d0b35e"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/mask.py",
+      "sha256": "25096505c1087064d784e42cf0269419e933d26ff6c1bc55daf1ee60203e2e02"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/measure.py",
+      "sha256": "c85c819b240861a2e8f33de80abfbb14c01ee51f1639b3c650013cca72b369bb"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/native_truth.py",
+      "sha256": "b27c399726951446b885c55ad4e8f97a6eb2d857514c2aa5017ea643d866e241"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/protocol_helpers.py",
+      "sha256": "5c8bb177e8f88ba38a06cd1c6c537cb5b095de783b755c05d633d8a382815548"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/reader.py",
+      "sha256": "2aafca3d2230b03c5417e0db197099a3ab1d4b9fb1e18f4b249d4bb1336b7525"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/routing.py",
+      "sha256": "8142d197a4c6036dee064fd7c8e340b25cb364b0d3f436b6f2c7bfafc599fa64"
+    },
+    {
+      "path": "work/fission-delayed-publication-113m-20261206/run.py",
+      "sha256": "85e7d3d6a3f09eb4e8d03f88409b8cabd4f60b51e72fbb6c942758d84ee9154f"
+    }
+  ],
+  "verified": {
+    "source_retired_chunks_reused": 19,
+    "old_bank_reader_and_sealed_hashes_unchanged": true,
+    "new_bank_exact_ids_scores_snapshots": true,
+    "journal_suffix_copy_preserved_after_source_checkpoint": true,
+    "real_sigkill_after_checkpoint": true,
+    "acknowledged_tail_records_recovered": 256,
+    "writer_fission_full_rebuilds_on_recovery": 0
+  },
+  "limits": "Checkpoint enables reuse but does not reduce source arena high-water file size. All steady checkpoint work must remain in offered-arrival/visibility elapsed time; preliminary pilot and maintenance-policy v2 are distinct."
+}

@@ -1,0 +1,206 @@
+{
+  "time_ns": 1796935865109963858,
+  "status": "pass",
+  "read_only_recovery_no_rerun": true,
+  "raw_queries_verified": 2312,
+  "served_queries_recomputed": 2248,
+  "same_input_operation_journal_and_five_exact_oracles_as2cpu": true,
+  "unchanged_frozen_source_identities_across_2cpu_and4cpu": true,
+  "changed_config_fields": [
+    "attempt",
+    "live",
+    "run_name",
+    "search_cpus"
+  ],
+  "effective_limits": {
+    "pid": 1224943,
+    "affinity": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "cgroup": "/system.slice/fission-scaleway-delayed113m-steady-simd-4cpu-a1-20261206.service",
+    "fields": {
+      "memory.max": "3999997952",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "cpu.max": "400000 100000",
+      "cpuset.cpus.effective": "3-6"
+    }
+  },
+  "oom_and_swap_zero_in_all_captures": true,
+  "returned_id_score_differences_from_same_generation_ordinal2cpu": 0,
+  "scope_limit": "One finite20min arrival trial per CPU allocation; no throughput above1000/s, continuous stability, network replica or1B claim. Source eviction requested but initial mincore not recorded.",
+  "report_sha256": "99be261165bbfb3dfe4381b74f91497c72daa00429f57925738fdc07b2cafbf3",
+  "audit_sha256": "998c10d5bce52c498c453ed98d30de625f37959bedab839e702d67eb6c486b7f",
+  "oracle_sha256": "61c8a3004f89a249bc0ba97bdcfe791fef3b1c57c7b16b1e82b26a2a6db57c5c",
+  "summary": {
+    "writer_checkpoint_intervals": [
+      {
+        "generation": 1,
+        "seconds": 0.007793297,
+        "inside_offered_clock": false
+      },
+      {
+        "generation": 2,
+        "seconds": 0.06608635,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 3,
+        "seconds": 0.03289409,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 4,
+        "seconds": 0.062193532,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 5,
+        "seconds": 0.261987379,
+        "inside_offered_clock": true
+      }
+    ],
+    "writer_checkpoint_seconds_inside_offered_clock": 0.423161351,
+    "offered_vectors_per_second": 1000,
+    "offered_insertions": 1200128,
+    "acknowledged_insertions": 1200128,
+    "published_insertions": 1200128,
+    "elapsed_to_final_first_response_seconds": 1296.435330298,
+    "vectors_per_second_including_final_publication_drain": 925.7137413280285,
+    "served_query_latency_ms": {
+      "count": 2248,
+      "median": 561.1008544801734,
+      "p95": 728.604968986474,
+      "max": 1200.7865420309827
+    },
+    "outer_query_call_envelope_ms": {
+      "count": 2248,
+      "median": 561.1966645,
+      "p95": 728.726709,
+      "max": 1200.910122
+    },
+    "query_calls": 2312,
+    "query_calls_during_offered_to_final_visible": 2248,
+    "per_generation_query_calls": {
+      "1": 659,
+      "2": 610,
+      "3": 504,
+      "4": 475,
+      "5": 64
+    },
+    "inter_response_gap_ms": {
+      "count": 2311,
+      "median": 566.00321,
+      "p95": 771.281159,
+      "max": 2471.676662
+    },
+    "first_visibility_from_arrival_seconds": {
+      "count": 1200128,
+      "median": 212.239612619,
+      "p95": 355.973697917,
+      "max": 396.338330298
+    },
+    "first_visibility_from_ack_seconds": {
+      "count": 1200128,
+      "median": 211.35350542700002,
+      "p95": 343.537030853,
+      "max": 377.867981898
+    },
+    "mutation_first_visibility_from_ack_seconds": {
+      "count": 32,
+      "median": 63.9271535725,
+      "p95": 95.7333358,
+      "max": 95.802325581
+    },
+    "per_cycle_ack_lateness": [
+      {
+        "cycle": 1,
+        "insertions": 300032,
+        "ack_ns": 698972557403881,
+        "scheduled_last_arrival_ns": 698972337414336,
+        "lateness_seconds": 0.219989545
+      },
+      {
+        "cycle": 2,
+        "insertions": 600064,
+        "ack_ns": 699272548007300,
+        "scheduled_last_arrival_ns": 699272369414336,
+        "lateness_seconds": 0.178592964
+      },
+      {
+        "cycle": 3,
+        "insertions": 900096,
+        "ack_ns": 699572775313113,
+        "scheduled_last_arrival_ns": 699572401414336,
+        "lateness_seconds": 0.373898777
+      },
+      {
+        "cycle": 4,
+        "insertions": 1200128,
+        "ack_ns": 699872872142143,
+        "scheduled_last_arrival_ns": 699872433414336,
+        "lateness_seconds": 0.438727807
+      }
+    ],
+    "per_cycle_visible_throughput": [
+      {
+        "generation": 2,
+        "first_response_ns": 698996083230082,
+        "newly_visible": 300032,
+        "seconds_since_previous_first_response": 323.301641205,
+        "visible_vectors_per_second_between_publications": 928.0249827428339
+      },
+      {
+        "generation": 3,
+        "first_response_ns": 699325628941657,
+        "newly_visible": 300032,
+        "seconds_since_previous_first_response": 329.545711575,
+        "visible_vectors_per_second_between_publications": 910.4412209342828
+      },
+      {
+        "generation": 4,
+        "first_response_ns": 699647985112253,
+        "newly_visible": 300032,
+        "seconds_since_previous_first_response": 322.356170596,
+        "visible_vectors_per_second_between_publications": 930.7468799039113
+      },
+      {
+        "generation": 5,
+        "first_response_ns": 699968740744634,
+        "newly_visible": 300032,
+        "seconds_since_previous_first_response": 320.755632381,
+        "visible_vectors_per_second_between_publications": 935.3912128458463
+      }
+    ],
+    "freshness_at_most900s": true,
+    "cycle_ack_catchup_within2s": true,
+    "p95_strict_under400ms": false,
+    "interpretation": "Paced input and finite publication trial; no peak>1000/s, long-term bounded backlog, network replica or1B claim.",
+    "shared_cgroup_process_ids": [
+      1224943,
+      1225303
+    ],
+    "oracle_evidence": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-audit.json",
+    "recall10_all": 0.9891003460207612,
+    "recall10_offered_to_final_visibility": 0.9891014234875445,
+    "recall10_equal_query_offered_to_final_visibility": 0.9890625,
+    "exact_oracle_query_count": 2312,
+    "exact_oracle_per_generation": {
+      "1": 0.9892261001517451,
+      "2": 0.9890163934426229,
+      "3": 0.9892857142857143,
+      "4": 0.9888421052631579,
+      "5": 0.9890625
+    },
+    "numeric_boundary_ambiguous_query_count": 0,
+    "maximum_returned_score_error": 2.729367505338587e-07,
+    "terminal_memory_events_available": true,
+    "post_close_memory_events_available": true,
+    "memory_peak_all_captured_phases_bytes": 3999997952,
+    "rss_peak_any_process_bytes": 1152745472
+  }
+}

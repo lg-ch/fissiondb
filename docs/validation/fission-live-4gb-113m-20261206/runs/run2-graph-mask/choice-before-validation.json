@@ -1,0 +1,7 @@
+{
+  "chosen_probes": 12288,
+  "rerank": 400,
+  "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/choice-before-validation.json",
+  "source_sha256": "06c5e16cea187c87b509807bb36cfdc6e9f1e95f73606d3686c56d0866dfaa11",
+  "no_validation_adaptation": true
+}

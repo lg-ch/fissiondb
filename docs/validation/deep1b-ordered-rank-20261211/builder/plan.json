@@ -1,0 +1,40 @@
+{
+  "disk_admission": {
+    "free_bytes": 50378211328,
+    "output_bytes": 1250144256,
+    "reserve_bytes": 48000000000,
+    "scratch_allowance_bytes": 16777216
+  },
+  "output": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+  "plan": {
+    "base_n": 1000000000,
+    "block_count": 15259,
+    "checksums_offset": 3432,
+    "data_offset": 126976,
+    "dictionary_count": 365,
+    "field": "published_at",
+    "file_bytes": 1250144256,
+    "fingerprint": 12017185102432101010,
+    "kind": "timestamp",
+    "rank_bits": 9,
+    "selected_keys": 3688,
+    "selected_payloads": 399,
+    "source_file_bytes": 4436576200,
+    "source_header_hash": 6794705663340687858,
+    "source_identity": {
+      "ctime_ns": 1796941206777039500,
+      "device": 66306,
+      "inode": 19414794,
+      "mtime_ns": 1796598885687368496,
+      "size": 4436576200
+    },
+    "source_index_hash": 8028410752495777285,
+    "tree_depth": 4,
+    "unique_intervals": 399
+  },
+  "source": "/home/chatelet/fission-production-scale-20261210/deep1b/live/base-tags.bin",
+  "started_ns": 1796973588861802868,
+  "status": "running",
+  "work_dir": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder-a5",
+  "working_memory_admission_bytes": 2142429120
+}

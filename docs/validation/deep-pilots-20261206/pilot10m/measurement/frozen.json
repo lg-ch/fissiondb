@@ -1,0 +1,38 @@
+{
+  "chosen": {
+    "nprobe": 256,
+    "rerank": 400,
+    "recall": 1.0,
+    "latency_ms": {
+      "count": 16,
+      "median": 38.50693499407498,
+      "p95": 50.27640399930533,
+      "maximum": 50.27640399930533
+    }
+  },
+  "calibrations": [
+    {
+      "nprobe": 128,
+      "rerank": 400,
+      "recall": 0.96875,
+      "latency_ms": {
+        "count": 16,
+        "median": 31.164960499154404,
+        "p95": 41.137061998597346,
+        "maximum": 41.137061998597346
+      }
+    },
+    {
+      "nprobe": 256,
+      "rerank": 400,
+      "recall": 1.0,
+      "latency_ms": {
+        "count": 16,
+        "median": 38.50693499407498,
+        "p95": 50.27640399930533,
+        "maximum": 50.27640399930533
+      }
+    }
+  ],
+  "validation_seen": false
+}

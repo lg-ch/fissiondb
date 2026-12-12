@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "created_ns": 1796973685656450993,
+  "library_sha256": "33fea6062cb5d3b907de01bcb0bf8b0e3cb1888d4183c9902d87f44f5f41a7e3",
+  "targeted_tests": {
+    "file": "tests/test_ordered_rank.py",
+    "passed": 7,
+    "seconds": 3.69,
+    "host_execution": true,
+    "log": "work/production-scale-20261211/filtering/tests-a5-attempt5.log"
+  },
+  "builder_integration": "Actual builder output matched independent tiny-fixture serializer byte for byte and native lookup for every prefix.",
+  "coverage": [
+    "All fixture prefixes and exact int64 extrema/range inclusivity/missing values/empty intervals",
+    "Mixed-category and discontinuous interval fallback; concurrent read profiles",
+    "Metadata-only replacement to a new value outside frozen dictionary, deletion, normal reopen",
+    "NativeANN parity againstnative-a2: IDs, float32 score bits, candidates, snapshots and journal aftervector update, metadata, insertion, deletion, Fission and reopen",
+    "Header/dictionary/checksum/data corruption; changed-header and zero-length truncation rejected beforemapped access in isolated subprocesses",
+    "Mapping accounted in indexbytes; explicit attachmentlimit refused; configwithactivecontext refused; invalidgetter leavesoutputunchanged"
+  ],
+  "preserved_attempts": {
+    "native-a5-attempt1": "Initial scalar comparator and fixture compile-return shape mismatch; retained.",
+    "native-a5-attempt2": "Vectorized comparator version; review found identity check aftermapped interval reads. Superseded, retained."
+  },
+  "limitations": [
+    "No1B latency claim before controlled measurement",
+    "Concurrent malicious truncation afterpoint-in-timeidentitycheck remains outside immutable-file contract",
+    "Logical scan-byte counter is an upperbound, notphysicalIO"
+  ]
+}

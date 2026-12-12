@@ -1,0 +1,16 @@
+{
+  "time_ns": 1796586200121309698,
+  "host": "GB10 aarch64",
+  "correctness_only": true,
+  "graph_arithmetic_cases": 8192,
+  "graph_route_cases": 160,
+  "frozen_graph_tests_passed": 4,
+  "simd_checker_passed": true,
+  "sources": {
+    "experiments/ingest_graph/router.c": "e701b86329f913d4da24e1c2ee59321d73056efeb508be9f91311844cc42ba6b",
+    "experiments/frozen_ingest_graph/router.c": "41989d7b9ab3d8cf89416fcb2849a467987c8bc03928daacf2041c67e29d4989",
+    "tests/check_ingest_graph_simd.c": "bd69c63e39a484b3b87d3de2b3c4481ec5f219abc88fcbac998cca78172aaff9",
+    "tests/test_ingest_graph_simd.py": "c3018cd7b2780b5626fa90213fe2f2e9867979045356e0b21a56604b7d9d74e4"
+  },
+  "performance_measurement": false
+}

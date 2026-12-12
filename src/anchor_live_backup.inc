@@ -19,6 +19,7 @@ int anchor_live_snapshot(AnchorLive* l,const char* destination) {
         int cfg=openat(dir,"fission.config",O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);if(cfg<0)goto done;
         int bad=write_all(cfg,config,sizeof(config),0)||fsync(cfg);close(cfg);if(bad)goto done;
     }
+    if(base_tags_snapshot(l,dir,buffer))goto done;
     if(fsync(fd)||renameat(dir,".snapshot.tmp",dir,"live.log")||fsync(dir))goto done;
     rc=0;
 done:

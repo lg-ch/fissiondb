@@ -1,0 +1,96 @@
+[
+  {
+    "phase": "make-product",
+    "command": [
+      "make",
+      "-B",
+      "-j2",
+      "SQLITE_CFLAGS=-I/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/product-integration/dependencies/sqlite-headers",
+      "product"
+    ],
+    "returncode": 0
+  },
+  {
+    "phase": "native-tests",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/native-tests.xml",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_base_tags_native.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_compact.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_group.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_live.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_operations.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_ordered_base.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_ordered_codec.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_residual.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_base_tags_builder.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_console.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_console_discover.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_console_patterns.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_console_vectors.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_federation.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_auto_capacity.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_base_tags_delivery.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_capacity.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_center_width.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_concurrency.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_contiguous.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_io.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_ordered_delivery.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_ordered_live.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_frozen_route.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_mapping.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_multi_search.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_residual_dimensions.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_residual_ram.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_filtering_bulk_export.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_frozen_filter_mask.py"
+    ],
+    "returncode": 0
+  },
+  {
+    "phase": "wheel-build",
+    "command": [
+      "/usr/bin/python3",
+      "setup.py",
+      "build",
+      "--build-base",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/wheel-build",
+      "bdist_wheel",
+      "--dist-dir",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/dist"
+    ],
+    "returncode": 0
+  },
+  {
+    "phase": "wheel-install",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--target",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/wheel-installed",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/dist/fissiondb-0.3.0.dev0-cp312-cp312-linux_aarch64.whl"
+    ],
+    "returncode": 0
+  },
+  {
+    "phase": "wheel-smoke",
+    "command": [
+      "/usr/bin/python3",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/wheel_smoke.py",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/wheel-installed",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/wheel-smoke.json"
+    ],
+    "returncode": 0
+  }
+]

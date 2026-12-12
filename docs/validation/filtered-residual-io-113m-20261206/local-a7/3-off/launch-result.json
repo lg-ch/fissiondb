@@ -1,0 +1,9 @@
+{
+  "MainPID": "41506",
+  "Result": "success",
+  "ExecMainStatus": "0",
+  "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-sidecar-local113m-a7-3-off-20261206.service",
+  "ActiveState": "active",
+  "SubState": "running",
+  "InvocationID": "570759b925f24ad1a9b46abd93f409c0"
+}

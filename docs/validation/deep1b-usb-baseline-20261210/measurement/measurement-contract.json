@@ -1,0 +1,26 @@
+{
+  "protocol_sha256": "a3fca449305ee92649382e29735490a6fbd4af87635ff34f3e43f3128d288884",
+  "binding_sha256": "f6ae1ff66e8c49d6b9d16dc90f0ae698deb4db979bec36700af69fd6f73efb4b",
+  "script_sha256": "dac1a6e92ad5dc4be9553fbf076b3919acf4937ec6acb7b0e46b9daca9019297",
+  "native_library_sha256": "d82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e",
+  "scope": "Real DEEP1B96d capacity simulation, distinct from semantic113M1024d; no live-ingestion or multi-client capacity claim",
+  "cache_regime": "Targeted pre-open eviction in the fresh cgroup, then calibration and two retained passes without intervening eviction",
+  "affinity": [
+    5
+  ],
+  "memory": {
+    "rss_peak_bytes": 53563392,
+    "memory.max": 3999997952,
+    "memory.peak": 38219776,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

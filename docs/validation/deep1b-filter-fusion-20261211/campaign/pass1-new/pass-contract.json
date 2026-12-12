@@ -1,0 +1,46 @@
+{
+  "pass_index": 1,
+  "variant": "new",
+  "preparation_sha256": "4ea84ffdcae6d500602d1dd9e51c647b906daa4fba1adf2b1cb73b13ed47089e",
+  "binding_sha256": "138dc7a46c8a4ceb94389a35eaa4734a5bc8db8e3f910a2e38743761a16da459",
+  "native_library": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a4/libfissiondb_anchor.so",
+    "sha256": "3e841f7642548b5ec8825a4206c16b250f4bf980da8160b568dd8ad0523e62bd"
+  },
+  "runtime": {
+    "base": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+    "index": "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+    "residual": "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+    "live": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass1-new"
+  },
+  "affinity": [
+    5
+  ],
+  "initial_memory": {
+    "memory": {
+      "rss_peak_bytes": 34537472,
+      "memory.max": 3999997952,
+      "memory.peak": 19529728,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-nvme-20261211-a4-pass1.service",
+    "controls": {
+      "cpu.max": "100000 100000",
+      "memory.high": "max",
+      "cgroup.procs": "1229071"
+    },
+    "affinity": [
+      5
+    ]
+  },
+  "started_ns": 1796972630778833541
+}

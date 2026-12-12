@@ -1,0 +1,21 @@
+{
+  "properties": {
+    "ActiveState": "active",
+    "AllowedCPUs": "5-6",
+    "CPUAffinity": "5-6",
+    "ControlGroup": "/system.slice/fission-scaleway-delayed113m-baseline-ids-off-a5-3-20261206.service",
+    "ExecMainCode": "0",
+    "ExecMainExitTimestamp": "",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 20:27:48 UTC",
+    "ExecMainStatus": "0",
+    "InvocationID": "09c7ee15c4b4440faf36978cd4f3b21a",
+    "MainPID": "1224385",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "Result": "success",
+    "SubState": "running"
+  },
+  "returncode": 0,
+  "stderr": "Running as unit: fission-scaleway-delayed113m-baseline-ids-off-a5-3-20261206.service; invocation ID: 09c7ee15c4b4440faf36978cd4f3b21a\n",
+  "stdout": ""
+}

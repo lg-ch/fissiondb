@@ -15,6 +15,7 @@ def main():
     create.add_argument('--cell-capacity',type=int,default=None,
                         help='Split threshold: automatic max(64, 2*input dimension) by default or with 0; override with 64..65536')
     create.add_argument('--max-cells',type=int,default=300_000)
+    create.add_argument('--ordered-fields',help='Exact timestamp/int64/float64 schema JSON for an adaptive --dim collection')
     convert=sub.add_parser('convert',help='Resumable residual conversion for dimensions 1..1024')
     convert.add_argument('--index',required=True)
     convert.add_argument('--base',required=True)
@@ -35,6 +36,15 @@ def main():
     ingest.add_argument('--index',required=True)
     ingest.add_argument('--input',required=True)
     args=parser.parse_args()
+    ordered=None
+    if args.command=='create' and args.ordered_fields is not None:
+        if args.mapping:
+            parser.error('--ordered-fields applies only to --dim; mapped collections declare fields in --mapping')
+        try:
+            from ._ordered_meta import schema
+            ordered=schema(json.loads(args.ordered_fields))
+        except (ValueError,TypeError) as exc:
+            parser.error(str(exc))
     if args.command=='compact':
         from .collection_compact import compact
         output=compact(args.source,args.output,threads=args.threads,anchors=args.anchors)
@@ -74,9 +84,11 @@ def main():
             print(json.dumps({'directory':str(collection.directory),**collection.stats()}))
         return
     if args.command=='create':
-        with AnchorIndex.create(args.index,args.dim,cell_capacity=args.cell_capacity,max_cells=args.max_cells) as index:
+        with AnchorIndex.create(args.index,args.dim,cell_capacity=args.cell_capacity,max_cells=args.max_cells,
+                                ordered_fields=ordered) as index:
             print(json.dumps({'directory':str(index.directory),'dim':index.dim,'count':index.count,
-                              'cell_capacity':index.fission_capacity,'fission':index.fission_stats}))
+                              'cell_capacity':index.fission_capacity,'fission':index.fission_stats,
+                              'ordered_fields':dict(index.ordered_fields)}))
         return
     with AnchorIndex(args.index,args.base) as index:
         output=index.build_residual(args.output)

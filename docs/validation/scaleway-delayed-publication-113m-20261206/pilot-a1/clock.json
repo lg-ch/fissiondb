@@ -1,0 +1,7 @@
+{
+  "arrival_contract": "row i arrives at t0+ceil((i+1)*1e9/rate)",
+  "insertions": 262144,
+  "rate": 1000,
+  "source_queue": "immutable source-backed synthetic arrivals; not an external durable queue",
+  "t0_ns": 694867408483103
+}

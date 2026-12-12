@@ -79,8 +79,8 @@ async function action(name,button){try{
   const preview=await api('/api/indexes/delete-preview',{pattern:filterText||'*'});
   modal('Supprimer définitivement ces index',`<p class="form-message">${preview.indexes.length} index · ${bytes(preview.allocated_bytes)} alloués. Tous leurs fichiers seront supprimés. La sélection est figée pour cette confirmation.</p><ul>${preview.indexes.map(e=>`<li><b>${esc(e.name)}</b><br><small>${esc(e.path)}</small></li>`).join('')}</ul>`+formField('Tapez DELETE pour confirmer','confirmation','text','','required pattern="DELETE" autocomplete="off"'),'Supprimer les fichiers',async f=>{await api('/api/indexes/delete-confirm',{token:preview.token,confirmation:f.get('confirmation')});await refresh();toast('Suppression terminée.');});return;
  }
- if(name==='pattern-search'){navigateWorkspace('console',{pattern:filterText||'*'});return;}
- if(name==='create'){modal('Créer un index',formField('Nom de la collection','name','text','','required maxlength="80" placeholder="ma-collection"')+formField('Dimensions des vecteurs','dim','number','768','min="1" max="1024" required')+formField('Identifiant du modèle d’embedding','model','text','','required placeholder="nom-et-version-du-modele"')+`<label class="form-group"><span>Mapping des champs · JSON</span><textarea name="fields">{"body":"text","category":"keyword","published_at":"timestamp"}</textarea><small>Types : text, keyword, boolean, int64, float64, timestamp.</small></label>`+`<label class="form-group"><span>Répertoire de stockage</span><select name="root">${state.roots.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select></label><p class="form-message">Crée une collection typée avec une réserve live bornée. Publication périodique ou explicite ; consolidation manuelle.</p>`,'Créer l’index',async f=>{let r=await api('/api/create',{name:f.get('name'),dim:Number(f.get('dim')),root:f.get('root'),mapping:{version:1,vector:{dimensions:Number(f.get('dim')),model:f.get('model'),metric:'cosine'},fields:JSON.parse(f.get('fields'))}});await refresh(false);location.hash=`index/${r.id}`;});return;}
+ if(name==='pattern-search'){navigateWorkspace('vectors',{pattern:filterText||'*'});return;}
+ if(name==='create'){modal('Créer un index',`<label class="form-group"><span>Moteur</span><select name="engine"><option value="anchor">Fission live · vecteurs, catégorie et date</option><option value="collection">Collection mapped · texte et vecteurs</option></select></label>`+formField('Nom de la collection','name','text','','required maxlength="80" placeholder="ma-collection"')+formField('Dimensions des vecteurs','dim','number','768','min="1" max="1024" required')+formField('Identifiant du modèle d’embedding','model','text','','required placeholder="nom-et-version-du-modele"')+`<label class="form-group"><span>Mapping des champs · JSON</span><textarea name="fields">{"category":"keyword","published_at":"timestamp"}</textarea><small>Fission live : keyword, boolean, int64, float64, timestamp. Le type text nécessite Collection mapped.</small></label>`+`<label class="form-group"><span>Répertoire de stockage</span><select name="root">${state.roots.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select></label><p class="form-message">Fission live : IDs automatiques, mutations visibles immédiatement dans cette vue et fissions adaptatives. Collection mapped : IDs explicites, publication des mutations et réserve bornée avec consolidation manuelle.</p>`,'Créer l’index',async f=>{let r=await api('/api/create',{name:f.get('name'),engine:f.get('engine'),dim:Number(f.get('dim')),root:f.get('root'),mapping:{version:1,vector:{dimensions:Number(f.get('dim')),model:f.get('model'),metric:'cosine'},fields:JSON.parse(f.get('fields'))}});await refresh(false);location.hash=`index/${r.id}`;});return;}
  if(name==='register'){modal('Ajouter un index existant',formField('Chemin du répertoire de collection','path','text','','required placeholder="/data/collections/mon-index"')+formField('Nom affiché · facultatif','name')+`<p class="form-message">Répertoires autorisés : ${state.roots.map(esc).join(', ')}. L’ajout ne charge pas les vecteurs en mémoire.</p>`,'Ajouter au catalogue',async f=>{let r=await api('/api/register',{path:f.get('path'),name:f.get('name')||undefined});await refresh(false);location.hash=`index/${r.id}`;});return;}
  if(name==='discover'){button.disabled=true;await api('/api/discover',{});await refresh();toast('Détection des index terminée.');button.disabled=false;return;}
  if(name==='rename'){modal('Renommer cet index',formField('Nom affiché','name','text',detail.name,'required maxlength="100"'),'Enregistrer',async f=>{await api(`/api/indexes/${detail.id}/rename`,{name:f.get('name')});await refresh(false);await loadDetail(detail.id,true);});return;}
@@ -94,7 +94,7 @@ async function route(){
   disposeWorkspace();window.scrollTo(0,0);banner(null);updateNavigation();
   const name=routeName(),id=currentID();queryResult=null;cellOffset=0;
   if(id){tab=['explorer','documents'].includes(location.hash.split('/')[2])?location.hash.split('/')[2]:'overview';await loadDetail(id);return;}
-  if(['console','mappings','discover'].includes(name)){
+  if(['console','mappings','discover','vectors'].includes(name)){
     const draft=name==='console'?(workspaceDraft||{}):{};
     if(name==='console')workspaceDraft=null;
     const version=++renderVersion;
@@ -106,12 +106,13 @@ async function route(){
       entry=state.indexes.find(item=>item.state==='loaded')||state.indexes[0];
     const explicitPattern=params.get('pattern')||entry?.name;
     const pattern=explicitPattern||'*';
-    const titles={console:'Console DSL',mappings:'Mappings',discover:'Discover'};
+    const titles={console:'Console DSL',mappings:'Mappings',discover:'Discover',vectors:'Vecteurs'};
     $('#breadcrumbs').innerHTML=`<a href="#indexes">Workspace</a><b>/</b><span>${titles[name]}</span>`;
     const options={root:$('#content'),api,indexes:state.indexes,notify:toast,onNavigate:navigateWorkspace,
       initialIndex:entry,initialPattern:name==='discover'?pattern:explicitPattern,initialDocId:params.get('doc'),
       onConsole:payload=>navigateWorkspace('console',{...payload,pattern:payload.index_pattern||pattern})};
-    if(name==='discover')workspaceView=FissionDiscover.mount(options);
+    if(name==='vectors')workspaceView=FissionVectors.mount(options);
+    else if(name==='discover')workspaceView=FissionDiscover.mount(options);
     else if(name==='mappings')workspaceView=FissionWorkspace.mountMappings(options);
     else{
       workspaceView=FissionWorkspace.mountConsole({...options,

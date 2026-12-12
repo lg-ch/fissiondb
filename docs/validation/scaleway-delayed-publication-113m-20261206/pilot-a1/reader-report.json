@@ -1,0 +1,37 @@
+{
+  "first_response_ns": {
+    "1": 694867905591209,
+    "2": 694954393196548,
+    "3": 695042721376930,
+    "4": 695139617488709,
+    "5": 695219566879838
+  },
+  "maximum_inter_response_gap_ms": 1172.801863,
+  "memory": {
+    "memory.current": 3481772032,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 18327,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 813158400
+  },
+  "queries": 721,
+  "queries_by_generation": {
+    "1": 169,
+    "2": 173,
+    "3": 176,
+    "4": 139,
+    "5": 64
+  },
+  "reader_close_end_ns": 695257582602166,
+  "reader_close_start_ns": 695257150766422,
+  "status": "complete"
+}

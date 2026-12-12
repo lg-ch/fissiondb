@@ -1,0 +1,27 @@
+{
+  "after_writer_close": true,
+  "live_child_pids": [],
+  "memory": {
+    "memory.current": 2652286976,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 133290,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 658284544
+  },
+  "reader_exited": true,
+  "reader_pid": 1221280,
+  "reader_returncode": 0,
+  "source_identity_verified": true,
+  "sources_closed": true,
+  "time_ns": 697414933141812,
+  "writer_closed": true
+}

@@ -1,0 +1,131 @@
+"""Frozen-panel native 113M calibration; shared helpers for live validation.
+
+Existing corpus and exact dense truth are read-only. Timed calls include filter
+compilation and disk metadata; correctness/oracle checks are outside that timer.
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import resource
+import statistics
+import time
+
+import numpy as np
+from fissiondb import AnchorIndex
+
+WORK = Path(os.environ["FISSION_DELAYED_RUN_DIR"]).resolve()
+CONFIG = json.loads((WORK/'config.json').read_text())
+RAW_CATEGORY = Path('/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32')
+RAW_DATE = Path('/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64')
+RAW_VALID = RAW_DATE.with_name('published_at.valid8')
+
+
+def write(path, value):
+    temporary = path.with_suffix(path.suffix+'.tmp')
+    with temporary.open('w') as stream:
+        json.dump(value,stream,indent=2,allow_nan=False)
+        stream.write('\n');stream.flush();os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
+def memory():
+    group = next(row.split(':',2)[2] for row in Path('/proc/self/cgroup').read_text().splitlines() if row.startswith('0:'))
+    root = Path('/sys/fs/cgroup')/group.lstrip('/')
+    result = {'rss_peak_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024}
+    for name in ('memory.max','memory.peak','memory.current','memory.swap.max','memory.swap.current'):
+        raw = (root/name).read_text().strip()
+        result[name] = int(raw) if raw != 'max' else raw
+    result['memory.events'] = dict((k,int(v)) for k,v in (row.split() for row in (root/'memory.events').read_text().splitlines()))
+    return result
+
+
+def limits():
+    m = memory()
+    assert m['memory.max'] <= CONFIG['memory_max']
+    assert m['memory.swap.max'] == m['memory.swap.current'] == 0
+    assert all(m['memory.events'][k] == 0 for k in ('oom','oom_kill','oom_group_kill'))
+    return m
+
+
+def distribution(values):
+    values = sorted(values)
+    return {'count':len(values),'median_ms':statistics.median(values),
+            'p95_ms':values[math.ceil(.95*len(values))-1],'max_ms':values[-1]}
+
+
+def open_index(*, live=None, prepare_routing=True):
+    started = time.monotonic()
+    index = AnchorIndex(CONFIG['index'],CONFIG['base'],residual_dir=CONFIG['residual'],
+        live_dir=str(live or CONFIG['live']),ordered_fields=CONFIG['ordered_fields'],
+        fission_cell_capacity=CONFIG['cell_capacity'],fission_max_cells=CONFIG['max_cells'],auto_pack_bytes=0)
+    index._experiment_open_seconds = time.monotonic()-started
+    from routing import prepare
+    try:
+        index._experiment_routing_prepare = prepare(index,CONFIG['routing']) if prepare_routing else {'skipped':True,'reason':'reader never builds the ingestion routing graph'}
+    except BaseException:
+        index.close()
+        raise
+    return index
+
+
+def workload():
+    with np.load(CONFIG['truth'],allow_pickle=False) as source:
+        truth = {key:source[key] for key in source.files}
+    cases = json.loads(Path(CONFIG['cases']).read_text())
+    selected = cases['cases'][0]['queries']
+    assert [row['query_id'] for row in selected] == list(truth['query_ids'])
+    assert len(selected) == 80 and sum(truth['splits'] == 'validation') == 64
+    return truth, selected
+
+
+def matches(metadata, where):
+    if metadata.get('bench_group2') != where['bench_group2']:
+        return False
+    value = metadata.get('published_at')
+    return value is not None and where['published_at']['gte'] <= value < where['published_at']['lt']
+
+
+class Sources:
+    def __init__(self):
+        self.base = os.open(CONFIG['base'],os.O_RDONLY)
+        self.category = os.open(RAW_CATEGORY,os.O_RDONLY)
+        self.date = os.open(RAW_DATE,os.O_RDONLY)
+        self.valid = os.open(RAW_VALID,os.O_RDONLY)
+
+    def vectors(self, first, count):
+        raw = os.pread(self.base,count*CONFIG['dim']*2,8+first*CONFIG['dim']*2)
+        assert len(raw) == count*CONFIG['dim']*2
+        return np.frombuffer(raw,'<f2').reshape(count,CONFIG['dim']).astype(np.float32)
+
+    def metadata(self, first, count=1):
+        categories = np.frombuffer(os.pread(self.category,count*4,first*4),'<u4')
+        dates = np.frombuffer(os.pread(self.date,count*8,first*8),'<i8')
+        valid = np.frombuffer(os.pread(self.valid,count,first),'u1')
+        assert len(categories) == len(dates) == len(valid) == count
+        result = []
+        for cat,date,present in zip(categories,dates,valid):
+            assert int(cat) in (0,1)
+            row = {'bench_group2':f'g{int(cat)}'}
+            if present: row['published_at'] = int(date)
+            result.append(row)
+        return result
+
+    def close(self):
+        for fd in (self.base,self.category,self.date,self.valid): os.close(fd)
+
+
+def call(query, vector, case, ordinal):
+    started = time.perf_counter()
+    ids,scores,stats = query.search(vector,where=case['where'])
+    elapsed = (time.perf_counter()-started)*1000
+    from mask import stats as mask_stats
+    frozen_mask_stats=mask_stats(query,CONFIG['exact_filter_mask'])
+    assert len(ids) == len(set(map(int,ids))) == 10
+    assert np.isfinite(scores).all()
+    assert all(a >= b for a,b in zip(scores,scores[1:]))
+    return {'ordinal':int(ordinal),'query_id':case['query_id'],'predicate':case['id'],
+            'total_ms':elapsed,'frozen_filter_mask_stats':frozen_mask_stats,'ids':list(map(int,ids)), 'scores':list(map(float,scores)), 'stats':stats}
+

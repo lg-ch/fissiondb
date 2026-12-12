@@ -1,0 +1,397 @@
+{
+  "audit_status": "passed",
+  "created_utc": "2026-12-01T08:37:13.772722+00:00",
+  "scope": "Audit of four completed GB10 calibration tiers and frozen selection only, not a validation-result audit. Read-only artifact checks; no database read and no new benchmark.",
+  "documents": 113520750,
+  "unique_calibration_queries": 16,
+  "calibration_measurements": 64,
+  "reserved_validation_queries": 64,
+  "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "checks": {
+    "frozen_controller_source_matches_ready": true,
+    "sealed_harness_matches_ready": true,
+    "split16_disjoint64": true,
+    "declared_grid_unchanged": true,
+    "declared_thresholds": true,
+    "selection_first_qualifying": true,
+    "quality_policy": true,
+    "freeze_after_all_calibrations": true,
+    "freeze_before_validation_launch": true,
+    "validation_launch_same_config": true,
+    "fresh_calibration_units": true,
+    "remote_freeze_evidence_five_files_match_local": true
+  },
+  "reports": [
+    {
+      "name": "calibration-1536",
+      "configuration": {
+        "probes": 1536,
+        "pool": 4000,
+        "rerank": 400,
+        "top_k": 10,
+        "rank_window": 100,
+        "lexical_window": 100,
+        "rank_constant": 60
+      },
+      "summary": {
+        "queries": 16,
+        "dense_recall_at_10": 0.93125,
+        "dense_recall_at_100": 0.884375,
+        "rrf_agreement_at_10": 0.94375,
+        "median_ms": 31510.0820009975,
+        "p95_ms": 38157.96264001983,
+        "rss_peak_bytes": 523468800,
+        "cgroup_peak_bytes": 999997440
+      },
+      "calibration_quality_passed": false,
+      "max_lexical_score_abs_diff_vs_oracle": 0,
+      "unit": "fission-hybrid113m-search-dgx-calibration-1536-a1-482f8de6.service",
+      "invocation_id": "a2bdb3718aa0485bb77a3174cb8d1fd3",
+      "completed_unix": 1796112452.4319737,
+      "concurrency_samples": 36,
+      "checks": {
+        "report_complete_16_calibration": true,
+        "exact_calibration_panel": true,
+        "config": true,
+        "hashes": true,
+        "provenance": true,
+        "row_filters_and_scores": true,
+        "rrf_exact": true,
+        "recall_recomputed": true,
+        "reported_means": true,
+        "latency_summary": true,
+        "resource_envelope": true,
+        "one_process": true,
+        "direct_vector_io": true,
+        "unit": true,
+        "concurrency": true,
+        "frozen_record": true
+      },
+      "artifacts": {
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-1536-a1/report.json",
+        "report_sha256": "8671b2cafec81bb20c7489b5586728a44182cd278825c3a66fb89f6310eadae4",
+        "raw": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-1536-a1/queries.jsonl",
+        "raw_sha256": "e61e043faf2f4acb7d869cf241c98a101163cdc9b45c58e4748a7607b31f9d11",
+        "collected_report": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-1536/report.json",
+        "collected_raw": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-1536/queries.jsonl",
+        "frozen_report": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/calibration-1536/report.json",
+        "entry": "/home/chatelet/fission-hybrid113m-20261129/search/entry-calibration-1536-a1.json",
+        "entry_sha256": "9528781d4fcf68050f934a6639b8209ff5a9963946b2b2fa3bf5f6db785f289f",
+        "concurrency_log": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-calibration-1536-a1.jsonl",
+        "concurrency_log_sha256": "ab343bd549c23ff74b460b4e0872bf1a8e0bada16ad43fbeb83feb9ebdfab517"
+      }
+    },
+    {
+      "name": "calibration-3072",
+      "configuration": {
+        "probes": 3072,
+        "pool": 4000,
+        "rerank": 400,
+        "top_k": 10,
+        "rank_window": 100,
+        "lexical_window": 100,
+        "rank_constant": 60
+      },
+      "summary": {
+        "queries": 16,
+        "dense_recall_at_10": 0.94375,
+        "dense_recall_at_100": 0.903125,
+        "rrf_agreement_at_10": 0.95,
+        "median_ms": 31707.60240749223,
+        "p95_ms": 38415.73051500018,
+        "rss_peak_bytes": 523464704,
+        "cgroup_peak_bytes": 999997440
+      },
+      "calibration_quality_passed": false,
+      "max_lexical_score_abs_diff_vs_oracle": 0,
+      "unit": "fission-hybrid113m-search-dgx-calibration-3072-a1-831580fa.service",
+      "invocation_id": "2fb79bac0be44f778f2892923213d202",
+      "completed_unix": 1796112978.8065364,
+      "concurrency_samples": 36,
+      "checks": {
+        "report_complete_16_calibration": true,
+        "exact_calibration_panel": true,
+        "config": true,
+        "hashes": true,
+        "provenance": true,
+        "row_filters_and_scores": true,
+        "rrf_exact": true,
+        "recall_recomputed": true,
+        "reported_means": true,
+        "latency_summary": true,
+        "resource_envelope": true,
+        "one_process": true,
+        "direct_vector_io": true,
+        "unit": true,
+        "concurrency": true,
+        "frozen_record": true
+      },
+      "artifacts": {
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-3072-a1/report.json",
+        "report_sha256": "06d2e1d5d148c225e5c4cf516c8588c7748b53ee5ceb8be21844e3e8a46bc1c1",
+        "raw": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-3072-a1/queries.jsonl",
+        "raw_sha256": "37a53558b160bcfc9424b32a8c4f63b67056ad6a9a1b14a51d12d3eb3b0bb168",
+        "collected_report": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-3072/report.json",
+        "collected_raw": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-3072/queries.jsonl",
+        "frozen_report": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/calibration-3072/report.json",
+        "entry": "/home/chatelet/fission-hybrid113m-20261129/search/entry-calibration-3072-a1.json",
+        "entry_sha256": "dff05f3e862eaf29a0ede278fbabd82d100dc0e2588d95b6bd55c9b5ba3198b0",
+        "concurrency_log": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-calibration-3072-a1.jsonl",
+        "concurrency_log_sha256": "85d89b9c8c2a9761e71a55e4c0631fc82f1b3f4b2f3c603bed1d574518116d3d"
+      }
+    },
+    {
+      "name": "calibration-6144",
+      "configuration": {
+        "probes": 6144,
+        "pool": 4000,
+        "rerank": 400,
+        "top_k": 10,
+        "rank_window": 100,
+        "lexical_window": 100,
+        "rank_constant": 60
+      },
+      "summary": {
+        "queries": 16,
+        "dense_recall_at_10": 0.9625,
+        "dense_recall_at_100": 0.926875,
+        "rrf_agreement_at_10": 0.9625,
+        "median_ms": 31798.742335493444,
+        "p95_ms": 38396.26915901317,
+        "rss_peak_bytes": 523468800,
+        "cgroup_peak_bytes": 999997440
+      },
+      "calibration_quality_passed": true,
+      "max_lexical_score_abs_diff_vs_oracle": 0,
+      "unit": "fission-hybrid113m-search-dgx-calibration-6144-a1-4da66b3f.service",
+      "invocation_id": "1e1effdcd96547928cc1e6bf68da0c25",
+      "completed_unix": 1796113505.1676035,
+      "concurrency_samples": 36,
+      "checks": {
+        "report_complete_16_calibration": true,
+        "exact_calibration_panel": true,
+        "config": true,
+        "hashes": true,
+        "provenance": true,
+        "row_filters_and_scores": true,
+        "rrf_exact": true,
+        "recall_recomputed": true,
+        "reported_means": true,
+        "latency_summary": true,
+        "resource_envelope": true,
+        "one_process": true,
+        "direct_vector_io": true,
+        "unit": true,
+        "concurrency": true,
+        "frozen_record": true
+      },
+      "artifacts": {
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-6144-a1/report.json",
+        "report_sha256": "35c36dcb44fd0c620599906568030c91f29c0d8d873f66ed0f2df74e04540ccb",
+        "raw": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-6144-a1/queries.jsonl",
+        "raw_sha256": "1234a53c7c80d3d1356dd5ec819986f4fc89d845d2576a04606d4f3a84d63f4f",
+        "collected_report": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-6144/report.json",
+        "collected_raw": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-6144/queries.jsonl",
+        "frozen_report": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/calibration-6144/report.json",
+        "entry": "/home/chatelet/fission-hybrid113m-20261129/search/entry-calibration-6144-a1.json",
+        "entry_sha256": "e580bed011971fb03e8794d9db10c269604948c8bf35339309b9253b6125ff7b",
+        "concurrency_log": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-calibration-6144-a1.jsonl",
+        "concurrency_log_sha256": "63a1e86ecbdf64766d871ce6c063edce06e72d199aa634f55a9bc40f35d3a1c5"
+      }
+    },
+    {
+      "name": "calibration-12288",
+      "configuration": {
+        "probes": 12288,
+        "pool": 8000,
+        "rerank": 800,
+        "top_k": 10,
+        "rank_window": 100,
+        "lexical_window": 100,
+        "rank_constant": 60
+      },
+      "summary": {
+        "queries": 16,
+        "dense_recall_at_10": 0.9875,
+        "dense_recall_at_100": 0.963125,
+        "rrf_agreement_at_10": 0.9875,
+        "median_ms": 31945.140138996067,
+        "p95_ms": 38691.750767000485,
+        "rss_peak_bytes": 523464704,
+        "cgroup_peak_bytes": 999997440
+      },
+      "calibration_quality_passed": true,
+      "max_lexical_score_abs_diff_vs_oracle": 0,
+      "unit": "fission-hybrid113m-search-dgx-calibration-12288-a1-61f60637.service",
+      "invocation_id": "4dfda84896b649b787fb3915b52a7f48",
+      "completed_unix": 1796114031.5113077,
+      "concurrency_samples": 36,
+      "checks": {
+        "report_complete_16_calibration": true,
+        "exact_calibration_panel": true,
+        "config": true,
+        "hashes": true,
+        "provenance": true,
+        "row_filters_and_scores": true,
+        "rrf_exact": true,
+        "recall_recomputed": true,
+        "reported_means": true,
+        "latency_summary": true,
+        "resource_envelope": true,
+        "one_process": true,
+        "direct_vector_io": true,
+        "unit": true,
+        "concurrency": true,
+        "frozen_record": true
+      },
+      "artifacts": {
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-12288-a1/report.json",
+        "report_sha256": "a667ad61658f9bbec1b143c0e0ea1fc002549264d6decc62bef8ae5012ecb34d",
+        "raw": "/home/chatelet/fission-hybrid113m-20261129/search/calibration-12288-a1/queries.jsonl",
+        "raw_sha256": "85484178cc087aaf952d875680839c5e244d4079cd34067a3eec87b10c6a8629",
+        "collected_report": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-12288/report.json",
+        "collected_raw": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-12288/queries.jsonl",
+        "frozen_report": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/calibration-12288/report.json",
+        "entry": "/home/chatelet/fission-hybrid113m-20261129/search/entry-calibration-12288-a1.json",
+        "entry_sha256": "c696d3fb6901cb7748d9755b5f7358aa30fb39284b555fd54e266183bc5ec701",
+        "concurrency_log": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-calibration-12288-a1.jsonl",
+        "concurrency_log_sha256": "da226810e090a8f6645a63106be9c58827ffe55cf2dcaa1c6201af1b81a38d61"
+      }
+    }
+  ],
+  "freeze": {
+    "path": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/config.json",
+    "sha256": "f30fabdb00715b52b6af1ad9aa598db17ca82a91d71c940cfd44c7cc76486241",
+    "record": {
+      "documents": 113520750,
+      "configuration": {
+        "probes": 6144,
+        "pool": 4000,
+        "rerank": 400,
+        "top_k": 10,
+        "rank_window": 100,
+        "lexical_window": 100,
+        "rank_constant": 60
+      },
+      "inputs_sha256": {
+        "panel.json": "37090fdf7ae16c2d8bdb4273cb8eca9bffe275457f6daea8893fc86ff4992877",
+        "fields.json": "d7d07a40bfe52751f0329e6c9dc40ef15d4fbf7097891764f31158a9fc9a97fb",
+        "cases.json": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+        "dense-truth.npz": "491e6f61acc93a86b95bb8a6460044ea3528558df9e6936b7ae14555fe16999a",
+        "dense-truth.json": "93aa8c23571bd37837bd64c7aa6ab03c725290c9239945691342b4e1acf48af6"
+      },
+      "selected_calibration_report_sha256": "35c36dcb44fd0c620599906568030c91f29c0d8d873f66ed0f2df74e04540ccb",
+      "calibration_reports": [
+        {
+          "path": "calibration-1536/report.json",
+          "sha256": "8671b2cafec81bb20c7489b5586728a44182cd278825c3a66fb89f6310eadae4",
+          "quality_passed": false
+        },
+        {
+          "path": "calibration-3072/report.json",
+          "sha256": "06d2e1d5d148c225e5c4cf516c8588c7748b53ee5ceb8be21844e3e8a46bc1c1",
+          "quality_passed": false
+        },
+        {
+          "path": "calibration-6144/report.json",
+          "sha256": "35c36dcb44fd0c620599906568030c91f29c0d8d873f66ed0f2df74e04540ccb",
+          "quality_passed": true
+        },
+        {
+          "path": "calibration-12288/report.json",
+          "sha256": "a667ad61658f9bbec1b143c0e0ea1fc002549264d6decc62bef8ae5012ecb34d",
+          "quality_passed": true
+        }
+      ],
+      "selection_policy": "First declared configuration meeting both means>=0.95; last declared configuration if none passes; no validation retuning.",
+      "quality_targets": {
+        "dense_recall_at_10": 0.95,
+        "rrf_agreement_at_10": 0.95
+      },
+      "calibration_quality_passed": true,
+      "quality_failure": null
+    },
+    "mtime_ns": 1796114031513335047,
+    "ctime_ns": 1796114031514349990
+  },
+  "validation_launch_order_evidence": {
+    "entry_path": "/home/chatelet/fission-hybrid113m-20261129/search/entry-retained-a-a1.json",
+    "entry_sha256": "477737b558dd42ee6ad11f3119c00cfeddfc4238d3897d12c811a6071b96b825",
+    "unit": "fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service",
+    "invocation_id": "3c7b440f3ba64b7ab9847372c6c31ff5",
+    "started_unix": 1796114052.2114491,
+    "seconds_after_freeze_mtime": 20.698114156723022,
+    "code_path": "run_gb10_first_campaign.py measure calls sealed freeze_calibration before any validation run_phase; sealed exec_worker passes frozen/config.json and bench_full_hybrid.py check_frozen validates its referenced completed calibration reports.",
+    "validation_outputs_not_audited": true
+  },
+  "artifacts": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-ready.json",
+      "sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py",
+      "sha256": "1f5b521e4837de4c5263cb41ab19345fd7233366207a08e98b09d6de5515bcf8"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/bench_full_hybrid.py",
+      "sha256": "35780dd03422c8b0736d2c75007caa0951dc5a33a667c0bdedd008cbc89429f3"
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json",
+      "sha256": "76924e92908c46df1873731c3ad015ffb11ff751472f0bbd09015b4ddf3c3d92"
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/config.json",
+      "sha256": "f30fabdb00715b52b6af1ad9aa598db17ca82a91d71c940cfd44c7cc76486241"
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/entry-retained-a-a1.json",
+      "sha256": "477737b558dd42ee6ad11f3119c00cfeddfc4238d3897d12c811a6071b96b825"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-calibration-freeze-deployment-20261201.json",
+      "sha256": "186db8c66bbcc17afbb896b399c6e45238377da22c4af06b6c18b439013dc946"
+    }
+  ],
+  "remote_freeze": {
+    "expected_path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/search/frozen/config.json",
+    "remote_evidence_audited": true,
+    "direct_remote_access_by_this_auditor": false,
+    "five_hashes_and_sizes_match": true,
+    "evidence_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-calibration-freeze-deployment-20261201.json",
+    "evidence_sha256": "186db8c66bbcc17afbb896b399c6e45238377da22c4af06b6c18b439013dc946",
+    "observed_unix": 1796114154.168401,
+    "files": {
+      "config.json": {
+        "sha256": "f30fabdb00715b52b6af1ad9aa598db17ca82a91d71c940cfd44c7cc76486241",
+        "bytes": 1806
+      },
+      "calibration-1536/report.json": {
+        "sha256": "8671b2cafec81bb20c7489b5586728a44182cd278825c3a66fb89f6310eadae4",
+        "bytes": 38031
+      },
+      "calibration-3072/report.json": {
+        "sha256": "06d2e1d5d148c225e5c4cf516c8588c7748b53ee5ceb8be21844e3e8a46bc1c1",
+        "bytes": 38081
+      },
+      "calibration-6144/report.json": {
+        "sha256": "35c36dcb44fd0c620599906568030c91f29c0d8d873f66ed0f2df74e04540ccb",
+        "bytes": 38065
+      },
+      "calibration-12288/report.json": {
+        "sha256": "a667ad61658f9bbec1b143c0e0ea1fc002549264d6decc62bef8ae5012ecb34d",
+        "bytes": 38094
+      }
+    },
+    "note": "Audited the parent-captured remote comparison and independently recomputed all five local file hashes and sizes; no new SSH or database access."
+  },
+  "limitations": [
+    "These four measurements reuse the same16 calibration queries;64 calibration rows are not64 independent validation queries.",
+    "The frozen6144/4000/400 configuration is the first declared tier with both calibration means at least0.95. No validation outcome was used by this audit.",
+    "Reported latency and memory values here concern retained calibration runs only, not final validation or crossarchitecture results.",
+    "The ordering proof combines filesystem timestamps, immutable launch entry and the inspected execution order of the controller; no earlier validation output was used.",
+    "Known benchmark concurrency evidence is clean but cannot exclude all unrelated or inaccessible host activity.",
+    "RRF agreement on100/100 windows is not human relevance."
+  ]
+}

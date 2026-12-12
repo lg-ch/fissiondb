@@ -1,0 +1,83 @@
+{
+  "before": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/live/base-tags.bin",
+    "device": 66306,
+    "inode": 19414794,
+    "size": 4436576200,
+    "mtime_ns": 1796598885687368496,
+    "ctime_ns": 1796940798745600235,
+    "nlink": 1
+  },
+  "after": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/live/base-tags.bin",
+    "device": 66306,
+    "inode": 19414794,
+    "size": 4436576200,
+    "mtime_ns": 1796598885687368496,
+    "ctime_ns": 1796941206777039500,
+    "nlink": 6
+  },
+  "added_hardlinks": 5,
+  "unchanged_fields": [
+    "device",
+    "inode",
+    "size",
+    "mtime_ns"
+  ],
+  "source_transfer_sha256": "ddbd62544403a95a13724d0e72265ac4774819daa0eefb68ccf76d538c972a20",
+  "destination_rehashed": false,
+  "verification": "Controlled hardlinks preserve dev/inode/size/mtime; transit SHA plus fsync admitted explicitly, no full payload reread",
+  "migration_receipt_unchanged": true,
+  "banks": [
+    {
+      "pass_index": 0,
+      "variant": "old",
+      "runtime": {
+        "base": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+        "index": "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+        "residual": "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+        "live": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass0-old"
+      }
+    },
+    {
+      "pass_index": 1,
+      "variant": "new",
+      "runtime": {
+        "base": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+        "index": "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+        "residual": "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+        "live": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass1-new"
+      }
+    },
+    {
+      "pass_index": 2,
+      "variant": "new",
+      "runtime": {
+        "base": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+        "index": "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+        "residual": "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+        "live": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass2-new"
+      }
+    },
+    {
+      "pass_index": 3,
+      "variant": "old",
+      "runtime": {
+        "base": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+        "index": "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+        "residual": "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+        "live": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass3-old"
+      }
+    },
+    {
+      "pass_index": 4,
+      "variant": "crud",
+      "runtime": {
+        "base": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+        "index": "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+        "residual": "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+        "live": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live"
+      }
+    }
+  ]
+}

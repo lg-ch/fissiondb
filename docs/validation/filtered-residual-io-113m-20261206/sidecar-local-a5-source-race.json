@@ -1,0 +1,10 @@
+{
+  "time_ns": 1796588246028801283,
+  "launch_manifest_mtime_ns": 1796588170283372933,
+  "runner_change_mtime_ns": 1796588178584575002,
+  "manifest_runner_sha256": "96a5c48c04faaef9a269856cbe1b94d50799a4f57131820753b3e64d06ad26bd",
+  "current_runner_sha256": "850c830fb5c61e6398a5b366987af6da7e7e857196b1b8ea27605b92338c44da",
+  "change": "Only separate opening duration for enable_ids; no query/config/native change",
+  "disposition": "Exclude local-sidecar-a5 measurements due to runner change after manifest; preserve evidence and rerun under new suffix",
+  "original_source_recovered_exact": "run_baseline_sidecar_a5-before-open-timing.py"
+}

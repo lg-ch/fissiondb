@@ -1,0 +1,50 @@
+{
+  "status": "pass",
+  "head": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "build": "make -B -j2 product, default flags, explicit private SQLite include path",
+  "root_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/libfissiondb_anchor.so",
+  "experimental_global_route": false,
+  "tests": {
+    "tests": 417,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 8
+  },
+  "passed": 409,
+  "wheel": {
+    "path": "work/production-scale-20261206/product-integration/dist/fissiondb-0.3.0.dev0-cp312-cp312-linux_aarch64.whl",
+    "bytes": 7215772,
+    "sha256": "2740bcdb58fdcac0064d8a6711d4ed663699ecfe0534e99eeb18ce333daba293"
+  },
+  "wheel_smoke": {
+    "status": "pass",
+    "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/product-integration/wheel-installed/fissiondb/libfissiondb_anchor.so",
+    "experimental_global_route": false,
+    "wheel_assets": [
+      "app.js",
+      "discover.css",
+      "discover.js",
+      "documents.js",
+      "index.html",
+      "style.css",
+      "vectors.css",
+      "vectors.js",
+      "workspace.css",
+      "workspace.js"
+    ],
+    "checks": [
+      "namespace IDs",
+      "pattern search",
+      "exact timestamp beyond2**53",
+      "int64max",
+      "vector+metadata update",
+      "context reuse after append",
+      "idempotent append",
+      "idempotent deletion",
+      "empty filter",
+      "reopen"
+    ]
+  },
+  "backup_manifest": "work/production-scale-20261206/product-before-build/manifest.json",
+  "scope": "Correctness and package integration only, no timing/throughput qualification"
+}

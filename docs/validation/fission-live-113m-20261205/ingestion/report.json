@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "phase": "ingestion",
+  "frozen_base_count": 113520750,
+  "inserted": 131072,
+  "vector_source": "existing base rows [0,131072), each inserted under a new ID",
+  "metadata_source": "existing full-corpus category/date/presence raw columns",
+  "offered_vectors_per_second": 1024,
+  "batch_size": 256,
+  "opening_seconds": 1.152587453999331,
+  "ingestion_seconds": 1442.808676527,
+  "search_during_ingestion": {
+    "count": 2588,
+    "median_ms": 554.5605134993821,
+    "p95_ms": 648.4151049999127,
+    "max_ms": 700.5288459995427
+  },
+  "search_after_ingestion_tail": {
+    "count": 36,
+    "median_ms": 568.4171645002607,
+    "p95_ms": 650.1451129997804,
+    "max_ms": 659.882848000052
+  },
+  "batch_ack": {
+    "count": 512,
+    "median_ms": 2790.725642999405,
+    "p95_ms": 3270.858180000687,
+    "max_ms": 3779.5216560007248
+  },
+  "drain_seconds_outside_search": 1.1552000614756253e-05,
+  "choice": {
+    "nprobe": 12288,
+    "rerank": 400
+  },
+  "final_stats": {
+    "allocated_count": 113651822,
+    "deleted_count": 0,
+    "maintenance_bytes": 0,
+    "journal_bytes": 647632401,
+    "idempotency_records": 131072,
+    "active_count": 113651822,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 181,
+      "splits": 179,
+      "rewritten": 374727,
+      "records": 131072,
+      "largest_cell": 2043,
+      "owned_bytes": 300936,
+      "arena_bytes": 124809216,
+      "max_cells": 300000,
+      "split_total_ms": 217820.10635400284,
+      "split_max_ms": 3934.446401999332,
+      "last_split_ms": 607.1410819999874,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 386,
+      "delta_records": 1492,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 11811644,
+      "publishes": 179,
+      "publish_total_ms": 0.27038400061428547,
+      "publish_max_ms": 0.011071999557316303,
+      "last_publish_ms": 0.0006879996508359909,
+      "center_dim": 1024,
+      "center_bytes": 185344,
+      "center_allocated_bytes": 262144
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 22023024,
+      "required_records": 262144
+    }
+  },
+  "memory": {
+    "rss_peak_bytes": 424648704,
+    "memory.max": 1999998976,
+    "memory.peak": 1999998976,
+    "memory.current": 1726726144,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 1877,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "recall_status": "pending independent snapshot oracle audit",
+  "cache_regime": "retained, no explicit eviction, buffered base rerank and direct residual IO",
+  "measurement_boundary": "Python search call including predicate compilation/native filter/locks; source loading and audit excluded"
+}

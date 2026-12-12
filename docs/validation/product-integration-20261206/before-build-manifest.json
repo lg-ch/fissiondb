@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-12-06T19:35:03.056534+00:00",
+  "files": [
+    {
+      "file": "fissiondb-engine",
+      "bytes": 217488,
+      "sha256": "a45d8ab1d5b9c1a1199da400375d08b5a0662752738374beff3fb95ba0c531c2",
+      "backup": "work/production-scale-20261206/product-before-build/fissiondb-engine"
+    },
+    {
+      "file": "libfissiondb_anchor.so",
+      "bytes": 218216,
+      "sha256": "5aa752829a3a5b36bc7ef23f47e1b59adf12e83790015f8dc23e687c9690a331",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_anchor.so"
+    },
+    {
+      "file": "libfission_text_bmw.so",
+      "bytes": 71056,
+      "sha256": "9293a289bcdac8894e8a66a7cb134a505814ae92c2672bc2403f364846eec353",
+      "backup": "work/production-scale-20261206/product-before-build/libfission_text_bmw.so"
+    },
+    {
+      "file": "libfissiondb_cascade_128_128.so",
+      "bytes": 420912,
+      "sha256": "768aad3f4953f021bfd745dffb891b589e6dd96dfb23241e6aeee26067e64358",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_128_128.so"
+    },
+    {
+      "file": "libfissiondb_cascade_128_512.so",
+      "bytes": 420912,
+      "sha256": "342e8ae565a93218e967a355fab8032f49e61d59ce56dfb3295806672643c2bc",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_128_512.so"
+    },
+    {
+      "file": "libfissiondb_cascade_256_256.so",
+      "bytes": 420912,
+      "sha256": "13b14fe5b76f41234e55c85d2b08ab861938ce9f37e3131b1e4541ae6b029569",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_256_256.so"
+    },
+    {
+      "file": "libfissiondb_cascade_256_512.so",
+      "bytes": 420936,
+      "sha256": "924779875a616c2db76001cd61ef1e37c418dd1ef6dbbe75851eec41cf67288a",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_256_512.so"
+    },
+    {
+      "file": "libfissiondb_cascade_32_32.so",
+      "bytes": 420912,
+      "sha256": "b68bc6f378fd4158210767e8232943053788b1e4247f9c15ec1020a3510a2d56",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_32_32.so"
+    },
+    {
+      "file": "libfissiondb_cascade_384_512.so",
+      "bytes": 420936,
+      "sha256": "a6f812e4a104bedbf34a521df0a6084fb2fd0ba3dc1b43f9fd02354bef985c48",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_384_512.so"
+    },
+    {
+      "file": "libfissiondb_cascade_512_512.so",
+      "bytes": 420912,
+      "sha256": "4c81dd51b207c684591b03d331e0e3f859ab8bc2d139f8a540d93f890acb8983",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_512_512.so"
+    },
+    {
+      "file": "libfissiondb_cascade_64_64.so",
+      "bytes": 420912,
+      "sha256": "6dbc1b24bf20644830cb7925f44078702c3b089c72feba6b65e2067ff0bf81fb",
+      "backup": "work/production-scale-20261206/product-before-build/libfissiondb_cascade_64_64.so"
+    }
+  ]
+}

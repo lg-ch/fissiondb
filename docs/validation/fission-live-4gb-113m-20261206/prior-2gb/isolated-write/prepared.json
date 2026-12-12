@@ -1,0 +1,22 @@
+{
+  "status": "prepared_not_run",
+  "purpose": "Optional no-reader isolation after ABBA; no concurrent throughput, query latency or recall claim",
+  "config_sha256": "1be0a3d4ba5903ffc3c187c2d55ed14b712d72ebdb7e0fb72cd46dd88f42eabc",
+  "sources": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingest.py": "992bcc8766a3fe145224f9eef155499369fcfa0367097ad9a0a2c16dfab90283",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/launch.py": "b6901d49b66cc71f1195c264c6c1c52ddc92358cb49a50a9460ec78f91a2c6f2",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/measure.py": "e97e7433d1e5ceea4b2820d484c24734a35f5cbcbc8f490d9380ab980dfafef5",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/routing.py": "8142d197a4c6036dee064fd7c8e340b25cb364b0d3f436b6f2c7bfafc599fa64",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/initialize.py": "445bd34693e29eeee101b31bc54503e95ad94938265dee9eaf57096fe5ca96df",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/audit_ingest_journal.py": "02c269fb6e76173b499e5027b68b3ac22b9e0b295de4f7eed64a849b722392af",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/campaign.json": "4b2c955c08439f8da09cf4b733e251092a9729a9214f59444748e226435d18c6",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/routing-choice.json": "6abcca75736fa458af189bd29f5c176ca54f2570f0c14a8a8201543ce7c99560",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/native/libfission-frozen-instrumented.so": "eb817fbe46c7ee8eb5464ae994d86ccfe357b2f700ff32445a90e339b200978a",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/capture_phase.py": "09f0b94b76b9fe62e62791ee773dc7fa65d2d5703131c4caad4511ac29bf9c0a"
+  },
+  "notes": [
+    "No reader and no query warmup; cache state differs from warmed concurrent runs.",
+    "Any measured speedup here cannot be claimed for concurrent queries.",
+    "No prior campaign source, script, result or overlay is modified."
+  ]
+}

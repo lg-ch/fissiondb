@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-10T22:14:01.313778+00:00",
+  "units": {
+    "fission-cold-archive-20261210-a2-no-reread.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "182693888",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "e04d7f9524034d69b11a4916ceec114e"
+    },
+    "fission-deep1b-nvme-migration-20261210-a2-no-reread.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "166838272",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "f2cb4a3704bf43c590a8f7392f52a54c"
+    },
+    "fission-storage-followup-20261210-a2-no-reread.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "[not set]",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "67c5bb77c6934db3933d01d46e6bec4c"
+    }
+  },
+  "nvme_free_available_bytes": 53210644480,
+  "receipt_sha256": "a965595760b2201e1e738efe90ec55d93a3c78bd50746e627fd29b80c14ca63c",
+  "receipt_status": "complete",
+  "files": 10,
+  "total_bytes": 339052490494,
+  "terminal": {
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-nvme-migration-20261210-a2-no-reread.service",
+    "values": {
+      "memory.current": "12734464",
+      "memory.peak": "166838272",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.current": "0",
+      "memory.swap.peak": "0",
+      "cpu.stat": "usage_usec 334807113\nuser_usec 155361970\nsystem_usec 179445142\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 10141\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+    }
+  },
+  "all_reread_null_zero": true,
+  "all_copy_fsync_complete": true
+}

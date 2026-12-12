@@ -1,0 +1,19 @@
+{
+  "unit": "fission-frozen113m-run1-baseline-journal-audit-20261206-a1.service",
+  "properties": {
+    "MainPID": "3294649",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:23:49 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-frozen113m-run1-baseline-journal-audit-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "ab0de323a6c74e3fa933069d6c00a759"
+  }
+}

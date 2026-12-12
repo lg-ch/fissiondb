@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "report.json",
+      "bytes": 1600,
+      "sha256": "5b1606b9512d6c10c620255afa97a607fc994489783b8cd603f7ecc23cef08b1",
+      "source": "work/production-scale-20261206/product-integration/report.json"
+    },
+    {
+      "path": "product-binaries.json",
+      "bytes": 2051,
+      "sha256": "22902ab216d008ab71193621d6367a53599762650300e9ece044231c5c77640f",
+      "source": "work/production-scale-20261206/product-integration/product-binaries.json"
+    },
+    {
+      "path": "native-tests.xml",
+      "bytes": 54639,
+      "sha256": "e94b8ed5883ccc96ee10c01faae9a4080bb11101fc8fac4755a3147aee742079",
+      "source": "work/production-scale-20261206/product-integration/native-tests.xml"
+    },
+    {
+      "path": "native-tests.log",
+      "bytes": 523,
+      "sha256": "ea93b4f6745820df2d89a6ebe6ff435f38cc230a9542dce812e929983b19f2f5",
+      "source": "work/production-scale-20261206/product-integration/native-tests.log"
+    },
+    {
+      "path": "wheel-smoke.json",
+      "bytes": 703,
+      "sha256": "5c1be35dae5f8bd7be63ec0394e189e845a94d972473875cf4c98470c4110201",
+      "source": "work/production-scale-20261206/product-integration/wheel-smoke.json"
+    },
+    {
+      "path": "wheel_smoke.py",
+      "bytes": 3341,
+      "sha256": "e41e4242df867ef6b16e3da0cb8e26cc8aaf265d6ebeaf84b3e8d1da0ff5992c",
+      "source": "work/production-scale-20261206/product-integration/wheel_smoke.py"
+    },
+    {
+      "path": "wheel-install.log",
+      "bytes": 472,
+      "sha256": "c300f1fe5c46861108ad2d43fc4813be0c00f3efb0020d2d4eb22c0f18b4eff9",
+      "source": "work/production-scale-20261206/product-integration/wheel-install.log"
+    },
+    {
+      "path": "make-product.log",
+      "bytes": 865,
+      "sha256": "f8f586cb67db388dea1386a0d9334df14bde8847909df39333414e6dc1a1d161",
+      "source": "work/production-scale-20261206/product-integration/make-product.log"
+    },
+    {
+      "path": "make-product-with-headers.log",
+      "bytes": 526589,
+      "sha256": "465880cc8477a0cf2c48629781ece2a1046374ccb7e20717630e00413e169502",
+      "source": "work/production-scale-20261206/product-integration/make-product-with-headers.log"
+    },
+    {
+      "path": "dependencies/manifest.json",
+      "bytes": 664,
+      "sha256": "85878ae3214c2a6485c1ab6bbecf6b074befbb05d6a0ec91d7cf02b2a803ca65",
+      "source": "work/production-scale-20261206/product-integration/dependencies/manifest.json"
+    },
+    {
+      "path": "before-build-manifest.json",
+      "bytes": 2979,
+      "sha256": "9dc7b8df05d2c0230861bbec7cad4d2693e121b628f00036b6d634f0c5419f92",
+      "source": "work/production-scale-20261206/product-before-build/manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "status": "complete",
+  "phase": "ingestion",
+  "run": "run1-baseline",
+  "mode": "baseline",
+  "frozen_base_count": 113520750,
+  "inserted": 65536,
+  "vector_source": "existing base rows [0,65536), each inserted under a new ID",
+  "offered_vectors_per_second": null,
+  "pacing": "none; producer runs as fast as ACK permits",
+  "batch_size": 256,
+  "opening_seconds": 1.1485842219990445,
+  "warmup_seconds_outside_measurement": 8.701647639987641,
+  "warmup_calibration_queries": 16,
+  "routing_preparation": {
+    "wall_seconds": 2.9280054150149226e-06,
+    "profile": {
+      "ef": 0,
+      "degree": 32,
+      "build_ef": 192
+    },
+    "stats": {
+      "calls": 0,
+      "rows": 0,
+      "normalization_ns": 0,
+      "route_ns": 0,
+      "append_ns": 0,
+      "graph_rows": 0,
+      "scan_rows": 0,
+      "graph_dots": 0,
+      "owned_bytes": 0,
+      "build_ns": 0,
+      "build_calls": 0,
+      "route_lock_wait_ns": 0
+    }
+  },
+  "routing_ingestion_delta": {
+    "calls": 256,
+    "rows": 65536,
+    "normalization_ns": 170284776,
+    "route_ns": 488167977738,
+    "append_ns": 241591858565,
+    "graph_rows": 0,
+    "scan_rows": 65536,
+    "graph_dots": 0,
+    "build_ns": 0,
+    "build_calls": 0,
+    "route_lock_wait_ns": 9643714
+  },
+  "routing_final": {
+    "calls": 256,
+    "rows": 65536,
+    "normalization_ns": 170284776,
+    "route_ns": 488167977738,
+    "append_ns": 241591858565,
+    "graph_rows": 0,
+    "scan_rows": 65536,
+    "graph_dots": 0,
+    "owned_bytes": 0,
+    "build_ns": 0,
+    "build_calls": 0,
+    "route_lock_wait_ns": 9643714
+  },
+  "producer_times": {
+    "started": 66886.017611455,
+    "last_ack": 67619.364963468,
+    "finished": 67619.368997151,
+    "drain_started": 67619.369012127,
+    "drain_finished": 67619.369027327
+  },
+  "ingestion_seconds": 733.3513856960053,
+  "vectors_per_second": 89.36507283994757,
+  "ingestion_including_immediate_split_drain_seconds": 733.3514158720063,
+  "vectors_per_second_including_split_drain": 89.36506916274661,
+  "drain_seconds": 1.5199999324977398e-05,
+  "batch_ack": {
+    "count": 256,
+    "median_ms": 2794.057556493499,
+    "p95_ms": 3417.692666989751,
+    "max_ms": 3498.2103660004213
+  },
+  "search_during_ingestion": {
+    "count": 1324,
+    "median_ms": 551.6898885034607,
+    "p95_ms": 644.9309279996669,
+    "max_ms": 692.3454039933858
+  },
+  "queries_overlapping_actual_write_interval": 1324,
+  "search_overlapping_actual_write_interval": {
+    "count": 1324,
+    "median_ms": 551.6898885034607,
+    "p95_ms": 644.9309279996669,
+    "max_ms": 692.3454039933858
+  },
+  "distinct_validation_queries_during_ingestion": 64,
+  "search_after_ingestion_tail": {
+    "count": 20,
+    "median_ms": 567.6758580011665,
+    "p95_ms": 643.9675459987484,
+    "max_ms": 647.2721500031184
+  },
+  "choice": {
+    "nprobe": 12288,
+    "rerank": 400
+  },
+  "final_stats": {
+    "allocated_count": 113586286,
+    "deleted_count": 0,
+    "maintenance_bytes": 0,
+    "journal_bytes": 323811832,
+    "idempotency_records": 65536,
+    "active_count": 113586286,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 87,
+      "splits": 85,
+      "rewritten": 177972,
+      "records": 65536,
+      "largest_cell": 2033,
+      "owned_bytes": 150792,
+      "arena_bytes": 59437056,
+      "max_cells": 300000,
+      "split_total_ms": 126847.9447080493,
+      "split_max_ms": 3471.4690970033407,
+      "last_split_ms": 534.8938590139151,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 227,
+      "delta_records": 506,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 11811644,
+      "publishes": 85,
+      "publish_total_ms": 0.08771300315856934,
+      "publish_max_ms": 0.009728014469146729,
+      "last_publish_ms": 0.00046400725841522217,
+      "center_dim": 1024,
+      "center_bytes": 89088,
+      "center_allocated_bytes": 131072
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 11011472,
+      "required_records": 131072
+    }
+  },
+  "memory": {
+    "rss_peak_bytes": 403841024,
+    "memory.max": 1999998976,
+    "memory.peak": 1999998976,
+    "memory.current": 1761394688,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 505,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "recall_status": "pending independent snapshot oracle audit",
+  "cache_regime": "retained during runtime; pre-service eviction is separately recorded",
+  "measurement_boundary": "Python search includes predicates, native filter, search, locks; eager graph build, opening and oracle excluded"
+}

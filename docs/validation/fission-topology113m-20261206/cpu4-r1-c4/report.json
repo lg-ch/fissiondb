@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "scope": "113M base, query-only local prepared reader banks; no writer overlap or network",
+  "replicas": 1,
+  "clients": 4,
+  "contexts": 4,
+  "cpus": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "corpus_count": 113520750,
+  "dimensions": 1024,
+  "nprobe": 12288,
+  "rerank": 400,
+  "queries": 128,
+  "distinct_queries": 64,
+  "elapsed_seconds": 25.45622997698956,
+  "qps": 5.028238671464784,
+  "served_ms": {
+    "count": 128,
+    "median": 782.0122084958712,
+    "p95": 918.5594909940846,
+    "maximum": 985.7195910008159
+  },
+  "recall": 0.9890625,
+  "opening_seconds": 1.1852373599977,
+  "eviction_seconds": 0.0485483599914005,
+  "warmup_seconds": 1.3273414690047503,
+  "cache_regime": "targeted file eviction before open; one excluded warmup per context then retained",
+  "queue_model": "closed-loop, one outstanding request per client; no unbounded executor request queue",
+  "memory": {
+    "rss_peak_bytes": 613359616,
+    "memory.max": 3999997952,
+    "memory.peak": 1669488640,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "library_sha256": "32416876923f2fe68307afaff3c892a265312e037c9efecc572cd182ec7728ab",
+  "code_sha256": "cea6af4677a6188708c8cd1ed3333cfd31ebedf583e4904e170d045fb669dbb8"
+}

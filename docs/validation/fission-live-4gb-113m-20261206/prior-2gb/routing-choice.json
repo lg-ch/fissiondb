@@ -1,0 +1,8 @@
+{
+  "chosen_ef": 128,
+  "criterion_met": true,
+  "degree": 32,
+  "build_ef": 192,
+  "library_sha256": "eb817fbe46c7ee8eb5464ae994d86ccfe357b2f700ff32445a90e339b200978a",
+  "protocol_sha256": "f886723aa056bf8e81a96cff8bf9e0f34ed64085320db04adf1b309095a8378c"
+}

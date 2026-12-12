@@ -1,0 +1,190 @@
+{
+  "after": {
+    "active_count": 113520750,
+    "allocated_count": 113520750,
+    "deleted_count": 0,
+    "fission": {
+      "arena_bytes": 0,
+      "backpressure_waits": 0,
+      "cells": 0,
+      "center_allocated_bytes": 0,
+      "center_bytes": 0,
+      "center_dim": 1024,
+      "delta_records": 0,
+      "largest_cell": 0,
+      "last_publish_ms": 0.0,
+      "last_split_ms": 0.0,
+      "max_cells": 300000,
+      "owned_bytes": 624,
+      "peak_scratch_bytes": 0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "publish_max_ms": 0.0,
+      "publish_total_ms": 0.0,
+      "publishes": 0,
+      "queries_during_prepare": 0,
+      "records": 0,
+      "rewritten": 0,
+      "scratch_bytes": 0,
+      "split_max_ms": 0.0,
+      "split_total_ms": 0.0,
+      "splits": 0
+    },
+    "idempotency_records": 0,
+    "journal_bytes": 64,
+    "maintenance_bytes": 0,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "residual_cache": {
+      "allocated_bytes": 0,
+      "budget_bytes": 0,
+      "cached_records": 0,
+      "payload_bytes": 0,
+      "required_bytes": 32,
+      "required_records": 0,
+      "valid_cells": 0
+    }
+  },
+  "before": {
+    "active_count": 113520750,
+    "allocated_count": 113520750,
+    "deleted_count": 0,
+    "fission": {
+      "arena_bytes": 0,
+      "backpressure_waits": 0,
+      "cells": 0,
+      "center_allocated_bytes": 0,
+      "center_bytes": 0,
+      "center_dim": 1024,
+      "delta_records": 0,
+      "largest_cell": 0,
+      "last_publish_ms": 0.0,
+      "last_split_ms": 0.0,
+      "max_cells": 300000,
+      "owned_bytes": 624,
+      "peak_scratch_bytes": 0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "publish_max_ms": 0.0,
+      "publish_total_ms": 0.0,
+      "publishes": 0,
+      "queries_during_prepare": 0,
+      "records": 0,
+      "rewritten": 0,
+      "scratch_bytes": 0,
+      "split_max_ms": 0.0,
+      "split_total_ms": 0.0,
+      "splits": 0
+    },
+    "idempotency_records": 0,
+    "journal_bytes": 64,
+    "maintenance_bytes": 0,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "residual_cache": {
+      "allocated_bytes": 0,
+      "budget_bytes": 0,
+      "cached_records": 0,
+      "payload_bytes": 0,
+      "required_bytes": 32,
+      "required_records": 0,
+      "valid_cells": 0
+    }
+  },
+  "cycle": 0,
+  "ended_ns": 698662552645982,
+  "generation": 1,
+  "header": [
+    3552864332391074118,
+    2,
+    6518596418378061678,
+    2305,
+    50856823,
+    64,
+    2305,
+    50856826,
+    1024,
+    2048,
+    300000,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "included_in_offered_clock": false,
+  "inputs": {
+    "fission.codes": {
+      "bytes": 0,
+      "ctime_ns": 1796589027343117158,
+      "device": 2305,
+      "inode": 50856826,
+      "mtime_ns": 1796589027343117158,
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/writer/fission.codes"
+    },
+    "fission.state": {
+      "bytes": 136,
+      "ctime_ns": 1796589027364117088,
+      "device": 2305,
+      "inode": 50856829,
+      "mtime_ns": 1796589027361117098,
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/writer/fission.state"
+    },
+    "live.log": {
+      "bytes": 64,
+      "ctime_ns": 1796589032109101221,
+      "device": 2305,
+      "inode": 50856823,
+      "mtime_ns": 1796589032109101221,
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/writer/live.log"
+    }
+  },
+  "memory": {
+    "memory.current": 3030179840,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3030183936,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 312479744
+  },
+  "outputs": {
+    "fission.codes": {
+      "bytes": 0,
+      "ctime_ns": 1796589027343117158,
+      "device": 2305,
+      "inode": 50856826,
+      "mtime_ns": 1796589027343117158,
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/writer/fission.codes"
+    },
+    "fission.state": {
+      "bytes": 136,
+      "ctime_ns": 1796589393324893352,
+      "device": 2305,
+      "inode": 50856853,
+      "mtime_ns": 1796589393321893362,
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/writer/fission.state"
+    },
+    "live.log": {
+      "bytes": 64,
+      "ctime_ns": 1796589032109101221,
+      "device": 2305,
+      "inode": 50856823,
+      "mtime_ns": 1796589032109101221,
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/writer/live.log"
+    }
+  },
+  "purpose": "Persist writer topology and enable retired arena run reuse; does not shrink arena high-water size.",
+  "source_state_sha256": "67610635bfab653c774e8cd4ea11b9f1076f709ac7fac5c85bb7a60e67f12caf",
+  "started_ns": 698662544852685,
+  "wall_seconds": 0.007793297
+}

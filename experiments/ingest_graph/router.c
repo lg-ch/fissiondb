@@ -10,6 +10,31 @@
 #if defined(__aarch64__)
 #include <arm_neon.h>
 #endif
+#if defined(__x86_64__) && defined(__GNUC__)
+/* Reuse the exact signed-byte kernels, including -128 and bounded tails.
+ * This translation unit does not need the header's scoring/half helpers. */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-function"
+#include "../../src/anchor_x86.inc"
+#pragma GCC diagnostic pop
+#endif
+static int graph_simd_disabled;
+__attribute__((constructor)) static void graph_simd_init(void){
+    const char* value=getenv("FISSIONDB_DISABLE_GRAPH_SIMD");
+    graph_simd_disabled=value&&*value&&strcmp(value,"0");
+}
+const char* fission_route_graph_backend(void){
+    if(graph_simd_disabled)return "scalar";
+#if defined(__x86_64__) && defined(__GNUC__)
+    if(anchor_x86_use_avx512)return "avx512bw";
+    if(__builtin_cpu_supports("avx2"))return "avx2";
+#endif
+#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
+    return "neon-dotprod";
+#else
+    return "scalar";
+#endif
+}
 #define NONE UINT32_MAX
 #define MAX_LEVEL 8
 
@@ -23,10 +48,18 @@ typedef struct {
 } Graph;
 static int32_t dot(const int8_t*a,const int8_t*b,uint32_t d){
     uint32_t i=0;int32_t sum=0;
+#if defined(__x86_64__) && defined(__GNUC__)
+    if(!graph_simd_disabled){
+        if(anchor_x86_use_avx512)return anchor_doti8_avx512(a,b,(int)d);
+        if(__builtin_cpu_supports("avx2"))return anchor_doti8_avx2(a,b,(int)d);
+    }
+#endif
 #if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
-    int32x4_t acc=vdupq_n_s32(0);
-    for(;i+16<=d;i+=16)acc=vdotq_s32(acc,vld1q_s8(a+i),vld1q_s8(b+i));
-    sum=vaddvq_s32(acc);
+    if(!graph_simd_disabled){
+        int32x4_t acc=vdupq_n_s32(0);
+        for(;i+16<=d;i+=16)acc=vdotq_s32(acc,vld1q_s8(a+i),vld1q_s8(b+i));
+        sum=vaddvq_s32(acc);
+    }
 #endif
     for(;i<d;i++)sum+=(int32_t)a[i]*b[i];return sum;
 }

@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "time_ns": 1796971522559192054,
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scripts:tests python3 -m pytest -q tests/test_filter_posting_cache.py",
+  "passed": 3,
+  "failed": 0,
+  "seconds": 1.9,
+  "tests_sha256": "4441d231ba5b73befb74c00cf50688b6c5a28f928b23d7df04ac82fcc65abf2b",
+  "library_sha256": "3cf7853c9107211bd555c955020dfcbec87eea6e77fbf7128a6f168c56dc7bb2",
+  "baseline_library_sha256": "96a461c8b749d87157e63d96a4f79789a438195a95336062d251be3af124608a",
+  "checks": [
+    "immutable alias reuse and actual miss counters",
+    "bounded ownership and eviction",
+    "tiny-budget fallback without semantic changes",
+    "same-handle modified source fail-closed",
+    "metadata-only update and tombstones with populated cache",
+    "normal reopen resets cache",
+    "four concurrent readers with isolated profiles",
+    "strict IDs/float32 score bits/snapshots/candidates/journal against native-a2 with live vector changes, insert/delete and Fission"
+  ],
+  "prior_test_attempt": {
+    "passed": 1,
+    "failed": 1,
+    "reason": "Disposable corruption fixture was readonly; test chmod added before deliberate modification. Native candidate unchanged."
+  },
+  "scope": "Small correctness fixtures only; no1B queries or performance benchmark by this agent"
+}

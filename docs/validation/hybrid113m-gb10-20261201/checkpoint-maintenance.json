@@ -1,0 +1,42 @@
+{
+  "verified": true,
+  "kind": "SQLite checkpoint after certified build; identical full database content",
+  "database_before": {
+    "size": 277395464192,
+    "device": 66306,
+    "inode": 19173357,
+    "mtime_ns": 1796087735713493397,
+    "ctime_ns": 1796087735713493397
+  },
+  "database_after": {
+    "size": 277395464192,
+    "device": 66306,
+    "inode": 19173357,
+    "mtime_ns": 1796108900677102398,
+    "ctime_ns": 1796108900677102398
+  },
+  "database_sha256": "5b98c85d14e1367bc21d6839157b289ae0622c55fd41e9ff91b37cd0287619af",
+  "generation": 443745,
+  "documents": 113520750,
+  "previous_build_evidence_sha256": "c110ffb48f5ee005aea0cb3be2f375b0398bfee498a92ba4cfca6d8bc7d90cb1",
+  "original_result_sha256": "7f6f0318b6ea2eb1d6e2bb77194df8c2029d0c43b02779f8c7b12e0194cb682d",
+  "original_artifacts": {
+    "build-finalized-evidence.json": {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/maintenance-checkpoint-20261201/build-finalized-evidence.json",
+      "sha256": "c110ffb48f5ee005aea0cb3be2f375b0398bfee498a92ba4cfca6d8bc7d90cb1"
+    },
+    "build-entry-finalize-attempt1.json": {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/maintenance-checkpoint-20261201/build-entry-finalize-attempt1.json",
+      "sha256": "eece92e675b2587a4f859fb23c816e1ab9eab0015078d16439955db4249a67b7"
+    },
+    "text.db.build-result-113520750-finalize.json": {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/maintenance-checkpoint-20261201/text.db.build-result-113520750-finalize.json",
+      "sha256": "7f6f0318b6ea2eb1d6e2bb77194df8c2029d0c43b02779f8c7b12e0194cb682d"
+    }
+  },
+  "checkpoint_sha256": "e44735b799b00c1029541d47b6d9021a637414ff327c4f6ae204c2483890e65a",
+  "content_verification_sha256": "eda67b9c4dc9940194c5fb2916bcb3dfce9fe1a9d825590f697646bdd8f21aa4",
+  "outside_served_measurements": true,
+  "created_unix": 1796109326.7288098,
+  "interpretation": "Original build report and timings remain historical and unchanged. Current identity reflects later checkpoint maintenance, with exact byte-content SHA equality."
+}

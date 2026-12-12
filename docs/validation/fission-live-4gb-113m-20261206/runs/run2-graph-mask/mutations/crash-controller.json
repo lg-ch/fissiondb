@@ -1,0 +1,35 @@
+{
+  "unit": "fission-live4gb113m-run2-graph-mask-mutations-20261206-a1.service",
+  "action": "deliberate SIGKILL after acknowledged mutations and fsynced external ledger",
+  "ready_sha256": "0341fb14847e3d82cec648c9fb55c84dfa47961a44c55b872ddfc839cef4dd72",
+  "before": {
+    "MainPID": "3404030",
+    "Result": "success",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-live4gb113m-run2-graph-mask-mutations-20261206-a1.service",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "80997345ecfb4f92b43779c62566871b"
+  },
+  "cgroup_before_signal": {
+    "memory.max": "3999997952\n",
+    "memory.peak": "3010707456\n",
+    "memory.swap.max": "0\n",
+    "memory.swap.current": "0\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+  },
+  "signal": 9,
+  "signal_requested_unix_ns": 1796573092459367078,
+  "after": {
+    "MainPID": "0",
+    "Result": "signal",
+    "ExecMainCode": "2",
+    "ExecMainStatus": "9",
+    "ControlGroup": "",
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "InvocationID": "80997345ecfb4f92b43779c62566871b"
+  },
+  "status": "deliberate_crash_confirmed"
+}

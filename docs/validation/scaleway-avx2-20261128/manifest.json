@@ -1,0 +1,102 @@
+{
+  "SOURCE_ARCHIVE_SHA256": {
+    "bytes": 65,
+    "sha256": "7b33759cb0dad001d7386ca6b3d0261ae7f8649b511c25351d8dc70e35a12b1a"
+  },
+  "SOURCE_COMMIT": {
+    "bytes": 41,
+    "sha256": "97246a9d0bb205a383fca107e40c8df1ddc40ef283b71fb207d0d2afe8677c05"
+  },
+  "avx2/01-inventory.log": {
+    "bytes": 22212,
+    "sha256": "cc4a2e048ee1d54923a920b7fced31d13567e0e03a5761fdff3133469e9fa0af"
+  },
+  "avx2/03-build.log.gz": {
+    "bytes": 42531,
+    "sha256": "ed841567db0872841d53da19aab0ced19c95f046443966e7486e59f5d3e9486e"
+  },
+  "avx2/06-check-integer.log": {
+    "bytes": 87,
+    "sha256": "415b7dd501e61ad7a1f0420e95b8e15f3ac7643f4aeb6d05fe2b76104e9223a6"
+  },
+  "avx2/07-check-float.log": {
+    "bytes": 76,
+    "sha256": "3234fdb15f523322fe6aca249009819db2e8ecd058f93ab70da6ca1f52da0851"
+  },
+  "avx2/08-kernel-tests.log": {
+    "bytes": 517,
+    "sha256": "0a1225c3416ea711208f3a5247d51836403d7c27cc216575ac47c2fee9ce410e"
+  },
+  "avx2/09-cascade-microbench.log": {
+    "bytes": 463,
+    "sha256": "6b219f8ad6a2c91a07b9e5225eb6b5ad2ff46ce6a201235bf5c5090a6693f749"
+  },
+  "avx2/run.exit_code": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "avx2/stages.tsv": {
+    "bytes": 644,
+    "sha256": "ec37237f7c981d0be563cd8490dce0dd4851834acf9a340c0066c3e59a13825c"
+  },
+  "bench-nvme.sh": {
+    "bytes": 2518,
+    "sha256": "d323c7b271f530d2ae5af1d7f290a943bb362842e3e04e92f70f419630582efc"
+  },
+  "nvme/block-devices.txt": {
+    "bytes": 990,
+    "sha256": "92a4e5632908857228f8470d7a5726c5dfb1f10d68c1100227656d7dc64c865b"
+  },
+  "nvme/exit_code": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "nvme/filesystem.txt": {
+    "bytes": 199,
+    "sha256": "bf4a535776682e66857c05ca8c22c5b21c5982c6df31847e7be55994b68f8009"
+  },
+  "nvme/mdstat.txt": {
+    "bytes": 318,
+    "sha256": "5a6e6894505eb3daa78e25ed4b5b400b25cd4e36a4aae9e9389ed6be991dc54f"
+  },
+  "nvme/prepare.json": {
+    "bytes": 7779,
+    "sha256": "d66c1a37c0121e7ce13e930d9e1a8fcde0059bee5ff693be1530fe18ec5b5892"
+  },
+  "nvme/randread-4k-qd32.json": {
+    "bytes": 7900,
+    "sha256": "31d232967e51270b999135864499f20442be634bc5a2fd04748328310472acb3"
+  },
+  "nvme/randread-64k-qd1.json": {
+    "bytes": 7871,
+    "sha256": "5f42bb13f69e33af546bc5b3c693a0a2b77396b479d676a6829fb7ff12fcb637"
+  },
+  "nvme/randread-64k-qd32.json": {
+    "bytes": 7936,
+    "sha256": "a39c7f4509be45a0c2e39535028918b762ad1284c0c54b33bc76ff0c16b24992"
+  },
+  "nvme/randread-64k-qd8.json": {
+    "bytes": 7912,
+    "sha256": "d40b872ebf67fd23651462802abe81d64f49217de28a7894ffef56f83c3ce22a"
+  },
+  "nvme/read-1M-qd1.json": {
+    "bytes": 7876,
+    "sha256": "820e7c5e16c63235592bfb47e2fa4d23bd9f4010e14fad7635e3a3a0c384cf8a"
+  },
+  "nvme/read-1M-qd32.json": {
+    "bytes": 7944,
+    "sha256": "f90d09916ab4699f0282449896b602f68d129e1b38525257da13f80b61e446d0"
+  },
+  "nvme/summary.json": {
+    "bytes": 1540,
+    "sha256": "a5b929bfbe49226f1df9a33712de316e01175d71653aae4abeae9903ee04908b"
+  },
+  "nvme/version.txt": {
+    "bytes": 9,
+    "sha256": "a43a84b9a420116d8f093a300df872bd7ce221e4acc1b542727f5d1737263a7d"
+  },
+  "qualify-avx2.sh": {
+    "bytes": 7537,
+    "sha256": "281ac9fa99731c376f9f1eb2592806cfeee87acfcd23d163c534d24d372a127e"
+  }
+}

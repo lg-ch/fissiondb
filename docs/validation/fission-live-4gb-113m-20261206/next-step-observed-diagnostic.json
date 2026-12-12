@@ -1,0 +1,229 @@
+{
+  "status": "observed_diagnostic_comparison_not_new_benchmark",
+  "created_utc": "2026-12-06T15:44:34.769244+00:00",
+  "scope": "Comparaison descriptive des deux passes graphe 2 Go avec recherches concurrentes au diagnostic séparé sans lecteur, sur 65536 ajouts par passe dans des overlays privées de la même base 113520750.",
+  "isolated_write": {
+    "inserted": 65536,
+    "ack_plus_drain_seconds": 29.57514127099421,
+    "ack_plus_drain_vectors_per_second": 2215.915028080504,
+    "opening_seconds_outside_ingestion": 1.1286830629978795,
+    "eager_graph_build_seconds_outside_ingestion": 189.57523516500078,
+    "amortized_vectors_per_second_including_open_graph_build_and_drain": 297.5135273822959,
+    "normalization_seconds": 0.156411302,
+    "frozen_graph_route_seconds": 22.549938655,
+    "append_seconds_including_waits": 3.601883794,
+    "graph_representative_evaluations": 177368493,
+    "batch_ack": {
+      "count": 256,
+      "median_ms": 118.22036650119117,
+      "p95_ms": 136.40209099685308,
+      "max_ms": 151.1007619992597
+    },
+    "backpressure_waits": 0,
+    "split_elapsed_total_seconds": 1.4225317150205374,
+    "memory": {
+      "rss_peak_bytes": 365105152,
+      "memory.max": 1999998976,
+      "memory.peak": 1986367488,
+      "memory.current": 1721155584,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "final_live_cells": 91,
+    "journal_integrity_audit": "pass",
+    "all_65536_vectors_metadata_receipts_and_checksums_verified": true,
+    "search_queries": 0,
+    "concurrent_search_target_validated": false,
+    "recall_measured": false,
+    "query_latency_measured": false
+  },
+  "concurrent_graph_2gb": [
+    {
+      "run": "run2-graph",
+      "inserted": 65536,
+      "ack_plus_drain_seconds": 381.7038344760076,
+      "ack_plus_drain_vectors_per_second": 171.69332367322428,
+      "normalization_seconds": 0.155670277,
+      "frozen_graph_route_seconds": 23.433187695,
+      "append_seconds_including_waits": 354.708367478,
+      "graph_representative_evaluations": 177368493,
+      "queries_overlapping_actual_write_interval": 684,
+      "mean_query_phase_ms": {
+        "anchor_ms": 9.843239784916067,
+        "io_ms": 42.03238217369245,
+        "score_ms": 480.0070669561712,
+        "rerank_ms": 4.778818561581144,
+        "total_ms": 558.3123454953059
+      },
+      "mean_live_phase_ms": {
+        "lock_wait_ms": 1.7479838653309652,
+        "route_ms": 0.005831973398463768,
+        "io_ms": 1.6892680447570414,
+        "score_ms": 1.8453066752929437,
+        "rerank_ms": 0.2835310321105154
+      },
+      "backpressure_waits": 26,
+      "split_elapsed_total_seconds": 215.98893934607506,
+      "memory": {
+        "rss_peak_bytes": 433164288,
+        "memory.max": 1999998976,
+        "memory.peak": 1999998976,
+        "memory.current": 1697132544,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 558,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "final_live_cells": 89
+    },
+    {
+      "run": "run3-graph",
+      "inserted": 65536,
+      "ack_plus_drain_seconds": 390.7229860919906,
+      "ack_plus_drain_vectors_per_second": 167.73008584800897,
+      "normalization_seconds": 0.155985431,
+      "frozen_graph_route_seconds": 23.2542073,
+      "append_seconds_including_waits": 362.183262098,
+      "graph_representative_evaluations": 177368493,
+      "queries_overlapping_actual_write_interval": 698,
+      "mean_query_phase_ms": {
+        "anchor_ms": 9.752815104529988,
+        "io_ms": 42.41178329976377,
+        "score_ms": 478.83866454238193,
+        "rerank_ms": 5.087435007031292,
+        "total_ms": 557.6281339696322
+      },
+      "mean_live_phase_ms": {
+        "lock_wait_ms": 1.70051229072676,
+        "route_ms": 0.0059422433248222046,
+        "io_ms": 1.7090453978595899,
+        "score_ms": 1.8313420328250245,
+        "rerank_ms": 0.2807534956146448
+      },
+      "backpressure_waits": 34,
+      "split_elapsed_total_seconds": 202.97198438705504,
+      "memory": {
+        "rss_peak_bytes": 433160192,
+        "memory.max": 1999998976,
+        "memory.peak": 1999998976,
+        "memory.current": 1697464320,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 558,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "final_live_cells": 89
+    }
+  ],
+  "descriptive_comparison": {
+    "pooled_concurrent_ack_plus_drain_vectors_per_second": 169.6885666186697,
+    "isolated_vs_pooled_concurrent_throughput_ratio": 13.058717344582139,
+    "mean_concurrent_frozen_route_seconds": 23.343697497500003,
+    "isolated_frozen_route_seconds": 22.549938655,
+    "mean_concurrent_append_seconds": 358.445814788,
+    "isolated_append_seconds": 3.601883794,
+    "mean_concurrent_append_vs_isolated_ratio": 99.51620743153826,
+    "same_frozen_graph_work_count": true,
+    "same_normalized_vectors_metadata_receipts_source_prefixes": true,
+    "same_graph_profile": {
+      "ef": 128,
+      "degree": 32,
+      "build_ef": 192
+    },
+    "same_batch_size": 256,
+    "same_native_binary_sha256": "eb817fbe46c7ee8eb5464ae994d86ccfe357b2f700ff32445a90e339b200978a",
+    "same_cgroup_cap_bytes": 2000000000,
+    "same_cpus": [
+      5,
+      6
+    ]
+  },
+  "interpretation": [
+    "Le moteur dépasse effectivement 1000 vecteurs/s dans ce diagnostic sans lecteur, après ouverture et construction du graphe. Ce résultat ne valide pas 1000/s avec recherches simultanées.",
+    "La baisse du débit en présence du lecteur est forte et se concentre dans le temps mur mesuré autour de append, tandis que le nombre d’évaluations du graphe est identique et son temps reste voisin.",
+    "Ce contraste soutient une forte interaction avec les recherches concurrentes. Il ne prouve pas une attribution exclusive à l’attente de live.write : append_ns contient aussi préparation, encodage, IO, fsync, scheduling CPU, pression des splits et effets de reclaim/page cache.",
+    "Les requêtes concurrentes 2 Go passent surtout du temps dans le scoring figé (environ 480 ms), bien davantage que dans les IO live (environ 1,7 ms). Elles gardent actuellement le read lock pendant ces phases, ce qui motive le masque exact en cours d’évaluation.",
+    "Le temps de split est un temps écoulé qui comprend aussi attente/scheduling/publication ; sa baisse sans lecteur ne démontre pas à elle seule une accélération équivalente du calcul de fission.",
+    "Le diagnostic n’a pas effectué de warmup de recherche et n’a qu’une répétition ; son cache et l’ordonnancement diffèrent. Les compteurs IO/score se recouvrent en partie et ne constituent pas une décomposition additive parfaite.",
+    "Les layouts live finaux diffèrent légèrement sous fission asynchrone ; l’audit garantit les mêmes vecteurs, métadonnées et reçus, pas un agencement physique identique."
+  ],
+  "next_decision": "Attendre les résultats complets du masque sous 4 Go. Si la latence de lecture baisse mais que le débit concurrent reste inférieur à 1000/s, mesurer séparément les attentes de verrou, publish_mutex, préparation, fsync et pression avant de choisir le fast path sans croissance ou une politique d’admission. Ne pas augmenter naïvement batch256 et ne pas supprimer globalement le read lock.",
+  "source_evidence": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingestion/report.json",
+      "sha256": "665a9f70c3706c8ad95a07f3c93e6ae220ee2954e779f9e27d934eea91b6a869"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingestion/journal-audit.json",
+      "sha256": "21e97203f469c48b0e556d08a9442e1e66ed122e0da777191341cb4ca74d6f3b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/final-ingestion-a1.json",
+      "sha256": "f2a4381e43ffd40da473e0d20093cdc6b9bc1e545c49d94a8bc67b59d12caf69"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/final-journal-audit-a1.json",
+      "sha256": "75ef11baaeb57af81ffcff592cddf23e8def2e4f7bfdd9a7987f1fe4c3fdfb50"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/ingestion/report.json",
+      "sha256": "fc386d9d98990bd8d1865912f7e7a9f47673e46b221794666b7f55d79eefdf05"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/ingestion/queries.jsonl",
+      "sha256": "b78b84d17d2bd9bc4e1016443714dc3489caadf6848070d51b9bdf93466d7c70"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/ingestion/journal-audit.json",
+      "sha256": "af6751c3309af58e5b147f758d116e27d97eb18d5f0317f23727458ec34067e5"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/ingestion/audit.json",
+      "sha256": "e98a4812ecc10494fb35a40c9592539dfd1c0f0c9a0632a01ea18366948dac99"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/ingestion/report.json",
+      "sha256": "12f6aad132ceca3bdc09ae7067ef535ee669c42c34a56e5767392e93b4de45ea"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/ingestion/queries.jsonl",
+      "sha256": "39137b2320bc49a602f389f67fab8611629b7abfed4abc7300e60bbfd5553081"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/ingestion/journal-audit.json",
+      "sha256": "a2c2ce4958f7a104ec170f9f36e44a36f99df861b416f4ad826618e17c15ca2e"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/ingestion/audit.json",
+      "sha256": "583e06419db5d5de2de1f5f40f7e788c87ce622451774045b21f619e51d04252"
+    }
+  ],
+  "prior_code_review": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/next-step-review.json",
+    "sha256": "06f79d1a04073662932ad56d750836c3df7fda65ec758d31153c49cbb5292b57"
+  },
+  "4gb_results_included": false,
+  "one_billion_qualification": false,
+  "code_modified": false,
+  "benchmark_launched": false
+}

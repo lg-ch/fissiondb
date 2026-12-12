@@ -1,0 +1,53 @@
+{
+  "status": "pass",
+  "phase": "ingestion_snapshot_oracle_audit",
+  "queries": 2624,
+  "queries_started_during_ingestion": 2588,
+  "distinct_validation_queries": 64,
+  "distinct_validation_queries_during_ingestion": 64,
+  "acknowledged_batches": 512,
+  "snapshot_boundaries_available": 513,
+  "distinct_query_snapshots": 513,
+  "query_snapshot_count_min": 113520750,
+  "query_snapshot_count_max": 113651822,
+  "trace_sequences_contiguous_and_panel_order_exact": true,
+  "minimum_256_queries_and_64_distinct_during_ingestion_verified": true,
+  "recall10_all": 0.9890625,
+  "recall10_during_ingestion": 0.9891421947449768,
+  "latency_all": {
+    "count": 2624,
+    "median_ms": 554.8510844996599,
+    "p95_ms": 648.4151049999127,
+    "max_ms": 700.5288459995427
+  },
+  "latency_during_ingestion": {
+    "count": 2588,
+    "median_ms": 554.5605134993821,
+    "p95_ms": 648.4151049999127,
+    "max_ms": 700.5288459995427
+  },
+  "maximum_returned_score_error_vs_float64": 2.2261596333006395e-07,
+  "all_ids_admissible_and_unique": true,
+  "snapshot_cardinalities_exact": true,
+  "journal_offsets_match_acknowledged_batches": true,
+  "live_candidate_count": 1270,
+  "raw_sha256": "073fa59c27389e455492ec747a993abbd4ae06caaa2d947ed0f1a99bd1477697",
+  "served_p95_target_met": false,
+  "dense_recall_target_met": true,
+  "memory": {
+    "rss_peak_bytes": 377335808,
+    "memory.max": 1999998976,
+    "memory.peak": 1999998976,
+    "memory.current": 1779757056,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 878,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

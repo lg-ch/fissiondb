@@ -1,0 +1,42 @@
+{
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-delayed113m-steady-a1-oracle-20261206-a1.service",
+    "--property=Type=exec",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=4000000000",
+    "--property=MemorySwapMax=0",
+    "--property=AllowedCPUs=5",
+    "--property=CPUAffinity=5",
+    "--property=RuntimeMaxSec=3600",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/oracle-worker.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/oracle-worker.log",
+    "--setenv=PYTHONPATH=/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=OMP_NUM_THREADS=1",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/offline_oracle.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1",
+    "--attempt",
+    "a1"
+  ],
+  "launcher_sha256": "76308757ec7cd96291966545b175d3cd14cc7f0ed0054ea1e771974ba2b9df88",
+  "measured_unit_before_oracle": {
+    "ControlGroup": "",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 18:21:32 CET",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 17:56:26 CET",
+    "ExecMainStatus": "0",
+    "InvocationID": "7fb47c94d6ba41ae9f9f10b6fec3598b",
+    "MainPID": "0",
+    "MemoryMax": "4000000000",
+    "MemoryPeak": "3999997952",
+    "MemorySwapMax": "0",
+    "Result": "success",
+    "SubState": "exited"
+  },
+  "oracle_sha256": "71f8c2295d7564ca9f7d4d14b19aec636380abfd8999d86c12eb225bd50a52ce",
+  "outside_measurements": true,
+  "unit": "fission-delayed113m-steady-a1-oracle-20261206-a1.service"
+}

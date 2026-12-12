@@ -1,0 +1,815 @@
+{
+  "status": "read_only_post_ingestion_bottleneck_review",
+  "created_utc": "2026-12-06T16:05:00.210102+00:00",
+  "scope": "Two completed 4 GB ingestions and audited snapshot oracles only; ongoing CRUD/recovery qualification excluded. No new benchmark or engine modification.",
+  "methodology": {
+    "percentiles": "Nearest rank ceil(0.95 * N); median is arithmetic mean of middle pair for even N. Mean is unweighted over selected queries. Equal-weight means over 64 query ordinals are also supplied.",
+    "selection": "Start-time membership, not generic interval overlap. Sequence 0 starts approximately 0.25 ms before producer.started in each run and is excluded here; it remains included in published overlap metrics.",
+    "mask_deltas": "Computed across ALL chronological raw rows, initialized from mask_stats_after_warmup, then selected by start interval. Preparation already included in native and served total; do not add twice.",
+    "io_counter_scope": "stats.bytes counts requested frozen residual reads plus live code/live rerank reads. It excludes at least frozen exact-rerank row reads and is neither total process physical disk IO nor bandwidth.",
+    "timing_scope": "Frozen io_ms counts submission/completion-wait wall time, not device service time. Frozen scoring CPU work overlaps asynchronous device IO. Native rerank includes live phases; live IO and rerank diagnostics overlap. Do not sum all diagnostics.",
+    "lock_scope": "live.lock_wait_ms measures reader acquisition overhead, not writer wait or full lock hold time. Reader call busy fraction is not lock occupancy.",
+    "comparability_limits": [
+      "One sequential 4 GB pass per mode; no randomized repetitions.",
+      "The isolated write-only diagnostic uses a 2 GB cap, has no reader/warmup, and a distinct private overlay; it is a capacity diagnostic, not validation of concurrent targets.",
+      "Queries cycle over identical 64 inputs with identical 12288/400 settings, but timings observe different ingestion snapshots and asynchronous layouts. Same-snapshot equivalence and CRUD remain separate ongoing work."
+    ]
+  },
+  "runs": {
+    "run1-graph-only": {
+      "producer_interval": {
+        "start_monotonic": 70915.370899946,
+        "last_ack_monotonic": 71292.211462984,
+        "duration_seconds": 376.84056303800025,
+        "selection": "producer.started <= query.start_monotonic < producer.last_ack",
+        "selected_count": 677,
+        "distinct_validation_queries": 64,
+        "first_selected_sequence": 1,
+        "last_selected_sequence": 677,
+        "excluded_before_start_count": 1,
+        "excluded_at_or_after_last_ack_count": 26,
+        "selected_queries_ending_after_last_ack": 1,
+        "report_overlap_count_for_comparison": 678,
+        "reader_call_interval_busy_fraction": 0.9998524226488691,
+        "reader_busy_fraction_is_not_lock_occupancy_measurement": true
+      },
+      "query_distributions": {
+        "served_total_ms": {
+          "count": 677,
+          "mean": 556.5240541021427,
+          "median": 554.0146069979528,
+          "p95": 646.3573380024172,
+          "min": 447.9051079979399,
+          "max": 709.5694559975527
+        },
+        "native_total_ms": {
+          "count": 677,
+          "mean": 556.1561964065761,
+          "median": 553.6783149987459,
+          "p95": 646.0070469975471,
+          "min": 447.5793280005455,
+          "max": 709.2270200103521
+        },
+        "query_anchor_routing_ms": {
+          "count": 677,
+          "mean": 9.740231570126035,
+          "median": 9.688367009162903,
+          "p95": 10.185424000024796,
+          "min": 9.366904005408287,
+          "max": 10.726999998092651
+        },
+        "frozen_residual_submit_wait_ms": {
+          "count": 677,
+          "mean": 41.47865380238923,
+          "median": 40.89298619329929,
+          "p95": 47.804913848638535,
+          "min": 32.455615013837814,
+          "max": 113.87540204823017
+        },
+        "frozen_residual_score_ms": {
+          "count": 677,
+          "mean": 478.64144474212935,
+          "median": 475.28768718242645,
+          "p95": 559.9095590561628,
+          "min": 380.30512587726116,
+          "max": 583.710405960679
+        },
+        "native_rerank_including_live_ms": {
+          "count": 677,
+          "mean": 4.733045579301554,
+          "median": 4.4780289977788925,
+          "p95": 7.770985007286072,
+          "min": 1.7855550050735474,
+          "max": 10.218720003962517
+        },
+        "recorded_requested_io_bytes": {
+          "count": 677,
+          "mean": 1033843813.3412112,
+          "median": 1029500928,
+          "p95": 1210646528,
+          "min": 810725376,
+          "max": 1293963264
+        },
+        "recorded_entries": {
+          "count": 677,
+          "mean": 13731853.110782865,
+          "median": 13676088,
+          "p95": 16172808,
+          "min": 10685319,
+          "max": 17298638
+        },
+        "live_lock_wait_ms": {
+          "count": 677,
+          "mean": 1.75840214502336,
+          "median": 0.0004960000514984131,
+          "p95": 5.302432999014854,
+          "min": 9.59932804107666e-05,
+          "max": 10.046751990914345
+        },
+        "live_route_ms": {
+          "count": 677,
+          "mean": 0.005810192209755124,
+          "median": 0.005664005875587463,
+          "p95": 0.00921599566936493,
+          "min": 0.0019520074129104614,
+          "max": 0.017552003264427185
+        },
+        "live_io_ms": {
+          "count": 677,
+          "mean": 1.643813449201591,
+          "median": 1.7372950166463852,
+          "p95": 2.5404570400714874,
+          "min": 0.15401799976825714,
+          "max": 5.5384059846401215
+        },
+        "live_score_ms": {
+          "count": 677,
+          "mean": 1.828533949712883,
+          "median": 1.6659850031137466,
+          "p95": 4.116806000471115,
+          "min": 0.010096997022628784,
+          "max": 4.303401008248329
+        },
+        "live_rerank_ms": {
+          "count": 677,
+          "mean": 0.28420440590716184,
+          "median": 0.2830909937620163,
+          "p95": 0.5260210037231445,
+          "min": 0.00012800097465515137,
+          "max": 0.5924530029296875
+        },
+        "live_reads": {
+          "count": 677,
+          "mean": 196.77991137370753,
+          "median": 193,
+          "p95": 374,
+          "min": 2,
+          "max": 415
+        },
+        "live_code_reads": {
+          "count": 677,
+          "mean": 43.937961595273265,
+          "median": 44,
+          "p95": 85,
+          "min": 2,
+          "max": 88
+        },
+        "live_rerank_reads": {
+          "count": 677,
+          "mean": 152.84194977843427,
+          "median": 149,
+          "p95": 292,
+          "min": 0,
+          "max": 327
+        },
+        "native_other_including_filter_ms": {
+          "count": 677,
+          "mean": 19.804418567606582,
+          "median": 21.086360156536102,
+          "p95": 22.661167800426483,
+          "min": 16.628327041864395,
+          "max": 25.91715280711651
+        }
+      },
+      "equal_weight_64_query_means": {
+        "mean_total_ms": 557.014467419119,
+        "mean_io_ms": 41.5259984593013,
+        "mean_score_ms": 479.07195947247726,
+        "mean_requested_io_bytes": 1034993667.4909091
+      },
+      "samples_per_ordinal_min": 10,
+      "samples_per_ordinal_max": 11,
+      "mask_counter_deltas_for_selected_queries": null,
+      "recall10_selected_start_interval": 0.9892171344165437,
+      "recall10_full_704_queries": 0.9890625,
+      "oracle_audit_status": "pass",
+      "journal_audit_status": "pass",
+      "ingestion": {
+        "inserted": 65536,
+        "ack_plus_drain_seconds": 377.95605662198795,
+        "ack_plus_drain_vectors_per_second": 173.39581904238594,
+        "batch_size": 256,
+        "batch_ack_ms": {
+          "count": 256,
+          "mean": 1470.4981472303302,
+          "median": 1563.004097501107,
+          "p95": 2233.726207006839,
+          "min": 571.9313760055229,
+          "max": 2836.4283600094495
+        },
+        "batch_time_distributions_ms": {
+          "normalization_ns": {
+            "count": 256,
+            "mean": 0.61237389453125,
+            "median": 0.606622,
+            "p95": 0.618748,
+            "min": 0.586683,
+            "max": 1.461473
+          },
+          "route_ns": {
+            "count": 256,
+            "mean": 90.82916804296875,
+            "median": 95.02682150000001,
+            "p95": 112.265396,
+            "min": 35.275377,
+            "max": 122.6732
+          },
+          "append_ns": {
+            "count": 256,
+            "mean": 1367.3025030546876,
+            "median": 1454.8653869999998,
+            "p95": 2120.476295,
+            "min": 458.503669,
+            "max": 2730.48604
+          },
+          "route_lock_wait_ns": {
+            "count": 256,
+            "mean": 0.00842496875,
+            "median": 0.0082725,
+            "p95": 0.009872,
+            "min": 0.007232,
+            "max": 0.010848
+          }
+        },
+        "routing_total_seconds": {
+          "normalization_ns": 0.156767717,
+          "route_ns": 23.252267019,
+          "append_ns": 350.029440782,
+          "build_ns": 0.0,
+          "route_lock_wait_ns": 0.002156792
+        },
+        "graph_dots": 177368493,
+        "graph_build_seconds_excluded": 190.47615907499858,
+        "opening_seconds_excluded": 1.1515107400045963,
+        "warmup_seconds_excluded": 8.840854761001538,
+        "drain_seconds": 1.1121131690015318,
+        "live_cells_final": 89,
+        "backpressure_waits": 27,
+        "split_elapsed_total_seconds": 202.10067459598184
+      },
+      "runtime_memory": {
+        "rss_peak_bytes": 432922624,
+        "memory.max": 3999997952,
+        "memory.peak": 2308472832,
+        "memory.current": 2007805952,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "query_context_budget_bytes": 1000000000
+    },
+    "run2-graph-mask": {
+      "producer_interval": {
+        "start_monotonic": 71516.835272205,
+        "last_ack_monotonic": 71737.889932948,
+        "duration_seconds": 221.05466074300057,
+        "selection": "producer.started <= query.start_monotonic < producer.last_ack",
+        "selected_count": 685,
+        "distinct_validation_queries": 64,
+        "first_selected_sequence": 1,
+        "last_selected_sequence": 685,
+        "excluded_before_start_count": 1,
+        "excluded_at_or_after_last_ack_count": 18,
+        "selected_queries_ending_after_last_ack": 1,
+        "report_overlap_count_for_comparison": 686,
+        "reader_call_interval_busy_fraction": 0.9997238766072388,
+        "reader_busy_fraction_is_not_lock_occupancy_measurement": true
+      },
+      "query_distributions": {
+        "served_total_ms": {
+          "count": 685,
+          "mean": 322.50214824812014,
+          "median": 312.69248100579716,
+          "p95": 401.41716500511393,
+          "min": 262.13723100954667,
+          "max": 474.11390699562617
+        },
+        "native_total_ms": {
+          "count": 685,
+          "mean": 322.11307965273403,
+          "median": 312.3191500008106,
+          "p95": 401.06780199706554,
+          "min": 261.7798679918051,
+          "max": 473.75691199302673
+        },
+        "query_anchor_routing_ms": {
+          "count": 685,
+          "mean": 9.757281443694213,
+          "median": 9.715813010931015,
+          "p95": 10.163416996598244,
+          "min": 9.430993989109993,
+          "max": 10.696906998753548
+        },
+        "frozen_residual_submit_wait_ms": {
+          "count": 685,
+          "mean": 193.38136684774918,
+          "median": 183.1926359385252,
+          "p95": 263.724513143301,
+          "min": 147.11722515523434,
+          "max": 341.5590590983629
+        },
+        "frozen_residual_score_ms": {
+          "count": 685,
+          "mean": 90.575084332132,
+          "median": 90.15702207386494,
+          "p95": 104.62330600619316,
+          "min": 74.16908392310143,
+          "max": 115.42715196311474
+        },
+        "native_rerank_including_live_ms": {
+          "count": 685,
+          "mean": 4.684965993953448,
+          "median": 4.482887998223305,
+          "p95": 7.779474005103111,
+          "min": 1.8045119941234589,
+          "max": 9.904067993164062
+        },
+        "recorded_requested_io_bytes": {
+          "count": 685,
+          "mean": 1033889394.3591241,
+          "median": 1028481024,
+          "p95": 1210327040,
+          "min": 810684416,
+          "max": 1293766656
+        },
+        "recorded_entries": {
+          "count": 685,
+          "mean": 13732768.82919708,
+          "median": 13672569,
+          "p95": 16163570,
+          "min": 10684807,
+          "max": 17296590
+        },
+        "live_lock_wait_ms": {
+          "count": 685,
+          "mean": 1.7208899097503536,
+          "median": 0.0005600005388259888,
+          "p95": 5.228156000375748,
+          "min": 0.00012800097465515137,
+          "max": 7.95728600025177
+        },
+        "live_route_ms": {
+          "count": 685,
+          "mean": 0.0057434804465648906,
+          "median": 0.005503997206687927,
+          "p95": 0.009023994207382202,
+          "min": 0.0017599910497665405,
+          "max": 0.019311994314193726
+        },
+        "live_io_ms": {
+          "count": 685,
+          "mean": 1.6161680500437743,
+          "median": 1.7476479709148407,
+          "p95": 2.596004992723465,
+          "min": 0.1682569980621338,
+          "max": 4.847944989800453
+        },
+        "live_score_ms": {
+          "count": 685,
+          "mean": 1.801137280159623,
+          "median": 1.6157580018043518,
+          "p95": 4.064769998192787,
+          "min": 0.010655999183654785,
+          "max": 4.263716012239456
+        },
+        "live_rerank_ms": {
+          "count": 685,
+          "mean": 0.2790375053012458,
+          "median": 0.28196999430656433,
+          "p95": 0.5311570018529892,
+          "min": 0.00015999376773834229,
+          "max": 0.5878929942846298
+        },
+        "live_reads": {
+          "count": 685,
+          "mean": 194.7036496350365,
+          "median": 192,
+          "p95": 372,
+          "min": 2,
+          "max": 412
+        },
+        "live_code_reads": {
+          "count": 685,
+          "mean": 44.05401459854015,
+          "median": 42,
+          "p95": 82,
+          "min": 2,
+          "max": 85
+        },
+        "live_rerank_reads": {
+          "count": 685,
+          "mean": 150.64963503649636,
+          "median": 148,
+          "p95": 290,
+          "min": 0,
+          "max": 327
+        },
+        "mask_prepare_ms": {
+          "count": 685,
+          "mean": 1.9785546379562045,
+          "median": 1.967841,
+          "p95": 2.074769,
+          "min": 1.884929,
+          "max": 3.734
+        },
+        "native_other_including_filter_ms": {
+          "count": 685,
+          "mean": 20.014936487498662,
+          "median": 21.74108501144314,
+          "p95": 22.80072205143738,
+          "min": 16.670579879329683,
+          "max": 33.544891056776045
+        }
+      },
+      "equal_weight_64_query_means": {
+        "mean_total_ms": 322.7684754827764,
+        "mean_io_ms": 193.57681484877511,
+        "mean_score_ms": 90.64437538393435,
+        "mean_requested_io_bytes": 1034904706.3272728
+      },
+      "samples_per_ordinal_min": 10,
+      "samples_per_ordinal_max": 11,
+      "mask_counter_deltas_for_selected_queries": {
+        "build_ns": 1355309927,
+        "mask_queries": 685,
+        "budget_fallback_filtered_queries": 0,
+        "unfiltered_queries": 0,
+        "mask_checked_entries": 9362388824,
+        "roaring_checked_entries": 0
+      },
+      "recall10_selected_start_interval": 0.9893430656934308,
+      "recall10_full_704_queries": 0.9890625,
+      "oracle_audit_status": "pass",
+      "journal_audit_status": "pass",
+      "ingestion": {
+        "inserted": 65536,
+        "ack_plus_drain_seconds": 221.05670028099848,
+        "ack_plus_drain_vectors_per_second": 296.466924172365,
+        "batch_size": 256,
+        "batch_ack_ms": {
+          "count": 256,
+          "mean": 861.8858839257655,
+          "median": 894.5704264988308,
+          "p95": 1265.4098040075041,
+          "min": 316.6957469948102,
+          "max": 1966.7607919982402
+        },
+        "batch_time_distributions_ms": {
+          "normalization_ns": {
+            "count": 256,
+            "mean": 0.61277985546875,
+            "median": 0.606717,
+            "p95": 0.620516,
+            "min": 0.590741,
+            "max": 1.345627
+          },
+          "route_ns": {
+            "count": 256,
+            "mean": 94.073256328125,
+            "median": 97.72649050000001,
+            "p95": 117.394488,
+            "min": 35.917155,
+            "max": 127.293307
+          },
+          "append_ns": {
+            "count": 256,
+            "mean": 755.3975108085938,
+            "median": 777.2759435,
+            "p95": 1142.300944,
+            "min": 199.30761,
+            "max": 1852.897089
+          },
+          "route_lock_wait_ns": {
+            "count": 256,
+            "mean": 0.008850015625,
+            "median": 0.008736,
+            "p95": 0.01032,
+            "min": 0.007488,
+            "max": 0.01264
+          }
+        },
+        "routing_total_seconds": {
+          "normalization_ns": 0.156871643,
+          "route_ns": 24.08275362,
+          "append_ns": 193.381762767,
+          "build_ns": 0.0,
+          "route_lock_wait_ns": 0.002265604
+        },
+        "graph_dots": 177368493,
+        "graph_build_seconds_excluded": 195.91388891900715,
+        "opening_seconds_excluded": 1.1515087220032,
+        "warmup_seconds_excluded": 5.038247596996371,
+        "drain_seconds": 1.0464005754329264e-05,
+        "live_cells_final": 85,
+        "backpressure_waits": 30,
+        "split_elapsed_total_seconds": 121.21456567399204
+      },
+      "runtime_memory": {
+        "rss_peak_bytes": 447492096,
+        "memory.max": 3999997952,
+        "memory.peak": 2321584128,
+        "memory.current": 2007023616,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "query_context_budget_bytes": 1000000000
+    }
+  },
+  "isolated_write_2gb_reference": {
+    "inserted": 65536,
+    "ack_plus_drain_vectors_per_second": 2215.915028080504,
+    "ack_plus_drain_seconds": 29.57514127099421,
+    "routing_total_seconds": {
+      "normalization_ns": 0.156411302,
+      "route_ns": 22.549938655,
+      "append_ns": 3.601883794,
+      "build_ns": 0.0,
+      "route_lock_wait_ns": 0.002169392
+    },
+    "graph_dots": 177368493,
+    "memory": {
+      "rss_peak_bytes": 365105152,
+      "memory.max": 1999998976,
+      "memory.peak": 1986367488,
+      "memory.current": 1721155584,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "journal_audit_status": "pass",
+    "query_count": 0,
+    "query_latency_and_recall_not_measured": true,
+    "graph_build_seconds_excluded": 189.57523516500078
+  },
+  "descriptive_comparison": {
+    "mask_vs_graph_only_ingestion_rate_ratio": 1.7097697384496613,
+    "isolated_vs_mask_ingestion_rate_ratio": 7.474408938759648,
+    "mask_vs_graph_only_mean_latency_ratio": 0.5794936371050893,
+    "mask_mean_latency_reduction_percent": 42.050636289491074,
+    "mask_mean_frozen_score_reduction_percent": 81.07663151047653,
+    "mask_vs_graph_only_mean_recorded_io_bytes_percent_change": 0.0044088882019455156,
+    "target_1000_vps_met_concurrently": false,
+    "target_served_p95_strictly_below_400_ms_met_mask": false,
+    "required_average_seconds_per_256_to_achieve_1000_excluding_all_other_overheads": 0.256
+  },
+  "observations": [
+    "The exact mask sharply reduces frozen scoring time; mask materialization costs about 2 ms and is already included in the observed latency.",
+    "Recorded requested IO volume per query remains nearly unchanged. Higher measured IO wait with the mask is consistent with less CPU scoring time hiding asynchronous reads; this does not prove a disk regression or a traffic increase.",
+    "Append elapsed time falls with faster readers but remains much larger than the isolated writer result; frozen routing work is unchanged and route time stays close. No timing counter directly isolates writer lock waiting.",
+    "The reader issues calls almost continuously. Current source retains live.read for metadata/snapshot and frozen+live search, so writer reservation/publication may wait behind long reads. This is a plausible contributor, not exclusive causal attribution.",
+    "Mean live IO remains about 1.6 ms and live scoring about 1.8 ms. A live residual cache alone cannot be expected to remove the hundreds of milliseconds in frozen read/score or append elapsed time.",
+    "Both 4 GB runtime reports have no OOM, swap or memory.max events; raising the cap alone from the previous 2 GB experiment did not deliver the concurrent throughput target.",
+    "The mask run remains below 1000 vectors/s and its selected-interval p95 remains above 400 ms. No 1 billion-vector qualification follows from these 113 million-vector measurements."
+  ],
+  "next_steps_proposals_not_implemented": [
+    {
+      "priority": 1,
+      "proposal": "Instrument writer_mutex, publish_mutex, both live.write acquisitions, encoding/reservation/publication, write/fsync, split wait and scheduling separately before assigning the entire append delay to locks.",
+      "constraint": "Preserve measured runners and results; use a separately declared experiment and compare ACK plus immediate drain with query p95/recall."
+    },
+    {
+      "priority": 2,
+      "proposal": "Reduce avoidable write-lock acquisitions using a pure-private no-growth reservation fast path only if current capacities suffice. Keep final publication locked and keep allocation/growth on the existing protected path.",
+      "constraint": "publish_mutex pins representatives and excludes split allocator publication/reclamation; all consulted arrays, pointers and versions must be proved stable. Do not remove publish_mutex or the global read lock broadly. Prior detailed proposal remains conditional."
+    },
+    {
+      "priority": 3,
+      "proposal": "Evaluate bounded reader/writer admission or shorter lock duration while keeping a coherent query snapshot.",
+      "constraint": "Writer preference can alter tail latency and needs fairness/deadlock tests. Releasing the read lock during frozen search requires stable immutable views of filters/tombstones/overrides and a pinned live snapshot, versions or MVCC plus safe pointer/arena lifetime. A materialized frozen mask alone does not preserve the later live view."
+    },
+    {
+      "priority": 4,
+      "proposal": "Amortize commit/publication/fsync with larger safe native transactions only in a dedicated change.",
+      "constraint": "Current native records[256], cells/codes[512], pressure thresholds and split scratch cap+512 constrain size. Raising a Python batch or holding locks longer can violate bounds, increase latency and recovery footprint. Redesign bounds/backpressure, measure memory, and retain durable idempotency and crash semantics."
+    },
+    {
+      "priority": 5,
+      "proposal": "Evaluate a distinct memory/IO protocol with a wider residual window (current 64; API permits 256) and, separately, larger bounded residual buffers, preserving the exact search workload and score order.",
+      "constraint": "The ordinary allocator target is 8 MiB per buffer, two buffers with overlap, except required growth for a larger individual cell; increasing memory_bytes alone does not enlarge these normal buffers. Width can remain buffer-limited. No throughput guarantee or measured gain is claimed."
+    },
+    {
+      "priority": 6,
+      "proposal": "Investigate frozen IO scheduling/batching or safe filtered-read avoidance once writer wait components are known.",
+      "constraint": "The mask still reads roughly 1 GB of residuals per query. Changing probed cells or recall settings requires independent calibration; do not retune on these validation queries or infer physical device bandwidth from stats.bytes/io_ms."
+    }
+  ],
+  "required_future_tests": [
+    "Ordered IDs, score bits/recall, category/date predicates and query snapshot invariants under concurrent insert/update/delete.",
+    "Slow readers, multiple writers, forced split growth/reallocation, checkpoint/compaction and capacity changes, with lock-order/lifetime checks.",
+    "SIGKILL around writes/fsync/publication, durable restart and idempotent retry; allocation/IO failures, no deadlock or poisoned-state reuse.",
+    "Fresh identical resource limits and panel, same workload, ACK plus immediate split drain, served p95 and full cgroup memory including cache; no source mutation."
+  ],
+  "source_code_references": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 2132,
+      "meaning": "Read lock held across filter preparation, snapshot, frozen and live search; total includes mask preparation."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual_io.inc",
+      "line": 76,
+      "meaning": "Recorded bytes are requested residual reads; io_ms is submission plus completion wait."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual_io.inc",
+      "line": 133,
+      "meaning": "Next asynchronous batch may run while current batch is scored, exposing more wait when scoring is faster."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual.inc",
+      "line": 165,
+      "meaning": "rerank_ms encloses exact frozen rerank and live search; frozen exact rerank bytes are not added to st->bytes."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_io.inc",
+      "line": 108,
+      "meaning": "Live code and live rerank IO contribute to recorded bytes; live timing overlaps enclosing rerank."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_ingest.inc",
+      "line": 150,
+      "meaning": "writer_mutex and publish_mutex preserve transaction and allocator/representative stability; reservation and publication acquire live.write."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_ingest.inc",
+      "line": 22,
+      "meaning": "Native append storage bounds batch size; raising Python batch alone is unsafe."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_async.inc",
+      "line": 56,
+      "meaning": "Split scratch has bounded capacity; larger commits require revised safe bounds."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/experiments/frozen_filter_mask/engine.inc",
+      "line": 35,
+      "meaning": "Mask cumulative build_ns is per-query preparation and is included in query total."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual_io.inc",
+      "line": 13,
+      "meaning": "Residual IO API accepts widths from 1 through 256; current query context and Python default use width 64."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual_io.inc",
+      "line": 25,
+      "meaning": "Residual buffers use an 8 MiB target each (two when overlap is enabled), limited by available query budget, with an exception allowing growth to the largest individual cell read if needed. Raising memory_bytes alone does not grow the normal 8 MiB target."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/ingest.py",
+      "line": 33,
+      "meaning": "Measured query context is 1 GB and calls residual_io(direct=True) without overriding width."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py",
+      "line": 809,
+      "meaning": "Python residual_io default is batch_cells=64 and overlap=True."
+    }
+  ],
+  "prior_code_review_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/next-step-review.json",
+  "source_evidence": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run1-graph-only/ingestion/report.json",
+      "sha256": "5819453cdb1746ab5f8d9b34ee123f0e5aaa9aa0d2fa2fe440b7283d4ace032b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run1-graph-only/ingestion/queries.jsonl",
+      "sha256": "1afc20c53371b7ca7fa396f1e9506b9881159e696b9829373106c3e7763f43ac"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run1-graph-only/ingestion/batches.jsonl",
+      "sha256": "969c4e24b150f1c829b5298b38f2dde8c9d9c9c5689f2b353fbe5cbb073ba0b2"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run1-graph-only/ingestion/audit.json",
+      "sha256": "498caecafd3466e322ae161e427d4dc2da43d16d854cdfa69352e007a95a7364"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run1-graph-only/ingestion/audited-queries.jsonl",
+      "sha256": "ae2e137b73da43ef36e82bb9a2686b96ab10f21ce484bd83b902f99994fb22d5"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run1-graph-only/ingestion/journal-audit.json",
+      "sha256": "e9c584d013666f27fa1943adbd8638202074342c08ec3aa0491b68710c0c55df"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ingestion/report.json",
+      "sha256": "76ac7abf173d6ba809b75d97eec0d6cb6b13bc025466564891d3b5bd233ebf0f"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ingestion/queries.jsonl",
+      "sha256": "a0abce0e483360ffc358f30bd0bf159e7fc7c33211b7e8c94c76021cd3acc5a7"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ingestion/batches.jsonl",
+      "sha256": "6cb84721f72f7c5251c534fed0b7d01846c202e22ce64996df7e3014a8f735d4"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ingestion/audit.json",
+      "sha256": "0e88677e0f25d7cb0b255b86083e0c2fda4d26d38a181df7a0510fb345927824"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ingestion/audited-queries.jsonl",
+      "sha256": "2c36ab00821d886ead10344e65a64f9289392db3c31c2e8681dc154a38ebc5b9"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ingestion/journal-audit.json",
+      "sha256": "a54f924f394894a275026eeeb073a93f307b4ce811d6e4fd699178dad7bb1acf"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingestion/report.json",
+      "sha256": "665a9f70c3706c8ad95a07f3c93e6ae220ee2954e779f9e27d934eea91b6a869"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingestion/journal-audit.json",
+      "sha256": "21e97203f469c48b0e556d08a9442e1e66ed122e0da777191341cb4ca74d6f3b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual_io.inc",
+      "sha256": "1dc3f0fc6809baf0651e24f569ef6814a76ecfd54f24bf0d05567d80883510ef"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual.inc",
+      "sha256": "c84827be7a37af6b0e10471b671f4a40ed7b83905d1a877e53395621ca5ec2f3"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_io.inc",
+      "sha256": "7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_ingest.inc",
+      "sha256": "8d9add6ad351b5286c1c7784a3683944ef39014c7a54243e2a85c02827597e6b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_async.inc",
+      "sha256": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/experiments/frozen_filter_mask/engine.inc",
+      "sha256": "f913eaa1ec919323b5340d8ad5f583923f329d80ecc657cdf7f0bdbe90f02a31"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/next-step-review.json",
+      "sha256": "06f79d1a04073662932ad56d750836c3df7fda65ec758d31153c49cbb5292b57"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/ingest.py",
+      "sha256": "c475f0f4fb968fd8a8114ff8855e3fcb554c7824e006d5239fc61e8a96850338"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py",
+      "sha256": "9bdc79675ba5a0c5b98208f83f16c21b3b303741b0f421897ea8118b420ce2c6"
+    }
+  ],
+  "crud_results_included": false,
+  "one_billion_qualification": false,
+  "code_modified": false,
+  "benchmark_launched": false,
+  "memory_io_followup_hypothesis": {
+    "status": "proposal_only_not_measured",
+    "current_residual_width": 64,
+    "native_api_max_width": 256,
+    "overlap_buffers": 2,
+    "normal_target_bytes_per_buffer": 8388608,
+    "observed_shared_residual_buffer_bytes": {
+      "run1-graph-only": [
+        16777216
+      ],
+      "run2-graph-mask": [
+        16777216
+      ]
+    },
+    "largest_single_cell_exception": "The allocator can grow above 8 MiB to accommodate the largest single cell read, subject to the query memory budget. 8 MiB is the ordinary target, not an unconditional hard cap.",
+    "memory_budget_alone_increases_normal_buffer_target": false,
+    "future_protocol": "Separately predeclare width/buffer candidates, preserve exact queries, nprobe/rerank, filter semantics, scoring order and vector IO mode, then compare ACK plus drain, served p95, requested bytes, physical IO metrics and full cgroup memory. Width 256 is exposed by the API; increasing ordinary buffer capacity requires a separate bounded native change.",
+    "qualification": "Larger width can still be constrained by buffer space; larger buffers can increase memory/IO contention. No claim follows that either change achieves more than 1000 concurrent vectors/s."
+  },
+  "amendment_utc": "2026-12-06T16:06:07.631370+00:00",
+  "previous_review_sha256": "2c66e726f5dada773e9ab61677b934c8c58b6dbe1142454e64e80f1df0e3934d"
+}

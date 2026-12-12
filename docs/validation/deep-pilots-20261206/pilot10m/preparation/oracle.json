@@ -1,0 +1,24 @@
+{
+  "documents": 10000000,
+  "queries": 80,
+  "precision": "float64",
+  "metric": "cosine of served FP16 rows",
+  "filtered": true,
+  "elapsed_seconds": 31.55415293900296,
+  "memory": {
+    "rss_peak_bytes": 162586624,
+    "memory.max": 8000000000,
+    "memory.peak": 171606016,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "artifact_sha256": "ae37232eff71a1c706ede9efb440ec5875f7e978956a9af97747543c37c979a7"
+}

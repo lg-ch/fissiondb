@@ -1,0 +1,62 @@
+{
+  "unit": "fission-sidecar-local113m-a7-0-off-20261206.service",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-sidecar-local113m-a7-0-off-20261206.service",
+    "--property=Type=exec",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=4000000000",
+    "--property=MemorySwapMax=0",
+    "--property=CPUQuota=200%",
+    "--property=AllowedCPUs=5 6",
+    "--property=RuntimeMaxSec=1800",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/worker.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/worker.log",
+    "--setenv=PYTHONPATH=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/scripts:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/campaign",
+    "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/library-arm.so",
+    "--setenv=FISSION_DELAYED_RUN_DIR=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/0-off",
+    "--setenv=OMP_NUM_THREADS=1",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=FISSIONDB_INGEST_THREADS=1",
+    "/usr/bin/taskset",
+    "-c",
+    "5,6",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/campaign/sidecar_local_worker_a7.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/campaign/run_baseline_sidecar_a7.py"
+  ],
+  "config_sha256": "3757f8a5de1e57dbadfc7d8a477c929074b9cbc3f70b16b0b0c7e5ae6c61258d",
+  "isolation": {
+    "fission-deep1b-build1b-20261206-a3.service": {
+      "properties": {
+        "MainPID": "4098123",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-build1b-20261206-a3.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "8adb9ac0efbe4655bde6bcf2e0e607c7"
+      },
+      "cgroup_events": {
+        "populated": "1",
+        "frozen": "1"
+      }
+    },
+    "fission-deep1b-prepare1b-20261206-a1.service": {
+      "properties": {
+        "MainPID": "4148335",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-prepare1b-20261206-a1.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "fce0e7f040804c7b86983e5d20c92d97"
+      },
+      "cgroup_events": {
+        "populated": "1",
+        "frozen": "1"
+      }
+    }
+  }
+}

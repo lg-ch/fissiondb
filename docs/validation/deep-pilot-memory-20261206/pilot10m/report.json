@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "scope": "Memory control only; no latency/QPS measurement or calibration",
+  "count": 10000000,
+  "chosen": {
+    "nprobe": 256,
+    "rerank": 400
+  },
+  "queries": 64,
+  "all_ids_scores_match_original": true,
+  "memory_samples": {
+    "before_checks": {
+      "rss_peak_bytes": 33693696,
+      "memory.max": 3999997952,
+      "memory.peak": 18931712,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "after_eviction_before_import": {
+      "rss_peak_bytes": 35766272,
+      "memory.max": 3999997952,
+      "memory.peak": 21000192,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "after_open": {
+      "rss_peak_bytes": 52879360,
+      "memory.max": 3999997952,
+      "memory.peak": 69382144,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "after_queries": {
+      "rss_peak_bytes": 70103040,
+      "memory.max": 3999997952,
+      "memory.peak": 235761664,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "after_close": {
+      "rss_peak_bytes": 70103040,
+      "memory.max": 3999997952,
+      "memory.peak": 235761664,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "after_post_checks": {
+      "rss_peak_bytes": 70103040,
+      "memory.max": 3999997952,
+      "memory.peak": 235761664,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  },
+  "peak_cgroup_bytes": 235761664,
+  "peak_rss_bytes": 70103040,
+  "runtime_payload_pages_resident_before_open": 0,
+  "limitation": "Interpreter and native shared-library pages may be shared or charged to other cgroups; payload eviction was verified before open",
+  "source_bindings_unchanged": true,
+  "contract_sha256": "749022cf9bbf55d237f72bfbfd36fc258744a356ecc17f11cdf22cf1fed1f18a",
+  "finished_ns": 1796587370640625589
+}

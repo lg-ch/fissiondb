@@ -1,0 +1,228 @@
+"""Fixed contract helpers for the new NVMe ABBA qualification."""
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import statistics
+import struct
+import sys
+
+import numpy as np
+
+WORK = Path(__file__).resolve().parent
+ROOT = WORK.parents[2]
+BILLION = ROOT / 'work/production-scale-20261206/billion'
+USB_PROOF = BILLION / 'full1b-evaluation-a1'
+USB_MEASURE = BILLION / 'full1b-measure-20261210-a1'
+USB_LAUNCH = BILLION / 'full1b-launch-20261210-a1'
+TARGET = Path('/home/chatelet/fission-production-scale-20261210/deep1b')
+OLD_LIBRARY = BILLION / 'native-a1/libfissiondb_anchor.so'
+OLD_SHA = 'd82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e'
+EVALUATOR_SHA = 'dac1a6e92ad5dc4be9553fbf076b3919acf4937ec6acb7b0e46b9daca9019297'
+PROTOCOL_SHA = 'a3fca449305ee92649382e29735490a6fbd4af87635ff34f3e43f3128d288884'
+ORDER = ('old', 'new', 'new', 'old')
+NPROBE, RERANK, TOP_K = 2048, 400, 10
+TOTAL_MEMORY, CONTEXT_MEMORY, RESERVE = 4_000_000_000, 1_000_000_000, 50_000_000_000
+RUNTIME = ('base.f16bin', 'index/meta.txt', 'index/anchors.bin', 'index/offs.bin', 'index/scale.bin',
+           'residual/residual.meta', 'residual/res512.bin', 'live/base-tags.bin', 'live/live.log', 'live/ordered-fields.json')
+MASK_FIELDS = ('owned_bytes', 'mask_queries', 'budget_fallback_filtered_queries', 'unfiltered_queries',
+               'mask_checked_entries', 'roaring_checked_entries', 'build_ns', 'last_selected_frozen', 'required_bytes')
+PROFILE_FIELDS = ('version', 'total_filter_ns', 'base_payload_requests', 'base_payload_reads', 'base_payload_bytes',
+                  'base_read_ns', 'base_integrity_ns', 'base_decode_ns', 'base_union_ns', 'metadata_exclude_ns',
+                  'live_union_ns', 'group_intersection_ns', 'alias_skips', 'dedup_peak_bytes', 'dedup_fallback_groups',
+                  'mask_export_ns', 'override_clear_ns', 'mask_selected_before_overrides', 'mask_overrides_removed',
+                  'mask_containers_exported')
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def sha(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for data in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(data)
+    return digest.hexdigest()
+
+
+def identity(path):
+    path = Path(path); stat = path.stat()
+    return dict(path=str(path), device=stat.st_dev, inode=stat.st_ino, size=stat.st_size,
+                mtime_ns=stat.st_mtime_ns, ctime_ns=stat.st_ctime_ns, nlink=stat.st_nlink)
+
+
+def same_stat(path, expected, *, include_nlink=False):
+    current = identity(path)
+    keys = ('device', 'inode', 'size', 'mtime_ns', 'ctime_ns') + (('nlink',) if include_nlink else ())
+    return all(current[k] == expected[k] for k in keys)
+
+
+def available_bytes(path):
+    value = os.statvfs(path)
+    return value.f_bavail * value.f_frsize
+
+
+def syncdir(path):
+    descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def durable_mkdir(path):
+    path = Path(path)
+    if not path.parent.exists():
+        durable_mkdir(path.parent)
+    path.mkdir()
+    syncdir(path); syncdir(path.parent)
+
+
+def save(path, value, *, replace=False):
+    path = Path(path)
+    require(replace or not path.exists(), 'Refusing to overwrite proof: ' + str(path))
+    temporary = path.with_name(path.name + '.tmp-' + str(os.getpid()))
+    with temporary.open('x') as stream:
+        json.dump(value, stream, indent=2, allow_nan=False); stream.write('\n'); stream.flush(); os.fsync(stream.fileno())
+    os.replace(temporary, path)
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def baseline():
+    require(sha(USB_PROOF / 'protocol.json') == PROTOCOL_SHA, 'USB protocol changed')
+    require(sha(BILLION / 'evaluate1b.py') == EVALUATOR_SHA, 'Sealed helper changed')
+    protocol = read(USB_PROOF / 'protocol.json')
+    require(np.__version__ == protocol['numpy_version'], 'NumPy version changed from baseline')
+    binding = read(USB_PROOF / 'binding.json')
+    for path, digest in binding['small_sha256'].items():
+        if Path(path).is_relative_to(USB_PROOF):
+            require(sha(path) == digest, 'Original panel/oracle preparation proof changed: ' + path)
+    for path, digest in protocol['source_sha256'].items():
+        require(sha(path) == digest, 'Sealed helper dependency changed: ' + path)
+    audit = read(USB_LAUNCH / 'audit.json')
+    require(audit['status'] == 'raw_measurements_audited_terminal_binding_failed' and audit['protocol_pass'] is False,
+            'USB baseline diagnostic not audited')
+    for path, digest in audit['hashes'].items():
+        require(sha(path) == digest, 'Audited USB evidence changed: ' + path)
+    require(read(USB_MEASURE / 'frozen.json')['chosen']['nprobe'] == NPROBE, 'USB selected probes differ')
+    return protocol
+
+
+def helpers():
+    require(sha(BILLION / 'evaluate1b.py') == EVALUATOR_SHA, 'Sealed helper changed')
+    sys.path.insert(0, str(BILLION))
+    spec = importlib.util.spec_from_file_location('nvme_sealed_helpers', BILLION / 'evaluate1b.py')
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
+
+def limits(helper, *, search):
+    value = helper.check_limits(preparation=not search)
+    group = next(row.split(':', 2)[2] for row in Path('/proc/self/cgroup').read_text().splitlines() if row.startswith('0:'))
+    path = Path('/sys/fs/cgroup') / group.lstrip('/')
+    extra = {name: (path / name).read_text().strip() for name in ('cpu.max', 'memory.high', 'cgroup.procs')}
+    require(extra['cgroup.procs'].split() == [str(os.getpid())], 'Worker cgroup contains another process')
+    if search:
+        require(TOTAL_MEMORY - os.sysconf('SC_PAGE_SIZE') < value['memory.max'] <= TOTAL_MEMORY, 'Search total-memory cap differs from4GB')
+        quota, period = extra['cpu.max'].split()
+        require(quota != 'max' and int(quota) == int(period), 'CPU quota is not100%')
+        require(extra['memory.high'] == 'max' or int(extra['memory.high']) >= value['memory.max'], 'MemoryHigh is below total cap')
+    return dict(memory=value, cgroup=group, controls=extra, affinity=sorted(os.sched_getaffinity(0)))
+
+
+def sources():
+    return list(WORK.glob('*.py')) + list((ROOT / 'scripts/fissiondb').glob('*.py'))
+
+
+def verify_sources(contract):
+    for path, digest in contract['source_sha256'].items():
+        require(sha(path) == digest, 'Frozen comparison source changed: ' + path)
+    for label, item in contract['libraries'].items():
+        require(sha(item['path']) == item['sha256'], 'Frozen native library changed: ' + label)
+    for path, digest in contract['proof_sha256'].items():
+        require(sha(path) == digest, 'Frozen supporting proof changed: ' + path)
+
+
+def verify_binding(binding):
+    for path, digest in binding['small_sha256'].items():
+        require(sha(path) == digest, 'Runtime small artifact changed: ' + path)
+    for path, expected in binding['identities'].items():
+        require(identity(path) == expected, 'Runtime identity changed: ' + path)
+
+
+def runtime(target, live):
+    target, live = Path(target), Path(live)
+    return dict(base=str(target / 'base.f16bin'), index=str(target / 'index'), residual=str(target / 'residual'), live=str(live))
+
+
+def header_state(live):
+    live = Path(live)
+    raw = (live / 'live.log').read_bytes()
+    require(len(raw) == 64, 'Live journal must contain exactly a header without records')
+    values = struct.unpack('<8Q', raw)
+    with (live / 'base-tags.bin').open('rb') as stream:
+        tag = stream.read(80)
+    require(len(tag) == 80 and tag[:8] == b'FISBTG01', 'Invalid metadata header')
+    require(values[0] == int.from_bytes(b'MNGRAVL1', 'little') and values[1] == 1 and values[3] == 1_000_000_000,
+            'Live header shape/version differs')
+    require(values[2] == struct.unpack_from('<Q', tag, 24)[0] and values[3] == struct.unpack_from('<Q', tag, 16)[0] and
+            values[4:7] == (128, 524288, 2), 'Live/metadata fingerprint or native padded shape differs')
+    binding = struct.unpack('<Q', tag[72:80])[0]
+    require(binding > 0 and values[-1] in (0, binding), 'Live header binding differs')
+    return dict(hex=raw.hex(), sha256=hashlib.sha256(raw).hexdigest(), values=list(values),
+                binding=binding, bound=values[-1] == binding, bytes=len(raw), identity=identity(live / 'live.log'))
+
+
+def hist(values):
+    values = sorted(map(float, values))
+    require(values and all(math.isfinite(x) and x >= 0 for x in values), 'Invalid numeric samples')
+    return dict(count=len(values), median=statistics.median(values), p95=values[math.ceil(.95 * len(values)) - 1], maximum=values[-1])
+
+
+def score_bits(scores):
+    return np.asarray(scores, dtype='<f4').tobytes().hex()
+
+
+def usb_rows():
+    validation = [json.loads(row) for row in (USB_MEASURE / 'queries.jsonl').read_text().splitlines()]
+    require(len(validation) == 128, 'USB validation incomplete')
+    selected = [json.loads(row) for row in (USB_MEASURE / 'calibration.jsonl').read_text().splitlines()]
+    selected = [row for row in selected if row['nprobe'] == NPROBE]
+    require(len(selected) == 64, 'USB calibration at selected budget incomplete')
+    return {row['query_id']: row for row in validation[:64] + selected}
+
+
+def parity(row, reference):
+    require(row['query_id'] == reference['query_id'] and row['ids'] == reference['ids'] and
+            score_bits(row['scores']) == score_bits(reference['scores']) and
+            row['stats']['entries'] == reference['stats']['entries'] and row['stats']['bytes'] == reference['stats']['bytes'] and
+            row['stats']['snapshot']['journal_bytes'] == reference['stats']['snapshot']['journal_bytes'] == 64 and
+            row['stats']['snapshot']['filter_cardinality'] == reference['stats']['snapshot']['filter_cardinality'],
+            'IDs, score bits, candidates or filters differ from USB/reference')
+
+
+def panel():
+    cases = read(USB_PROOF / 'cases.json')
+    vectors = np.load(USB_PROOF / 'query-vectors.npy', allow_pickle=False)
+    with np.load(USB_PROOF / 'truth.npz', allow_pickle=False) as t:
+        truth, eligible = t['ids'].copy(), t['eligible'].copy()
+    require(len(cases) == 128 and vectors.shape == (128, 96) and truth.shape == (128, 10) and eligible.shape == (128,), 'Panel/oracle shape differs')
+    require(len({c['query_id'] for c in cases}) == 128 and [c['split'] for c in cases] == ['calibration'] * 64 + ['validation'] * 64,
+            'Panel leakage or split changed')
+    frozen = read(USB_PROOF / 'protocol.json')['panel']
+    require([c['query_id'] for c in cases] == frozen['query_ids'] and
+            hashlib.sha256(json.dumps(cases, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest() == frozen['cases_sha256'] and
+            hashlib.sha256(vectors.tobytes()).hexdigest() == frozen['vectors_sha256'], 'Canonical panel changed')
+    return cases, vectors, truth, eligible

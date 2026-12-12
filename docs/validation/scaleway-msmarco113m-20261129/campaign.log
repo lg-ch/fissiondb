@@ -1,0 +1,14 @@
+Running as unit: fission-scw113m-20261128-a.service; invocation ID: 4126c9b1c0de426696401574f2827294
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1min 31.362s
+CPU time consumed: 1min 28.559s
+Memory peak: 1.5M
+Memory swap peak: 0B
+Running as unit: fission-scw113m-20261128-b.service; invocation ID: 5eefaa746f9544e5a979fe549bf4fa12
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 58.615s
+CPU time consumed: 56.048s
+Memory peak: 1.5M
+Memory swap peak: 0B

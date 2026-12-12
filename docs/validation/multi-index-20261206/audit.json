@@ -1,0 +1,103 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "directory": "benchmark-a1",
+      "cases": 30,
+      "rows": 3840,
+      "distinct_query_filter_pairs_per_case": 128,
+      "native_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "ids_scores_stable_across_loads": true,
+      "report_sha256": "9cae8903c0dbc1094e5b05d0c758317c41ac9f57d786790dcdcc65e7fde08a8f",
+      "memory": {
+        "rss_peak_bytes": 131559424,
+        "memory.current": "305680384",
+        "memory.peak": "305680384",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "directory": "cpu1-a1",
+      "cases": 12,
+      "rows": 6144,
+      "distinct_query_filter_pairs_per_case": 128,
+      "native_affinity": [
+        5
+      ],
+      "ids_scores_stable_across_loads": true,
+      "report_sha256": "1f4c4c00e118025d7456fb8a050dea2f81a780ad1cd75d62b59fe0d5bbc312cd",
+      "memory": {
+        "rss_peak_bytes": 127021056,
+        "memory.current": "148520960",
+        "memory.peak": "150990848",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "directory": "cpu2-a1",
+      "cases": 12,
+      "rows": 6144,
+      "distinct_query_filter_pairs_per_case": 128,
+      "native_affinity": [
+        5,
+        6
+      ],
+      "ids_scores_stable_across_loads": true,
+      "report_sha256": "444cee394f4507473d6565bd7bd880838de762f2e1035dcbdd9b95b8867b71b5",
+      "memory": {
+        "rss_peak_bytes": 121532416,
+        "memory.current": "139231232",
+        "memory.peak": "146833408",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "directory": "cpu4-a1",
+      "cases": 12,
+      "rows": 6144,
+      "distinct_query_filter_pairs_per_case": 128,
+      "native_affinity": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "ids_scores_stable_across_loads": true,
+      "report_sha256": "1ed6a0811d212040fa47519c8d54f9cd98acf591c8cfd4e46dde612dbaa74ff8",
+      "memory": {
+        "rss_peak_bytes": 119312384,
+        "memory.current": "140431360",
+        "memory.peak": "144175104",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    }
+  ],
+  "qualification": "32k synthetic64d only; first30cases worker-bound, AllowedCPUs ineffective; follow-up affinity explicitly asserted",
+  "total_rows": 22272,
+  "full_query_filter_pairs": 640
+}

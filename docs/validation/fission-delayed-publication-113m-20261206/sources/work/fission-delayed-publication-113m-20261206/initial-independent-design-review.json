@@ -1,0 +1,103 @@
+{
+  "utc": "2026-12-06T16:29:22.287441+00:00",
+  "status": "initial-design-review-not-implementation-approval",
+  "reviewer": "generation_audit",
+  "scope": "Read-only inspection of current source. No measured native binary, source index, benchmark result or previous proof altered.",
+  "source_references": [
+    {
+      "path": "src/anchor_live.c",
+      "sha256": "7099c4a9b3338d25967bde0ef428fd1e1353f9513e051383aaf2478588d1b9f5"
+    },
+    {
+      "path": "src/anchor_live_backup.inc",
+      "sha256": "fe2a965f5ffa27562b5d11915b8c13afca3d1b29949a0e13389206a1f365e3af"
+    },
+    {
+      "path": "src/anchor_live_base_tags.inc",
+      "sha256": "2763c6edcd542caeb6d0d392cacf5e24fd834c169c191d555dd46dcc1b72fcd7"
+    },
+    {
+      "path": "src/anchor_live_fission.inc",
+      "sha256": "359db07d650cb934c8d28ad5acfbad45017987ee5821941a3717b09ca3bb60cc"
+    },
+    {
+      "path": "src/anchor_live_fission_async.inc",
+      "sha256": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9"
+    },
+    {
+      "path": "src/anchor_live_fission_ingest.inc",
+      "sha256": "8d9add6ad351b5286c1c7784a3683944ef39014c7a54243e2a85c02827597e6b"
+    },
+    {
+      "path": "src/anchor_live_fission_slots.inc",
+      "sha256": "c6fa962cd5e1f20f0e78166b93d576d05b06ea3b23f02f037d713c955b56d2f0"
+    },
+    {
+      "path": "src/anchor_live_fission_migrate.inc",
+      "sha256": "daf30485157becf51531ca1f9baf6cac81e42d0f0230b185180610713b8a60f1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "prepared-state-identity",
+      "severity": "required",
+      "finding": "FissionHeader binds copied log/code device+inode and checksum; exporter must rebind destination identities and recalculate checksum. Otherwise load silently falls back to expensive rebuild."
+    },
+    {
+      "id": "logical-replay",
+      "severity": "limitation",
+      "finding": "anchor_live_open always reconstructs live rows/metadata by scanning the whole journal before Fission load. Prepared state avoids Fission rerouting but not this replay. A first bounded pilot may measure this explicitly; sustained constant-cost refresh is not established."
+    },
+    {
+      "id": "no-reflink-assumption",
+      "severity": "required",
+      "finding": "Workspace statfs reports ext2/ext3 family. Do not rely on reflinks or share mutable code/log inodes between reader and writer."
+    },
+    {
+      "id": "lock-order",
+      "severity": "required",
+      "finding": "Any export lock sequence including writer mutex must be writer_mutex -> job_mutex -> publish_mutex -> live lock. Taking job before writer can deadlock against pressure-waiting append."
+    },
+    {
+      "id": "code-reuse",
+      "severity": "required",
+      "finding": "Fission checkpoint immediately makes retired runs reusable; a snapshot must either complete code copying under coherent maintenance locks or pin captured runs until copying finishes. Capturing descriptors alone is insufficient."
+    },
+    {
+      "id": "immutable-sharing",
+      "severity": "allowed",
+      "finding": "Immutable frozen vectors/index/base tags can be shared read-only by identity. Base-tags binding must match copied journal. Existing backup copies tags fully; experimental export can reuse proven immutable identity without claiming full data replication."
+    },
+    {
+      "id": "bank-exclusivity",
+      "severity": "required",
+      "finding": "Only an inactive closed/unlocked generation bank may be modified. Served and warming reader descriptors must never reference writer-mutated live or Fission code inodes."
+    },
+    {
+      "id": "crash-publication",
+      "severity": "required",
+      "finding": "Publish only after destination files and manifest are durable. Atomic CURRENT replacement must be followed by parent-directory fsync. Incomplete staging must leave current generation unchanged; after crash either old or complete new generation is acceptable, never mixed."
+    }
+  ],
+  "measurement_requirements": [
+    "Use one parent cgroup <=4,000,000,000 bytes including writer, reader(s), export/publish processes, opening and filesystem cache; zero swap. Report RSS separately.",
+    "Input offered rate must use independent monotonic schedule, not sleep relative to prior ACK. Record due count/age, ACK count, prepared count, published count and drain backlog.",
+    "Every query records generation ID and exact committed journal end; oracle and metadata/deletion predicates must use that generation only.",
+    "Visibility lag is receipt/scheduled arrival to first installed generation, not merely export finish. Queue age and lag include batching, copy, reopen, warmup and cutover.",
+    "At least four publication cycles; report every cycle, including final drain and query availability/gaps during opening/swap.",
+    "64 distinct frozen validation queries; retain fixed nprobe12288/rerank400 and report all query latencies, including queries overlapping publication. Preparation costs separately accounted.",
+    "Export bytes, fullscan bytes, logical replay bytes/time, Fission rebuild/replay counters or equivalent invariant, writer lock time, generation open time and switch latency all measured.",
+    "Do not equate ACK >1000/s with published >1000/s when backlog grows. A target-paced1000/s workload establishes ability to sustain1000, not peakcapacity>1000.",
+    "Preserve immutable input signatures and all failed attempts; root/head stable; no1B claims."
+  ],
+  "correctness_matrix": [
+    "Initial empty overlay export/load without rebuild; append tail export to inactive bank; repeat with no changes.",
+    "Fission splits and slot reuse between generations; fresh reader ranking matches writer on identical prepared state; old reader remains unchanged after writer mutation.",
+    "Vector replacement, metadata/category/date-only replacement and delete for frozen and live IDs; no old/new mixed eligibility or resurrected deletions.",
+    "Idempotent replay/retry across publication and restart; latest mutation ordering preserved.",
+    "Reject export to active bank; reject source/destination aliasing or mutable hardlink reuse; detect stale baseline or journal-compaction inode change.",
+    "Interrupted staging before file durability, before CURRENT switch and after switch; CURRENT points to old or complete new state.",
+    "Incomplete/corrupt journal/state/code delta cannot become served. Failures leave writer and active reader functional or explicitly poison only affected staging.",
+    "Reader opening/warming overlap memory included, and queried generation remains alive until in-flight queries finish."
+  ]
+}

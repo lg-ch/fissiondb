@@ -1,0 +1,15 @@
+{
+  "status": "removed",
+  "path": "/run/user/1000/systemd/user/fission-live113m-ingestion-20261205-a1.service.d/90-runtime-extension.conf",
+  "sha256_verified_before_removal": "8482c57098b8f18adf95a1430df3070a7231bfc7d76243306b394975564e32f7",
+  "service_before_cleanup": {
+    "MainPID": "0",
+    "ExecMainStatus": "0",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "7283ec6dba68470799959c8d30d38176"
+  },
+  "checked_unix_ns": 1796507290739626588,
+  "running_campaign_services_after_cleanup": "UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\nTo show all installed unit files use 'systemctl list-unit-files'.\n",
+  "failed_mutation_unit_preserved_as_deliberate_SIGKILL_evidence": true
+}

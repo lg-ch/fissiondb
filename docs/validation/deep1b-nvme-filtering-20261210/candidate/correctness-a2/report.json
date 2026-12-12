@@ -1,0 +1,43 @@
+{
+  "status": "pass",
+  "started_ns": 1796937610132061397,
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_filtering_bulk_export.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_frozen_filter_mask.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_base_tags_native.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_base_tags_delivery.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_ordered_base.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_ordered_live.py"
+  ],
+  "returncode": 0,
+  "libraries": {
+    "a1": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/native-a1/libfissiondb_anchor.so",
+      "sha256": "d82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e"
+    },
+    "a2": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so",
+      "sha256": "96a461c8b749d87157e63d96a4f79789a438195a95336062d251be3af124608a"
+    }
+  },
+  "test_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_filtering_bulk_export.py": "170b6142df6692f07290673ac8331b08197ae620d95a4438ad55e1e2d6ad6539",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_frozen_filter_mask.py": "533af4c91b295cf27b908e524d061c78f8fe18d9373e478f8c162191acb0e536",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_base_tags_native.py": "97183244ccaf65d5dd80f4ad96e657c5fa853ee2e54008421c0c7936022d1e19",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_base_tags_delivery.py": "e26c994f23c22b092abb75d4fca72516ba1e4a655ebdc93a5025bda15b145d0d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_ordered_base.py": "9c7b9cf61b60792ef04ab2f614f1dbb6eaff1f6eee25dc1ec22043d695cddf88",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_ordered_live.py": "eeb7331819b1087bdcadf75f517a5db5997d8eb6b5f4c89fd2b4365d5ddc1a6d"
+  },
+  "scope": "Generated small correctness fixtures, no latency/throughput qualification",
+  "strict_a1_a2_parity": true,
+  "parity": "IDs, score bits, predicate snapshots, candidates, entries, bytes, durable journal, CRUD/reopen",
+  "result_sha256": {
+    "a1": "6e27c80b0fd57b28179dc4ed01a03383d07c2422b9cb9a452973c71702b399cc",
+    "a2": "9a67656406e4d544db10bdae24528292d6905b103de6cb2e6e2f46b9f10c5641"
+  },
+  "ended_ns": 1796937627024239487
+}

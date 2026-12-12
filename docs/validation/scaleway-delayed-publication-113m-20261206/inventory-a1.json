@@ -1,0 +1,3360 @@
+{
+  "cpu": {
+    "returncode": 0,
+    "stdout": "{\n   \"lscpu\": [\n      {\n         \"field\": \"Architecture:\",\n         \"data\": \"x86_64\"\n      },{\n         \"field\": \"CPU op-mode(s):\",\n         \"data\": \"32-bit, 64-bit\"\n      },{\n         \"field\": \"Address sizes:\",\n         \"data\": \"43 bits physical, 48 bits virtual\"\n      },{\n         \"field\": \"Byte Order:\",\n         \"data\": \"Little Endian\"\n      },{\n         \"field\": \"CPU(s):\",\n         \"data\": \"16\"\n      },{\n         \"field\": \"On-line CPU(s) list:\",\n         \"data\": \"0-15\"\n      },{\n         \"field\": \"Vendor ID:\",\n         \"data\": \"AuthenticAMD\"\n      },{\n         \"field\": \"Model name:\",\n         \"data\": \"AMD EPYC 7232P 8-Core Processor\"\n      },{\n         \"field\": \"CPU family:\",\n         \"data\": \"23\"\n      },{\n         \"field\": \"Model:\",\n         \"data\": \"49\"\n      },{\n         \"field\": \"Thread(s) per core:\",\n         \"data\": \"2\"\n      },{\n         \"field\": \"Core(s) per socket:\",\n         \"data\": \"8\"\n      },{\n         \"field\": \"Socket(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Stepping:\",\n         \"data\": \"0\"\n      },{\n         \"field\": \"Frequency boost:\",\n         \"data\": \"enabled\"\n      },{\n         \"field\": \"CPU(s) scaling MHz:\",\n         \"data\": \"65%\"\n      },{\n         \"field\": \"CPU max MHz:\",\n         \"data\": \"3100.0000\"\n      },{\n         \"field\": \"CPU min MHz:\",\n         \"data\": \"1500.0000\"\n      },{\n         \"field\": \"BogoMIPS:\",\n         \"data\": \"6200.20\"\n      },{\n         \"field\": \"Flags:\",\n         \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip rdpid overflow_recov succor smca sev sev_es ibpb_exit_to_user\"\n      },{\n         \"field\": \"Virtualization:\",\n         \"data\": \"AMD-V\"\n      },{\n         \"field\": \"L1d cache:\",\n         \"data\": \"256 KiB (8 instances)\"\n      },{\n         \"field\": \"L1i cache:\",\n         \"data\": \"256 KiB (8 instances)\"\n      },{\n         \"field\": \"L2 cache:\",\n         \"data\": \"4 MiB (8 instances)\"\n      },{\n         \"field\": \"L3 cache:\",\n         \"data\": \"32 MiB (4 instances)\"\n      },{\n         \"field\": \"NUMA node(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"NUMA node0 CPU(s):\",\n         \"data\": \"0-15\"\n      },{\n         \"field\": \"Vulnerability Gather data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Indirect target selection:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Itlb multihit:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability L1tf:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Mds:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Meltdown:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Mmio stale data:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Reg file data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Retbleed:\",\n         \"data\": \"Mitigation; untrained return thunk; SMT enabled with STIBP protection\"\n      },{\n         \"field\": \"Vulnerability Spec rstack overflow:\",\n         \"data\": \"Mitigation; Safe RET\"\n      },{\n         \"field\": \"Vulnerability Spec store bypass:\",\n         \"data\": \"Mitigation; Speculative Store Bypass disabled via prctl\"\n      },{\n         \"field\": \"Vulnerability Spectre v1:\",\n         \"data\": \"Mitigation; usercopy/swapgs barriers and __user pointer sanitization\"\n      },{\n         \"field\": \"Vulnerability Spectre v2:\",\n         \"data\": \"Mitigation; Retpolines; IBPB conditional; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\"\n      },{\n         \"field\": \"Vulnerability Srbds:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsa:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsx async abort:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Vmscape:\",\n         \"data\": \"Mitigation; IBPB before exit to userspace\"\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  "topology": {
+    "returncode": 0,
+    "stdout": "CPU CORE SOCKET NODE ONLINE\n  0    0      0    0    yes\n  1    1      0    0    yes\n  2    2      0    0    yes\n  3    3      0    0    yes\n  4    4      0    0    yes\n  5    5      0    0    yes\n  6    6      0    0    yes\n  7    7      0    0    yes\n  8    0      0    0    yes\n  9    1      0    0    yes\n 10    2      0    0    yes\n 11    3      0    0    yes\n 12    4      0    0    yes\n 13    5      0    0    yes\n 14    6      0    0    yes\n 15    7      0    0    yes\n",
+    "stderr": ""
+  },
+  "memory": {
+    "returncode": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:     67284721664  1437474816 22236409856     8560640 44372697088 65847246848\nSwap:              0           0           0\n",
+    "stderr": ""
+  },
+  "disk": {
+    "returncode": 0,
+    "stdout": "Filesystem         1B-blocks         Used    Available Use% Mounted on\n/dev/md1       1001561833472 566560546816 384049303552  60% /\n",
+    "stderr": ""
+  },
+  "raid": {
+    "returncode": 0,
+    "stdout": "Personalities : [raid1] [raid0] [raid6] [raid5] [raid4] [raid10] \nmd1 : active raid1 nvme0n1p4[0] nvme1n1p3[1]\n      994828288 blocks super 1.2 [2/2] [UU]\n      bitmap: 4/8 pages [16KB], 65536KB chunk\n\nmd0 : active raid1 nvme1n1p2[1] nvme0n1p3[0]\n      523264 blocks super 1.2 [2/2] [UU]\n      \nunused devices: <none>\n",
+    "stderr": ""
+  },
+  "user_jobs": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "system_jobs": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compiler": {
+    "returncode": 0,
+    "stdout": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "date": {
+    "returncode": 0,
+    "stdout": "2026-12-06T18:55:16+00:00\n",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source-e807a44.tar.gz",
+      "bytes": 464691,
+      "mtime_ns": 1795890998423499548,
+      "inode": 50724876,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/qualify-avx2.sh",
+      "bytes": 7537,
+      "mtime_ns": 1795890999063523535,
+      "inode": 50724879,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bootstrap.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892231975290259,
+      "inode": 50725157,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bench-nvme.sh",
+      "bytes": 2518,
+      "mtime_ns": 1795890999278531461,
+      "inode": 50724880,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bootstrap-first-cloud-init.log",
+      "bytes": 13,
+      "mtime_ns": 1795891000615580343,
+      "inode": 50724882,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bootstrap-remote.sh",
+      "bytes": 2956,
+      "mtime_ns": 1795891072889295219,
+      "inode": 50724881,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bootstrap.started",
+      "bytes": 21,
+      "mtime_ns": 1795891073813311629,
+      "inode": 50724886,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/SOURCE_COMMIT",
+      "bytes": 41,
+      "mtime_ns": 1795890998633507433,
+      "inode": 50724877,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/cloud-init-status.json",
+      "bytes": 6322,
+      "mtime_ns": 1795891074074316257,
+      "inode": 50724887,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/SOURCE_ARCHIVE_SHA256",
+      "bytes": 65,
+      "mtime_ns": 1795890998838515130,
+      "inode": 50724878,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/evidence.tar.gz",
+      "bytes": 65614,
+      "mtime_ns": 1795892231973290260,
+      "inode": 50725156,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bootstrap.log",
+      "bytes": 53932,
+      "mtime_ns": 1795891926935643863,
+      "inode": 50724885,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bootstrap-first-cloud-init.started",
+      "bytes": 21,
+      "mtime_ns": 1795891000348570677,
+      "inode": 50724883,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/bootstrap-first-cloud-init.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795891000670582334,
+      "inode": 50724884,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/LICENSE",
+      "bytes": 11485,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724889,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_64_64.so",
+      "bytes": 441720,
+      "mtime_ns": 1795891987078116721,
+      "inode": 50725093,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/README.md",
+      "bytes": 12411,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724892,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/Makefile",
+      "bytes": 1726,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724891,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_512_512.so",
+      "bytes": 445816,
+      "mtime_ns": 1795892054959710131,
+      "inode": 50725099,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/MANIFEST.in",
+      "bytes": 310,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724890,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/SOURCE_COMMIT",
+      "bytes": 41,
+      "mtime_ns": 1795891176613645270,
+      "inode": 50725060,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_32_32.so",
+      "bytes": 441720,
+      "mtime_ns": 1795891975821202211,
+      "inode": 50725092,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_256_512.so",
+      "bytes": 445816,
+      "mtime_ns": 1795892032254826822,
+      "inode": 50725097,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/fissiondb-engine",
+      "bytes": 241904,
+      "mtime_ns": 1795891963798299895,
+      "inode": 50725086,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_128_128.so",
+      "bytes": 441720,
+      "mtime_ns": 1795891998314036901,
+      "inode": 50725094,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_anchor.so",
+      "bytes": 251200,
+      "mtime_ns": 1795891963842299524,
+      "inode": 50725087,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/SOURCE_ARCHIVE_SHA256",
+      "bytes": 65,
+      "mtime_ns": 1795891176613645270,
+      "inode": 50725061,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_256_256.so",
+      "bytes": 437624,
+      "mtime_ns": 1795892009512962578,
+      "inode": 50725095,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/setup.py",
+      "bytes": 2509,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724939,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_128_512.so",
+      "bytes": 449912,
+      "mtime_ns": 1795892020888892201,
+      "inode": 50725096,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfission_text_bmw.so",
+      "bytes": 41488,
+      "mtime_ns": 1795891964595293211,
+      "inode": 50725090,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/pyproject.toml",
+      "bytes": 1113,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724893,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/libfissiondb_cascade_384_512.so",
+      "bytes": 445816,
+      "mtime_ns": 1795892043616766180,
+      "inode": 50725098,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/serve_anchors.py",
+      "bytes": 14506,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724938,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/allow_uring_seccomp.py",
+      "bytes": 1054,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724895,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/check_anchor_s3.py",
+      "bytes": 5837,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724896,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/_text_bmw_native.py",
+      "bytes": 10897,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724905,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/_cascade_ranges.py",
+      "bytes": 13835,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724902,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/text.py",
+      "bytes": 37982,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724928,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/ground_truth.py",
+      "bytes": 3560,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724920,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/calibration.py",
+      "bytes": 13281,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724910,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/console.py",
+      "bytes": 45716,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724917,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/live_hybrid.py",
+      "bytes": 40115,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724921,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/backup.py",
+      "bytes": 5289,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724909,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/adaptive.py",
+      "bytes": 12406,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724906,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/cli.py",
+      "bytes": 4847,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724912,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/_text_bmw.py",
+      "bytes": 33228,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724904,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/_cascade_query.py",
+      "bytes": 21653,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724901,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/federation.py",
+      "bytes": 7085,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724919,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/_cascade_abi.py",
+      "bytes": 2751,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724900,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/multi_search.py",
+      "bytes": 8048,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724924,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/collection.py",
+      "bytes": 14114,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724914,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/anchor_maintenance.py",
+      "bytes": 2709,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724907,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/metatypes.py",
+      "bytes": 6758,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724923,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/_anchor_native.py",
+      "bytes": 810,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724899,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/__init__.py",
+      "bytes": 1783,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724898,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/anchors.py",
+      "bytes": 47291,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724908,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/_ordered_meta.py",
+      "bytes": 5721,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724903,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/collection_backup.py",
+      "bytes": 11518,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724915,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/client.py",
+      "bytes": 3276,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724913,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/collection_compact.py",
+      "bytes": 20654,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724916,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/py.typed",
+      "bytes": 0,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724926,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/console_discover.py",
+      "bytes": 19182,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724918,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/query.py",
+      "bytes": 16357,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724927,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/mapping.py",
+      "bytes": 15573,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724922,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/cascade.py",
+      "bytes": 2543,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724911,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/scripts/fissiondb/native.py",
+      "bytes": 1311,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724925,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_io.inc",
+      "bytes": 10125,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724953,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_migrate.inc",
+      "bytes": 4127,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724954,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_pack.inc",
+      "bytes": 8170,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724957,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_x86_float.inc",
+      "bytes": 7489,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724963,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_ingest.inc",
+      "bytes": 10381,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724952,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_main.c",
+      "bytes": 716,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724958,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor.c",
+      "bytes": 103172,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724941,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_residual_io.inc",
+      "bytes": 7096,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724961,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live.c",
+      "bytes": 37558,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724943,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission.inc",
+      "bytes": 24001,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724947,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_documents.inc",
+      "bytes": 3472,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724946,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_test.inc",
+      "bytes": 685,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724956,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live.h",
+      "bytes": 5305,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724944,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/text_bmw_native.c",
+      "bytes": 35118,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724980,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_centers.inc",
+      "bytes": 1922,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724951,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_backup.inc",
+      "bytes": 1683,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724945,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_residual.inc",
+      "bytes": 13428,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724959,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_slots.inc",
+      "bytes": 3408,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724955,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor.h",
+      "bytes": 9666,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724942,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_async.inc",
+      "bytes": 17169,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724948,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_residual_build.inc",
+      "bytes": 6280,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724960,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_cache.inc",
+      "bytes": 3498,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724949,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_x86.inc",
+      "bytes": 6012,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724962,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_main.o",
+      "bytes": 2712,
+      "mtime_ns": 1795891963696300754,
+      "inode": 50725083,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor.o",
+      "bytes": 159448,
+      "mtime_ns": 1795891960949324038,
+      "inode": 50725081,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live_fission_capacity.inc",
+      "bytes": 1696,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724950,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/anchor_live.o",
+      "bytes": 122528,
+      "mtime_ns": 1795891963662301040,
+      "inode": 50725082,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/static_prefix_pages.inc",
+      "bytes": 6594,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724978,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/residual_cascade.c",
+      "bytes": 22366,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724972,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/directory.inc",
+      "bytes": 16450,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724967,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/static_categories.inc",
+      "bytes": 19599,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724976,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/repack.inc",
+      "bytes": 7684,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724971,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/readonly_live.c",
+      "bytes": 2794,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724970,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/router.c",
+      "bytes": 10278,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724973,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/static_ranges.inc",
+      "bytes": 22075,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724979,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/bonus_query.inc",
+      "bytes": 9312,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724966,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/page_graph.c",
+      "bytes": 24015,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724969,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/static_cascade.c",
+      "bytes": 39794,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724974,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/bonus.inc",
+      "bytes": 4713,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724965,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/io_optimized.inc",
+      "bytes": 5056,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724968,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/static_category_decode.inc",
+      "bytes": 4176,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724977,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/src/cascade/static_cascade_pages.inc",
+      "bytes": 6389,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724975,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text.py",
+      "bytes": 9954,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725046,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/installed_smoke.py",
+      "bytes": 2793,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725000,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_float_kernels.py",
+      "bytes": 1286,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725028,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_console.py",
+      "bytes": 13467,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725014,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_anchor_compact.py",
+      "bytes": 8271,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725004,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_live_regression.py",
+      "bytes": 7946,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724983,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_ingest_graph_engine.py",
+      "bytes": 5557,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725031,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_bmw.py",
+      "bytes": 10231,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725047,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_release_regression_gate.py",
+      "bytes": 5545,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725042,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_x86_kernels.c",
+      "bytes": 2035,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724991,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_bmw_eligibility.py",
+      "bytes": 11423,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725048,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_append_concurrency.py",
+      "bytes": 1054,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725008,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/check_release_regression.py",
+      "bytes": 6544,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724994,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_tq_scaling.py",
+      "bytes": 2860,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725057,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_console_discover.py",
+      "bytes": 9770,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725015,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_text_bmw_live.py",
+      "bytes": 8741,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724988,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_calibration_delivery.py",
+      "bytes": 9422,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725009,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_fission.py",
+      "bytes": 11454,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725021,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_cpu_kernels.py",
+      "bytes": 3260,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725017,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/append_concurrency_case.py",
+      "bytes": 3441,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724982,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_residual_ram.py",
+      "bytes": 10601,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725045,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_ingest_graph_prototype.py",
+      "bytes": 3714,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725032,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_text_real.py",
+      "bytes": 16128,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724990,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_ordered_index.py",
+      "bytes": 12821,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725055,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_federation.py",
+      "bytes": 5260,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725020,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_page_graph_prototype.py",
+      "bytes": 6378,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725038,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_query_filter.py",
+      "bytes": 3440,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725040,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_fission_center_width.py",
+      "bytes": 3812,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725024,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_fission_auto_capacity.py",
+      "bytes": 3183,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725022,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_text_memory.py",
+      "bytes": 3504,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724989,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_documents.py",
+      "bytes": 5367,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725019,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_filter_plan.py",
+      "bytes": 8097,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725053,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_anchor_live.py",
+      "bytes": 11100,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725005,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_ordered.py",
+      "bytes": 16436,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725054,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_workspace_ui.cjs",
+      "bytes": 10132,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725058,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_real_stream.py",
+      "bytes": 3524,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725056,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/s3_range_regression.c",
+      "bytes": 1259,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725002,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/check_installed_components.py",
+      "bytes": 1708,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724993,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_bmw_native.py",
+      "bytes": 13936,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725051,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_collection.py",
+      "bytes": 12760,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725011,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_live_hybrid.py",
+      "bytes": 31503,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725033,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/text_bench_support.py",
+      "bytes": 1440,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725059,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_fission_contiguous.py",
+      "bytes": 10053,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725026,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_text_bmw.py",
+      "bytes": 6778,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724987,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_residual_ram.py",
+      "bytes": 9623,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724986,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_reliability.py",
+      "bytes": 8885,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725043,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_page_graph_math.py",
+      "bytes": 6058,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725037,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_discover_ui.cjs",
+      "bytes": 3283,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725018,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_collection_compact.py",
+      "bytes": 10716,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725013,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_multi_search.py",
+      "bytes": 9170,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725036,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_anchor_operations.py",
+      "bytes": 7690,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725006,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/fission_layout_fixture.py",
+      "bytes": 4099,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724998,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_mapping.py",
+      "bytes": 7945,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725035,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_ground_truth.py",
+      "bytes": 1201,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725029,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_query_language.py",
+      "bytes": 7315,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725041,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_cascade_kernel.py",
+      "bytes": 17484,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725010,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_adaptive.py",
+      "bytes": 5893,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725003,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_product_load.py",
+      "bytes": 8912,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724984,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_fission_concurrency.py",
+      "bytes": 1744,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725025,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_bmw_global.py",
+      "bytes": 9224,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725049,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/check_x86_float.c",
+      "bytes": 2800,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724995,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/make_live_regression_fixture.py",
+      "bytes": 1427,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725001,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_fission_capacity.py",
+      "bytes": 6773,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725023,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/check_x86_kernels.c",
+      "bytes": 3740,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724996,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/check_all_dimensions.py",
+      "bytes": 1822,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724992,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_console_patterns.py",
+      "bytes": 7931,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725016,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_query_diagnostics.py",
+      "bytes": 3183,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725039,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_collection_backup.py",
+      "bytes": 17306,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725012,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_residual_dimensions.py",
+      "bytes": 6204,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725044,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_bmw_live.py",
+      "bytes": 12314,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725050,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_anchor_residual.py",
+      "bytes": 22333,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725007,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_live_hybrid_integration.py",
+      "bytes": 10139,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725034,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/bench_release_regression.py",
+      "bytes": 11395,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724985,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_text_filter_memory.py",
+      "bytes": 2191,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725052,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/fission_concurrency_case.py",
+      "bytes": 4171,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724997,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_ingest_graph_benchmark_guard.py",
+      "bytes": 1753,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725030,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/installed_console_smoke.py",
+      "bytes": 9037,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50724999,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/test_fission_io.py",
+      "bytes": 3057,
+      "mtime_ns": 1795725872000000000,
+      "inode": 50725027,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/__pycache__/test_float_kernels.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 4432,
+      "mtime_ns": 1795892056649702156,
+      "inode": 50725115,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/__pycache__/test_cpu_kernels.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 10044,
+      "mtime_ns": 1795892056646702170,
+      "inode": 50725114,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/source/tests/__pycache__/test_cascade_kernel.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 33700,
+      "mtime_ns": 1795892056662702095,
+      "inode": 50725116,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/campaign.log",
+      "bytes": 560,
+      "mtime_ns": 1795977055494327225,
+      "inode": 50725170,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/reference.jsonl",
+      "bytes": 1098691,
+      "mtime_ns": 1794952200458071928,
+      "inode": 50725161,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/base.f16bin",
+      "bytes": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "inode": 50725165,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/verified-and-rebound.json",
+      "bytes": 1227,
+      "mtime_ns": 1795976905390793550,
+      "inode": 50725185,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/retrieval-evidence.tar.gz",
+      "bytes": 532102,
+      "mtime_ns": 1795977055602326890,
+      "inode": 50725202,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/run-remote.sh",
+      "bytes": 1858,
+      "mtime_ns": 1795976546222918481,
+      "inode": 50725168,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/bench_crossarch.py",
+      "bytes": 21801,
+      "mtime_ns": 1795976546523917533,
+      "inode": 50725169,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/workload.npz",
+      "bytes": 5180690,
+      "mtime_ns": 1789388691273470908,
+      "inode": 50725160,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/retrieval.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795977055603326887,
+      "inode": 50725203,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/verify_rebind.py",
+      "bytes": 1643,
+      "mtime_ns": 1795976545978919253,
+      "inode": 50725167,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/verification.log",
+      "bytes": 201,
+      "mtime_ns": 1795976904328796856,
+      "inode": 50725172,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/transfer-manifest.json",
+      "bytes": 1976,
+      "mtime_ns": 1795976545722920061,
+      "inode": 50725166,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/cascade256/prefix.bin",
+      "bytes": 8526471168,
+      "mtime_ns": 1794951879657080105,
+      "inode": 50725163,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/cascade256/meta.bin",
+      "bytes": 233969072,
+      "mtime_ns": 1795976904905795060,
+      "inode": 50725162,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/cascade256/suffix.bin",
+      "bytes": 11248111616,
+      "mtime_ns": 1794951879657080105,
+      "inode": 50725164,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/mdstat-after.txt",
+      "bytes": 318,
+      "mtime_ns": 1795977055500327206,
+      "inode": 50725198,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/pass-a-service.log",
+      "bytes": 12825,
+      "mtime_ns": 1795976996781509432,
+      "inode": 50725188,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/mdstat-before.txt",
+      "bytes": 317,
+      "mtime_ns": 1795976905409793491,
+      "inode": 50725187,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/pass-b-service.log",
+      "bytes": 12784,
+      "mtime_ns": 1795977055456327342,
+      "inode": 50725192,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/a/report.json",
+      "bytes": 17887,
+      "mtime_ns": 1795976996778509441,
+      "inode": 50725195,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/a/queries.jsonl",
+      "bytes": 1569979,
+      "mtime_ns": 1795976996738509566,
+      "inode": 50725194,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/a/progress.json",
+      "bytes": 1230,
+      "mtime_ns": 1795976996778509441,
+      "inode": 50725196,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/b/report.json",
+      "bytes": 17846,
+      "mtime_ns": 1795977055453327352,
+      "inode": 50725200,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/b/queries.jsonl",
+      "bytes": 1570113,
+      "mtime_ns": 1795977055413327476,
+      "inode": 50725199,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/b/progress.json",
+      "bytes": 1230,
+      "mtime_ns": 1795977055453327352,
+      "inode": 50725201,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/campaign.log",
+      "bytes": 0,
+      "mtime_ns": 1795979031794653812,
+      "inode": 50725240,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/base.f16bin",
+      "bytes": 2048000008,
+      "mtime_ns": 1795338759931180953,
+      "inode": 50725210,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/retrieval-evidence.tar.gz",
+      "bytes": 112556,
+      "mtime_ns": 1795979608425947755,
+      "inode": 50725257,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery-started.json",
+      "bytes": 1652,
+      "mtime_ns": 1795980111955708044,
+      "inode": 50725267,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/arm-retained.jsonl",
+      "bytes": 608955,
+      "mtime_ns": 1795379153543967643,
+      "inode": 50725232,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/pipeline-ready.json",
+      "bytes": 485,
+      "mtime_ns": 1795980107422718746,
+      "inode": 50725236,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery-progress.json",
+      "bytes": 112,
+      "mtime_ns": 1795980218971450242,
+      "inode": 50725269,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/fields.json",
+      "bytes": 11825,
+      "mtime_ns": 1795358122714101408,
+      "inode": 50725214,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/text.db",
+      "bytes": 3136802816,
+      "mtime_ns": 1795980115965698554,
+      "inode": 50725209,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/report.json",
+      "bytes": 25488,
+      "mtime_ns": 1795358129135033292,
+      "inode": 50725217,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/preparation.log",
+      "bytes": 23088,
+      "mtime_ns": 1795979608318948073,
+      "inode": 50725244,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/run-remote.sh",
+      "bytes": 3046,
+      "mtime_ns": 1795979030989656178,
+      "inode": 50725239,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery-campaign.log",
+      "bytes": 1184,
+      "mtime_ns": 1795980477124796715,
+      "inode": 50725261,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/arm-evicted.jsonl",
+      "bytes": 609871,
+      "mtime_ns": 1795379659253166024,
+      "inode": 50725233,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/retrieval.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795979608348947983,
+      "inode": 50725255,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/lexical-x86-reference.json",
+      "bytes": 291947,
+      "mtime_ns": 1795979575841044604,
+      "inode": 50725251,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/text.db-wal",
+      "bytes": 0,
+      "mtime_ns": 1795980221289444558,
+      "inode": 50725272,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/preparation.json",
+      "bytes": 25099,
+      "mtime_ns": 1795980218971450242,
+      "inode": 50725268,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/preparation-failure.json",
+      "bytes": 739,
+      "mtime_ns": 1795979608257948254,
+      "inode": 50725254,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/cases.json",
+      "bytes": 161624,
+      "mtime_ns": 1795358116393999554,
+      "inode": 50725215,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery-completed.json",
+      "bytes": 885,
+      "mtime_ns": 1795980477156796632,
+      "inode": 50725293,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/text.db.live.lock",
+      "bytes": 0,
+      "mtime_ns": 1795979071600536774,
+      "inode": 50725253,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery.log",
+      "bytes": 0,
+      "mtime_ns": 1795980111869708249,
+      "inode": 50725264,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/retrieval-recovery-evidence.tar.gz",
+      "bytes": 1134524,
+      "mtime_ns": 1795980477468795821,
+      "inode": 50725295,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/panel.json",
+      "bytes": 2621020,
+      "mtime_ns": 1795341395475261331,
+      "inode": 50725216,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/preparation-progress.json",
+      "bytes": 739,
+      "mtime_ns": 1795979608257948254,
+      "inode": 50725256,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/text.db-shm",
+      "bytes": 32768,
+      "mtime_ns": 1795980426807926940,
+      "inode": 50725273,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/preparation.lock",
+      "bytes": 0,
+      "mtime_ns": 1795979031894653518,
+      "inode": 50725245,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/bench_hybrid_crossarch.py",
+      "bytes": 26127,
+      "mtime_ns": 1795980107212719243,
+      "inode": 50725238,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/preparation-started.json",
+      "bytes": 610,
+      "mtime_ns": 1795979031895653515,
+      "inode": 50725246,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery-report.json",
+      "bytes": 2773,
+      "mtime_ns": 1795980218970450244,
+      "inode": 50725250,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/run-recovery.sh",
+      "bytes": 4006,
+      "mtime_ns": 1795980106962719832,
+      "inode": 50725260,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery-reference.json",
+      "bytes": 4061,
+      "mtime_ns": 1795980106502720918,
+      "inode": 50725258,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/bmw-build.log",
+      "bytes": 181,
+      "mtime_ns": 1795979031811653762,
+      "inode": 50725243,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/transfer-manifest.json",
+      "bytes": 8351,
+      "mtime_ns": 1795979029994659102,
+      "inode": 50725234,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/prepare.py",
+      "bytes": 19272,
+      "mtime_ns": 1795979030603657312,
+      "inode": 50725237,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/recovery_preparation.py",
+      "bytes": 15708,
+      "mtime_ns": 1795980106757720315,
+      "inode": 50725259,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/sqlite-snapshot.json",
+      "bytes": 413,
+      "mtime_ns": 1795979030193658517,
+      "inode": 50725235,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/retrieval-recovery.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795980477161796619,
+      "inode": 50725294,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/cascade256-subset/prefix.bin",
+      "bytes": 570003456,
+      "mtime_ns": 1795338786708561907,
+      "inode": 50725212,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/cascade256-subset/meta.bin",
+      "bytes": 213128600,
+      "mtime_ns": 1795979037626636674,
+      "inode": 50725211,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/cascade256-subset/suffix.bin",
+      "bytes": 577789952,
+      "mtime_ns": 1795338786708561907,
+      "inode": 50725213,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/mdstat-after.txt",
+      "bytes": 318,
+      "mtime_ns": 1795980477130796699,
+      "inode": 50725291,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/pass-retained-b-service.log",
+      "bytes": 0,
+      "mtime_ns": 1795980426413927955,
+      "inode": 50725286,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/pass-evicted-b-service.log",
+      "bytes": 0,
+      "mtime_ns": 1795980349181125375,
+      "inode": 50725281,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/mdstat-before.txt",
+      "bytes": 318,
+      "mtime_ns": 1795980218992450190,
+      "inode": 50725247,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/pass-retained-a-service.log",
+      "bytes": 0,
+      "mtime_ns": 1795980219035450085,
+      "inode": 50725270,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/pass-evicted-a-service.log",
+      "bytes": 0,
+      "mtime_ns": 1795980271478320568,
+      "inode": 50725276,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/retained-a/report.json",
+      "bytes": 17281,
+      "mtime_ns": 1795980271356320871,
+      "inode": 50725275,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/retained-a/queries.jsonl",
+      "bytes": 1024749,
+      "mtime_ns": 1795980271315320973,
+      "inode": 50725274,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/retained-a/progress.json",
+      "bytes": 142,
+      "mtime_ns": 1795980271356320871,
+      "inode": 50725277,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/evicted-b/report.json",
+      "bytes": 17262,
+      "mtime_ns": 1795980426271928321,
+      "inode": 50725285,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/evicted-b/queries.jsonl",
+      "bytes": 1025540,
+      "mtime_ns": 1795980426231928424,
+      "inode": 50725284,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/evicted-b/progress.json",
+      "bytes": 144,
+      "mtime_ns": 1795980426271928321,
+      "inode": 50725287,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/evicted-a/report.json",
+      "bytes": 17260,
+      "mtime_ns": 1795980349071125653,
+      "inode": 50725280,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/evicted-a/queries.jsonl",
+      "bytes": 1025554,
+      "mtime_ns": 1795980349031125755,
+      "inode": 50725279,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/evicted-a/progress.json",
+      "bytes": 143,
+      "mtime_ns": 1795980349071125653,
+      "inode": 50725282,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/retained-b/report.json",
+      "bytes": 17265,
+      "mtime_ns": 1795980477075796842,
+      "inode": 50725290,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/retained-b/queries.jsonl",
+      "bytes": 1024639,
+      "mtime_ns": 1795980477038796938,
+      "inode": 50725289,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/results-recovery/retained-b/progress.json",
+      "bytes": 142,
+      "mtime_ns": 1795980477075796842,
+      "inode": 50725292,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/truth/reference.json",
+      "bytes": 5264288,
+      "mtime_ns": 1795358624744426453,
+      "inode": 50725228,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/truth/lexical-reference.jsonl",
+      "bytes": 3095260,
+      "mtime_ns": 1795358623251422085,
+      "inode": 50725231,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/truth/dense-truth.npz",
+      "bytes": 727420,
+      "mtime_ns": 1795358490319789256,
+      "inode": 50725230,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/truth/dense-truth.json",
+      "bytes": 38538,
+      "mtime_ns": 1795358490320776123,
+      "inode": 50725229,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/metadata/bench_published_at.i64",
+      "bytes": 8000000,
+      "mtime_ns": 1795357962213603695,
+      "inode": 50725226,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/metadata/bench_group2.present.u8",
+      "bytes": 1000000,
+      "mtime_ns": 1795357962213603695,
+      "inode": 50725224,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/metadata/bench_published_at.present.u8",
+      "bytes": 1000000,
+      "mtime_ns": 1795357962213603695,
+      "inode": 50725227,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/metadata/bench_group2.u32",
+      "bytes": 4000000,
+      "mtime_ns": 1795357962213603695,
+      "inode": 50725225,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/metadata/bench_group100.u32",
+      "bytes": 4000000,
+      "mtime_ns": 1795357962213603695,
+      "inode": 50725223,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/metadata/bench_group100.present.u8",
+      "bytes": 1000000,
+      "mtime_ns": 1795357962213603695,
+      "inode": 50725222,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/columns/bench_group100.cat",
+      "bytes": 12304148,
+      "mtime_ns": 1795979037696636468,
+      "inode": 50725218,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/columns/bench_group2.cat",
+      "bytes": 8571578,
+      "mtime_ns": 1795979037687636495,
+      "inode": 50725219,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/columns/prefix-pages-rebound.bin",
+      "bytes": 1113376,
+      "mtime_ns": 1795979041372625664,
+      "inode": 50725248,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/columns/bench_published_at.rng",
+      "bytes": 26745896,
+      "mtime_ns": 1795979037704636445,
+      "inode": 50725220,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/columns/prefix-pages.bin",
+      "bytes": 1113376,
+      "mtime_ns": 1795358122665016142,
+      "inode": 50725221,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid1m-20261129/__pycache__/prepare.cpython-312.pyc",
+      "bytes": 27556,
+      "mtime_ns": 1795980111916708137,
+      "inode": 50725266,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build_text.py",
+      "bytes": 39633,
+      "mtime_ns": 1795981919068784392,
+      "inode": 50725311,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/base.f16bin",
+      "bytes": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "inode": 50725165,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-entry-full-attempt1.json",
+      "bytes": 1456,
+      "mtime_ns": 1796045872219975739,
+      "inode": 50725426,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-preparation.json",
+      "bytes": 6840,
+      "mtime_ns": 1795981406022268680,
+      "inode": 50725340,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db",
+      "bytes": 221390286848,
+      "mtime_ns": 1796047709725568311,
+      "inode": 50725359,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata.json",
+      "bytes": 2499,
+      "mtime_ns": 1795978905601297811,
+      "inode": 50725300,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/prepare_vectors.py",
+      "bytes": 21883,
+      "mtime_ns": 1795981378339345863,
+      "inode": 50725327,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db-wal",
+      "bytes": 39456819792,
+      "mtime_ns": 1796281892754688061,
+      "inode": 50725361,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-entry-200k-attempt1.json",
+      "bytes": 1807,
+      "mtime_ns": 1795981264967661327,
+      "inode": 50725326,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-sources.json",
+      "bytes": 15543,
+      "mtime_ns": 1796043682330813608,
+      "inode": 50725360,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-200k-attempt2.log",
+      "bytes": 4165,
+      "mtime_ns": 1795982006076498148,
+      "inode": 50725355,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-progress.json",
+      "bytes": 1434,
+      "mtime_ns": 1796281888349697515,
+      "inode": 50725424,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-entry-1m-attempt1.json",
+      "bytes": 1420,
+      "mtime_ns": 1795986416934471788,
+      "inode": 50725422,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/builder-ready.json",
+      "bytes": 1792,
+      "mtime_ns": 1795981939793715666,
+      "inode": 50725313,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-full-attempt1.log",
+      "bytes": 18256,
+      "mtime_ns": 1796045872198975786,
+      "inode": 50725420,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-preparation.log",
+      "bytes": 196,
+      "mtime_ns": 1795981406035268643,
+      "inode": 50725330,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-preparation-state.json",
+      "bytes": 1371,
+      "mtime_ns": 1795981406028268663,
+      "inode": 50725341,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/columns.json",
+      "bytes": 1032,
+      "mtime_ns": 1795981406007268722,
+      "inode": 50725339,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-1m-attempt1.log",
+      "bytes": 4465,
+      "mtime_ns": 1795986416919471834,
+      "inode": 50725419,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.live.lock",
+      "bytes": 0,
+      "mtime_ns": 1795981943563703202,
+      "inode": 50725365,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-preparation.lock",
+      "bytes": 0,
+      "mtime_ns": 1795981380233340583,
+      "inode": 50725331,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-200k-attempt1.log",
+      "bytes": 1500,
+      "mtime_ns": 1795981264974661308,
+      "inode": 50725314,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/alignment.json",
+      "bytes": 78449,
+      "mtime_ns": 1795978905601083168,
+      "inode": 50725299,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db-shm",
+      "bytes": 76644352,
+      "mtime_ns": 1796281891236691319,
+      "inode": 50725362,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-journal.jsonl",
+      "bytes": 197867673,
+      "mtime_ns": 1796044278901500964,
+      "inode": 50725364,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/run_build_campaign.py",
+      "bytes": 26756,
+      "mtime_ns": 1795981929627749334,
+      "inode": 50725312,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build.lock",
+      "bytes": 0,
+      "mtime_ns": 1795981943489703447,
+      "inode": 50725357,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-entry-finalize-attempt1.json",
+      "bytes": 1098,
+      "mtime_ns": 1796105927975259909,
+      "inode": 50725428,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-result-113520750-ingest.json",
+      "bytes": 18256,
+      "mtime_ns": 1796045872182975821,
+      "inode": 50725425,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-entry-200k-attempt2.json",
+      "bytes": 1390,
+      "mtime_ns": 1795982006091498099,
+      "inode": 50725368,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-result-1000000-ingest.json",
+      "bytes": 4465,
+      "mtime_ns": 1795986416903471883,
+      "inode": 50725421,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-result-200000-ingest.json",
+      "bytes": 4165,
+      "mtime_ns": 1795982006068498174,
+      "inode": 50725367,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-finalize-attempt1.log",
+      "bytes": 0,
+      "mtime_ns": 1796045873745972337,
+      "inode": 50725423,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-manifest.json",
+      "bytes": 43117,
+      "mtime_ns": 1795981943493703434,
+      "inode": 50725358,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/build-worker.lock",
+      "bytes": 0,
+      "mtime_ns": 1795981256765684104,
+      "inode": 50725315,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/text.db.build-shards-checked.json",
+      "bytes": 12533,
+      "mtime_ns": 1796044278884501001,
+      "inode": 50725363,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vectors-copy-plan.json",
+      "bytes": 6063,
+      "mtime_ns": 1795981376393351284,
+      "inode": 50725316,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/source-manifest.json",
+      "bytes": 26982,
+      "mtime_ns": 1795986104069430895,
+      "inode": 50725418,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-driver-launch.json",
+      "bytes": 265,
+      "mtime_ns": 1795981380096340964,
+      "inode": 50725329,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/search/frozen/config.json",
+      "bytes": 1806,
+      "mtime_ns": 1796114051222997804,
+      "inode": 50855947,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_06.json.gz",
+      "bytes": 423370943,
+      "mtime_ns": 1789335583598151021,
+      "inode": 50725344,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_19.json.gz",
+      "bytes": 470691392,
+      "mtime_ns": 1789337874373362966,
+      "inode": 50725377,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_15.json.gz",
+      "bytes": 459700418,
+      "mtime_ns": 1789337074651062021,
+      "inode": 50725373,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_50.json.gz",
+      "bytes": 546115956,
+      "mtime_ns": 1789343035067094332,
+      "inode": 50725408,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_59.json.gz",
+      "bytes": 255268200,
+      "mtime_ns": 1789344431810621764,
+      "inode": 50725417,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_30.json.gz",
+      "bytes": 506197515,
+      "mtime_ns": 1789339789501269102,
+      "inode": 50725388,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_04.json.gz",
+      "bytes": 414569911,
+      "mtime_ns": 1789335254185255636,
+      "inode": 50725342,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_02.json.gz",
+      "bytes": 457742782,
+      "mtime_ns": 1789334822201196799,
+      "inode": 50725328,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_48.json.gz",
+      "bytes": 461351570,
+      "mtime_ns": 1789342675743369431,
+      "inode": 50725406,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_33.json.gz",
+      "bytes": 396808008,
+      "mtime_ns": 1789340309842250545,
+      "inode": 50725391,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_25.json.gz",
+      "bytes": 459221862,
+      "mtime_ns": 1789338937980237711,
+      "inode": 50725383,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_47.json.gz",
+      "bytes": 402829065,
+      "mtime_ns": 1789342508986961003,
+      "inode": 50725405,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_10.json.gz",
+      "bytes": 356444107,
+      "mtime_ns": 1789336205643928203,
+      "inode": 50725356,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_08.json.gz",
+      "bytes": 436742155,
+      "mtime_ns": 1789335898505041784,
+      "inode": 50725354,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_18.json.gz",
+      "bytes": 648489041,
+      "mtime_ns": 1789337690746362457,
+      "inode": 50725376,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_13.json.gz",
+      "bytes": 472326255,
+      "mtime_ns": 1789336720424518141,
+      "inode": 50725371,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_54.json.gz",
+      "bytes": 517545668,
+      "mtime_ns": 1789343701253347884,
+      "inode": 50725412,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_23.json.gz",
+      "bytes": 458382283,
+      "mtime_ns": 1789338573689888958,
+      "inode": 50725381,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_27.json.gz",
+      "bytes": 464807857,
+      "mtime_ns": 1789339263483125812,
+      "inode": 50725385,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_24.json.gz",
+      "bytes": 473399303,
+      "mtime_ns": 1789338758870637889,
+      "inode": 50725382,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_31.json.gz",
+      "bytes": 467276156,
+      "mtime_ns": 1789339967576614896,
+      "inode": 50725389,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_09.json.gz",
+      "bytes": 442900450,
+      "mtime_ns": 1789336056358495772,
+      "inode": 50725366,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_36.json.gz",
+      "bytes": 427507799,
+      "mtime_ns": 1789340791984474081,
+      "inode": 50725394,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_42.json.gz",
+      "bytes": 457254358,
+      "mtime_ns": 1789341771306826108,
+      "inode": 50725400,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_20.json.gz",
+      "bytes": 470452633,
+      "mtime_ns": 1789338053147409935,
+      "inode": 50725378,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_07.json.gz",
+      "bytes": 419566592,
+      "mtime_ns": 1789335740120590762,
+      "inode": 50725353,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_58.json.gz",
+      "bytes": 427414326,
+      "mtime_ns": 1789344322812259157,
+      "inode": 50725416,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_56.json.gz",
+      "bytes": 425292297,
+      "mtime_ns": 1789344021850291201,
+      "inode": 50725414,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_46.json.gz",
+      "bytes": 358280024,
+      "mtime_ns": 1789342364842222078,
+      "inode": 50725404,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_57.json.gz",
+      "bytes": 386104954,
+      "mtime_ns": 1789344168816756677,
+      "inode": 50725415,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_26.json.gz",
+      "bytes": 436779911,
+      "mtime_ns": 1789339095084692177,
+      "inode": 50725384,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_16.json.gz",
+      "bytes": 640062685,
+      "mtime_ns": 1789337275071664018,
+      "inode": 50725374,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_00.json.gz",
+      "bytes": 430869937,
+      "mtime_ns": 1789334010374545457,
+      "inode": 50725309,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_21.json.gz",
+      "bytes": 421442976,
+      "mtime_ns": 1789338220799483431,
+      "inode": 50725379,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_05.json.gz",
+      "bytes": 436657801,
+      "mtime_ns": 1789335425677715584,
+      "inode": 50725343,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_01.json.gz",
+      "bytes": 481854943,
+      "mtime_ns": 1789334650031840703,
+      "inode": 50725310,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_52.json.gz",
+      "bytes": 434738655,
+      "mtime_ns": 1789343362518535903,
+      "inode": 50725410,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_38.json.gz",
+      "bytes": 401717708,
+      "mtime_ns": 1789341095641376269,
+      "inode": 50725396,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_40.json.gz",
+      "bytes": 431992040,
+      "mtime_ns": 1789341422078364289,
+      "inode": 50725398,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_28.json.gz",
+      "bytes": 463779050,
+      "mtime_ns": 1789339431479518395,
+      "inode": 50725386,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_37.json.gz",
+      "bytes": 408361712,
+      "mtime_ns": 1789340942779592335,
+      "inode": 50725395,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_29.json.gz",
+      "bytes": 434317365,
+      "mtime_ns": 1789339603244890106,
+      "inode": 50725387,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_45.json.gz",
+      "bytes": 414473542,
+      "mtime_ns": 1789342223618465414,
+      "inode": 50725403,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_34.json.gz",
+      "bytes": 447230791,
+      "mtime_ns": 1789340472208193472,
+      "inode": 50725392,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_43.json.gz",
+      "bytes": 404525483,
+      "mtime_ns": 1789341916211718924,
+      "inode": 50725401,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_35.json.gz",
+      "bytes": 436002065,
+      "mtime_ns": 1789340630065662451,
+      "inode": 50725393,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_11.json.gz",
+      "bytes": 409410633,
+      "mtime_ns": 1789336361095803917,
+      "inode": 50725369,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_22.json.gz",
+      "bytes": 451387190,
+      "mtime_ns": 1789338397374002878,
+      "inode": 50725380,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_53.json.gz",
+      "bytes": 408520440,
+      "mtime_ns": 1789343515049869676,
+      "inode": 50725411,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_44.json.gz",
+      "bytes": 437348573,
+      "mtime_ns": 1789342076022647204,
+      "inode": 50725402,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_32.json.gz",
+      "bytes": 437259439,
+      "mtime_ns": 1789340142225942971,
+      "inode": 50725390,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_12.json.gz",
+      "bytes": 497518391,
+      "mtime_ns": 1789336543237826046,
+      "inode": 50725370,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_41.json.gz",
+      "bytes": 440688574,
+      "mtime_ns": 1789341594827648837,
+      "inode": 50725399,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_39.json.gz",
+      "bytes": 411513331,
+      "mtime_ns": 1789341259360987518,
+      "inode": 50725397,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_49.json.gz",
+      "bytes": 439170407,
+      "mtime_ns": 1789342838128110296,
+      "inode": 50725407,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_03.json.gz",
+      "bytes": 451450577,
+      "mtime_ns": 1789335048408728847,
+      "inode": 50725332,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_14.json.gz",
+      "bytes": 449746974,
+      "mtime_ns": 1789336892799657881,
+      "inode": 50725372,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_51.json.gz",
+      "bytes": 466554997,
+      "mtime_ns": 1789343203924265281,
+      "inode": 50725409,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_17.json.gz",
+      "bytes": 673915131,
+      "mtime_ns": 1789337483024446557,
+      "inode": 50725375,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/passages_jsonl/msmarco_v2.1_doc_segmented_55.json.gz",
+      "bytes": 455367960,
+      "mtime_ns": 1789343862551807546,
+      "inode": 50725413,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-inputs/published_at.original.range",
+      "bytes": 1854067672,
+      "mtime_ns": 1795335157576572580,
+      "inode": 50725307,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-inputs/bench_group2.original.cat",
+      "bytes": 37860966,
+      "mtime_ns": 1795120231995162076,
+      "inode": 50725305,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/vector-inputs/meta.original.bin",
+      "bytes": 233969072,
+      "mtime_ns": 1794951880369098293,
+      "inode": 50725304,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/cascade256/prefix.bin",
+      "bytes": 8526471168,
+      "mtime_ns": 1794951879657080105,
+      "inode": 50725163,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/cascade256/meta.bin",
+      "bytes": 233969072,
+      "mtime_ns": 1795981387072321519,
+      "inode": 50725335,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/cascade256/suffix.bin",
+      "bytes": 11248111616,
+      "mtime_ns": 1794951879657080105,
+      "inode": 50725164,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/build_text.py",
+      "bytes": 32147,
+      "mtime_ns": 1795981233809747809,
+      "inode": 50725349,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db",
+      "bytes": 52461568,
+      "mtime_ns": 1795981264779661850,
+      "inode": 50725319,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db-wal",
+      "bytes": 9039312,
+      "mtime_ns": 1795981264845661666,
+      "inode": 50725321,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/build-entry-200k-attempt1.json",
+      "bytes": 1807,
+      "mtime_ns": 1795981264967661327,
+      "inode": 50725347,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db.build-sources.json",
+      "bytes": 262,
+      "mtime_ns": 1795981256895683743,
+      "inode": 50725320,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db.build-progress.json",
+      "bytes": 1226,
+      "mtime_ns": 1795981264890661541,
+      "inode": 50725323,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/builder-ready.json",
+      "bytes": 1136,
+      "mtime_ns": 1795981250711700910,
+      "inode": 50725351,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db.live.lock",
+      "bytes": 0,
+      "mtime_ns": 1795981256912683696,
+      "inode": 50725325,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/preservation-intent.json",
+      "bytes": 1499,
+      "mtime_ns": 1795981756022288981,
+      "inode": 50725346,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/build-200k-attempt1.log",
+      "bytes": 1500,
+      "mtime_ns": 1795981264974661308,
+      "inode": 50725348,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db-shm",
+      "bytes": 32768,
+      "mtime_ns": 1795981264865661611,
+      "inode": 50725322,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db.build-journal.jsonl",
+      "bytes": 44284,
+      "mtime_ns": 1795981264848661658,
+      "inode": 50725324,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/run_build_campaign.py",
+      "bytes": 26510,
+      "mtime_ns": 1795981242075724875,
+      "inode": 50725350,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db.build.lock",
+      "bytes": 0,
+      "mtime_ns": 1795981256841683893,
+      "inode": 50725317,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/preserved.json",
+      "bytes": 1524,
+      "mtime_ns": 1795981756023288979,
+      "inode": 50725352,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/failed-nul-pilot-attempt1/text.db.build-manifest.json",
+      "bytes": 42755,
+      "mtime_ns": 1795981256845683882,
+      "inode": 50725318,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata/published_at.valid8",
+      "bytes": 113520750,
+      "mtime_ns": 1795333906598770666,
+      "inode": 50725308,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata/field-2.u32",
+      "bytes": 454083000,
+      "mtime_ns": 1795119416199671358,
+      "inode": 50725301,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata/field-100.u32",
+      "bytes": 454083000,
+      "mtime_ns": 1795119418112625648,
+      "inode": 50725302,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata/published_at.i64",
+      "bytes": 908166000,
+      "mtime_ns": 1795333906597770676,
+      "inode": 50725306,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/columns/published_at.range",
+      "bytes": 1854067672,
+      "mtime_ns": 1795981387150321302,
+      "inode": 50725337,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/columns/bench_group2.cat",
+      "bytes": 37860966,
+      "mtime_ns": 1795981387133321349,
+      "inode": 50725336,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/columns/prefix-pages.bin",
+      "bytes": 16653352,
+      "mtime_ns": 1795981399197287713,
+      "inode": 50725338,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2-run.log",
+      "bytes": 652,
+      "mtime_ns": 1795892083049589445,
+      "inode": 50725064,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme-run.log",
+      "bytes": 1760,
+      "mtime_ns": 1795892231950290271,
+      "inode": 50725138,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/hardware.txt",
+      "bytes": 5231,
+      "mtime_ns": 1795891176657644647,
+      "inode": 50725063,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892231955290269,
+      "inode": 50725155,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892083050589441,
+      "inode": 50725137,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/filesystem.txt",
+      "bytes": 199,
+      "mtime_ns": 1795892083103589237,
+      "inode": 50725142,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/version.txt",
+      "bytes": 9,
+      "mtime_ns": 1795892083094589272,
+      "inode": 50725140,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/block-devices.txt",
+      "bytes": 990,
+      "mtime_ns": 1795892083110589210,
+      "inode": 50725143,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/summary.json",
+      "bytes": 1540,
+      "mtime_ns": 1795892231950290271,
+      "inode": 50725153,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/read-1M-qd32.json",
+      "bytes": 7944,
+      "mtime_ns": 1795892138632417919,
+      "inode": 50725148,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/mdstat.txt",
+      "bytes": 318,
+      "mtime_ns": 1795892083112589203,
+      "inode": 50725144,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/randread-64k-qd32.json",
+      "bytes": 7936,
+      "mtime_ns": 1795892208591306283,
+      "inode": 50725151,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/randread-4k-qd32.json",
+      "bytes": 7900,
+      "mtime_ns": 1795892231908290292,
+      "inode": 50725152,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892231954290269,
+      "inode": 50725154,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/randread-64k-qd1.json",
+      "bytes": 7871,
+      "mtime_ns": 1795892161955369090,
+      "inode": 50725149,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/read-1M-qd1.json",
+      "bytes": 7876,
+      "mtime_ns": 1795892115294479891,
+      "inode": 50725147,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/prepare.json",
+      "bytes": 7779,
+      "mtime_ns": 1795892091977556160,
+      "inode": 50725145,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/randread-64k-qd8.json",
+      "bytes": 7912,
+      "mtime_ns": 1795892185272332232,
+      "inode": 50725150,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/nvme/fio-disposable-8g.bin",
+      "bytes": 8589934592,
+      "mtime_ns": 1795892091918556373,
+      "inode": 50725146,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/05-compile-float.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892056285703866,
+      "inode": 50725100,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/02-python-dependencies.command",
+      "bytes": 124,
+      "mtime_ns": 1795891957112357178,
+      "inode": 50725075,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/03-build.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892054964710107,
+      "inode": 50725080,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/09-cascade-microbench.log",
+      "bytes": 463,
+      "mtime_ns": 1795892083007589607,
+      "inode": 50725128,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/03-build.log",
+      "bytes": 504897,
+      "mtime_ns": 1795892052624721314,
+      "inode": 50725079,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/00-affinity.command",
+      "bytes": 19,
+      "mtime_ns": 1795891956994358207,
+      "inode": 50725069,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/07-check-float.log",
+      "bytes": 76,
+      "mtime_ns": 1795892056472702988,
+      "inode": 50725107,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/01-inventory.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795891957107357222,
+      "inode": 50725074,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/06-check-integer.command",
+      "bytes": 80,
+      "mtime_ns": 1795892056291703838,
+      "inode": 50725101,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/06-check-integer.log",
+      "bytes": 87,
+      "mtime_ns": 1795892056400703326,
+      "inode": 50725103,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/02-python-dependencies.log",
+      "bytes": 26,
+      "mtime_ns": 1795891957295355584,
+      "inode": 50725076,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/01-inventory.log",
+      "bytes": 22212,
+      "mtime_ns": 1795891957107357222,
+      "inode": 50725073,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/run.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892083049589445,
+      "inode": 50725136,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/04-compile-integer.command",
+      "bytes": 127,
+      "mtime_ns": 1795892054970710078,
+      "inode": 50725084,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/04-compile-integer.log",
+      "bytes": 0,
+      "mtime_ns": 1795892054970710078,
+      "inode": 50725085,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/02-python-dependencies.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795891957341355184,
+      "inode": 50725077,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/08-kernel-tests.log",
+      "bytes": 517,
+      "mtime_ns": 1795892070141641810,
+      "inode": 50725110,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/08-kernel-tests.command",
+      "bytes": 220,
+      "mtime_ns": 1795892056479702955,
+      "inode": 50725109,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/03-build.command",
+      "bytes": 120,
+      "mtime_ns": 1795891957347355131,
+      "inode": 50725078,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/07-check-float.command",
+      "bytes": 78,
+      "mtime_ns": 1795892056406703298,
+      "inode": 50725105,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/05-compile-float.command",
+      "bytes": 127,
+      "mtime_ns": 1795892055540707381,
+      "inode": 50725089,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/05-compile-float.log",
+      "bytes": 0,
+      "mtime_ns": 1795892055541707376,
+      "inode": 50725091,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/09-cascade-microbench.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892083046589457,
+      "inode": 50725134,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/08-kernel-tests.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892070179641649,
+      "inode": 50725111,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/04-compile-integer.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892055535707405,
+      "inode": 50725088,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/00-affinity.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795891956998358172,
+      "inode": 50725071,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/00-affinity.log",
+      "bytes": 0,
+      "mtime_ns": 1795891956994358207,
+      "inode": 50725070,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/09-cascade-microbench.command",
+      "bytes": 201,
+      "mtime_ns": 1795892070187641615,
+      "inode": 50725112,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/06-check-integer.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892056401703321,
+      "inode": 50725104,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/stages.tsv",
+      "bytes": 644,
+      "mtime_ns": 1795892083048589449,
+      "inode": 50725068,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/01-inventory.command",
+      "bytes": 11,
+      "mtime_ns": 1795891957003358128,
+      "inode": 50725072,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/07-check-float.exit_code",
+      "bytes": 2,
+      "mtime_ns": 1795892056472702988,
+      "inode": 50725108,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/bin/check-float",
+      "bytes": 29440,
+      "mtime_ns": 1795892056282703880,
+      "inode": 50725106,
+      "device": 2305
+    },
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/results/avx2/bin/check-integer",
+      "bytes": 25128,
+      "mtime_ns": 1795892055533707414,
+      "inode": 50725102,
+      "device": 2305
+    }
+  ]
+}

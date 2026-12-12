@@ -20,6 +20,13 @@ def _copy(source, target):
     return {'size':target.stat().st_size,'sha256':digest.hexdigest()}
 
 
+def _inventory(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as stream:
+        while block:=stream.read(1024*1024):digest.update(block)
+    return {'size':path.stat().st_size,'sha256':digest.hexdigest()}
+
+
 def _sync_directory(path):
     fd=os.open(path,os.O_RDONLY|os.O_DIRECTORY)
     try:os.fsync(fd)
@@ -45,6 +52,12 @@ def create(index,destination):
     else:files.append((index.directory/'blocks.bin','index/blocks.bin'))
     required=sum(p.stat().st_size for p,_ in files)
     if index.live:required+=(index.live_dir/'live.log').stat().st_size
+    base_tags=index.live and (index.live_dir/'base-tags.bin').exists()
+    if base_tags:required+=(index.live_dir/'base-tags.bin').stat().st_size
+    ordered=dict(getattr(index,'ordered_fields',{}))
+    if ordered:
+        if not index.live:raise ValueError('Ordered metadata requires live storage')
+        required+=(index.live_dir/'ordered-fields.json').stat().st_size
     destination.parent.mkdir(parents=True,exist_ok=True)
     if shutil.disk_usage(destination.parent).free<required+16*1024*1024:
         raise OSError('Insufficient free space for a full independent backup')
@@ -52,16 +65,20 @@ def create(index,destination):
     manifest={'format':'fissiondb-backup-v1','residual':index.residual_dir is not None,
               'live':index.live,'int8':index.int8,'files':{}}
     if index.fission:manifest['fission']=True
+    if ordered:manifest['ordered_fields']=ordered
+    if base_tags:manifest['base_tags']=True
     if index.live:
         live=destination/'live';live.mkdir()
         index.snapshot_live(live)
-        path=live/'live.log';digest=hashlib.sha256()
-        with path.open('rb') as f:
-            while block:=f.read(1024*1024):digest.update(block)
-        manifest['files']['live/live.log']={'size':path.stat().st_size,'sha256':digest.hexdigest()}
+        manifest['files']['live/live.log']=_inventory(live/'live.log')
+        if base_tags:
+            manifest['files']['live/base-tags.bin']=_inventory(live/'base-tags.bin')
         if index.fission:
             path=live/'fission.config'
             manifest['files']['live/fission.config']={'size':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+        if ordered:
+            path=live/'ordered-fields.json'
+            manifest['files']['live/ordered-fields.json']={'size':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
     for source,name in files:
         manifest['files'][name]=_copy(source,destination/name)
     manifest['float_specs']={k:v.decimals for k,v in index.float_specs.items()}
@@ -77,10 +94,29 @@ def restore(source,destination):
     expected={'index/meta.txt','index/anchors.bin','index/offs.bin','index/scale.bin','base.f16bin'}
     expected.update({'residual/residual.meta','residual/res512.bin'} if manifest['residual'] else {'index/blocks.bin'})
     if manifest['live']:expected.add('live/live.log')
+    if manifest.get('base_tags'):
+        if manifest['base_tags'] is not True or not manifest['live']:
+            raise ValueError('Invalid base metadata backup')
+        expected.add('live/base-tags.bin')
     if manifest.get('fission'):
         if not manifest['live'] or not manifest['residual']:raise ValueError('Invalid fission backup')
         expected.add('live/fission.config')
+    from ._ordered_meta import schema
+    ordered=schema(manifest.get('ordered_fields',{}))
+    if ordered:
+        if not manifest['live']:raise ValueError('Ordered metadata requires a live backup')
+        expected.add('live/ordered-fields.json')
     if set(manifest['files'])!=expected:raise ValueError('Invalid backup inventory')
+    if ordered:
+        ordered_path=source/'live/ordered-fields.json'
+        if ordered_path.is_symlink() or source not in ordered_path.resolve().parents:
+            raise ValueError('Invalid ordered metadata schema path')
+        if ordered_path.stat().st_size>64*1024:
+            raise ValueError('Ordered metadata schema is too large')
+        record=json.loads(ordered_path.read_text(encoding='utf-8'))
+        if (not isinstance(record,dict) or set(record)!={'format','fields'} or
+                record['format']!='fissiondb-anchor-ordered-v1' or schema(record['fields'])!=ordered):
+            raise ValueError('Ordered metadata schema differs from backup manifest')
     required=sum(v['size'] for v in manifest['files'].values())
     destination.parent.mkdir(parents=True,exist_ok=True)
     if required<0 or shutil.disk_usage(destination.parent).free<required+16*1024*1024:
@@ -93,6 +129,6 @@ def restore(source,destination):
         if _copy(original,destination/name)!=metadata:raise OSError('Backup checksum mismatch: '+name)
     _publish(destination,manifest)
     from .metatypes import FloatSpec
-    return {'int8':manifest['int8'],'float_specs':{k:FloatSpec(v) for k,v in manifest.get('float_specs',{}).items()},'directory':destination/'index','base_path':destination/'base.f16bin',
+    return {'int8':manifest['int8'],'ordered_fields':ordered or None,'float_specs':{k:FloatSpec(v) for k,v in manifest.get('float_specs',{}).items()},'directory':destination/'index','base_path':destination/'base.f16bin',
             'residual_dir':destination/'residual' if manifest['residual'] else None,
             'live_dir':destination/'live' if manifest['live'] else None}

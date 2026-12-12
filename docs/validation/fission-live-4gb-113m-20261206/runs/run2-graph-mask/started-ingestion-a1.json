@@ -1,0 +1,19 @@
+{
+  "unit": "fission-live4gb113m-run2-graph-mask-ingestion-20261206-a1.service",
+  "properties": {
+    "MainPID": "3381137",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:52:19 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-live4gb113m-run2-graph-mask-ingestion-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "ece67e0fc59443889e10fffe432e8827"
+  }
+}

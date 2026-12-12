@@ -1,0 +1,2986 @@
+{
+  "audit_status": "passed",
+  "created_utc": "2026-12-01T10:53:36.772750+00:00",
+  "scope": "Completed GB10-only artifact audit: 256 validation measurements, 64 unique held-out queries, four retained/evicted/evicted/retained passes on the full 113520750 corpus. No database access, new benchmark, or retuning. No Scaleway comparison.",
+  "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "documents": 113520750,
+  "dimensions": 1024,
+  "machine": "dgx",
+  "validation_measurements": 256,
+  "unique_validation_queries": 64,
+  "calibration_queries_disjoint": 16,
+  "passes": [
+    "retained-a",
+    "evicted-a",
+    "evicted-b",
+    "retained-b"
+  ],
+  "configuration": {
+    "probes": 6144,
+    "pool": 4000,
+    "rerank": 400,
+    "top_k": 10,
+    "rank_window": 100,
+    "lexical_window": 100,
+    "rank_constant": 60
+  },
+  "reused_audits": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-lexical-oracle-audit-20261201.json",
+      "sha256": "5b5cbb6d2025f948e06fb6db343335914de9d66ddd05ff560b9dcd53410760f0"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-calibration-freeze-audit-20261201.json",
+      "sha256": "50ebcb801cacfbbf03c39b27d8367d0b81fd04f93285489ed8c34491a934eb3f"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-validation-retained-a-audit-20261201.json",
+      "sha256": "eba5cf5b8a262c766adaf0b131ce6f86ff91033053d05ad42144a06292affca8"
+    }
+  ],
+  "checks": {
+    "all_four_reports_and_exit_zero_complete": true,
+    "full_gb10_report_parsed_and_matched_to_all_pass_reports": true,
+    "full_report_hash_matches_wrapper_state": true,
+    "ready_oracle_calibration_freeze_signatures_unchanged": true,
+    "unique64_validation_ids_per_pass_disjoint_calibration16": true,
+    "same_config_predicates_eligible_sets": true,
+    "all_three_branch_ids_and_scores_identical_between_passes": true,
+    "all_eight_vector_WORK_counters_identical_between_passes": true,
+    "lexical_exact_against_existing_local_fts5_oracle": true,
+    "actual_rrf_independently_recomputed": true,
+    "dense_recall_rrf_agreement_independently_recomputed": true,
+    "exactflags_all_true": true,
+    "four_fresh_1GB_cgroups_no_swap_cpu5": true,
+    "oom_events_zero_all_snapshots": true,
+    "no_busy_competitor_detected": true,
+    "recognized_heavy_processes_only_own_worker": true,
+    "odirect_vector_descriptors": true
+  },
+  "work_fields": [
+    "stage1_reads",
+    "stage1_bytes",
+    "stage1_scored",
+    "stage2_reads",
+    "stage2_bytes",
+    "stage2_scored",
+    "rerank_reads",
+    "rerank_bytes"
+  ],
+  "per_pass": {
+    "retained-a": {
+      "queries": 64,
+      "regime": "retained",
+      "dense_recall_at_10": 0.98125,
+      "dense_recall_at_100": 0.9084375,
+      "rrf_agreement_at_10": 0.9421875,
+      "median_ms": 31209.263499011286,
+      "p95_ms": 37942.013705993304,
+      "rss_peak_bytes": 523821056,
+      "cgroup_peak_bytes": 999997440,
+      "memory_event_deltas": {
+        "low": 0,
+        "high": 0,
+        "max": 1054114,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "opening": {
+        "verification_seconds": 3.887869175989181,
+        "initial_eviction_seconds": 0.07204559299862012,
+        "text_seconds": 0.0020231659873388708,
+        "explain_seconds": 0.00020534801296889782,
+        "cascade_seconds": 0.4674387839913834,
+        "native_initialization_seconds": 0.004430578992469236
+      },
+      "per_request_eviction_ms_sum": 0.0
+    },
+    "evicted-a": {
+      "queries": 64,
+      "regime": "evicted",
+      "dense_recall_at_10": 0.98125,
+      "dense_recall_at_100": 0.9084375,
+      "rrf_agreement_at_10": 0.9421875,
+      "median_ms": 31002.953380491817,
+      "p95_ms": 37880.73416700354,
+      "rss_peak_bytes": 523808768,
+      "cgroup_peak_bytes": 999997440,
+      "memory_event_deltas": {
+        "low": 0,
+        "high": 0,
+        "max": 932400,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "opening": {
+        "verification_seconds": 3.8488864870159887,
+        "initial_eviction_seconds": 0.12104761399677955,
+        "text_seconds": 0.0038247909978963435,
+        "explain_seconds": 0.00021203301730565727,
+        "cascade_seconds": 0.45163307499024086,
+        "native_initialization_seconds": 0.0043477219878695905
+      },
+      "per_request_eviction_ms_sum": 3745.186487096362
+    },
+    "evicted-b": {
+      "queries": 64,
+      "regime": "evicted",
+      "dense_recall_at_10": 0.98125,
+      "dense_recall_at_100": 0.9084375,
+      "rrf_agreement_at_10": 0.9421875,
+      "median_ms": 31044.988342997385,
+      "p95_ms": 37849.91140800412,
+      "rss_peak_bytes": 523788288,
+      "cgroup_peak_bytes": 999997440,
+      "memory_event_deltas": {
+        "low": 0,
+        "high": 0,
+        "max": 932178,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "opening": {
+        "verification_seconds": 3.8889222780126147,
+        "initial_eviction_seconds": 0.12350553899887018,
+        "text_seconds": 0.003904993995092809,
+        "explain_seconds": 0.00020720099564641714,
+        "cascade_seconds": 0.4435445840063039,
+        "native_initialization_seconds": 0.004388723988085985
+      },
+      "per_request_eviction_ms_sum": 3461.0277789470274
+    },
+    "retained-b": {
+      "queries": 64,
+      "regime": "retained",
+      "dense_recall_at_10": 0.98125,
+      "dense_recall_at_100": 0.9084375,
+      "rrf_agreement_at_10": 0.9421875,
+      "median_ms": 31253.954616506235,
+      "p95_ms": 37902.68417497282,
+      "rss_peak_bytes": 523821056,
+      "cgroup_peak_bytes": 999997440,
+      "memory_event_deltas": {
+        "low": 0,
+        "high": 0,
+        "max": 1044762,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "opening": {
+        "verification_seconds": 3.8944343040056992,
+        "initial_eviction_seconds": 0.1251548030122649,
+        "text_seconds": 0.0039726049872115254,
+        "explain_seconds": 0.00021625598310492933,
+        "cascade_seconds": 0.47362543499912135,
+        "native_initialization_seconds": 0.004448302002856508
+      },
+      "per_request_eviction_ms_sum": 0.0
+    }
+  },
+  "concurrency": {
+    "retained-a": {
+      "samples": 139,
+      "busy_samples": 0,
+      "matching_only_own_worker": true,
+      "unreadable_or_exited_observations": [
+        {
+          "unix": 1796114473.196559,
+          "count": 1
+        },
+        {
+          "unix": 1796114969.3823702,
+          "count": 1
+        },
+        {
+          "unix": 1796115480.5953596,
+          "count": 1
+        },
+        {
+          "unix": 1796115886.557108,
+          "count": 1
+        }
+      ],
+      "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+    },
+    "evicted-a": {
+      "samples": 138,
+      "busy_samples": 0,
+      "matching_only_own_worker": true,
+      "unreadable_or_exited_observations": [
+        {
+          "unix": 1796116713.6613977,
+          "count": 2
+        },
+        {
+          "unix": 1796117089.567163,
+          "count": 1
+        },
+        {
+          "unix": 1796117119.6333563,
+          "count": 1
+        }
+      ],
+      "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+    },
+    "evicted-b": {
+      "samples": 138,
+      "busy_samples": 0,
+      "matching_only_own_worker": true,
+      "unreadable_or_exited_observations": [
+        {
+          "unix": 1796118262.4597366,
+          "count": 1
+        },
+        {
+          "unix": 1796118307.574371,
+          "count": 1
+        },
+        {
+          "unix": 1796118487.9988878,
+          "count": 1
+        },
+        {
+          "unix": 1796118863.9268985,
+          "count": 1
+        },
+        {
+          "unix": 1796118878.9596002,
+          "count": 1
+        },
+        {
+          "unix": 1796119495.4475253,
+          "count": 1
+        },
+        {
+          "unix": 1796119585.654383,
+          "count": 1
+        },
+        {
+          "unix": 1796119600.700085,
+          "count": 1
+        },
+        {
+          "unix": 1796119675.911722,
+          "count": 1
+        },
+        {
+          "unix": 1796119976.6466572,
+          "count": 2
+        }
+      ],
+      "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+    },
+    "retained-b": {
+      "samples": 139,
+      "busy_samples": 0,
+      "matching_only_own_worker": true,
+      "unreadable_or_exited_observations": [
+        {
+          "unix": 1796120638.3455582,
+          "count": 1
+        },
+        {
+          "unix": 1796120848.8401935,
+          "count": 1
+        },
+        {
+          "unix": 1796121164.599114,
+          "count": 1
+        },
+        {
+          "unix": 1796121435.2541168,
+          "count": 1
+        },
+        {
+          "unix": 1796121660.818112,
+          "count": 1
+        },
+        {
+          "unix": 1796122141.9791293,
+          "count": 3
+        }
+      ],
+      "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+    }
+  },
+  "quality": {
+    "dense_recall_at_10": 0.98125,
+    "dense_recall_at_100": 0.9084375,
+    "rrf_agreement_at_10": 0.9421875,
+    "target": 0.95,
+    "dense_target_passed": true,
+    "rrf_target_passed": false,
+    "note": "Integrity PASS is separate from target attainment: RRF validation agreement is below 0.95 on every pass; no validation retuning."
+  },
+  "postmeasurement_orchestration": {
+    "original_controller_resume": {
+      "returncode": 5,
+      "stderr": "Failed to start fission-hybrid113m-search-campaign-20261129-retry1.service: Unit fission-hybrid113m-search-campaign-20261129-retry1.service not found.\n",
+      "unix": 1796122322.4401925
+    },
+    "note": "The original controller resume failed after all four successful measurement units and after the complete GB10 report was saved. This is separate from measurement integrity; repair is handled by the parent and no worker was relaunched by this audit."
+  },
+  "per_query_recomputed": [
+    {
+      "pass": "retained-a",
+      "query_id": "1052210",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2005861",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2039513",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1114847",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3100856",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.58,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2032626",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "964837",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2002146",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.96,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2034676",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3055822",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1111577",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.76,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3100594",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "891781",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3065726",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3020401",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.61,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1106986",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.88,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2029269",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1109194",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2052583",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "292792",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3100533",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "629937",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2036404",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3100325",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1104024",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "917605",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2051304",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2048377",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3100282",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "717323",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "276356",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2055737",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2010280",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2010057",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3021100",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1104049",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "252915",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2037251",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2034771",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "67637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "576538",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1120094",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1135564",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3089840",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.78,
+      "rrf_agreement_at_10": 0.5
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1130665",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2048830",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1133169",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3100335",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "315378",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "126670",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.77,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1119637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "1103153",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.66,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2055211",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2040518",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3071509",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3100302",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2012431",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3002409",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3015502",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "693059",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.8,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "332000",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "3081968",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.73,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "2006929",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-a",
+      "query_id": "323347",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1052210",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2005861",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2039513",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1114847",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3100856",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.58,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2032626",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "964837",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2002146",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.96,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2034676",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3055822",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1111577",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.76,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3100594",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "891781",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3065726",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3020401",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.61,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1106986",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.88,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2029269",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1109194",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2052583",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "292792",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3100533",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "629937",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2036404",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3100325",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1104024",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "917605",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2051304",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2048377",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3100282",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "717323",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "276356",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2055737",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2010280",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2010057",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3021100",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1104049",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "252915",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2037251",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2034771",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "67637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "576538",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1120094",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1135564",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3089840",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.78,
+      "rrf_agreement_at_10": 0.5
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1130665",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2048830",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1133169",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3100335",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "315378",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "126670",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.77,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1119637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "1103153",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.66,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2055211",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2040518",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3071509",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3100302",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2012431",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3002409",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3015502",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "693059",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.8,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "332000",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "3081968",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.73,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "2006929",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-a",
+      "query_id": "323347",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1052210",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2005861",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2039513",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1114847",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3100856",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.58,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2032626",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "964837",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2002146",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.96,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2034676",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3055822",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1111577",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.76,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3100594",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "891781",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3065726",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3020401",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.61,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1106986",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.88,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2029269",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1109194",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2052583",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "292792",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3100533",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "629937",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2036404",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3100325",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1104024",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "917605",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2051304",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2048377",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3100282",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "717323",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "276356",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2055737",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2010280",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2010057",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3021100",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1104049",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "252915",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2037251",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2034771",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "67637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "576538",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1120094",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1135564",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3089840",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.78,
+      "rrf_agreement_at_10": 0.5
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1130665",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2048830",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1133169",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3100335",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "315378",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "126670",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.77,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1119637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "1103153",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.66,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2055211",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2040518",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3071509",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3100302",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2012431",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3002409",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3015502",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "693059",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.8,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "332000",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "3081968",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.73,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "2006929",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "evicted-b",
+      "query_id": "323347",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1052210",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2005861",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2039513",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1114847",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3100856",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.58,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2032626",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "964837",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2002146",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.96,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2034676",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3055822",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1111577",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.76,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3100594",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "891781",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3065726",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3020401",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.61,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1106986",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.88,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2029269",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1109194",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2052583",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "292792",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3100533",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.91,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "629937",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2036404",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3100325",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1104024",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "917605",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2051304",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2048377",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3100282",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "717323",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "276356",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2055737",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.92,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2010280",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2010057",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.87,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3021100",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1104049",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "252915",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2037251",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2034771",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.86,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "67637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "576538",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1120094",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1135564",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3089840",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.78,
+      "rrf_agreement_at_10": 0.5
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1130665",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2048830",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1133169",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.95,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3100335",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "315378",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "126670",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.77,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1119637",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "1103153",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.66,
+      "rrf_agreement_at_10": 0.7
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2055211",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.99,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2040518",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.83,
+      "rrf_agreement_at_10": 0.8
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3071509",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 1.0,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3100302",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.98,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2012431",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.89,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3002409",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.97,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3015502",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.9,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "693059",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.8,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "332000",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.93,
+      "rrf_agreement_at_10": 1.0
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "3081968",
+      "dense_recall_at_10": 0.9,
+      "dense_recall_at_100": 0.73,
+      "rrf_agreement_at_10": 0.6
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "2006929",
+      "dense_recall_at_10": 0.8,
+      "dense_recall_at_100": 0.81,
+      "rrf_agreement_at_10": 0.9
+    },
+    {
+      "pass": "retained-b",
+      "query_id": "323347",
+      "dense_recall_at_10": 1.0,
+      "dense_recall_at_100": 0.94,
+      "rrf_agreement_at_10": 0.9
+    }
+  ],
+  "controller_phases": {
+    "retained-a": {
+      "status": "complete",
+      "spec": {
+        "kind": "validation",
+        "name": "retained-a",
+        "attempt": 1,
+        "output": "/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1",
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1/report.json",
+        "memory_bytes": 1000000000,
+        "split": "validation",
+        "regime": "retained",
+        "configuration": {
+          "probes": 6144,
+          "pool": 4000,
+          "rerank": 400,
+          "top_k": 10,
+          "rank_window": 100,
+          "lexical_window": 100,
+          "rank_constant": 60
+        }
+      },
+      "unit": "fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service",
+      "oracle": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json",
+      "concurrency_before": {
+        "unix": 1796114052.1067176,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "launch_returncode": 0,
+      "launch_stderr": "Running as unit: fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service; invocation ID: 3c7b440f3ba64b7ab9847372c6c31ff5\n",
+      "last_unit": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "575100800000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "3c7b440f3ba64b7ab9847372c6c31ff5"
+      },
+      "last_concurrency": {
+        "unix": 1796116127.1287904,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "memory_event_evidence": "hash-verified final in-process snapshot; systemd cgroup removed after exit",
+      "result_sha256": "801befe642c7b165c89662de6a13a21367ad917a76a0cf2ef423b484e9025b8d",
+      "raw_sha256": "f46dbc1c3442a0b6b9018a5343906d4d845145abc9c35bf716e2e4e72f763ed3",
+      "entry": {
+        "machine": "dgx",
+        "unit": "fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service",
+        "pid": 3755884,
+        "invocation_id": "3c7b440f3ba64b7ab9847372c6c31ff5",
+        "ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+        "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+        "spec": {
+          "kind": "validation",
+          "name": "retained-a",
+          "attempt": 1,
+          "output": "/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1",
+          "report": "/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1/report.json",
+          "memory_bytes": 1000000000,
+          "split": "validation",
+          "regime": "retained",
+          "configuration": {
+            "probes": 6144,
+            "pool": 4000,
+            "rerank": 400,
+            "top_k": 10,
+            "rank_window": 100,
+            "lexical_window": 100,
+            "rank_constant": 60
+          }
+        },
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service",
+        "cgroup_initial": {
+          "memory.max": "999997440",
+          "memory.swap.max": "0",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+        },
+        "concurrency_initial": {
+          "unix": 1796114052.21132,
+          "services": [
+            {
+              "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "MainPID": "1641293",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "MainPID": "3530586",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service",
+              "MainPID": "3755884",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py --exec-worker --machine dgx --unit fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service --ready-sha 5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0 --spec-json {\"kind\":\"validation\",\"name\":\"retained-a\",\"attempt\":1,\"output\":\"/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1\",\"report\":\"/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1/report.json\",\"memory_bytes\":1000000000,\"split\":\"validation\",\"regime\":\"retained\",\"configuration\":{\"probes\":6144,\"pool\":4000,\"rerank\":400,\"top_k\":10,\"rank_window\":100,\"lexical_window\":100,\"rank_constant\":60}} --oracle /home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json ; ignore_errors=no ; start_time=[Tue 2026-12-01 09:34:12 CET] ; stop_time=[n/a] ; pid=3755884 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service",
+              "SubState": "running"
+            }
+          ],
+          "matching_processes": [],
+          "busy": [],
+          "unreadable_or_exited_processes": 0,
+          "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+        },
+        "started_unix": 1796114052.2114491
+      },
+      "service_final": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "575100800000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "3c7b440f3ba64b7ab9847372c6c31ff5"
+      },
+      "completed_unix": 1796116127.175699
+    },
+    "evicted-a": {
+      "status": "complete",
+      "spec": {
+        "kind": "validation",
+        "name": "evicted-a",
+        "attempt": 1,
+        "output": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1",
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1/report.json",
+        "memory_bytes": 1000000000,
+        "split": "validation",
+        "regime": "evicted",
+        "configuration": {
+          "probes": 6144,
+          "pool": 4000,
+          "rerank": 400,
+          "top_k": 10,
+          "rank_window": 100,
+          "lexical_window": 100,
+          "rank_constant": 60
+        }
+      },
+      "unit": "fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service",
+      "oracle": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json",
+      "concurrency_before": {
+        "unix": 1796116127.1996524,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "launch_returncode": 0,
+      "launch_stderr": "Running as unit: fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service; invocation ID: 65ac46b8c5434951af2418c788fb75a9\n",
+      "last_unit": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "566070465000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "65ac46b8c5434951af2418c788fb75a9"
+      },
+      "last_concurrency": {
+        "unix": 1796118187.1845875,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "memory_event_evidence": "hash-verified final in-process snapshot; systemd cgroup removed after exit",
+      "result_sha256": "7680e1a46a28839f5cba4ac25d0a9bc05fc84a0fe952d6846d0a45cc47776f30",
+      "raw_sha256": "caddd031e8997498b3f7d9213e635b7d6460f4b033deee04dfe9162a08db7b6e",
+      "entry": {
+        "machine": "dgx",
+        "unit": "fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service",
+        "pid": 3855212,
+        "invocation_id": "65ac46b8c5434951af2418c788fb75a9",
+        "ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+        "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+        "spec": {
+          "kind": "validation",
+          "name": "evicted-a",
+          "attempt": 1,
+          "output": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1",
+          "report": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1/report.json",
+          "memory_bytes": 1000000000,
+          "split": "validation",
+          "regime": "evicted",
+          "configuration": {
+            "probes": 6144,
+            "pool": 4000,
+            "rerank": 400,
+            "top_k": 10,
+            "rank_window": 100,
+            "lexical_window": 100,
+            "rank_constant": 60
+          }
+        },
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service",
+        "cgroup_initial": {
+          "memory.max": "999997440",
+          "memory.swap.max": "0",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+        },
+        "concurrency_initial": {
+          "unix": 1796116127.299806,
+          "services": [
+            {
+              "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "MainPID": "1641293",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "MainPID": "3530586",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service",
+              "MainPID": "3855212",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py --exec-worker --machine dgx --unit fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service --ready-sha 5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0 --spec-json {\"kind\":\"validation\",\"name\":\"evicted-a\",\"attempt\":1,\"output\":\"/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1\",\"report\":\"/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1/report.json\",\"memory_bytes\":1000000000,\"split\":\"validation\",\"regime\":\"evicted\",\"configuration\":{\"probes\":6144,\"pool\":4000,\"rerank\":400,\"top_k\":10,\"rank_window\":100,\"lexical_window\":100,\"rank_constant\":60}} --oracle /home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json ; ignore_errors=no ; start_time=[Tue 2026-12-01 10:08:47 CET] ; stop_time=[n/a] ; pid=3855212 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service",
+              "SubState": "running"
+            }
+          ],
+          "matching_processes": [],
+          "busy": [],
+          "unreadable_or_exited_processes": 0,
+          "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+        },
+        "started_unix": 1796116127.2999222
+      },
+      "service_final": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "566070465000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "65ac46b8c5434951af2418c788fb75a9"
+      },
+      "completed_unix": 1796118187.1926122
+    },
+    "evicted-b": {
+      "status": "complete",
+      "spec": {
+        "kind": "validation",
+        "name": "evicted-b",
+        "attempt": 1,
+        "output": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1",
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1/report.json",
+        "memory_bytes": 1000000000,
+        "split": "validation",
+        "regime": "evicted",
+        "configuration": {
+          "probes": 6144,
+          "pool": 4000,
+          "rerank": 400,
+          "top_k": 10,
+          "rank_window": 100,
+          "lexical_window": 100,
+          "rank_constant": 60
+        }
+      },
+      "unit": "fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service",
+      "oracle": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json",
+      "concurrency_before": {
+        "unix": 1796118187.2165573,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "launch_returncode": 0,
+      "launch_stderr": "Running as unit: fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service; invocation ID: 194c3f8d7a694b2d9d040afe43556928\n",
+      "last_unit": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "564502676000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "194c3f8d7a694b2d9d040afe43556928"
+      },
+      "last_concurrency": {
+        "unix": 1796120247.2774632,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "memory_event_evidence": "hash-verified final in-process snapshot; systemd cgroup removed after exit",
+      "result_sha256": "df3d8a2f8d014d25df7013b430e042fa68f586b603257cee59219dad3a4ed8b5",
+      "raw_sha256": "d0954818b7aed0c00e46884ffcfa0e1c36efc0e2bc00f7f21d7a66e98ddc124f",
+      "entry": {
+        "machine": "dgx",
+        "unit": "fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service",
+        "pid": 3953792,
+        "invocation_id": "194c3f8d7a694b2d9d040afe43556928",
+        "ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+        "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+        "spec": {
+          "kind": "validation",
+          "name": "evicted-b",
+          "attempt": 1,
+          "output": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1",
+          "report": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1/report.json",
+          "memory_bytes": 1000000000,
+          "split": "validation",
+          "regime": "evicted",
+          "configuration": {
+            "probes": 6144,
+            "pool": 4000,
+            "rerank": 400,
+            "top_k": 10,
+            "rank_window": 100,
+            "lexical_window": 100,
+            "rank_constant": 60
+          }
+        },
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service",
+        "cgroup_initial": {
+          "memory.max": "999997440",
+          "memory.swap.max": "0",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+        },
+        "concurrency_initial": {
+          "unix": 1796118187.3138301,
+          "services": [
+            {
+              "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "MainPID": "1641293",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "MainPID": "3530586",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service",
+              "MainPID": "3953792",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py --exec-worker --machine dgx --unit fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service --ready-sha 5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0 --spec-json {\"kind\":\"validation\",\"name\":\"evicted-b\",\"attempt\":1,\"output\":\"/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1\",\"report\":\"/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1/report.json\",\"memory_bytes\":1000000000,\"split\":\"validation\",\"regime\":\"evicted\",\"configuration\":{\"probes\":6144,\"pool\":4000,\"rerank\":400,\"top_k\":10,\"rank_window\":100,\"lexical_window\":100,\"rank_constant\":60}} --oracle /home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json ; ignore_errors=no ; start_time=[Tue 2026-12-01 10:43:07 CET] ; stop_time=[n/a] ; pid=3953792 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service",
+              "SubState": "running"
+            }
+          ],
+          "matching_processes": [],
+          "busy": [],
+          "unreadable_or_exited_processes": 0,
+          "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+        },
+        "started_unix": 1796118187.3139431
+      },
+      "service_final": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "564502676000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "194c3f8d7a694b2d9d040afe43556928"
+      },
+      "completed_unix": 1796120247.286045
+    },
+    "retained-b": {
+      "status": "complete",
+      "spec": {
+        "kind": "validation",
+        "name": "retained-b",
+        "attempt": 1,
+        "output": "/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1",
+        "report": "/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1/report.json",
+        "memory_bytes": 1000000000,
+        "split": "validation",
+        "regime": "retained",
+        "configuration": {
+          "probes": 6144,
+          "pool": 4000,
+          "rerank": 400,
+          "top_k": 10,
+          "rank_window": 100,
+          "lexical_window": 100,
+          "rank_constant": 60
+        }
+      },
+      "unit": "fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service",
+      "oracle": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json",
+      "concurrency_before": {
+        "unix": 1796120247.3079069,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "launch_returncode": 0,
+      "launch_stderr": "Running as unit: fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service; invocation ID: 33b05efbb2384d2b8e2b697090191d98\n",
+      "last_unit": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "569718804000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "33b05efbb2384d2b8e2b697090191d98"
+      },
+      "last_concurrency": {
+        "unix": 1796122322.4212325,
+        "services": [
+          {
+            "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "MainPID": "1641293",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+            "SubState": "running"
+          },
+          {
+            "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "MainPID": "3530586",
+            "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+            "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+            "SubState": "running"
+          }
+        ],
+        "matching_processes": [],
+        "busy": [],
+        "unreadable_or_exited_processes": 0,
+        "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+      },
+      "memory_event_evidence": "hash-verified final in-process snapshot; systemd cgroup removed after exit",
+      "result_sha256": "49eddf023222a19e534a94eb244282520236bcc3f6832f5249a6f6fb4e72eed1",
+      "raw_sha256": "7928f301e84a14530ac3e221f921786742c147defb098f399b0a278053178c02",
+      "entry": {
+        "machine": "dgx",
+        "unit": "fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service",
+        "pid": 4052227,
+        "invocation_id": "33b05efbb2384d2b8e2b697090191d98",
+        "ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+        "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+        "spec": {
+          "kind": "validation",
+          "name": "retained-b",
+          "attempt": 1,
+          "output": "/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1",
+          "report": "/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1/report.json",
+          "memory_bytes": 1000000000,
+          "split": "validation",
+          "regime": "retained",
+          "configuration": {
+            "probes": 6144,
+            "pool": 4000,
+            "rerank": 400,
+            "top_k": 10,
+            "rank_window": 100,
+            "lexical_window": 100,
+            "rank_constant": 60
+          }
+        },
+        "cgroup_path": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service",
+        "cgroup_initial": {
+          "memory.max": "999997440",
+          "memory.swap.max": "0",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+        },
+        "concurrency_initial": {
+          "unix": 1796120247.4041085,
+          "services": [
+            {
+              "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "MainPID": "1641293",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "MainPID": "3530586",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[n/a] ; pid=3530586 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-gb10-first-20261201-retry1.service",
+              "SubState": "running"
+            },
+            {
+              "unit": "fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service",
+              "MainPID": "4052227",
+              "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py --exec-worker --machine dgx --unit fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service --ready-sha 5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0 --spec-json {\"kind\":\"validation\",\"name\":\"retained-b\",\"attempt\":1,\"output\":\"/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1\",\"report\":\"/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1/report.json\",\"memory_bytes\":1000000000,\"split\":\"validation\",\"regime\":\"retained\",\"configuration\":{\"probes\":6144,\"pool\":4000,\"rerank\":400,\"top_k\":10,\"rank_window\":100,\"lexical_window\":100,\"rank_constant\":60}} --oracle /home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json ; ignore_errors=no ; start_time=[Tue 2026-12-01 11:17:27 CET] ; stop_time=[n/a] ; pid=4052227 ; code=(null) ; status=0/0 }",
+              "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service",
+              "SubState": "running"
+            }
+          ],
+          "matching_processes": [],
+          "busy": [],
+          "unreadable_or_exited_processes": 0,
+          "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+        },
+        "started_unix": 1796120247.4042196
+      },
+      "service_final": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryPeak": "999997440",
+        "CPUUsageNSec": "569718804000",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "33b05efbb2384d2b8e2b697090191d98"
+      },
+      "completed_unix": 1796122322.4293718
+    }
+  },
+  "gb10_report_sha256": "60eb5f9637df7629336d66ea71e78696a2bff945117e641f18f0441d6931c176",
+  "artifacts": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-state-dgx.json",
+      "sha256": "37e4c7d78f0ac47fedb7b047e10a05ee3d78e026e8663c2d017f76538ca7e4f4",
+      "bytes": 91232
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-gb10-report.json",
+      "sha256": "60eb5f9637df7629336d66ea71e78696a2bff945117e641f18f0441d6931c176",
+      "bytes": 290220
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-gb10-first.json",
+      "sha256": "2a96f7e8f3cab950fc311519820634b9de0d5679712d24dd8e3ffd2e41d744cc",
+      "bytes": 997
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-lexical-oracle-audit-20261201.json",
+      "sha256": "5b5cbb6d2025f948e06fb6db343335914de9d66ddd05ff560b9dcd53410760f0",
+      "bytes": 14074
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-calibration-freeze-audit-20261201.json",
+      "sha256": "50ebcb801cacfbbf03c39b27d8367d0b81fd04f93285489ed8c34491a934eb3f",
+      "bytes": 18834
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-validation-retained-a-audit-20261201.json",
+      "sha256": "eba5cf5b8a262c766adaf0b131ce6f86ff91033053d05ad42144a06292affca8",
+      "bytes": 36437
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-ready.json",
+      "sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+      "bytes": 15970
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py",
+      "sha256": "1f5b521e4837de4c5263cb41ab19345fd7233366207a08e98b09d6de5515bcf8",
+      "bytes": 45035
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/bench_full_hybrid.py",
+      "sha256": "35780dd03422c8b0736d2c75007caa0951dc5a33a667c0bdedd008cbc89429f3",
+      "bytes": 41174
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/prepare_truth.py",
+      "sha256": "c331f15044791c50b806ecfeaa0f7b5dc3cb8234fab62278fbd633f9f27204ef",
+      "bytes": 27220
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/config.json",
+      "sha256": "f30fabdb00715b52b6af1ad9aa598db17ca82a91d71c940cfd44c7cc76486241",
+      "bytes": 1806
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json",
+      "sha256": "76924e92908c46df1873731c3ad015ffb11ff751472f0bbd09015b4ddf3c3d92",
+      "bytes": 927853
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/lexical-reference.jsonl",
+      "sha256": "58ccaf7e162a34be11c01d1fc142d2e7f1d3d0e4f61eb8c850bb4c320ab6f563",
+      "bytes": 556565
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/panel.json",
+      "sha256": "37090fdf7ae16c2d8bdb4273cb8eca9bffe275457f6daea8893fc86ff4992877",
+      "bytes": 2485850
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+      "sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+      "bytes": 38254
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1/report.json",
+      "sha256": "801befe642c7b165c89662de6a13a21367ad917a76a0cf2ef423b484e9025b8d",
+      "bytes": 42203
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/retained-a-a1/queries.jsonl",
+      "sha256": "f46dbc1c3442a0b6b9018a5343906d4d845145abc9c35bf716e2e4e72f763ed3",
+      "bytes": 909209
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-a/report.json",
+      "sha256": "801befe642c7b165c89662de6a13a21367ad917a76a0cf2ef423b484e9025b8d",
+      "bytes": 42203
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-a/queries.jsonl",
+      "sha256": "f46dbc1c3442a0b6b9018a5343906d4d845145abc9c35bf716e2e4e72f763ed3",
+      "bytes": 909209
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/entry-retained-a-a1.json",
+      "sha256": "477737b558dd42ee6ad11f3119c00cfeddfc4238d3897d12c811a6071b96b825",
+      "bytes": 4182
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-retained-a-a1.jsonl",
+      "sha256": "2c02eca8fd3e7b6ae8223c407149f3fb8b2ca9df2b803f19ba80548c4602b1da",
+      "bytes": 421109
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1/report.json",
+      "sha256": "7680e1a46a28839f5cba4ac25d0a9bc05fc84a0fe952d6846d0a45cc47776f30",
+      "bytes": 42187
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-a-a1/queries.jsonl",
+      "sha256": "caddd031e8997498b3f7d9213e635b7d6460f4b033deee04dfe9162a08db7b6e",
+      "bytes": 909302
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-a/report.json",
+      "sha256": "7680e1a46a28839f5cba4ac25d0a9bc05fc84a0fe952d6846d0a45cc47776f30",
+      "bytes": 42187
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-a/queries.jsonl",
+      "sha256": "caddd031e8997498b3f7d9213e635b7d6460f4b033deee04dfe9162a08db7b6e",
+      "bytes": 909302
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/entry-evicted-a-a1.json",
+      "sha256": "159e6a3965b3b94bc246990d90c9c89fc58c8924316649de19cedf5defca61d0",
+      "bytes": 4170
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-evicted-a-a1.jsonl",
+      "sha256": "31244992763f1e4101de3a15ebbf34405f3c2e5bd986a71bc5c0990380a8efff",
+      "bytes": 416835
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1/report.json",
+      "sha256": "df3d8a2f8d014d25df7013b430e042fa68f586b603257cee59219dad3a4ed8b5",
+      "bytes": 42182
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/evicted-b-a1/queries.jsonl",
+      "sha256": "d0954818b7aed0c00e46884ffcfa0e1c36efc0e2bc00f7f21d7a66e98ddc124f",
+      "bytes": 909364
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-b/report.json",
+      "sha256": "df3d8a2f8d014d25df7013b430e042fa68f586b603257cee59219dad3a4ed8b5",
+      "bytes": 42182
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-b/queries.jsonl",
+      "sha256": "d0954818b7aed0c00e46884ffcfa0e1c36efc0e2bc00f7f21d7a66e98ddc124f",
+      "bytes": 909364
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/entry-evicted-b-a1.json",
+      "sha256": "b365e8179354bbaebfd8baf159a74d000336c0bc8639ca133a20a3313ee307f8",
+      "bytes": 4171
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-evicted-b-a1.jsonl",
+      "sha256": "5831e58de0f5ae084f9be663039bbf9109dd744e25fe780d35dcc2e771ad89c5",
+      "bytes": 416834
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1/report.json",
+      "sha256": "49eddf023222a19e534a94eb244282520236bcc3f6832f5249a6f6fb4e72eed1",
+      "bytes": 42186
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/retained-b-a1/queries.jsonl",
+      "sha256": "7928f301e84a14530ac3e221f921786742c147defb098f399b0a278053178c02",
+      "bytes": 909209
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-b/report.json",
+      "sha256": "49eddf023222a19e534a94eb244282520236bcc3f6832f5249a6f6fb4e72eed1",
+      "bytes": 42186
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-b/queries.jsonl",
+      "sha256": "7928f301e84a14530ac3e221f921786742c147defb098f399b0a278053178c02",
+      "bytes": 909209
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/entry-retained-b-a1.json",
+      "sha256": "16b80c5f1ff6f326626d37a77b11312e3f411492fecff824cd925eddbc16c020",
+      "bytes": 4184
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-retained-b-a1.jsonl",
+      "sha256": "1354c308d8566a95d28da69dc3acd7be60784c05fef2f83be1ea62830d2bd518",
+      "bytes": 421115
+    }
+  ],
+  "limitations": [
+    "GB10 only: 256 measurements, not the complete two-machine 512-measurement campaign. No cross-architecture claim.",
+    "The same64 held-out query IDs were repeated across four passes; this is not256 independent queries.",
+    "RRF agreement on exact100/100 reference windows is not human relevance.",
+    "Synthetic category/date metadata; prior exact eligible-set audit is reused via immutable hashes and identical returned IDs.",
+    "No live-ingestion validation is inferred.",
+    "Memory includes page cache. Served latencies exclude opening, oracle preparation and explicit evictions; those costs are recorded separately.",
+    "Concurrency scanner is limited to known services/processes; every unreadable-or-exited observation is preserved per pass."
+  ]
+}

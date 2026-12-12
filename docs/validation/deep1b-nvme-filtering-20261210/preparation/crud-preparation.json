@@ -1,0 +1,94 @@
+{
+  "status": "complete",
+  "count": 1000000000,
+  "dimensions": 96,
+  "base": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+  "index": "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+  "residual": "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+  "live": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live",
+  "base_identity": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+    "device": 66306,
+    "inode": 19414784,
+    "size": 192000000008,
+    "mtime_ns": 1796588074041270894,
+    "ctime_ns": 1796940140415807275
+  },
+  "metadata": {
+    "sha256": "ddbd62544403a95a13724d0e72265ac4774819daa0eefb68ccf76d538c972a20",
+    "sha256_provenance": "Source transfer digest; no independent destination reread",
+    "output_identity": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+      "device": 66306,
+      "inode": 19414794,
+      "size": 4436576200,
+      "mtime_ns": 1796598885687368496,
+      "ctime_ns": 1796941206777039500,
+      "nlink": 6
+    }
+  },
+  "private_initial_files": {
+    "live.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.lock",
+        "device": 66306,
+        "inode": 19415244,
+        "size": 0,
+        "mtime_ns": 1796941444678781672,
+        "ctime_ns": 1796941444678781672,
+        "nlink": 1
+      }
+    },
+    "live.log": {
+      "sha256": "62ec9f07b02edb12d64f7aa7568c7da66bb753dddd637cade165f320dcce0abd",
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.log",
+        "device": 66306,
+        "inode": 19415234,
+        "size": 64,
+        "mtime_ns": 1796941444979805174,
+        "ctime_ns": 1796941444979805174,
+        "nlink": 1
+      }
+    },
+    "live.rows": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.rows",
+        "device": 66306,
+        "inode": 19415245,
+        "size": 0,
+        "mtime_ns": 1796941444979805174,
+        "ctime_ns": 1796941444979805174,
+        "nlink": 1
+      }
+    },
+    "ordered-fields.json": {
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a",
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/ordered-fields.json",
+        "device": 66306,
+        "inode": 19415235,
+        "size": 79,
+        "mtime_ns": 1796941206782590577,
+        "ctime_ns": 1796941206782590577,
+        "nlink": 1
+      }
+    }
+  },
+  "shared_tags_identity": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+    "device": 66306,
+    "inode": 19414794,
+    "size": 4436576200,
+    "mtime_ns": 1796598885687368496,
+    "ctime_ns": 1796941206777039500,
+    "nlink": 6
+  },
+  "journal_stabilized": true,
+  "migration_receipt": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/storage/migration-receipt-a2.json",
+  "migration_sha256": "a965595760b2201e1e738efe90ec55d93a3c78bd50746e627fd29b80c14ca63c",
+  "no_payload_copy": true,
+  "no_full_payload_rehash": true
+}

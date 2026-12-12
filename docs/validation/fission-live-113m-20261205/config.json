@@ -1,0 +1,55 @@
+{
+  "corpus_count": 113520750,
+  "dim": 1024,
+  "index": "/root/mangrove-datasets/msmarco-e78737fe/index-200k",
+  "base": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+  "residual": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k",
+  "live": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live",
+  "ordered_fields": {
+    "published_at": "timestamp"
+  },
+  "cell_capacity": 2048,
+  "max_cells": 300000,
+  "auto_pack_bytes": 0,
+  "memory_max": 2000000000,
+  "memory_swap_max": 0,
+  "search_cpus": [
+    5,
+    6
+  ],
+  "truth": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz",
+  "cases": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+  "source_policy": "Existing vector/index/residual/metadata sources are read-only; only private live overlay and new metadata representation are written. No BM25, no Scaleway jobs, no vector copy.",
+  "initial_plan": {
+    "calibration_queries": 16,
+    "validation_queries": 64,
+    "probe_grid": [
+      1536,
+      3072,
+      6144,
+      12288
+    ],
+    "target_dense_recall": 0.98,
+    "served_p95_target_ms": 400,
+    "validation_adaptation": false,
+    "live_insertions": 131072,
+    "metadata_coverage": "all 113520750 frozen documents plus all live inserts",
+    "mutation_checks": [
+      "base and new IDs",
+      "atomic vector/category/date replacement",
+      "metadata-only replacement",
+      "delete and repeat delete",
+      "no resurrection on update of deleted ID",
+      "post-ACK query visibility",
+      "checkpoint/reopen",
+      "SIGKILL after acknowledged writes, reopen and reconcile"
+    ],
+    "rerank_grid": [
+      400,
+      800,
+      1600
+    ],
+    "calibration_selection": "Evaluate fixed grid before validation; choose lowest median among recall>=98% and p95<400ms; if no joint pass, lowest median quality pass; if no quality pass, highest recall then lowest median. No validation adaptation."
+  },
+  "calibration_dir": "calibration-native"
+}

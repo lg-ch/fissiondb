@@ -1,0 +1,86 @@
+{
+  "status": "stopped_at_user_request",
+  "request": "ok stop *",
+  "utc_completed": "2026-12-03T07:11:38.656794+00:00",
+  "automation": {
+    "id": "terminer-hybride-113m-gb10-et-scaleway",
+    "mode": "delete",
+    "deleteStatus": "deleted"
+  },
+  "local_controllers_stopped": true,
+  "scaleway_worker_stopped": true,
+  "campaign_running_units_remaining": [],
+  "needrestart_exception_removed": true,
+  "needrestart_sha256_before_removal": "c0589dcc3ab1ce47126623237d00be72941c970889d33d7c0c6a62160e47ded8",
+  "gb10_validation_rows_preserved": 256,
+  "gb10_state_unchanged": true,
+  "gb10_report_sha256": "60eb5f9637df7629336d66ea71e78696a2bff945117e641f18f0441d6931c176",
+  "cross_architecture_benchmark_complete": false,
+  "scaleway_finalization_complete": false,
+  "scaleway_progress_is_uncommitted": true,
+  "database_files_deleted": false,
+  "wal_maintenance_performed": false,
+  "sealed_sources_or_head_modified": false,
+  "proof_files": [
+    {
+      "file": "build-campaign-dgx.json",
+      "bytes": 27376,
+      "sha256": "09cfa0ee2994ecc516d16f7b45b51da916ad36403c61cf89a1665d5f705b3c93"
+    },
+    {
+      "file": "build-campaign-scaleway.json",
+      "bytes": 6233,
+      "sha256": "a64de2ccc455657fec17d1c6d60ba2c742439e898fffc038fcba5b6c7a3ab596"
+    },
+    {
+      "file": "local-after.json",
+      "bytes": 671,
+      "sha256": "f35d8960944c2677eae336329df1304dd934dfe94ece2e607649226aa9075c1c"
+    },
+    {
+      "file": "local-before.json",
+      "bytes": 17148,
+      "sha256": "d78e09869dc96dc65ee46418509c8a3473a1bfe96471b3f5047c021de344965d"
+    },
+    {
+      "file": "local-running-units-after.json",
+      "bytes": 80,
+      "sha256": "b01e67ce3be72a2243958f93bb565bd947d69e7e646856292e811ae7238c11c7"
+    },
+    {
+      "file": "local-stop.json",
+      "bytes": 292,
+      "sha256": "a3963673852fd2802185357dec09d3e617f29f0bfc2c2cfebf60ef321c6e68d3"
+    },
+    {
+      "file": "scaleway-stop-command-result.json",
+      "bytes": 67,
+      "sha256": "ab2c9f9917a117499f194fd3a6aa8e16b5ba1634a0fb580c268e544a46fd0c13"
+    },
+    {
+      "file": "scaleway-stop-raw.jsonl",
+      "bytes": 13358,
+      "sha256": "cc74a9e12a00365f71e31aacf692a3621465054b04e7ff4ad8ed6858a43dfe85"
+    },
+    {
+      "file": "scaleway-stop-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "search-campaign.json",
+      "bytes": 344,
+      "sha256": "cdf186c753143d78b373a23a6625f2c58c38817a6c913b71f29ab6cba086db2e"
+    },
+    {
+      "file": "search-gb10-first.json",
+      "bytes": 997,
+      "sha256": "2a96f7e8f3cab950fc311519820634b9de0d5679712d24dd8e3ffd2e41d744cc"
+    },
+    {
+      "file": "search-state-dgx.json",
+      "bytes": 91232,
+      "sha256": "37e4c7d78f0ac47fedb7b047e10a05ee3d78e026e8663c2d017f76538ca7e4f4"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "captured_ns": 1796505128394165548,
+  "unit": "fission-native-truth-113m-20261205-a1.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryPeak": "2512064512",
+    "MemoryMax": "8000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "5b30b60f14984880b96110c1aa7fd0dd"
+  }
+}

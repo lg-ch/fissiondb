@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "phase": "before_first_export",
+  "reason": "Private caller omitted required destination directory creation; native export rejected before creating a bank",
+  "preserved_writer": "work/production-scale-20261206/topology113m/data-prepare-a1/writer",
+  "measurements": 0,
+  "repair": "create private bank directory and copy ordered schema before native export; fresh attempta2"
+}

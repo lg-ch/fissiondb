@@ -1,0 +1,38 @@
+{
+  "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+  "configuration": {
+    "direct_io": true,
+    "exact_filter_mask": true,
+    "nprobe": 12288,
+    "rerank": 400,
+    "sidecar_enabled": false,
+    "threads": 1
+  },
+  "latency_ms": {
+    "count": 64,
+    "max_ms": 386.0350089962594,
+    "median_ms": 304.0551600061008,
+    "p95_ms": 350.0087650027126
+  },
+  "memory": {
+    "memory.current": 3294461952,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3294461952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 358047744
+  },
+  "open_seconds": 0.6045566639950266,
+  "queries": 64,
+  "recall10": 0.9890625,
+  "sidecar_open_seconds": 0.013398244002019055,
+  "status": "complete"
+}

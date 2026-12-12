@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "at_utc": "2026-12-06T16:55:03.331959+00:00",
+  "kind": "terminal-memory evidence amendment; native functionality unchanged",
+  "prior_native_test_receipt": {
+    "path": "work/fission-delayed-publication-113m-20261206/checkpoint-v2-tests/verification.json",
+    "sha256": "fbaa18059cf12580257f4c6ccde4e906486621e1126d2a3903cf14f78aacc911"
+  },
+  "run_v2_before_sha256": "a2993ce9d8a41d4e46d3e5315cb68f35a9578b4a99917a9b619ddd145fe1b683",
+  "run_v2_after_sha256": "29243b0aac81902187054c6e9929a8f04107b0eb5d7c329be961a0a37ab9e907",
+  "checks": [
+    "python3 -m py_compile run_v2.py passed",
+    "AST confirms receipt after writer/source close and source identity verification",
+    "All eight original pilot runner source SHA unchanged"
+  ],
+  "terminal_schema": {
+    "time_ns": "monotonic_ns",
+    "after_writer_close": true,
+    "writer_closed": true,
+    "sources_closed": true,
+    "source_identity_verified": true,
+    "reader_pid": "integer",
+    "reader_returncode": 0,
+    "reader_exited": true,
+    "live_child_pids": [],
+    "memory": "limits(): RSS peak; memory max/peak/current; swap max/current; memory.events with all OOM counters zero"
+  },
+  "scope": "Success-path post-cleanup counter capture inside same shared cgroup before runner process exits. No additional workload or native test rerun for receipt-only change."
+}

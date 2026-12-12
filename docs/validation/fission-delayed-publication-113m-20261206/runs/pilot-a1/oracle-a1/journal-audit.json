@@ -1,0 +1,102 @@
+{
+  "all_ack_boundaries_exact": true,
+  "all_generation_prefix_hashes_exact": true,
+  "all_idempotency_tokens_and_payloads_exact": true,
+  "all_inputs_read_only": true,
+  "all_metadata_exact": true,
+  "all_record_checksums": true,
+  "all_route_previous_chains": true,
+  "finaljournal_sha256": "151079fb8da13728213f2c36d7b26cb23673e7a21dff7f022cc46bf4a52ae153",
+  "insertions": 262144,
+  "journal_bytes": 1295381871,
+  "maximum_changed_ID_state": 24,
+  "maximum_normalization_error": 0.0,
+  "metadata_replacements": 8,
+  "metadata_sha256": "c71bb73f81f23e2c09f9958956270f1d50f6643f95b849a9630af54eb3b4c4d7",
+  "mutation_calls": 32,
+  "normalization_ulp_tolerance": 2,
+  "offset_array_bytes": 2097152,
+  "receipt_sha256": "c893adf7a92f397383c60f9d22a7fa2407dc2d6f2181dca0be96c9e507342f7f",
+  "record_kinds": {
+    "2": 8,
+    "4": 8,
+    "6": 262144,
+    "7": 8
+  },
+  "records": 262168,
+  "repeat_deletes": 8,
+  "source_identities": {
+    "/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32": {
+      "bytes": 454083000,
+      "ctime_ns": 1795119416199671358,
+      "device": 66306,
+      "inode": 19170784,
+      "mtime_ns": 1795119416199671358
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64": {
+      "bytes": 908166000,
+      "ctime_ns": 1795333906597770676,
+      "device": 66306,
+      "inode": 19171212,
+      "mtime_ns": 1795333906597770676
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.valid8": {
+      "bytes": 113520750,
+      "ctime_ns": 1795333906598770666,
+      "device": 66306,
+      "inode": 19171213,
+      "mtime_ns": 1795333906598770666
+    },
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": {
+      "bytes": 232490496008,
+      "ctime_ns": 1789344445675668233,
+      "device": 66306,
+      "inode": 195333294,
+      "mtime_ns": 1789344445675668233
+    }
+  },
+  "source_prefix_sha256": {
+    "base": "d8d244df4bb5e1b3c438818baab4b7163b6a126d8f33af76997cae7efda8d775",
+    "category": "c33914362eb4463aa0503c23de5c994de374cae1814613db7ce87f1fd793231d",
+    "date": "d1a0783bbab2055a37cc98558b8baf3d771c7693294f0663aae939d602b4e7b8",
+    "valid": "7fa7565fd33969b824e3ae436f3ae6a7093adf93e27550899d9931b444ff721f"
+  },
+  "status": "pass",
+  "stored_vector_sha256": "f869ab4c2a68251c5e164dd5d3763980dd8d00f15d8421b2c383f97a701c6cbc",
+  "stream_vector_block_rows": 256,
+  "unique_deletes": 8,
+  "updates": 8,
+  "vectors_bit_identical_to_independent_float64_normalization": 262152,
+  "vectors_checked": 262152,
+  "writer_excluded_by_shared_directory_and_journal_locks": true,
+  "writer_file_identities": {
+    "base-tags.bin": {
+      "bytes": 942435264,
+      "ctime_ns": 1796575647612990319,
+      "device": 66306,
+      "inode": 19537400,
+      "mtime_ns": 1796575381820255018
+    },
+    "live.lock": {
+      "bytes": 0,
+      "ctime_ns": 1796575380946241240,
+      "device": 66306,
+      "inode": 19537395,
+      "mtime_ns": 1796575380946241240
+    },
+    "live.log": {
+      "bytes": 1295381871,
+      "ctime_ns": 1796575843698311707,
+      "device": 66306,
+      "inode": 19537396,
+      "mtime_ns": 1796575843698311707
+    },
+    "ordered-fields.json": {
+      "bytes": 79,
+      "ctime_ns": 1796575380957241414,
+      "device": 66306,
+      "inode": 19537398,
+      "mtime_ns": 1796575380954284423
+    }
+  }
+}

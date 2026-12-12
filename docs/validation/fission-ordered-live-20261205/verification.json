@@ -1,0 +1,207 @@
+{
+  "created_utc": "2026-12-05T20:37:14.094813+00:00",
+  "git_head": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "worktree_changes_not_committed": true,
+  "test_command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_anchor_ordered_codec.py",
+    "tests/test_fission_ordered_live.py",
+    "tests/test_fission_ordered_delivery.py",
+    "tests/test_fission.py",
+    "tests/test_anchor_live.py",
+    "tests/test_anchor_residual.py",
+    "tests/test_anchor_operations.py",
+    "tests/test_fission_concurrency.py",
+    "tests/test_append_concurrency.py",
+    "tests/test_fission_capacity.py",
+    "tests/test_fission_auto_capacity.py",
+    "tests/test_fission_io.py"
+  ],
+  "test_environment": {
+    "PYTHONPATH": "scripts",
+    "FISSIONDB_ANCHOR_LIBRARY": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-ordered-20261205/native/libfissiondb_anchor.so",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "test_result": "176 passed in 22.60s",
+  "build_command": [
+    "gcc",
+    "-O3",
+    "-march=armv8.2-a+dotprod+fp16",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-std=c11",
+    "-fopenmp",
+    "-shared",
+    "-Wl,--no-undefined",
+    "-o",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-ordered-20261205/native/libfissiondb_anchor.so",
+    "src/anchor.c",
+    "src/anchor_live.c",
+    "-lm",
+    "-fopenmp",
+    "-luring",
+    "-lroaring",
+    "-lxxhash",
+    "-lpthread",
+    "-lcurl"
+  ],
+  "gcc_version_at_publication": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "rebuild_byte_identical": true,
+  "source_files": [
+    {
+      "path": "scripts/fissiondb/_anchor_ordered.py",
+      "bytes": 7806,
+      "sha256": "926794a0600b7fc802155f0b18c9904cfca07c81b47f688653d221e975c4cb8b"
+    },
+    {
+      "path": "scripts/fissiondb/_anchor_schema.py",
+      "bytes": 2656,
+      "sha256": "afb1756c244df300065cd77384e56e16cd7dcf66a5975a0fac923d7d03852d75"
+    },
+    {
+      "path": "scripts/fissiondb/anchors.py",
+      "bytes": 50567,
+      "sha256": "c0672690e29f63744427bcbf3ab0fc315ce8f85374224804820f00fdcb392dc2"
+    },
+    {
+      "path": "scripts/fissiondb/backup.py",
+      "bytes": 6731,
+      "sha256": "7d2de6afbbf16cf01276e701099a99a416fafd769acc21752841c100bcfecd50"
+    },
+    {
+      "path": "scripts/fissiondb/cli.py",
+      "bytes": 5528,
+      "sha256": "910d8b7b892bf639c1dfed91085f115c74b08424082b81559d7a325ec3c5ff35"
+    },
+    {
+      "path": "scripts/serve_anchors.py",
+      "bytes": 15006,
+      "sha256": "38179e6391a99698f62111350780981ad68fe751596b8f61676a94452f677f58"
+    },
+    {
+      "path": "src/anchor.c",
+      "bytes": 103321,
+      "sha256": "aa6a8b17fddb971a31e107c38550b6197118fbb8641733c577c36b4aa5db4a48"
+    },
+    {
+      "path": "src/anchor.h",
+      "bytes": 9825,
+      "sha256": "29ed30747380ab0de8a326228443c517e57a48e469e0c3495276525e81a75972"
+    },
+    {
+      "path": "src/anchor_live.c",
+      "bytes": 37981,
+      "sha256": "2a29c2ff3d8482e519f547e6ca436e460c1739c15a52f7f7867ed0bd2b2c43be"
+    },
+    {
+      "path": "src/anchor_live.h",
+      "bytes": 5458,
+      "sha256": "f0d52956b61526832c2c6bd96ad472846ace0820288cedca3acdf5800b7003a9"
+    },
+    {
+      "path": "tests/bench_fission_ordered_live.py",
+      "bytes": 9479,
+      "sha256": "7c1e3d594222deb6961624a9600c610af984579569dd49970a7fd1d673dc687c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14559,
+      "sha256": "55107272b20264ec1523615f987bae4c527e148613a4605b01c555a06b895378"
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "bytes": 21615,
+      "sha256": "a2da27ae38597283f6212d211a17ea24b57b466dcc6cab6493c6bce8fd26b3fc"
+    },
+    {
+      "path": "tests/test_anchor_ordered_codec.py",
+      "bytes": 10915,
+      "sha256": "e15baf3904c82b619d6832cbe65b46cea0b8f4d46777aacda511d366ea1ea75a"
+    },
+    {
+      "path": "tests/test_fission_ordered_live.py",
+      "bytes": 15281,
+      "sha256": "eeb7331819b1087bdcadf75f517a5db5997d8eb6b5f4c89fd2b4365d5ddc1a6d"
+    },
+    {
+      "path": "tests/test_fission_ordered_delivery.py",
+      "bytes": 10925,
+      "sha256": "1f8337bfa550d869608c63bd5fafe9a84f84cce21ccae4ee1000b3f3e6b9a6dc"
+    },
+    {
+      "path": "tests/test_fission.py",
+      "bytes": 11454,
+      "sha256": "2a3ace99ed456ef5c03a01590790220bae18973e1d53db48c02552da4002a692"
+    },
+    {
+      "path": "tests/test_anchor_live.py",
+      "bytes": 11100,
+      "sha256": "1c1514faaa24df6547a50ab5ffad2453cf497baf6a0c08c47455444cd6639b02"
+    },
+    {
+      "path": "tests/test_anchor_residual.py",
+      "bytes": 22333,
+      "sha256": "6a8e7adf5f75b98bfc30ed9ff27be01209d8fb263eb2b498082b367833f83a34"
+    },
+    {
+      "path": "tests/test_anchor_operations.py",
+      "bytes": 7690,
+      "sha256": "7de3cf925eebe9ac9ccb30f4fa740700f4ea9acf94c1ff3aba703415f3d7392b"
+    },
+    {
+      "path": "tests/test_fission_concurrency.py",
+      "bytes": 1744,
+      "sha256": "c40641ef100a27ab34ca64a6cfe33b38485639678d79d6f1591cf4e43c0f2daf"
+    },
+    {
+      "path": "tests/test_append_concurrency.py",
+      "bytes": 1054,
+      "sha256": "9d41acb743f0252cdc4abc1ed8c063827cdb0f38717f2fb69f2736bec672a98c"
+    },
+    {
+      "path": "tests/test_fission_capacity.py",
+      "bytes": 6773,
+      "sha256": "64d40ef62f9de0e4085424ed462e7f1cf334a12ce16b4dc9bd310c8294dcfe57"
+    },
+    {
+      "path": "tests/test_fission_auto_capacity.py",
+      "bytes": 3183,
+      "sha256": "1ef614c346195d83d1ce7c0473b6bb1fd4b4de49c4b3cd53e4383b2a9371f31a"
+    },
+    {
+      "path": "tests/test_fission_io.py",
+      "bytes": 3057,
+      "sha256": "128d441f5836e586d8a86c1fa7f4190ca9a7a39647b9820ef4616ba847fe2cc7"
+    }
+  ],
+  "native_library_sha256": "b9fcf549c81a7353aff1a974e3d6bca35af095377625452a0b3489f82f442d22",
+  "runner_command": [
+    "python3",
+    "tests/bench_fission_ordered_live.py",
+    "--output",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-ordered-20261205/stress-a2"
+  ],
+  "runner_properties": {
+    "MemoryMax": 2000000000,
+    "MemorySwapMax": 0,
+    "AllowedCPUs": [
+      5,
+      6
+    ],
+    "CPUAffinity": [
+      5,
+      6
+    ],
+    "RuntimeMaxSec": 900
+  },
+  "limits": [
+    "Synthetic test at 110592 vectors only; no 113M/1B performance or recall claim.",
+    "Historical binaries/indexes and BM25 evidence are not overwritten."
+  ]
+}

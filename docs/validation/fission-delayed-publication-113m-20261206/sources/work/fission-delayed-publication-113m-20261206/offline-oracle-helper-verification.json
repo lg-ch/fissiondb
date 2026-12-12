@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-06T16:52:36.564760+00:00",
+  "status": "pass",
+  "tests": 9,
+  "outputs": [
+    {
+      "file": "test_offline_oracle.py",
+      "exit_code": 0,
+      "output": "test_checksums_receipts_route_and_normalization_accept_valid_record (__main__.OracleTests.test_checksums_receipts_route_and_normalization_accept_valid_record) ... ok\ntest_corruption_rejected (__main__.OracleTests.test_corruption_rejected) ... ok\ntest_exact_stream_merge_with_ties_and_changed_ids (__main__.OracleTests.test_exact_stream_merge_with_ties_and_changed_ids) ... ok\ntest_header_transition_prefix_hash_is_not_finalheader (__main__.OracleTests.test_header_transition_prefix_hash_is_not_finalheader) ... ok\ntest_normalization_rejects_broad_absolute_error (__main__.OracleTests.test_normalization_rejects_broad_absolute_error) ... ok\ntest_original_future_changed_frozen_state_must_be_reinserted (__main__.OracleTests.test_original_future_changed_frozen_state_must_be_reinserted) ... ok\ntest_valid_crc_does_not_hide_wrong_receipt (__main__.OracleTests.test_valid_crc_does_not_hide_wrong_receipt) ... ok\ntest_valid_crc_does_not_hide_wrong_routing_chain (__main__.OracleTests.test_valid_crc_does_not_hide_wrong_routing_chain) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.008s\n\nOK\n"
+    },
+    {
+      "file": "test_offline_trial.py",
+      "exit_code": 0,
+      "output": "test_complete_four_generation_stream_matches_independent_full_rank (__main__.CompleteTrial.test_complete_four_generation_stream_matches_independent_full_rank) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.311s\n\nOK\n"
+    }
+  ],
+  "sources": {
+    "work/fission-delayed-publication-113m-20261206/offline_oracle.py": "71f8c2295d7564ca9f7d4d14b19aec636380abfd8999d86c12eb225bd50a52ce",
+    "work/fission-delayed-publication-113m-20261206/test_offline_oracle.py": "715533a5685ebb7f5ba82c5ec417663e9bcdbe444a79fe67c7a336cb4f34f7f4",
+    "work/fission-delayed-publication-113m-20261206/test_offline_trial.py": "b291a1ee811935ac683c1695af9e712af520180f49fbb62d01acf98a7d0fe2c3"
+  }
+}

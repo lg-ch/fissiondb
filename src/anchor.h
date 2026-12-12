@@ -77,6 +77,8 @@ int anchor_index_set_tags(AnchorIndex* index, uint32_t id,
 /* Blocking maintenance: atomically replace live history with a checkpoint. */
 int anchor_index_compact(AnchorIndex* index, uint64_t* before, uint64_t* after);
 int anchor_index_tag_keys(AnchorIndex* index, char* output, int capacity);
+/* Allocation-free live tag prefix lookup: 1 if present, 0 if absent, -1 on error. */
+int anchor_index_has_tag_prefix(AnchorIndex* index, const char* prefix);
 /* One context per concurrent caller. threads=1 is the default recommended mode.
    memory_bytes bounds owned index + context allocations, not kernel page cache,
    curl buffers, OpenMP stacks, allocator overhead, live metadata or filter bitmaps. 0 means no explicit bound. */
@@ -108,6 +110,17 @@ int anchor_query_unique_stats(AnchorQuery*,uint64_t out[2]);
    reads/buffer bytes; timings: lock wait/routing/IO wait+submit/scoring/rerank.
    IO includes rerank waits, so these timings are not additive. */
 int anchor_query_live_stats(AnchorQuery*,uint64_t out[8],double timings[5]);
+/* State captured by the last query under its read lock; cardinality UINT64_MAX when unfiltered. */
+int anchor_query_snapshot(AnchorQuery*,uint64_t out[4]);
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+/* Frozen-only opt-in. Reject all live handles, S3, adaptive budgets and threads!=1.
+   Scores are cosine to normalized loaded representatives (quantized when A8).
+   The route token is context-bound, query-byte-bound and single use. Error -3:
+   unsupported mode; -4: stale/wrong token or query. Use only a live context. */
+int anchor_query_route_frozen(AnchorQuery*,const float*,int,uint32_t*,float*,uint64_t*);
+int anchor_query_search_routed(AnchorQuery*,const float*,uint64_t,const uint32_t*,int,
+    int,const uint32_t*,int,uint32_t*,float*,AnchorStats*);
+#endif
 /* Adaptive live indexes only. Budget includes compact used records + directory,
    excludes allocator overhead and other index state. Zero disables. Configure
    without open query contexts. -2: insufficient budget/allocation; -1: IO/mode.
@@ -134,4 +147,8 @@ int anchor_query_search_filtered(AnchorQuery* query, const float* vector, int to
 int anchor_index_fission_cells(AnchorIndex*,uint32_t*,uint32_t*,int);
 int anchor_index_vector(AnchorIndex*,uint32_t,float*);
 int anchor_index_documents(AnchorIndex*,uint64_t,int,const char*const*,const int*,int,uint32_t*,uint32_t*,char*,int,uint64_t[5]);
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+int anchor_index_experimental_publish_generation(AnchorIndex*,const char*,uint64_t,uint64_t[24]);
+int anchor_index_experimental_generation_stats(AnchorIndex*,uint64_t[12]);
+#endif
 #endif

@@ -1,0 +1,15 @@
+{
+  "generation": 4,
+  "manifest_sha256": "4ac8caabd2088328208adb034b13ffec0d65be7cf4ae687c28e48f7a630a881e",
+  "query_start_ns": 74764486627769,
+  "sequence": 612,
+  "snapshot": {
+    "count": 113717358,
+    "deleted_count": 6,
+    "filter_cardinality": 562551,
+    "journal_bytes": 971524741
+  },
+  "time_ns": 74764834176983,
+  "visible_insertions": 196608,
+  "visible_mutation_events": 24
+}

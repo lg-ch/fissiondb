@@ -47,6 +47,7 @@ int anchor_live_documents(AnchorLive*l,uint64_t start,int limit,const char*const
             sizes[i]+=(uint32_t)length;
         }
     }
+    if(base_tags_page(l,ids,count,sizes,NULL,NULL))goto done;
     for(int i=0;i<count;i++){offsets[i]=position[i]=(uint32_t)needed;needed+=sizes[i];if(needed>INT_MAX)goto done;}
     offsets[count]=(uint32_t)needed;info[4]=needed;
     if(needed>(uint64_t)cap){rc=-2;goto done;}
@@ -55,6 +56,7 @@ int anchor_live_documents(AnchorLive*l,uint64_t start,int limit,const char*const
         size_t length=strlen(t->key)+1;
         for(int i=0;i<count;i++)if(roaring_bitmap_contains(t->ids,ids[i])){memcpy(dst+position[i],t->key,length);position[i]+=(uint32_t)length;}
     }
+    if(base_tags_page(l,ids,count,NULL,position,dst))goto done;
     rc=count;
 done:
     if(page)roaring_bitmap_free(page);

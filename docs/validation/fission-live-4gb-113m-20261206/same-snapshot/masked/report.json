@@ -1,0 +1,96 @@
+{
+  "status": "pass",
+  "mode": "masked",
+  "scope": "Same final snapshot; no inserts, updates, deletes, pack or graph build; diagnostic only",
+  "validation_queries": 64,
+  "crud_self_queries": 24,
+  "queries": 88,
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/libfission-frozen-instrumented.so",
+  "native_library_sha256": "0ad97c2222ae2286f28dba51c0698954d1f45b6dee7e4cbe7fcc46f3294bd79a",
+  "logical_counters_before": {
+    "allocated_count": 113586294,
+    "deleted_count": 8,
+    "journal_bytes": 324066220,
+    "idempotency_records": 65544
+  },
+  "logical_counters_after": {
+    "allocated_count": 113586294,
+    "deleted_count": 8,
+    "journal_bytes": 324066220,
+    "idempotency_records": 65544
+  },
+  "journal_sha256_before": "1ff87799e74c1332b1eb951839ae19a25da043f1ecfdfea84ac625a01caee82c",
+  "journal_sha256_after": "1ff87799e74c1332b1eb951839ae19a25da043f1ecfdfea84ac625a01caee82c",
+  "journal_unchanged": true,
+  "routing_before": {
+    "calls": 0,
+    "rows": 0,
+    "normalization_ns": 0,
+    "route_ns": 0,
+    "append_ns": 0,
+    "graph_rows": 0,
+    "scan_rows": 0,
+    "graph_dots": 0,
+    "owned_bytes": 0,
+    "build_ns": 0,
+    "build_calls": 0,
+    "route_lock_wait_ns": 0
+  },
+  "routing_after": {
+    "calls": 0,
+    "rows": 0,
+    "normalization_ns": 0,
+    "route_ns": 0,
+    "append_ns": 0,
+    "graph_rows": 0,
+    "scan_rows": 0,
+    "graph_dots": 0,
+    "owned_bytes": 0,
+    "build_ns": 0,
+    "build_calls": 0,
+    "route_lock_wait_ns": 0
+  },
+  "graph_builds": 0,
+  "mask_stats_final": {
+    "owned_bytes": 14190096,
+    "mask_queries": 88,
+    "budget_fallback_filtered_queries": 0,
+    "unfiltered_queries": 0,
+    "mask_checked_entries": 1263881441,
+    "roaring_checked_entries": 0,
+    "build_ns": 178635672,
+    "last_selected_frozen": 561621,
+    "required_bytes": 14190096
+  },
+  "memory": {
+    "rss_peak_bytes": 381759488,
+    "memory.max": 3999997952,
+    "memory.peak": 2100064256,
+    "memory.current": 1847017472,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "source_hashes_before_and_after": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d",
+    "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ann-crud/queries.jsonl": "40af60de548a5ce77170eb83cbd4401dc9c9a4e90afed9ba23810fa7da9642c5",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/ann-crud/report.json": "fd7794eeecf62ab3960617178264034eab64c73f6d49759d120f521ee2a9f32d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/mutations/ledger.jsonl": "a707c8408c5e419d024e63b5485556b43d0c3728b56a97045a46277284b2d2b2",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/mutations/ready.json": "0341fb14847e3d82cec648c9fb55c84dfa47961a44c55b872ddfc839cef4dd72",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/mutations/initial.json": "12e4091be129b6d9092be380c9d550a328b7b4ea7f7158829db8154c1fa86003",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/mutations/expected-final.json": "a53a6c43a0f27a98341f59c05a81ff172539e13ed321b8a62ef036f44d85775d",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/runs/run2-graph-mask/live-oracle.npz": "a26a63c9a75227ec6731ea540733f5584a38b4efa8079d51c2db19ff915ac44d"
+  },
+  "raw_sha256": "f73b3332e9eb1a39783a6d976bae117262b48bc9a1eb865622983083cae92a05",
+  "served_latency_claim": false,
+  "recall_claim": false,
+  "opening_may_write_only_derived_state": true
+}

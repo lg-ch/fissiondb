@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "finished_ns": 1796975542078849678,
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a7/libfissiondb_anchor.so",
+  "native_library_sha256": "b563bc9255c2ae755280beb7cebc60bdb9947b68693df172dda90b477fae9139",
+  "files": [
+    {
+      "path": "scripts/fissiondb/anchors.py",
+      "before_sha256": "a4ff413eb7477d026e00afbdf334663bef3ce436d645db6626f0f77d95b23d54",
+      "after_sha256": "0a86d3c66f915f2ae5bcdff0ba127c833f640f14d59f1ce26e231542b35a6ff4",
+      "applied": true,
+      "original_preserved": "work/production-scale-20261211/filtering/product-integration-a7/before/scripts/fissiondb/anchors.py"
+    },
+    {
+      "path": "scripts/serve_anchors.py",
+      "before_sha256": "38179e6391a99698f62111350780981ad68fe751596b8f61676a94452f677f58",
+      "after_sha256": "da44a7fc8e07665a1dfc8915ff48a413ab0e5858e4426a9f1858af0a2cf8fc94",
+      "applied": true,
+      "original_preserved": "work/production-scale-20261211/filtering/product-integration-a7/before/scripts/serve_anchors.py"
+    }
+  ],
+  "tests": {
+    "command": "PYTHONPATH=scripts:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 FISSIONDB_ANCHOR_LIBRARY=<native-a7> python3 -m pytest -q <bundle>/test_product_api.py",
+    "passed": 2,
+    "seconds": 1.48,
+    "host_execution": true,
+    "scope": [
+      "public constructor and before-context configuration",
+      "explicit native capabilities and old-library defaults",
+      "HTTP health/search/insert/update/metadata/delete",
+      "mutation while reusable HTTP context exists",
+      "reopen with BSI and updated live state",
+      "bad-sidecar cleanup",
+      "CLI help exposes all four configuration flags"
+    ],
+    "log": "work/production-scale-20261211/filtering/product-integration-a7/tests-attempt2.log"
+  },
+  "preserved_attempts": [
+    "tests-attempt1.log: 2 passed; second run adds actual HTTP mutation endpoints"
+  ],
+  "benchmark_libraries_modified": false,
+  "sidecar_modified": false,
+  "one_billion_http_service_started": false,
+  "startup_document": "docs/validation/ordered-rank-serving-20261211.md",
+  "proof_sha256": {
+    "work/production-scale-20261211/filtering/product-integration-a7/manifest.json": "5bd41dd94fe75fdb74be06c960763af17370d65b8faf12098191c1ae10572068",
+    "work/production-scale-20261211/filtering/product-integration-a7/test_product_api.py": "6c96a131945d8b00e28172152503dca6dd7dffbdcba2879117c3b0282c4096b0",
+    "work/production-scale-20261211/filtering/product-integration-a7/tests-attempt1.log": "d62807e8cf882b3175d29107b27641c8ea8d8af8f9da8e9d2815f2e74c360a97",
+    "work/production-scale-20261211/filtering/product-integration-a7/tests-attempt2.log": "cba204e0f005937b5cae9faa558cb1ecdae31fff7968336b0093222717a52eb3",
+    "docs/validation/ordered-rank-serving-20261211.md": "c2a8cf49e462c15a6663c80d85d23e35c3dad62a3896565ff44224d00c0960c2",
+    "work/production-scale-20261211/filtering/ready-a7.json": "74e9a598324f5ecda3f8dbe7a14523fffe7b0312689b42b4eb3dfd424eaa3864",
+    "work/production-scale-20261211/crud/ordered-rank-terminal-a7.json": "822e0129527967e28007f0b4965d20768bd5fca6999a44cabd9ffd8cdf7c0674"
+  }
+}

@@ -49,7 +49,17 @@ typedef struct {
     uint64_t checksum;
 } LiveRecord;
 _Static_assert(sizeof(LiveHeader)==64 && sizeof(LiveRecord)==80, "journal layout");
+typedef struct BaseTags BaseTags;
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+#include "../experiments/deferred_generation/format.inc"
+#endif
 struct AnchorLive {
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    FissionGenerationSeal generation;
+    int generation_readonly;
+    uint64_t generation_prepared_loads,generation_fission_replays,generation_fission_rebuilds;
+    uint64_t generation_logical_records,generation_logical_bytes,generation_logical_ns;
+#endif
     int log_fd, rows_fd, dir_fd, lock_fd, dim, cells, copies, poisoned;
     uint64_t base_n, count, end, maintenance_bytes, request_count;
     LiveHeader header;
@@ -57,6 +67,8 @@ struct AnchorLive {
     Tag* tags[TAG_BUCKETS];
     Request* requests[REQUEST_BUCKETS];
     roaring_bitmap_t* deleted;
+    roaring_bitmap_t* metadata_replaced;
+    BaseTags* base_tags;
     Override* overrides[4096];
     uint64_t override_count;
     int pack_fd;
@@ -66,6 +78,11 @@ struct AnchorLive {
     pthread_rwlock_t lock;
     struct LiveFission* fission;
 };
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+#define LIVE_GENERATION_READONLY(l) ((l) && (l)->generation_readonly)
+#else
+#define LIVE_GENERATION_READONLY(l) 0
+#endif
 static void live_pack_clear(AnchorLive*);
 static void live_pack_open(AnchorLive*);
 static int live_fission_observe(AnchorLive*,const LiveRecord*,uint64_t);
@@ -96,6 +113,9 @@ static int read_all(int fd, void* data, size_t n, uint64_t off) {
     }
     return 0;
 }
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+#include "../experiments/deferred_generation/open.inc"
+#endif
 static Tag* tag_find(const AnchorLive* l,const char* key) {
     unsigned b=(unsigned)(XXH64(key,strlen(key),0)%TAG_BUCKETS);
     for(Tag* t=l->tags[b];t;t=t->next)if(!strcmp(t->key,key))return t;
@@ -115,6 +135,7 @@ static int key_valid(const char* key) {
     for(size_t i=0;i<n;i++)if((unsigned char)key[i]<32 || key[i]==127)return 0;
     return 1;
 }
+#include "anchor_live_base_tags.inc"
 static int payload_keys(const LiveRecord* r,const char* payload,const char** keys) {
     size_t pos=0;
     if(r->nkeys>TAG_COUNT_MAX || r->key_bytes>TAG_BYTES_MAX)return -1;
@@ -163,6 +184,15 @@ static Override* override_find(const AnchorLive* l,uint32_t id) {
     return NULL;
 }
 int anchor_live_is_overridden(const AnchorLive* l,uint32_t id){return override_find(l,id)!=NULL;}
+uint64_t anchor_live_clear_overridden_bits(const AnchorLive*l,uint64_t*bits,uint64_t base_n){
+    uint64_t removed=0;if(!l||!l->override_count)return 0;
+    for(unsigned b=0;b<4096;b++)for(const Override*v=l->overrides[b];v;v=v->next){
+        if((uint64_t)v->id>=base_n)continue;
+        uint64_t mask=UINT64_C(1)<<(v->id&63),*word=bits+(v->id>>6);
+        if(*word&mask){*word&=~mask;removed++;}
+    }
+    return removed;
+}
 int anchor_live_override_vector(const AnchorLive* l,uint32_t id,float* dst) {
     Override* v=override_find(l,id);if(!v)return 0;
     return read_all(l->log_fd,dst,(size_t)l->dim*4,v->offset+sizeof(LiveRecord))?-1:1;
@@ -195,6 +225,7 @@ static int apply_record_impl(AnchorLive* l,LiveRecord* r,uint64_t offset,int pre
             uint32_t id;memcpy(&id,(char*)(r+1)+(size_t)i*4,4);
             if((uint64_t)id>=l->base_n+l->count)return -1;
             roaring_bitmap_add(l->deleted,id);
+            if(l->base_tags&&id<l->base_n)roaring_bitmap_add(l->metadata_replaced,id);
         }
         return 0;
     }
@@ -245,7 +276,10 @@ static int apply_record_impl(AnchorLive* l,LiveRecord* r,uint64_t offset,int pre
     } else if(r->id>=l->base_n+l->count)return -1;
     if(extra&&request_add(l,r->id,(uint8_t*)(r+1)+vector_bytes,(uint8_t*)(r+1)+vector_bytes+32))return -1;
     int rc=replace_tags(l,r->id,keys,(int)r->nkeys,r->kind==2||r->kind==7);
-    if(!rc&&(r->kind==2||r->kind==7))l->maintenance_bytes+=r->bytes;
+    if(!rc&&(r->kind==2||r->kind==7)){
+        l->maintenance_bytes+=r->bytes;
+        if(l->base_tags&&r->id<l->base_n)roaring_bitmap_add(l->metadata_replaced,r->id);
+    }
     if(!rc&&is_vector&&l->fission&&!prepared)rc=live_fission_observe(l,r,offset);
     return rc;
 }
@@ -253,6 +287,7 @@ static int apply_record(AnchorLive*l,LiveRecord*r,uint64_t offset){return apply_
 void anchor_live_close(AnchorLive* l) {
     if(!l)return;
     live_fission_close(l);
+    base_tags_close(l);
     live_pack_clear(l);pthread_mutex_destroy(&l->pack_lock);
     if(l->rows_fd>=0)close(l->rows_fd);
     if(l->log_fd>=0)close(l->log_fd);
@@ -266,6 +301,7 @@ void anchor_live_close(AnchorLive* l) {
     }
     for(int b=0;b<4096;b++)for(Override* u=l->overrides[b];u;){Override* next=u->next;free(u);u=next;}
     if(l->deleted)roaring_bitmap_free(l->deleted);
+    if(l->metadata_replaced)roaring_bitmap_free(l->metadata_replaced);
     free(l->heads);pthread_rwlock_destroy(&l->lock);pthread_mutex_destroy(&l->writer_mutex);free(l);
 }
 AnchorLive* anchor_live_open(const char* dir,uint64_t fingerprint,uint64_t base_n,int dim,int cells,int copies) {
@@ -275,13 +311,17 @@ AnchorLive* anchor_live_open(const char* dir,uint64_t fingerprint,uint64_t base_
     l->log_fd=l->rows_fd=l->dir_fd=l->lock_fd=l->pack_fd=-1;pthread_rwlock_init(&l->lock,NULL);pthread_mutex_init(&l->pack_lock,NULL);pthread_mutex_init(&l->writer_mutex,NULL);
     l->base_n=base_n;l->dim=dim;l->cells=cells;l->copies=copies;
     l->heads=calloc((size_t)cells,8);l->deleted=roaring_bitmap_create();
-    if(!l->heads||!l->deleted)goto fail;
+    l->metadata_replaced=roaring_bitmap_create();
+    if(!l->heads||!l->deleted||!l->metadata_replaced)goto fail;
     l->dir_fd=open(dir,O_RDONLY|O_DIRECTORY);if(l->dir_fd<0)goto fail;
     l->lock_fd=openat(l->dir_fd,"live.lock",O_RDWR|O_CREAT,0644);
     if(l->lock_fd<0||flock(l->lock_fd,LOCK_EX|LOCK_NB))goto fail;
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(generation_probe(l)<0)goto fail;
+#endif
     char path[4096];
     if(snprintf(path,sizeof(path),"%s/live.log",dir)>=(int)sizeof(path))goto fail;
-    l->log_fd=open(path,O_RDWR|O_CREAT,0644);
+    l->log_fd=open(path,LIVE_GENERATION_READONLY(l)?O_RDONLY:(O_RDWR|O_CREAT),0644);
     if(l->log_fd<0||flock(l->log_fd,LOCK_EX|LOCK_NB))goto fail;
     LiveHeader expected={LIVE_MAGIC,1,fingerprint,base_n,(uint64_t)dim,(uint64_t)cells,(uint64_t)copies,0}, header;
     struct stat st;if(fstat(l->log_fd,&st))goto fail;
@@ -291,11 +331,31 @@ AnchorLive* anchor_live_open(const char* dir,uint64_t fingerprint,uint64_t base_
     }
     if(read_all(l->log_fd,&header,sizeof(header),0))goto fail;
     if(header.version<1||header.version>4)goto fail;
-    expected.version=header.version;
+    expected.version=header.version;expected.reserved=header.reserved;
     if(memcmp(&header,&expected,sizeof(header)))goto fail;
     l->header=header;
+    if(base_tags_open(l))goto fail;
+    if(l->base_tags){
+        uint64_t binding=l->base_tags->header.header_hash;
+        if(!header.reserved){
+            /* Attach only to a new journal; binding is durable before any ACK. */
+            if(st.st_size!=(off_t)sizeof(header))goto fail;
+            header.reserved=binding;
+            if(write_all(l->log_fd,&header,sizeof(header),0)||fsync(l->log_fd))goto fail;
+            l->header=header;
+        }else if(header.reserved!=binding)goto fail;
+    }else if(header.reserved)goto fail;
     snprintf(path,sizeof(path),"%s/live.rows",dir);
-    l->rows_fd=open(path,O_RDWR|O_CREAT|O_TRUNC,0644);if(l->rows_fd<0)goto fail;
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l->generation_readonly){
+        l->rows_fd=open(path,O_RDWR|O_CREAT|O_NOFOLLOW,0644);struct stat rows;
+        if(l->rows_fd<0||fstat(l->rows_fd,&rows)||!S_ISREG(rows.st_mode)||rows.st_nlink!=1||ftruncate(l->rows_fd,0))goto fail;
+    }else
+#endif
+    {l->rows_fd=open(path,O_RDWR|O_CREAT|O_TRUNC,0644);if(l->rows_fd<0)goto fail;}
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    uint64_t generation_replay_started=generation_now();
+#endif
     size_t cap=sizeof(LiveRecord)+(size_t)dim*4+TAG_BYTES_MAX+64;
     LiveRecord* record=malloc(cap);if(!record)goto fail;
     uint64_t off=sizeof(header), end=(uint64_t)st.st_size;
@@ -308,11 +368,21 @@ AnchorLive* anchor_live_open(const char* dir,uint64_t fingerprint,uint64_t base_
         if(read_all(l->log_fd,(char*)(record+1),record->bytes-sizeof(*record),off+sizeof(*record))){bad=1;break;}
         uint64_t checksum=record->checksum;record->checksum=0;
         if(XXH64(record,record->bytes,0)!=checksum||apply_record(l,record,off)){bad=1;break;}
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+        l->generation_logical_records++;
+#endif
         off+=record->bytes;
     }
     free(record);
     if(bad)goto fail; /* Complete corrupt records are never silently discarded. */
-    if(ftruncate(l->log_fd,(off_t)off)||fsync(l->log_fd)||fsync(l->rows_fd))goto fail;
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    l->generation_logical_bytes=off-sizeof(header);
+    l->generation_logical_ns=generation_now()-generation_replay_started;
+    if(l->generation_readonly && (off!=l->generation.journal_end||l->count+l->base_n!=l->generation.count||
+       roaring_bitmap_get_cardinality(l->deleted)!=l->generation.deleted_count||l->request_count!=l->generation.request_count||
+       (l->base_tags?l->base_tags->header.header_hash:0)!=l->generation.base_tag_header_hash))goto fail;
+#endif
+    if((!LIVE_GENERATION_READONLY(l)&&(ftruncate(l->log_fd,(off_t)off)||fsync(l->log_fd)))||fsync(l->rows_fd))goto fail;
     l->end=off;live_pack_open(l);
     int dfd=open(dir,O_RDONLY|O_DIRECTORY);if(dfd<0)goto fail;
     int rc=fsync(dfd);close(dfd);if(rc)goto fail;
@@ -332,6 +402,9 @@ void anchor_live_read_unlock(AnchorLive* l){if(l)pthread_rwlock_unlock(&l->lock)
 uint64_t anchor_live_count(const AnchorLive* l){return l?l->count:0;}
 int anchor_live_rows_fd(const AnchorLive* l){return l?l->rows_fd:-1;}
 static int commit_record(AnchorLive* l,const float* vector,const uint32_t* cells,uint32_t id,const char* const* keys,int nkeys,uint32_t* output,const uint8_t* token,const uint8_t* digest,int update,int locked,int durable) {
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l&&l->generation_readonly)return -1;
+#endif
     if(!l||nkeys<0||nkeys>TAG_COUNT_MAX||(nkeys&&!keys))return -1;
     size_t key_bytes=0;
     for(int i=0;i<nkeys;i++){if(!key_valid(keys[i]))return -1;key_bytes+=strlen(keys[i])+1;}
@@ -382,6 +455,9 @@ int anchor_live_append(AnchorLive* l,const float* vector,const uint32_t* cells,c
 /* Bounded posting import, visible under one write lock. A crash can retain
  * a prefix of key records; idempotent set union makes a full retry safe. */
 int anchor_live_add_tag(AnchorLive* l,const uint32_t* ids,int n,const char* const* keys,int nkeys) {
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l&&l->generation_readonly)return -1;
+#endif
     if(!l||!ids||n<1||n>8192||!keys||nkeys<1||nkeys>TAG_COUNT_MAX)return -1;
     size_t total=0;
     for(int k=0;k<nkeys;k++){
@@ -450,6 +526,9 @@ done:
     return rc;
 }
 int anchor_live_append_batch(AnchorLive* l,int n,const float* vectors,const uint32_t* cells,const char* const* keys,const int* counts,const uint8_t* const* tokens,const uint8_t* const* digests,uint32_t* ids,int* committed) {
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l&&l->generation_readonly)return -1;
+#endif
     if(!l||n<1||n>256||!vectors||!cells||!counts||!ids||!committed)return -1;
     *committed=0;int total=0;
     for(int i=0;i<n;i++){if(counts[i]<0||counts[i]>TAG_COUNT_MAX||(counts[i]&&!keys))return -1;
@@ -464,6 +543,9 @@ int anchor_live_append_batch(AnchorLive* l,int n,const float* vectors,const uint
 }
 
 int anchor_live_delete(AnchorLive* l,uint32_t id) {
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l&&l->generation_readonly)return -1;
+#endif
     if(!l)return -1;
     pthread_mutex_lock(&l->writer_mutex);
     pthread_rwlock_wrlock(&l->lock);int rc=-1;
@@ -487,6 +569,9 @@ uint64_t anchor_live_deleted_count(const AnchorLive* l){return l?roaring_bitmap_
 /* A stable directory lock protects journal replacement. The write lock keeps
    all contexts on one generation. Scratch space is O(cells + one record). */
 int anchor_live_compact(AnchorLive* l,uint64_t* before,uint64_t* after) {
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l&&l->generation_readonly)return -1;
+#endif
     if(!l||!before||!after)return -1;
     pthread_mutex_lock(&l->writer_mutex);
     live_fission_maintenance_lock(l);
@@ -504,6 +589,7 @@ int anchor_live_compact(AnchorLive* l,uint64_t* before,uint64_t* after) {
     for(int b=0;b<4096;b++)for(Override* u=l->overrides[b];u;u=u->next)if(anchor_live_is_deleted(l,u->id))deleted_overrides++;
     estimated-=deleted_live*(uint64_t)l->dim*4+deleted_overrides*(sizeof(LiveRecord)+(uint64_t)l->dim*4);
     estimated+=nd*4+((nd+8191)/8192)*sizeof(LiveRecord);
+    estimated+=roaring_bitmap_get_cardinality(l->metadata_replaced)*sizeof(LiveRecord);
     for(int b=0;b<TAG_BUCKETS;b++)for(Tag* tag=l->tags[b];tag;tag=tag->next) {
         uint64_t n=roaring_bitmap_get_cardinality(tag->ids);
         estimated+=n*4+((n+8191)/8192)*(sizeof(LiveRecord)+strlen(tag->key)+1);
@@ -571,6 +657,15 @@ int anchor_live_compact(AnchorLive* l,uint64_t* before,uint64_t* after) {
         if(write_all(fd,record,record->bytes,end))goto done;
         for(int i=0;i<l->copies;i++)heads[record->cells[i]]=end;
         u->pending_offset=end;end+=record->bytes;
+    }
+    /* Empty metadata records preserve the immutable-base replacement mask. */
+    roaring_uint32_iterator_t replaced;roaring_init_iterator(l->metadata_replaced,&replaced);
+    while(replaced.has_value){
+        memset(record,0,sizeof(*record));record->magic=RECORD_MAGIC;
+        record->kind=2;record->id=replaced.current_value;record->bytes=sizeof(*record);
+        record->checksum=XXH64(record,record->bytes,0);
+        if(write_all(fd,record,record->bytes,end))goto done;
+        end+=record->bytes;roaring_advance_uint32_iterator(&replaced);
     }
     /* Snapshot by key, not by document: no dense per-document map and no
        scan of every key for every document. Replay accepts subsequent updates. */
@@ -644,8 +739,24 @@ done:
 int anchor_live_keys(AnchorLive* l,char* dst,int cap) {
     if(!l||cap<0||(cap&&!dst)||anchor_live_read_lock(l))return -1;
     size_t used=0;
+    if(l->base_tags)for(uint64_t i=0;i<l->base_tags->header.count;){
+        BaseTags*b=l->base_tags;const BaseTagEntry*e=b->entries+b->order[i].entry;
+        uint64_t end=i+1;while(end<b->header.count&&b->order[end].offset==e->offset)end++;
+        roaring_bitmap_t*posting=base_tag_read(l,e);
+        if(!posting){anchor_live_read_unlock(l);return -1;}
+        roaring_bitmap_andnot_inplace(posting,l->metadata_replaced);
+        int present=!roaring_bitmap_is_empty(posting);roaring_bitmap_free(posting);
+        for(uint64_t j=i;j<end;j++){
+            const char*key=b->entries[b->order[j].entry].key;Tag*t=tag_find(l,key);
+            if(!present&&(!t||roaring_bitmap_is_empty(t->ids)))continue;
+            size_t n=strlen(key);
+            if(used+n+1<(size_t)cap){memcpy(dst+used,key,n);dst[used+n]='\n';}
+            used+=n+1;
+        }
+        i=end;
+    }
     for(int b=0;b<TAG_BUCKETS;b++)for(Tag* t=l->tags[b];t;t=t->next) {
-        if(roaring_bitmap_is_empty(t->ids))continue;
+        if(roaring_bitmap_is_empty(t->ids)||base_tag_find(l,t->key))continue;
         size_t n=strlen(t->key);
         if(used+n+1<(size_t)cap){memcpy(dst+used,t->key,n);dst[used+n]='\n';}
         used+=n+1;
@@ -653,21 +764,50 @@ int anchor_live_keys(AnchorLive* l,char* dst,int cap) {
     if(cap)dst[used<(size_t)cap?used:(size_t)cap-1]=0;
     anchor_live_read_unlock(l);return used<INT_MAX?(int)used:-1;
 }
-roaring_bitmap_t* anchor_live_filter(const AnchorLive* l,const char* const* keys,const int* groups,int ngroups) {
+int anchor_live_has_tag_prefix(AnchorLive* l,const char* prefix) {
+    if(!l||!prefix)return -1;
+    size_t n=strnlen(prefix,256);
+    if(!n||n>=256||anchor_live_read_lock(l))return -1;
+    int found=0;
+    for(int b=0;b<TAG_BUCKETS&&!found;b++)for(Tag* t=l->tags[b];t;t=t->next) {
+        if(!roaring_bitmap_is_empty(t->ids)&&!strncmp(t->key,prefix,n)){found=1;break;}
+    }
+    if(!found)found=base_tags_has_prefix(l,prefix,n);
+    anchor_live_read_unlock(l);return found;
+}
+roaring_bitmap_t* anchor_live_filter_profiled(const AnchorLive* l,const char* const* keys,const int* groups,int ngroups,AnchorFilterProfile*p) {
+    uint64_t started=base_tag_profile_now(p);
     roaring_bitmap_t* result=NULL;int pos=0;
     for(int g=0;g<ngroups;g++) {
         roaring_bitmap_t* group=roaring_bitmap_create();if(!group)goto fail;
+        if(base_tag_group(l,keys?keys+pos:NULL,groups[g],group,p)){roaring_bitmap_free(group);goto fail;}
         for(int j=0;j<groups[g];j++) {
-            Tag* t=l?tag_find(l,keys[pos]):NULL;pos++;
-            if(t)roaring_bitmap_or_inplace(group,t->ids);
+            const char*key=keys[pos++];Tag* t=l?tag_find(l,key):NULL;
+            if(t){uint64_t step=base_tag_profile_now(p);
+                roaring_bitmap_or_inplace(group,t->ids);base_tag_profile_add(p,10,step);}
         }
         if(!result)result=group;
-        else {roaring_bitmap_and_inplace(result,group);roaring_bitmap_free(group);}
+        else {uint64_t step=base_tag_profile_now(p);
+#ifdef FISSIONDB_EXPERIMENTAL_ORDERED_RANK_DENSE
+            if(l&&l->base_tags&&l->base_tags->ordered_rank){
+                if(!ordered_rank_dense_and(result,group)){roaring_bitmap_free(group);goto fail;}
+            }else
+#endif
+            roaring_bitmap_and_inplace(result,group);
+            base_tag_profile_add(p,11,step);roaring_bitmap_free(group);}
     }
+#ifdef FISSIONDB_EXPERIMENTAL_FILTER_POSTING_CACHE
+    if(p)anchor_live_filter_cache_state(l,p->cache_values);
+#endif
+    base_tag_profile_add(p,1,started);
     return result;
 fail:
     if(result)roaring_bitmap_free(result);
+    base_tag_profile_add(p,1,started);
     return NULL;
+}
+roaring_bitmap_t* anchor_live_filter(const AnchorLive*l,const char*const*keys,const int*groups,int ngroups){
+    return anchor_live_filter_profiled(l,keys,groups,ngroups,NULL);
 }
 static int live_search_tail(const AnchorLive* l,const uint32_t* cells,int ncells,const float* q,const roaring_bitmap_t* allowed,uint32_t* ids,float* scores,int count,int capacity,uint64_t* entries,uint64_t* bytes,uint64_t cutoff) {
     if(!l||(!l->count&&!l->override_count))return count;
@@ -714,3 +854,7 @@ int anchor_live_search(const AnchorLive* l,const uint32_t* cells,int ncells,cons
 #include "anchor_live_backup.inc"
 
 #include "anchor_live_documents.inc"
+
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+#include "../experiments/deferred_generation/export.inc"
+#endif

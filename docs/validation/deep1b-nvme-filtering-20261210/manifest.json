@@ -1,0 +1,452 @@
+{
+  "status": "published_selected_evidence",
+  "created_ns": 1796942139641823765,
+  "scope": "DEEP1B 96d NVMe ABBA old/new filtering; no massive data or native binaries",
+  "source_audit_sha256": "09deb6365a09d3f5e7b141b8101084e8651adc83e908d295625e738e68b52741",
+  "files": [
+    {
+      "path": "preparation/binding.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/binding.json",
+      "bytes": 8492,
+      "sha256": "c098dd71ac278e9a43f7249af3c7a498202035fb1583feb48c006cf81ca0deba"
+    },
+    {
+      "path": "preparation/contract.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/contract.json",
+      "bytes": 27867,
+      "sha256": "334ed4ed68f5f4c2219648e6804b0fa25bc648471111ccb42be8c566bbaf6ca9"
+    },
+    {
+      "path": "preparation/crud-preparation.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/crud-preparation.json",
+      "bytes": 3424,
+      "sha256": "d08cc57bc2a424928061d21e3286c2f674ba1dc19c0eb4689eba1385c3adb969"
+    },
+    {
+      "path": "preparation/hardlink-transition.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/hardlink-transition.json",
+      "bytes": 3430,
+      "sha256": "37e2147d7c8d7868eaa46b6d1b23730d5e9e898cd2a22e367a70a0f83d86d21e"
+    },
+    {
+      "path": "preparation/journal-stabilization.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/journal-stabilization.json",
+      "bytes": 13718,
+      "sha256": "716cdd181b07c3d256c486d9195073f4ca25bea09181d4c10352f9e5b1654713"
+    },
+    {
+      "path": "preparation/preparation-start.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/preparation-start.json",
+      "bytes": 63178,
+      "sha256": "fcbac7e4c1a24fececc184e086509268cdbc86f3bb0714ac735db3a5a219e0b9"
+    },
+    {
+      "path": "preparation/preparation.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/preparation.json",
+      "bytes": 1923,
+      "sha256": "9ebe0d35519c0244b6b3d0f90b770e718d3c3983d2821f22dff10f035b18f1d7"
+    },
+    {
+      "path": "campaign/audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/audit.json",
+      "bytes": 15515,
+      "sha256": "09deb6365a09d3f5e7b141b8101084e8651adc83e908d295625e738e68b52741"
+    },
+    {
+      "path": "campaign/launch-pass0.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/launch-pass0.json",
+      "bytes": 2111,
+      "sha256": "7bad327a2317ea18b2ebd1a61156a4692cc7cba2a4ff936e63d9636693f3569a"
+    },
+    {
+      "path": "campaign/launch-pass1.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/launch-pass1.json",
+      "bytes": 2113,
+      "sha256": "650a4a1fb922fd41ceab5933ddd06ace3d236b431e256aee903e3ef7cb0ed1bd"
+    },
+    {
+      "path": "campaign/launch-pass2.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/launch-pass2.json",
+      "bytes": 2113,
+      "sha256": "8a3e08e1083821b18465f3b092c16654db4fe67f85c8255298db4dd727e43273"
+    },
+    {
+      "path": "campaign/launch-pass3.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/launch-pass3.json",
+      "bytes": 2111,
+      "sha256": "0909879b7848723e5be61fec5c27252051ceed1983de1ae0a9cb9eec520fc563"
+    },
+    {
+      "path": "campaign/pass0-old/pass-contract.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old/pass-contract.json",
+      "bytes": 1520,
+      "sha256": "0ba7e66419f44347aa81daf708cd4afde941cac3e8e1fe8181ca7f511f9b8ee1"
+    },
+    {
+      "path": "campaign/pass0-old/pre-open-eviction.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old/pre-open-eviction.json",
+      "bytes": 122756,
+      "sha256": "471a704fdaea211b803f91ce235ba8033167071773f7fc894ad33d6067cb59f6"
+    },
+    {
+      "path": "campaign/pass0-old/queries.jsonl",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old/queries.jsonl",
+      "bytes": 104147,
+      "sha256": "6c49551e9d3967531f1d80436b6c09a8c244449b4a98b56f6a407983b083b852"
+    },
+    {
+      "path": "campaign/pass0-old/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old/report.json",
+      "bytes": 1811,
+      "sha256": "90fb7bfe3d45c3cbbed77df08a42753bb57f8a75cd30549435bc7554b3313b8f"
+    },
+    {
+      "path": "campaign/pass0-old/score-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1"
+    },
+    {
+      "path": "campaign/pass0-old/served-summary.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old/served-summary.json",
+      "bytes": 866,
+      "sha256": "df243c1a5a9421f300b62fdfd3e3faf21fa540b0ea8de5d016193c80e596d32a"
+    },
+    {
+      "path": "campaign/pass0-old/terminal-memory.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old/terminal-memory.json",
+      "bytes": 272,
+      "sha256": "9d9334f4b7184aa37012dea45a4d4d3110a04ca4ecd02d289b8212de56b7510d"
+    },
+    {
+      "path": "campaign/pass1-new/pass-contract.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new/pass-contract.json",
+      "bytes": 1522,
+      "sha256": "97fda057a46647bb68fe2456b4f92e3495a02e640b88fb806017af7d010236e9"
+    },
+    {
+      "path": "campaign/pass1-new/pre-open-eviction.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new/pre-open-eviction.json",
+      "bytes": 123639,
+      "sha256": "5b8cce2c1f24c92ec6290b889829f4b63711812d742192aabda17f9b102d2f5e"
+    },
+    {
+      "path": "campaign/pass1-new/queries.jsonl",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new/queries.jsonl",
+      "bytes": 148335,
+      "sha256": "3fe839c28f054dad68c853e8652b21046cfd881bf6d986189eca56bb10bde65d"
+    },
+    {
+      "path": "campaign/pass1-new/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new/report.json",
+      "bytes": 4444,
+      "sha256": "3f0f8a6e501828c81c890d7c20a1f543363031d26344261337b19dd21f19c2dc"
+    },
+    {
+      "path": "campaign/pass1-new/score-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1"
+    },
+    {
+      "path": "campaign/pass1-new/served-summary.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new/served-summary.json",
+      "bytes": 3269,
+      "sha256": "ed0a01e24ce62068f7f1ea2816d93fe97455b6f6f50dd004fca7bff89cb59f16"
+    },
+    {
+      "path": "campaign/pass1-new/terminal-memory.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new/terminal-memory.json",
+      "bytes": 272,
+      "sha256": "489c241c2f0b4dd2c0fa6a76f230f31b56fa7f34b5f8a676452e7c5036c508ec"
+    },
+    {
+      "path": "campaign/pass2-new/pass-contract.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new/pass-contract.json",
+      "bytes": 1522,
+      "sha256": "24c0dd2e948a216840ec8d00c32ad84c8df457fc9dec6507b58f62e7ac842e65"
+    },
+    {
+      "path": "campaign/pass2-new/pre-open-eviction.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new/pre-open-eviction.json",
+      "bytes": 124888,
+      "sha256": "5d99f63ded7b313d4152f950a727031dc975181d6d3f8d890039b201940ecf27"
+    },
+    {
+      "path": "campaign/pass2-new/queries.jsonl",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new/queries.jsonl",
+      "bytes": 148345,
+      "sha256": "10c0b9a3e6da1bd8ed7f4aa5834839e7d4440a2644509389a51563750cf4125f"
+    },
+    {
+      "path": "campaign/pass2-new/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new/report.json",
+      "bytes": 4452,
+      "sha256": "d1cbd4005f7a6012616f70e89829d2af92d350731e3c0cc59bf42cc47fb364cd"
+    },
+    {
+      "path": "campaign/pass2-new/score-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1"
+    },
+    {
+      "path": "campaign/pass2-new/served-summary.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new/served-summary.json",
+      "bytes": 3277,
+      "sha256": "6621c5bf1edb34dc9250f434c1431986af3e6b8d1f28c0933bb179c06476648f"
+    },
+    {
+      "path": "campaign/pass2-new/terminal-memory.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new/terminal-memory.json",
+      "bytes": 272,
+      "sha256": "b07737adec5dc6525dfccd5b41d3f9cd6f732e7a51b06ce05f948419ee2c5ed0"
+    },
+    {
+      "path": "campaign/pass3-old/pass-contract.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old/pass-contract.json",
+      "bytes": 1520,
+      "sha256": "f185f5fee8769f14d452b4eddca47407012250396c4c90561bbe7a57317c64e1"
+    },
+    {
+      "path": "campaign/pass3-old/pre-open-eviction.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old/pre-open-eviction.json",
+      "bytes": 123443,
+      "sha256": "bf394abf97fd5752160f96d7b0f0eb39d734852f410d75837045880a1de34aea"
+    },
+    {
+      "path": "campaign/pass3-old/queries.jsonl",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old/queries.jsonl",
+      "bytes": 104128,
+      "sha256": "69132d137d8a07568239bebf28035334da527233dea435bf392bd02e000589ca"
+    },
+    {
+      "path": "campaign/pass3-old/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old/report.json",
+      "bytes": 1811,
+      "sha256": "1ae4210ebc93e17ac815f3dd7f022769579b01748512fb75f626f0185cd0bbaf"
+    },
+    {
+      "path": "campaign/pass3-old/score-audit.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1"
+    },
+    {
+      "path": "campaign/pass3-old/served-summary.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old/served-summary.json",
+      "bytes": 866,
+      "sha256": "24dc914a1522653a456a2a4e9bbe7b055e8d700c31c4dfee72d159145cb6e37d"
+    },
+    {
+      "path": "campaign/pass3-old/terminal-memory.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old/terminal-memory.json",
+      "bytes": 272,
+      "sha256": "c9c4126751560a4d5fa0c2f4997186cec9280f54fb51060d6a6da23680e61356"
+    },
+    {
+      "path": "campaign/state.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/state.json",
+      "bytes": 10533,
+      "sha256": "679355c77a2f5ff51b5f8cf1559158daf496b5c7a826a7f7a1ee833c8e528e46"
+    },
+    {
+      "path": "campaign/terminal-pass0.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/terminal-pass0.json",
+      "bytes": 445,
+      "sha256": "0b6a68d602c8f444936b2c3c72f919112641b26882b5615604ef8eb96b21e201"
+    },
+    {
+      "path": "campaign/terminal-pass1.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/terminal-pass1.json",
+      "bytes": 445,
+      "sha256": "fa4c7c01eff5a3897f5316d42e3d2e666fbbd88485dc4864c99675e0fcdd0e9c"
+    },
+    {
+      "path": "campaign/terminal-pass2.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/terminal-pass2.json",
+      "bytes": 445,
+      "sha256": "0d8f674439bc3440e0b44d75a33ad97f551fab2a17d43ee120420d0321daa939"
+    },
+    {
+      "path": "campaign/terminal-pass3.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/terminal-pass3.json",
+      "bytes": 445,
+      "sha256": "5196f1793c4353964172d30ba2f47d95ea28b9c50c78cb378e1770f6d2c05bd7"
+    },
+    {
+      "path": "campaign/terminal-units.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/terminal-units.json",
+      "bytes": 2311,
+      "sha256": "2d56b1b65dd76a8fd36decd4d5031bcae439cbe487d5b10da22954a7182177ce"
+    },
+    {
+      "path": "runner/common.py",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/common.py",
+      "bytes": 11132,
+      "sha256": "fdb5a323bc68bfb2cec558a726e3fcaaa037ca729675f90c96c8c93254b07852"
+    },
+    {
+      "path": "runner/prepare.py",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/prepare.py",
+      "bytes": 18441,
+      "sha256": "4d56683dec15e1343f53f5a0139a954b875350d562340b0075895a9f51521df2"
+    },
+    {
+      "path": "runner/worker.py",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/worker.py",
+      "bytes": 9720,
+      "sha256": "58c94603408c87ce3973974d76b0324a649ca7e29d720add2bcf2168e60e41af"
+    },
+    {
+      "path": "runner/campaign.py",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign.py",
+      "bytes": 15187,
+      "sha256": "ffa9e2b05f95f468cf461cec1ada7df37e8eeacd56924c915a5390914ca8590f"
+    },
+    {
+      "path": "runner/test_contract.py",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/test_contract.py",
+      "bytes": 6465,
+      "sha256": "e00c8b238577c758dcb5a247e934cbc0ab8371bc8e1f4295192f34eedd4c81cb"
+    },
+    {
+      "path": "runner/README.md",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/README.md",
+      "bytes": 3235,
+      "sha256": "9f589430a625a81dc607bb364bdc20034121b05260aee438d8c3de4a56108b6c"
+    },
+    {
+      "path": "launch/transit-admission-amendment-a2.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/transit-admission-amendment-a2.json",
+      "bytes": 2113,
+      "sha256": "f745761655a09d859609a07ffc5a58f6312bed127355fc4a0d5e3199bbc6be03"
+    },
+    {
+      "path": "launch/journal-stat-recovery-a3.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/journal-stat-recovery-a3.json",
+      "bytes": 512,
+      "sha256": "29a0019d2e51f68c860bcffa1ec08103a63a22d5be3e570002b3e07472ec0e81"
+    },
+    {
+      "path": "launch/launch-plan-a3.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/launch-plan-a3.json",
+      "bytes": 3713,
+      "sha256": "d5ed8c1bd3929aaba6f3a25b43b5c714a5a47d706f63d89582d83e97f4ca298b"
+    },
+    {
+      "path": "launch/launch-preparation-a3.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/launch-preparation-a3.json",
+      "bytes": 1576,
+      "sha256": "3046ef19d916d3becf2a68a457cb21e7a8764a3c6f9913edf3ff3dac27fea19f"
+    },
+    {
+      "path": "launch/terminal-preparation-a3.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/terminal-preparation-a3.json",
+      "bytes": 172,
+      "sha256": "70464715b82ce332f4b319508e0c4ff7869aeb606ed14545cf771cb75283cd1e"
+    },
+    {
+      "path": "launch/launch-campaign-a3.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/launch-campaign-a3.json",
+      "bytes": 1670,
+      "sha256": "7ee0268f0077320610f7cae43b8af8be19b37dc15309a723e845026eb2f78bd3"
+    },
+    {
+      "path": "preserved-failure-a2/failure.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a2/failure.json",
+      "bytes": 441,
+      "sha256": "496243fa62f6f136eb02e7652239b79208db533fd5a62370be742dafd25d54cf"
+    },
+    {
+      "path": "preserved-failure-a2/hardlink-transition.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a2/hardlink-transition.json",
+      "bytes": 3162,
+      "sha256": "a4b4367c3de62a0bb608a994101ecdae0b956390f37263e581dc199bce36c38e"
+    },
+    {
+      "path": "preserved-failure-a2/prepare.py",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/failed-a2-sources/prepare.py",
+      "bytes": 17759,
+      "sha256": "bb73867c781cf3e82fe0d455c81798b1c649677c564f2368acdd8ba66683d5ac"
+    },
+    {
+      "path": "storage/migration-receipt-a2.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/storage/migration-receipt-a2.json",
+      "bytes": 25535,
+      "sha256": "a965595760b2201e1e738efe90ec55d93a3c78bd50746e627fd29b80c14ca63c"
+    },
+    {
+      "path": "storage/storage-final-units-a2.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/storage/storage-final-units-a2.json",
+      "bytes": 1853,
+      "sha256": "c71229854b6d34634ad223f47a1152677884636c7c7cce9ca4abd7ed87d76bb0"
+    },
+    {
+      "path": "candidate/ready.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/ready.json",
+      "bytes": 1398,
+      "sha256": "6cfc58a35e15ce3894f640dbbcb75d6ce5e42d4a9b17304656faf3fd1c21e903"
+    },
+    {
+      "path": "candidate/native-a2/build.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/build.json",
+      "bytes": 7088,
+      "sha256": "51ed2d0ceb4496ed9cfb499d10e14a038a21708f9b98c3d880393b98bf31b144"
+    },
+    {
+      "path": "candidate/correctness-a2/report.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/correctness-a2/report.json",
+      "bytes": 2613,
+      "sha256": "b4e3cf2d1393c2d43ff81f752ab224cde18177f496024db41fe023f14471ba00"
+    },
+    {
+      "path": "candidate/correctness-a2/profile-supplement.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/correctness-a2/profile-supplement.json",
+      "bytes": 378,
+      "sha256": "98dbe871bb1e42b408cbdcc6814921847febed0d6f1f580f3e5a41d6a3573951"
+    },
+    {
+      "path": "oracle/protocol.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/protocol.json",
+      "bytes": 8838,
+      "sha256": "a3fca449305ee92649382e29735490a6fbd4af87635ff34f3e43f3128d288884"
+    },
+    {
+      "path": "oracle/cases.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/cases.json",
+      "bytes": 36401,
+      "sha256": "7de0be28dff9817fa04d5f50d3aefc44e32f6577ce3143a7defb97605e364e33"
+    },
+    {
+      "path": "oracle/query-vectors.npy",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/query-vectors.npy",
+      "bytes": 49280,
+      "sha256": "b676db7664e7f378233fb7ab957bf5babf3a3583cf002d831dc1b8dffed04fbb"
+    },
+    {
+      "path": "oracle/truth.npz",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/truth.npz",
+      "bytes": 17136,
+      "sha256": "63114d5ef2c7fd7f31c4b08b609acb477d5c98b584d3685eb5168ee93b9e4312"
+    },
+    {
+      "path": "oracle/oracle-copy.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/oracle-copy.json",
+      "bytes": 397,
+      "sha256": "abc74fb35c05f43316d045b4afda666d10117d3ac86b1dd2dbc3f0bae520610f"
+    },
+    {
+      "path": "oracle/filtered-oracle.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/oracle-filtered/oracle.json",
+      "bytes": 1285,
+      "sha256": "392fece2e71f9497901c0ba5238f1cd277d0b780f15549b5af60fd40fbeda215"
+    },
+    {
+      "path": "diagnostic-p95.json",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/diagnostic-p95-a3.json",
+      "bytes": 3194,
+      "sha256": "67cfa5f136a5c9f2b978ebd23a1d87b8b2e1ec0451adf244833c9bceeb3e7273"
+    }
+  ]
+}

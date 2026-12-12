@@ -1,0 +1,267 @@
+{
+  "rows": 113520750,
+  "dimension": 1024,
+  "queries": 80,
+  "cases": 1,
+  "source": {
+    "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin": {
+      "device": 66306,
+      "inode": 195333294,
+      "size": 232490496008,
+      "mtime_ns": 1789344445675668233
+    },
+    "/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32": {
+      "device": 66306,
+      "inode": 19170784,
+      "size": 454083000,
+      "mtime_ns": 1795119416199671358
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64": {
+      "device": 66306,
+      "inode": 19171212,
+      "size": 908166000,
+      "mtime_ns": 1795333906597770676
+    },
+    "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.valid8": {
+      "device": 66306,
+      "inode": 19171213,
+      "size": 113520750,
+      "mtime_ns": 1795333906598770666
+    }
+  },
+  "source_unchanged": true,
+  "base_sha256": "ea524e78f48de11664acc2ae0558fd4f26c397f24700d5984fb389399e9584ea",
+  "metadata_sha256": {
+    "bench_group2": "7b91dd006c3c0cd8fa40320978078d060797a0bc1fddf61f73c426c606187f59",
+    "published_at": "e912b6804f5f159464999e2983ed86e02e42d7984d7945cd5d4428d465c113dd"
+  },
+  "presence_sha256": {
+    "published_at": "c7a4d246a41d02c20d15a46f86c03a3881a782ca93c77f9e3f93cbd8476dd8b4"
+  },
+  "metric": "dot(normalized query, stored float16 row), no document renormalization",
+  "arithmetic": "FP32 cuBLAS PEDANTIC; TF32 disabled",
+  "max_error_vs_float64": 6.573039086354981e-07,
+  "score_calls": 13858,
+  "block_rows": 8192,
+  "eligible_set_hashes": [
+    [
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4"
+    ]
+  ],
+  "seconds": 640.852705178997,
+  "verified": true,
+  "complete": true,
+  "documents": 113520750,
+  "top_k": 100,
+  "code_sources": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_hybrid.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19296609,
+        "size": 35464,
+        "mtime_ns": 1795340544698478529
+      },
+      "sha256": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/experiments/lexical_cascade/bench_hybrid.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/filtered_truth.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19297158,
+        "size": 34453,
+        "mtime_ns": 1795358457483942263
+      },
+      "sha256": "10e1a925db395ca661c54cfa823e2f06cab850bb9417a7411d527433694fcbf3",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/experiments/lexical_cascade/filtered_truth.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_truth.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19295229,
+        "size": 23788,
+        "mtime_ns": 1795119382921478809
+      },
+      "sha256": "7de900a794d75fa252722b371ff00aacb27885f6051d8d4690b84ee25cfd7a24",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/experiments/residual_cascade/category_truth.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19300754,
+        "size": 1783,
+        "mtime_ns": 1795703080024430830
+      },
+      "sha256": "b97bcd2264e8df02164dc7fb7971c2f0280428f9c0440be076f27179f313d045",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/scripts/fissiondb/__init__.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_query.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19302654,
+        "size": 21653,
+        "mtime_ns": 1795702674834725375
+      },
+      "sha256": "d00b781232f58dfe44cb3af1a3a88ec5c70c460b97029be2b9b2c64fb4735743",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/scripts/fissiondb/_cascade_query.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_ranges.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19302655,
+        "size": 13835,
+        "mtime_ns": 1795702674834987630
+      },
+      "sha256": "984fc9565733bfeba92f02c98a4d83413167b360c99cab388674d4c07f3a5b75",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/scripts/fissiondb/_cascade_ranges.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19296575,
+        "size": 5721,
+        "mtime_ns": 1795363790452813925
+      },
+      "sha256": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/scripts/fissiondb/_ordered_meta.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/client.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19300762,
+        "size": 3276,
+        "mtime_ns": 1792937377314509354
+      },
+      "sha256": "104cbe10ba7f30bc39097cd5a8a46ca0020746755137f63eadcf97660572be5c",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/scripts/fissiondb/client.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19300764,
+        "size": 6758,
+        "mtime_ns": 1792937377314509354
+      },
+      "sha256": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/scripts/fissiondb/metatypes.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19295022,
+        "size": 37982,
+        "mtime_ns": 1795460053497448683
+      },
+      "sha256": "f53e75ad6e461e787ebc957fb59313a86207589da346debef6349c7d7709f21a",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/scripts/fissiondb/text.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/prepare_truth.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19414231,
+        "size": 27220,
+        "mtime_ns": 1795979616533120441
+      },
+      "sha256": "c331f15044791c50b806ecfeaa0f7b5dc3cb8234fab62278fbd633f9f27204ef",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/source-snapshot/work/scaleway-avx2-20261128/hybrid113m/prepare_truth.py"
+    }
+  },
+  "code_unchanged": true,
+  "total_seconds": 646.2079289959984,
+  "hashes": {
+    "panel.json": "37090fdf7ae16c2d8bdb4273cb8eca9bffe275457f6daea8893fc86ff4992877",
+    "fields.json": "d7d07a40bfe52751f0329e6c9dc40ef15d4fbf7097891764f31158a9fc9a97fb",
+    "cases.json": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+    "dense-truth.npz": "491e6f61acc93a86b95bb8a6460044ea3528558df9e6936b7ae14555fe16999a"
+  },
+  "memory": {
+    "memory.max": "8000000000",
+    "memory.swap.max": "0",
+    "memory.current": "1527283712",
+    "memory.peak": "1546661888",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 314466304\nfile 1204379648\nkernel 8359936\nkernel_stack 32768\npagetables 1388544\nsec_pagetables 0\npercpu 352\nsock 0\nvmalloc 0\nshmem 44236800\nzswap 0\nzswapped 0\nfile_mapped 126877696\nfile_dirty 729088\nfile_writeback 0\nswapcached 0\nanon_thp 14680064\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 358703104\ninactive_file 87941120\nactive_file 1072193536\nunevictable 0\nslab_reclaimable 4118464\nslab_unreclaimable 145240\nslab 4263704\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgpromote_success 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 4116371\npgmajfault 9238\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 214795\nthp_collapse_alloc 3\nthp_swpout 0\nthp_swpout_fallback 0\nnuma_pages_migrated 0\nnuma_pte_updates 0\nnuma_hint_faults 0",
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-dense-truth-20261129.service",
+    "maxrss_bytes": 1174806528,
+    "rss_bytes": 482742272
+  },
+  "id_space": "global full113M row IDs; no1M truth reused"
+}

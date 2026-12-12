@@ -1,0 +1,584 @@
+{
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-05T21:53:18.601718+00:00",
+  "scope": "Independent JSON/JSONL evidence consistency, operation-state reconstruction, raw recall/latency recomputation, crash identity and ANN target-outcome checks. No native calls, corpus/index/vector files or binary journal opened.",
+  "inputs": {
+    "config.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/config.json",
+      "bytes": 2053,
+      "sha256": "759cf17a28f94500f3d557f7dac217ee764ad9d0da86fdcf25642595513d4920"
+    },
+    "choice-before-validation.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/choice-before-validation.json",
+      "bytes": 5005,
+      "sha256": "06c5e16cea187c87b509807bb36cfdc6e9f1e95f73606d3686c56d0866dfaa11"
+    },
+    "mutations/plan.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/plan.json",
+      "bytes": 1089,
+      "sha256": "a4eb55d84805cfdb8c85d777684ef6225c86063f172f08dafca0d3bf3f416686"
+    },
+    "mutations/initial.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/initial.json",
+      "bytes": 1111,
+      "sha256": "97bf5c99d41181d50c10fdebd46fc2713f69ef1aff49dc0f622a792d9db1f0a7"
+    },
+    "mutations/intents.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/intents.jsonl",
+      "bytes": 20932,
+      "sha256": "14ac77d0388676f2a57e662a80ff6b17ecd5d754a396b9f032857d7c031d3ca9"
+    },
+    "mutations/ledger.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/ledger.jsonl",
+      "bytes": 128915,
+      "sha256": "4a59d1b7668ee90aad4d95de9d7233d406bc14194fb9cd22ab5726fd4fb148bf"
+    },
+    "mutations/sentinels.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/sentinels.jsonl",
+      "bytes": 17217,
+      "sha256": "ad0f0af496a2b1d726cae7e2a1a868635a5906f330629f105cd4424713ec21fb"
+    },
+    "mutations/queries.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/queries.jsonl",
+      "bytes": 139014,
+      "sha256": "56ed679f0db84029a4af135928c074cd9efb617cfe545b3ec863fd140780c06e"
+    },
+    "mutations/query-audit.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/query-audit.jsonl",
+      "bytes": 77749,
+      "sha256": "2bbfe172fa1115d43f81b660a171773863abaa9463728f98ab4d4c0356e3a8c7"
+    },
+    "mutations/expected-final.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/expected-final.json",
+      "bytes": 4508,
+      "sha256": "5e388ecc38d7f3aa82baf6f235b393262e5a793dcf44ae46a2bf8c5d56eeb1cb"
+    },
+    "mutations/receipts.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/receipts.json",
+      "bytes": 979,
+      "sha256": "0d584a8df5d211546098abf35c8c976a7cb49d612f5d8c334bfed30eb1f7661b"
+    },
+    "mutations/ready.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/ready.json",
+      "bytes": 2910,
+      "sha256": "1b8463a959aba0963176623be06daa16701c87db574ed7e4daa9d6b7bd79b508"
+    },
+    "mutations/crash-controller.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/crash-controller.json",
+      "bytes": 1206,
+      "sha256": "864f0b709d748f0c1f2fd3516538ed020e44b8404fb4c3bbff0d47a715dfb7d1"
+    },
+    "mutations/crash-wait-queries.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/crash-wait-queries.jsonl",
+      "bytes": 28409,
+      "sha256": "94e2aba8b1da7f219442a7615999fe43af95b35341e1491821e23d5aab9f5d6c"
+    },
+    "mutations/recovery/report.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/recovery/report.json",
+      "bytes": 2150,
+      "sha256": "9dc0d9289c60df1f41f0433861eadb2c2511a0a824726d3227a18ccd7396d16e"
+    },
+    "mutations/recovery/queries.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/recovery/queries.jsonl",
+      "bytes": 80465,
+      "sha256": "0579e4e6eb66cd8606d12bee9e9ea793ca5eb37313663167863f981309bc1a69"
+    },
+    "mutations/recovery/audit.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/mutations/recovery/audit.jsonl",
+      "bytes": 46079,
+      "sha256": "56dd5add66931a7f6192d8605f7b61750f17e7b5f2c286d4f06698c262b560e5"
+    },
+    "ann-crud/report.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ann-crud/report.json",
+      "bytes": 2391,
+      "sha256": "2ef59c49b04ebe99fa97bff90a0da3ea90bb3d16c21990ed4c034b64a17b768c"
+    },
+    "ann-crud/queries.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ann-crud/queries.jsonl",
+      "bytes": 107559,
+      "sha256": "8838ef61a16d1d0eba3cb73cc8af9bd74fb31cac578bde62c9a5b2f7cc19d063"
+    },
+    "ann-crud/audit.jsonl": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ann-crud/audit.jsonl",
+      "bytes": 8741,
+      "sha256": "6e5d49f7327623fb4d0da8f3799186fdfcb2c7ab26d0b39f96a183c4c82ea57b"
+    },
+    "started-mutations-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/started-mutations-a1.json",
+      "bytes": 383,
+      "sha256": "c63a6622a547c2f098f6c4e483db6c07a59dbb1e40e58572902460a66fc18b0c"
+    },
+    "started-recovery-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/started-recovery-a1.json",
+      "bytes": 382,
+      "sha256": "9d5af2ebdbf109e5ca6d2d4b268ce0fb93101affe679ae2299c53d64cc22148b"
+    },
+    "started-ann-crud-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/started-ann-crud-a1.json",
+      "bytes": 382,
+      "sha256": "3486eb1c35d55ec4860ac59cc8ac57e7031c4b91caceb7a7a9173c9e9ebc7fa8"
+    },
+    "launch-mutations-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/launch-mutations-a1.json",
+      "bytes": 7081,
+      "sha256": "76be21dc18ccce6987e809291a1475abf2ba9ab7e23edae0ce6953ff7868c868"
+    },
+    "launch-recovery-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/launch-recovery-a1.json",
+      "bytes": 7075,
+      "sha256": "6016fcc9f30059d5367aa6307dda54eeb2cde4d93ef4ea11f140b811217c4bae"
+    },
+    "launch-ann-crud-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/launch-ann-crud-a1.json",
+      "bytes": 7055,
+      "sha256": "57477f3a4092b2204b1abeabaf3fc04c5823c1366ae40ad35f5f03e70d253e58"
+    },
+    "final-recovery-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/final-recovery-a1.json",
+      "bytes": 4191,
+      "sha256": "5d0bd1040c13f1091fe31683a9de604f61328e6c90921778e95b01ab2d958ca0"
+    },
+    "final-ann-crud-a1.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/final-ann-crud-a1.json",
+      "bytes": 4187,
+      "sha256": "f84dab70fe6248a6f66dfcd643012d89d58e69d87ccbf95fd8ab52de4c4d7a77"
+    },
+    "final-source-verification.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/final-source-verification.json",
+      "bytes": 3916,
+      "sha256": "21c4df2093e5ecd1d93fa2b2655b268c79128274fdbeb66e834b03792dc4b1d6"
+    },
+    "runtime-extension-cleanup.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/runtime-extension-cleanup.json",
+      "bytes": 729,
+      "sha256": "367ae9e2126e8423f1321bdf13cda7a9e80f1f34622ea6f1de677826d6c4a2a1"
+    },
+    "ingestion/journal-audit.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion/journal-audit.json",
+      "bytes": 4158,
+      "sha256": "2cf33b524cada9fc908eee5320957fb2e9dfdb492e30c3cc099d9c307f152982"
+    },
+    "independent-measurement-review.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/independent-measurement-review.json",
+      "bytes": 27357,
+      "sha256": "59927afb79ee30319c3f87d57be93513a53b1238e3129fd010c53d49cdad4205"
+    },
+    "cases.json": {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+      "bytes": 38254,
+      "sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729"
+    }
+  },
+  "sealed_ingestion_review_unchanged_sha256": "59927afb79ee30319c3f87d57be93513a53b1238e3129fd010c53d49cdad4205",
+  "crud": {
+    "targets": 24,
+    "base_targets": 8,
+    "existing_live_targets": 8,
+    "new_insertions": 8,
+    "acknowledged_calls": 94,
+    "operation_counts": {
+      "metadata": 32,
+      "update": 41,
+      "delete": 13,
+      "insert": 8
+    },
+    "effective_journal_appends": 89,
+    "effective_deletions": 8,
+    "no_op_repeat_delete_calls": 5,
+    "no_op_sequences": [
+      6,
+      24,
+      42,
+      60,
+      94
+    ],
+    "sentinels": 94,
+    "ledger_state_reconstruction_matches_expected_ready_and_recovery": true,
+    "allocated_count": 113651830,
+    "active_count": 113651822,
+    "deleted_count": 8,
+    "idempotency_records": 131080,
+    "journal_bytes": 647886789,
+    "deleted_ids": [
+      59050218,
+      94395085,
+      113520819,
+      113521350,
+      113651822,
+      113651824,
+      113651826,
+      113651828
+    ],
+    "new_ids": [
+      113651822,
+      113651823,
+      113651824,
+      113651825,
+      113651826,
+      113651827,
+      113651828,
+      113651829
+    ],
+    "write_ack_latency": {
+      "count": 94,
+      "median_ms": 554.3206895000001,
+      "p95_ms": 1038.940139,
+      "max_ms": 1266.921773
+    },
+    "existing_ingestion_receipt_replay_and_conflict_checks": 8,
+    "no_resurrection_in_recorded_operations": true
+  },
+  "query_checks": {
+    "mutations": {
+      "raw_calls": 108,
+      "audit_calls": 108,
+      "distinct_query_ids": 64,
+      "latency": {
+        "count": 108,
+        "median_ms": 587.3417185002836,
+        "p95_ms": 680.0177539998913,
+        "max_ms": 712.5613329999396
+      },
+      "recall10": 0.9907407407407407,
+      "minimum_top10_boundary_gap": 7.322727785386007e-05,
+      "ambiguous_boundaries": 0,
+      "distinct_observed_epochs": 90,
+      "maximum_score_error_on_returned_exact_top10_intersection": 2.2261596333006395e-07,
+      "calls_overlapping_start_to_ack_write_intervals": 106,
+      "all_90_distinct_journal_states_observed": true
+    },
+    "recovery": {
+      "raw_calls": 64,
+      "audit_calls": 64,
+      "distinct_query_ids": 64,
+      "latency": {
+        "count": 64,
+        "median_ms": 585.4010809998726,
+        "p95_ms": 693.783792999966,
+        "max_ms": 716.1623780002628
+      },
+      "recall10": 0.9890625,
+      "minimum_top10_boundary_gap": 7.322727785386007e-05,
+      "ambiguous_boundaries": 0,
+      "distinct_observed_epochs": 1,
+      "maximum_score_error_on_returned_exact_top10_intersection": 2.2261596333006395e-07
+    }
+  },
+  "snapshot_linearization": {
+    "no_query_omits_a_write_acknowledged_before_query_start": true,
+    "no_query_includes_a_write_not_started_before_query_end": true,
+    "all_returned_modified_targets_match_metadata_at_snapshot": true,
+    "returned_modified_target_occurrences_checked": 0,
+    "audit_membership_flags_all_true": true,
+    "candidate_coverage_minimum_surviving_base_top100": 99
+  },
+  "sigkill": {
+    "intentional": true,
+    "pid": 312044,
+    "invocation": "5a52cf834bf0453a9d58e189c2172ff6",
+    "signal": 9,
+    "worker_acknowledged_state_preserved": true,
+    "idempotency_receipts_preserved": true,
+    "no_graceful_close": true,
+    "oom_events_before_signal": 0,
+    "oom_kill_events_before_signal": 0,
+    "recovery_service_success_same_invocation": true
+  },
+  "ann_crud": {
+    "status": "pass",
+    "targets": 24,
+    "surviving_targets_found": 16,
+    "deleted_targets_absent": 8,
+    "all_survivors_observed_at_rank1": true,
+    "self_retrieval_at100_observed": 1.0,
+    "by_group": {
+      "base": {
+        "targets": 8,
+        "surviving_found_at_rank1": 6,
+        "deleted_absent": 2
+      },
+      "ingested_live": {
+        "targets": 8,
+        "surviving_found_at_rank1": 6,
+        "deleted_absent": 2
+      },
+      "mutation_insert": {
+        "targets": 8,
+        "surviving_found_at_rank1": 4,
+        "deleted_absent": 4
+      }
+    },
+    "targets_detail": [
+      {
+        "target_id": 94395085,
+        "group": "base",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 5709921,
+        "group": "base",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 63624349,
+        "group": "base",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 30077630,
+        "group": "base",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 59050218,
+        "group": "base",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 89588813,
+        "group": "base",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 88791622,
+        "group": "base",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 25118841,
+        "group": "base",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113520819,
+        "group": "ingested_live",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 113521192,
+        "group": "ingested_live",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113521205,
+        "group": "ingested_live",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113521298,
+        "group": "ingested_live",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113521350,
+        "group": "ingested_live",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 113521374,
+        "group": "ingested_live",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113521557,
+        "group": "ingested_live",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113521646,
+        "group": "ingested_live",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113651822,
+        "group": "mutation_insert",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 113651823,
+        "group": "mutation_insert",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113651824,
+        "group": "mutation_insert",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 113651825,
+        "group": "mutation_insert",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113651826,
+        "group": "mutation_insert",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 113651827,
+        "group": "mutation_insert",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      },
+      {
+        "target_id": 113651828,
+        "group": "mutation_insert",
+        "survives": false,
+        "outcome": "deleted_absent",
+        "rank": null
+      },
+      {
+        "target_id": 113651829,
+        "group": "mutation_insert",
+        "survives": true,
+        "outcome": "found",
+        "rank": 1
+      }
+    ],
+    "raw_and_audit_rows": 24,
+    "returned_ids_checked": 2400,
+    "all_deleted_ids_absent_from_all_returned_lists": true,
+    "broad_filter_cardinalities": {
+      "cat0-date100": 562251,
+      "cat1-date100": 562398
+    },
+    "allowed_ids_used": false,
+    "diagnostic_ids_used": false,
+    "choice": {
+      "nprobe": 12288,
+      "rerank": 400,
+      "threads": 1,
+      "memory_bytes": 1000000000
+    },
+    "top_k": 100,
+    "latency_separate_diagnostic": {
+      "count": 24,
+      "median_ms": 660.828082,
+      "p95_ms": 718.637348,
+      "max_ms": 743.959538
+    },
+    "maximum_score_error_from_audit": 8.528351380654442e-07,
+    "journal_sha256_reported_before_and_after": "19c6d5ece4e6ce59bc0725f3963ee1a14a88ac8d21ce2f6012c148bc2f226548",
+    "journal_unchanged_reported": true,
+    "primary_recall_or_400ms_test": false
+  },
+  "memory_per_phase": {
+    "mutations": {
+      "rss_peak_bytes": 446160896,
+      "memory.max": 1999998976,
+      "memory.peak": 1999998976,
+      "memory.current": 1999740928,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 3117,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "recovery": {
+      "rss_peak_bytes": 402206720,
+      "memory.max": 1999998976,
+      "memory.peak": 1999998976,
+      "memory.current": 1729269760,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 2937,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "ann_crud": {
+      "rss_peak_bytes": 386134016,
+      "memory.max": 1999998976,
+      "memory.peak": 1999998976,
+      "memory.current": 1999536128,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 0,
+        "max": 1695,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  },
+  "memory_interpretation": "Each phase has peak <=2 GB and zero OOM/swap; each reaches the rounded limit and records memory.max reclaim/pressure events. No spare-memory margin is demonstrated.",
+  "telemetry_discrepancies": [
+    {
+      "phase": "ann-crud",
+      "systemd_final_MemoryPeak": 2916352,
+      "in_process_memory_peak": 1999998976,
+      "interpretation": "Values differ. Use in-process cgroup peak including cache; the smaller final systemd value is not a corroborating peak measurement."
+    }
+  ],
+  "checksums": {
+    "all_cross_referenced_JSON_JSONL_SHA256_recomputed": true,
+    "input_files_stable_during_review": true,
+    "binary_journal_CRC_recomputed_by_this_review": false,
+    "binary_journal_integrity_basis": "Separate ingestion journal-audit reports all original 131072 CRCs exact; post-mutation journal was accepted during native recovery. ANN report records its before/after SHA equality. This JSON-only review does not independently reread or hash the binary journal.",
+    "vector_file_hashes_recomputed_by_this_review": false
+  },
+  "final_source_verification_report_pass": true,
+  "runtime_extension_cleanup_report_complete": true,
+  "limitations": [
+    "CRUD oracle IDs and scores are provided by the independent mutation auditor; this review recalculates recall against those IDs and cross-checks scores where exact-top10 IDs are returned, without reconstructing vectors.",
+    "The 16 surviving ANN targets comprise 6 base IDs, 6 ingestion-live IDs and 4 new CRUD IDs; they are not 16 new IDs.",
+    "Self-retrieval at100 on 24 targeted vectors is a visibility diagnostic, not general workload recall or the primary 400 ms target.",
+    "Crash recovery is one deliberate SIGKILL after acknowledged writes, not power-loss or arbitrary fault coverage.",
+    "Panel recall remains 64 distinct queries; CRUD uses 108 calls and recovery 64.",
+    "Opening, checkpoint, browsing, recovery and audit durations are separate from served search latency."
+  ]
+}

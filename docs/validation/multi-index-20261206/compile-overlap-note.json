@@ -1,0 +1,12 @@
+{
+  "activity": "Private native-global-a3 compilation of global-route bounded-heap followup",
+  "result": "exit 0",
+  "exec_session": 92682,
+  "earliest_bound_utc": "2026-12-06T19:23:33.665072002Z",
+  "earliest_bound_source": "birth time of newly created native-global-a3 directory before gcc command",
+  "linked_library_mtime_utc": "2026-12-06T19:23:36.820956864Z",
+  "pid": null,
+  "limitation": "cc1 PID and exact per-process start/end times were not captured before exit. File timestamps bound the activity but are not claimed as precise cc1 timings.",
+  "parent_notified": true,
+  "subsequent_action": "No further tests, compilation or significant calculation while parent runs 113M grid; documentation only. Parent will classify any overlapping sample separately."
+}

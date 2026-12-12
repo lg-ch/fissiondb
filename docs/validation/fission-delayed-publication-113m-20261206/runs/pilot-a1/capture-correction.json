@@ -1,0 +1,18 @@
+{
+  "corrections": [
+    {
+      "original_path": "work/fission-delayed-publication-113m-20261206/runs/pilot-a1/final-unit.json",
+      "preserved_path": "work/fission-delayed-publication-113m-20261206/runs/pilot-a1/invalid-terminal-captures/final-unit.json",
+      "sha256": "dbf7a5377d3f54392ac6719b513d54c98eed63f3d8a06fd0ad55ffc947a9ef44",
+      "reason": "Observer incorrectly treated empty terminal ControlGroup as host root. Discard memory/process arrays; retained systemd properties are real."
+    },
+    {
+      "original_path": "work/fission-delayed-publication-113m-20261206/runs/pilot-a1/observations/20261206T165203.417325Z.json",
+      "preserved_path": "work/fission-delayed-publication-113m-20261206/runs/pilot-a1/invalid-terminal-captures/20261206T165203.417325Z.json",
+      "sha256": "3058024cac322dbd56df17c4e13770d81d13883ff2cc563e546cb47fcee8ec39",
+      "reason": "Observer incorrectly treated empty terminal ControlGroup as host root. Discard memory/process arrays; retained systemd properties are real."
+    }
+  ],
+  "no_benchmark_rerun": true,
+  "benchmark_sources_changed": false
+}

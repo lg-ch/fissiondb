@@ -1,0 +1,6 @@
+kernel compiler flags: ['-O3', '-march=x86-64']
+.....................candidate kernel: historical=10.088ms current=10.420ms ratio=1.033; 1048576 prefix dots/pass; checksum=fffffffff5d7eaa0
+.full scanner + heap: historical=18.527ms current=18.707ms ratio=1.010; 1048576 candidates, pool=4000; checksum=8c8a48127e744443
+.routed weights: historical=8.142ms current=7.838ms ratio=0.963; 1536 anchors x 1024 dimensions; checksum=fd6d4c774e47d22e
+.
+24 passed in 12.67s

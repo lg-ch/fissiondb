@@ -1,0 +1,1 @@
+{"ids": [10, 98, 2065, 4903, 2391, 312, 458, 322, 5026, 1153], "score_bits": [1065353213, 1036879692, 1036161400, 1034761430, 1034384015, 1034084376, 1033508664, 1033484208, 1033112682, 1032769496], "snapshot": {"count": 5120, "journal_bytes": 64, "deleted_count": 0, "filter_cardinality": 5120}, "entries": 10220, "bytes": 864256, "candidates": null, "mask_stats": null}

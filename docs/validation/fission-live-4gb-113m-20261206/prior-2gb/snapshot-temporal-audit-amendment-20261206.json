@@ -1,0 +1,375 @@
+{
+  "status": "pass",
+  "utc": "2026-12-06T15:29:09.495040+00:00",
+  "reason": "Independent review found ingestion snapshot prefixes were checked structurally but not bounded by query/ACK time; a stale base-only snapshot could otherwise pass.",
+  "authorization": "Parent explicitly authorized both independent auditors only, without modifying runners, sources, existing results, or rerunning a benchmark.",
+  "rule": "lower_count=base+sum(batch.count where ACK<=query.start), upper_count=base+sum(batch.count where batch.start<=query.end); require lower<=snapshot.count<=upper and matching journal prefix bounded by the same lower/upper journal offsets.",
+  "overlapping_batch_policy": "Either prefix is legal while a batch overlaps a query; publication can precede returned ACK.",
+  "auditors_before": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/audit_comparison.py": {
+      "sha256": "e66b6f55b27bb5f4a6cdb1dda93b8a08dfe40156c408c0794706ae956ba5a92c",
+      "backup": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/audit-temporal-amendment-20261206/w2-auditor-before.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/audit_comparison.py": {
+      "sha256": "30db529f28557eb0ac9d45a568f7a92c13b63095871ed4d8df4ed897f3e08fd3",
+      "backup": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/audit-temporal-amendment-20261206/w4-auditor-before.py"
+    }
+  },
+  "auditors_after": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/audit_comparison.py": "6335b9176ffda5ef45090963242cf8824da38669eedec5f6f0b6e08a6ef01eca",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/audit_comparison.py": "217ce672ecdbf5b8682728c08214cf215679fea466fef6cd42e3240660186a61"
+  },
+  "tests": [
+    {
+      "auditor": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/audit_comparison.py",
+      "checks": [
+        {
+          "name": "before_first",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1000,
+            "upper_count": 1000,
+            "lower_journal_bytes": 64,
+            "upper_journal_bytes": 64,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "overlap_absent",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1000,
+            "upper_count": 1256,
+            "lower_journal_bytes": 64,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "overlap_visible",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1000,
+            "upper_count": 1256,
+            "lower_journal_bytes": 64,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "at_ack_visible",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "stale_frozen_after_ack",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": false,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "future_snapshot_before_batch_start",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": false,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "journal_lags_count",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": false
+          }
+        },
+        {
+          "name": "journal_ahead_of_count",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": false
+          }
+        },
+        {
+          "name": "second_overlap_absent",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1512,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "second_overlap_visible",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1512,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "all_acked",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1512,
+            "upper_count": 1512,
+            "lower_journal_bytes": 2000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "stale_one_batch_after_all_acked",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1512,
+            "upper_count": 1512,
+            "lower_journal_bytes": 2000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": false,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": true
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "auditor": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/audit_comparison.py",
+      "checks": [
+        {
+          "name": "before_first",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1000,
+            "upper_count": 1000,
+            "lower_journal_bytes": 64,
+            "upper_journal_bytes": 64,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "overlap_absent",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1000,
+            "upper_count": 1256,
+            "lower_journal_bytes": 64,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "overlap_visible",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1000,
+            "upper_count": 1256,
+            "lower_journal_bytes": 64,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "at_ack_visible",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "stale_frozen_after_ack",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": false,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "future_snapshot_before_batch_start",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": false,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "journal_lags_count",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": false
+          }
+        },
+        {
+          "name": "journal_ahead_of_count",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1256,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 1000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": false
+          }
+        },
+        {
+          "name": "second_overlap_absent",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1512,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "second_overlap_visible",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1256,
+            "upper_count": 1512,
+            "lower_journal_bytes": 1000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "all_acked",
+          "expected_valid": true,
+          "observed_valid": true,
+          "bounds": {
+            "lower_count": 1512,
+            "upper_count": 1512,
+            "lower_journal_bytes": 2000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": true,
+            "journal_within_ack_interval": true,
+            "journal_matches_snapshot_count": true
+          }
+        },
+        {
+          "name": "stale_one_batch_after_all_acked",
+          "expected_valid": false,
+          "observed_valid": false,
+          "bounds": {
+            "lower_count": 1512,
+            "upper_count": 1512,
+            "lower_journal_bytes": 2000,
+            "upper_journal_bytes": 2000,
+            "count_within_ack_interval": false,
+            "journal_within_ack_interval": false,
+            "journal_matches_snapshot_count": true
+          }
+        }
+      ],
+      "status": "pass"
+    }
+  ],
+  "sealed_runners_and_native_snapshots_unchanged": true,
+  "benchmark_replayed": false,
+  "provisional_W2_audit": "Separate noncanonical evidence will be written after this amendment; CRUD is excluded until complete."
+}

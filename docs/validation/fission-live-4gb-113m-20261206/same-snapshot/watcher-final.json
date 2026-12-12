@@ -1,0 +1,21 @@
+{
+  "captured_utc": "2026-12-06T16:12:08.676256+00:00",
+  "status": "verified_terminal_success",
+  "unit": "fission-maskpair-watch-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:25:30 CET",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 17:11:26 CET",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryMax": "500000000",
+    "MemorySwapMax": "0",
+    "Id": "fission-maskpair-watch-20261206-a1.service",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "41ef129b782849eea4b592dc194fd14a"
+  },
+  "report_sha256": "870c2b4decc320478a82dd44805a55a57b1ac9d612e3bfc996859c234b653df1"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "reviewers": [
+    "/root",
+    "/root/scaleway_runtime"
+  ],
+  "method": "Independent static review communicated in team messages; neither reviewer changed sources",
+  "findings": "No blocking findings; bulk container export boundaries/COW, per-group alias semantics, vector-only override removal, per-context profile and fallback reviewed"
+}

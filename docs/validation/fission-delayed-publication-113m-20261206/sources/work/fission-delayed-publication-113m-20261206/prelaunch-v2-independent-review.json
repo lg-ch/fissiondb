@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-06T16:56:57.594519+00:00",
+  "status": "review-complete-no-blocking-findings",
+  "scope": "Independent static prelaunch review completed and communicated before steady-a1 launch; durable receipt written after launch. No performance claim.",
+  "reviewed_files": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/run_v2.py": "29243b0aac81902187054c6e9929a8f04107b0eb5d7c329be961a0a37ab9e907",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/setup_v2.py": "4142bafe827f4f1680091094c17a8b4f1b43ec3dc69cfbc837945a8441c27f75",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/protocol_v2.json": "7e8ab38313f67e018e96baf5aca5b085cd406302c5ddbf4de85c395c13f7f98b",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/audit_trial.py": "38a183210bf53241aa0844a5135c207fe8ff5e515602bc24cf75a9864102fefc",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/test_audit_trial.py": "3b3a579b27ce492b6cdd9e0eda998d3d16be623df4f7246bdd42503b386a39f6",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/offline_oracle.py": "71f8c2295d7564ca9f7d4d14b19aec636380abfd8999d86c12eb225bd50a52ce",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/checkpoint-v2-tests/terminal-memory-amendment.json": "7a98890f3e0db250ae45d4bea50f5da3b9ceaeccfc966af1916cbb61ed5297a8"
+  },
+  "checks": {
+    "unchanged_offered_clock": true,
+    "checkpoint_after_drain_before_export": true,
+    "noninitial_checkpoint_cost_in_visible_throughput_and_freshness": true,
+    "checkpoint_receipt_authenticated_by_manifest_and_export": true,
+    "logical_and_topology_counters_unchanged": true,
+    "source_log_code_inode_size_bindings_checked": true,
+    "checkpoint_header_log_end_bindings_checked": true,
+    "reader_prepared_state_no_fission_rebuild": true,
+    "query_parameters_unchanged_12288_400": true,
+    "private_metadata_copy_before_bank_links": true,
+    "terminal_memory_after_writer_reader_source_close": true,
+    "no_live_children_at_terminal_capture": true,
+    "immutable_sources_verified_after_close": true
+  },
+  "independent_audit_controls": {
+    "command": "python3 -m pytest -q /home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/test_audit_trial.py",
+    "result": "28 passed in 0.50s",
+    "scope": "Synthetic fault controls, not measured corpus evidence",
+    "cases": "clock resets, early ACK, mixed snapshot, hidden Fission replay, premature bank reuse, OOM, changed sources, false throughput, invocation replacement, unexpected PID, missing oracle, oracle proof tampering/coverage, terminal systemd peak with explicit absent counters, stale progress rejected, v2 checkpoint exclusion/binding/logical mutation and post-close faults"
+  },
+  "pilot_auditor_preserved": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/audit_trial.implementation.py",
+    "sha256": "38a183210bf53241aa0844a5135c207fe8ff5e515602bc24cf75a9864102fefc"
+  },
+  "limitations": [
+    "Prepared reader still performs complete logical metadata replay and derived-row writes.",
+    "Native export verifies old prefixes and reads the whole code arena; incremental writes are not incremental reader restoration.",
+    "Same-host writer and search process share CPUs and SSD; this is not a network replica deployment.",
+    "Finite 1000/s offered trial cannot establish peak throughput above1000/s, indefinite queue stability or1B capacity.",
+    "Pilot p95 408.587946993066ms missed the strict400ms threshold; v2 does not hide or aggregate that result.",
+    "Pilot terminal cgroup was removed; retained systemd peak is valid but unavailable final memory.events are explicitly disclosed. V2 requires its new in-cgroup terminal-memory receipt."
+  ]
+}

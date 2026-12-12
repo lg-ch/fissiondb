@@ -1,0 +1,39 @@
+{
+  "scope": "synthetic32k64d frozen-only; neither live nor113M/1B",
+  "sources": [
+    {
+      "distribution": "random",
+      "count": 32768,
+      "dim": 64,
+      "queries": 64,
+      "vector_sha256": "89b5215e5c7f829dc243548fb2fed241673ed1ff5eade34061931ce62cf3d9d8",
+      "query_sha256": "40e28f8564ac4bcbb58083ddb35f8ac098a85e23ad48e916d96b769d5778bb62",
+      "preparation_seconds": 0.2273426589963492,
+      "oracle_seconds": 0.1597625180002069
+    },
+    {
+      "distribution": "clustered",
+      "count": 32768,
+      "dim": 64,
+      "queries": 64,
+      "vector_sha256": "ced32ac6d103cb2639fea2639eeac42011bbfa7690914e35b801d9844d9b1945",
+      "query_sha256": "5307a4f69c62025aa44fa85e512f0eb4f9ea0561261a7b7c770b3a63a700dbf3",
+      "preparation_seconds": 0.23302471000351943,
+      "oracle_seconds": 0.1482666590018198
+    }
+  ],
+  "seed": 90721,
+  "hardware_affinity": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "filters": "none in throughput comparison; allowed-ID correctness tested separately",
+  "corpus": "same vectors/IDs per distribution; one512-anchor bank vs four128-anchor banks",
+  "scoring": "native cosine; float64 oracle over stored float16 vectors",
+  "routing": "uniform uses existing int8 dot; global uses normalized loaded int8 representative cosine",
+  "caps": "equal total probe budgets64/128/256; rerank400 per index; global rerank is not implemented",
+  "workload": "64 distinct held-out queries x4 repeats; callers1/4, workers4; retained cache",
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/multiindex/native-global-a3/libfission-global.so"
+}

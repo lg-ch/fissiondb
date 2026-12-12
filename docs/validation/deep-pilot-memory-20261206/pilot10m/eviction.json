@@ -1,0 +1,68 @@
+{
+  "method": "POSIX_FADV_DONTNEED then non-touching mincore",
+  "files": [
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/base.f16bin",
+      "pages": 468751,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 1920000008
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/residual-a1/res512.bin",
+      "pages": 345805,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 1416413808
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/residual-a1/residual.meta",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 65
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/meta.txt",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 46
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/anchors.bin",
+      "pages": 8192,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 33554432
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/offs.bin",
+      "pages": 129,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 524296
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-10m/index-65536-a1/scale.bin",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 512
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/pilot10m-memory-a1/live/base-tags.bin",
+      "pages": 11087,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 45410838
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/pilot10m-memory-a1/live/ordered-fields.json",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 79
+    }
+  ]
+}

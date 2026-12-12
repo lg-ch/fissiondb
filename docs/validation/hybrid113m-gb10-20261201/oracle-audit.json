@@ -1,0 +1,354 @@
+{
+  "audit_status": "passed",
+  "created_utc": "2026-12-01T08:12:04.202654+00:00",
+  "scope": "Read-only independent audit of completed GB10 exact lexical oracle artifacts for the full113520750 corpus; no database read, no new SQL oracle, no new benchmark, no served-search result.",
+  "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "oracle": {
+    "documents": 113520750,
+    "text_generation": 443745,
+    "complete": true,
+    "verified": true,
+    "queries": 80,
+    "splits": {
+      "calibration": 16,
+      "validation": 64
+    },
+    "statuses": {
+      "ok": 80
+    },
+    "rank_window": 100,
+    "rank_constant": 60,
+    "top_k": 10,
+    "database_sha256": "5b98c85d14e1367bc21d6839157b289ae0622c55fd41e9ff91b37cd0287619af",
+    "database_identity_recorded": {
+      "device": 66306,
+      "inode": 19173357,
+      "size": 277395464192,
+      "mtime_ns": 1796108900677102398
+    },
+    "seconds": 2552.643257751013,
+    "maxrss_bytes": 84164608,
+    "final_rss_bytes": 84316160,
+    "cgroup_peak_bytes": 8000000000,
+    "memory_limit_bytes": 8000000000,
+    "swap_max": "0",
+    "memory_events": {
+      "low": "0",
+      "high": "0",
+      "max": "133336",
+      "oom": "0",
+      "oom_kill": "0",
+      "oom_group_kill": "0"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/reference.json",
+      "sha256": "76924e92908c46df1873731c3ad015ffb11ff751472f0bbd09015b4ddf3c3d92"
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/lexical-reference.jsonl",
+      "sha256": "58ccaf7e162a34be11c01d1fc142d2e7f1d3d0e4f61eb8c850bb4c320ab6f563"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/oracle/reference.json",
+      "sha256": "76924e92908c46df1873731c3ad015ffb11ff751472f0bbd09015b4ddf3c3d92"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/oracle/lexical-reference.jsonl",
+      "sha256": "58ccaf7e162a34be11c01d1fc142d2e7f1d3d0e4f61eb8c850bb4c320ab6f563"
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/search/entry-oracle-a1.json",
+      "sha256": "d9afca24f68ca94c11550c6185197bb54bad3267f4b1e49806ae6ff688169267"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-oracle-a1.jsonl",
+      "sha256": "7f62db07d8dee41b7034534f5574f49484ede65bc696325bb86029b0709ad2f5",
+      "samples": 172
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-ready.json",
+      "sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-oracle-calibration1536-host-evidence-20261201.json",
+      "sha256": "b3d41377ae678a6d83bcb5224b281a76e8bea261661be0c40c3bbe50c15cb35c",
+      "scope_checked": "Completed oracle unit only; calibration results not certified by this audit"
+    }
+  ],
+  "frozen_input_hashes_checked": {
+    "panel.json": "37090fdf7ae16c2d8bdb4273cb8eca9bffe275457f6daea8893fc86ff4992877",
+    "fields.json": "d7d07a40bfe52751f0329e6c9dc40ef15d4fbf7097891764f31158a9fc9a97fb",
+    "cases.json": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+    "dense-truth.npz": "491e6f61acc93a86b95bb8a6460044ea3528558df9e6936b7ae14555fe16999a",
+    "dense-truth.json": "93aa8c23571bd37837bd64c7aa6ab03c725290c9239945691342b4e1acf48af6"
+  },
+  "source_snapshots_checked": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/bench_hybrid.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19296609,
+        "size": 35464,
+        "mtime_ns": 1795340544698478529
+      },
+      "sha256": "11fdd9adff85c676fd48a4bcbd19d18b2c44a7c1307c6021f86f0d3580e674c1",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/experiments/lexical_cascade/bench_hybrid.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/lexical_cascade/filtered_truth.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19297158,
+        "size": 34453,
+        "mtime_ns": 1795358457483942263
+      },
+      "sha256": "10e1a925db395ca661c54cfa823e2f06cab850bb9417a7411d527433694fcbf3",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/experiments/lexical_cascade/filtered_truth.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/residual_cascade/category_truth.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19295229,
+        "size": 23788,
+        "mtime_ns": 1795119382921478809
+      },
+      "sha256": "7de900a794d75fa252722b371ff00aacb27885f6051d8d4690b84ee25cfd7a24",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/experiments/residual_cascade/category_truth.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19300754,
+        "size": 1783,
+        "mtime_ns": 1795703080024430830
+      },
+      "sha256": "b97bcd2264e8df02164dc7fb7971c2f0280428f9c0440be076f27179f313d045",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/scripts/fissiondb/__init__.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_query.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19302654,
+        "size": 21653,
+        "mtime_ns": 1795702674834725375
+      },
+      "sha256": "d00b781232f58dfe44cb3af1a3a88ec5c70c460b97029be2b9b2c64fb4735743",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/scripts/fissiondb/_cascade_query.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_ranges.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19302655,
+        "size": 13835,
+        "mtime_ns": 1795702674834987630
+      },
+      "sha256": "984fc9565733bfeba92f02c98a4d83413167b360c99cab388674d4c07f3a5b75",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/scripts/fissiondb/_cascade_ranges.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19296575,
+        "size": 5721,
+        "mtime_ns": 1795363790452813925
+      },
+      "sha256": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/scripts/fissiondb/_ordered_meta.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/client.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19300762,
+        "size": 3276,
+        "mtime_ns": 1792937377314509354
+      },
+      "sha256": "104cbe10ba7f30bc39097cd5a8a46ca0020746755137f63eadcf97660572be5c",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/scripts/fissiondb/client.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19300764,
+        "size": 6758,
+        "mtime_ns": 1792937377314509354
+      },
+      "sha256": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/scripts/fissiondb/metatypes.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19295022,
+        "size": 37982,
+        "mtime_ns": 1795460053497448683
+      },
+      "sha256": "f53e75ad6e461e787ebc957fb59313a86207589da346debef6349c7d7709f21a",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/scripts/fissiondb/text.py"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/prepare_truth.py": {
+      "identity": {
+        "device": 66306,
+        "inode": 19414231,
+        "size": 27220,
+        "mtime_ns": 1795979616533120441
+      },
+      "sha256": "c331f15044791c50b806ecfeaa0f7b5dc3cb8234fab62278fbd633f9f27204ef",
+      "snapshot": "/home/chatelet/fission-hybrid113m-20261129/truth/lexical-gb10-a1/source-snapshot/work/scaleway-avx2-20261128/hybrid113m/prepare_truth.py"
+    }
+  },
+  "checks": [
+    {
+      "check": "report_complete_verified_and_no_failures",
+      "passed": true
+    },
+    {
+      "check": "full_113520750_document_count_and_generation_443745",
+      "passed": true
+    },
+    {
+      "check": "database_sha_and_identity_match_post_maintenance_build_evidence",
+      "passed": true
+    },
+    {
+      "check": "raw_rows_equal_report_queries",
+      "passed": true
+    },
+    {
+      "check": "80_unique_query_ids_in_exact_frozen_panel_order",
+      "passed": true
+    },
+    {
+      "check": "16_calibration_then64_validation_splits_match_panel",
+      "passed": true
+    },
+    {
+      "check": "query_texts_match_panel",
+      "passed": true
+    },
+    {
+      "check": "query_filters_and_eligible_counts_and_hashes_match_cases",
+      "passed": true
+    },
+    {
+      "check": "dense_rankings_and_scores_exactly_match_exhaustive_dense_npz",
+      "passed": true
+    },
+    {
+      "check": "all_branch_ids_unique_in_range_and_in_independent_eligible_sets",
+      "passed": true
+    },
+    {
+      "check": "all_branch_scores_finite_and_nonincreasing",
+      "passed": true
+    },
+    {
+      "check": "lexical_status_ok_with_global_corpus_statistics_for_all80",
+      "passed": true
+    },
+    {
+      "check": "rrf_recomputed_exactly_with_100_100_windows_constant60_top10_document_id_tiebreak",
+      "passed": true
+    },
+    {
+      "check": "five_frozen_input_file_hashes_match",
+      "passed": true
+    },
+    {
+      "check": "eleven_live_source_and_snapshot_hashes_match_approved_sources",
+      "passed": true
+    },
+    {
+      "check": "original_and_collected_report_hashes_match_controller",
+      "passed": true
+    },
+    {
+      "check": "original_and_collected_raw_hashes_match_controller",
+      "passed": true
+    },
+    {
+      "check": "ready_sha_matches_launch_entry_and_state",
+      "passed": true
+    },
+    {
+      "check": "launch_entry_equals_phase_entry",
+      "passed": true
+    },
+    {
+      "check": "service_invocation_matches_registered_launch",
+      "passed": true
+    },
+    {
+      "check": "service_complete_exited0_success",
+      "passed": true
+    },
+    {
+      "check": "cgroup_path_matches_registered_service",
+      "passed": true
+    },
+    {
+      "check": "initial_and_final_memory_limits8GB_and_swap_max0",
+      "passed": true
+    },
+    {
+      "check": "initial_and_final_oom_oom_kill_oom_group_kill_all0",
+      "passed": true
+    },
+    {
+      "check": "all172_concurrency_samples_and_admission_snapshots_have_no_busy_work",
+      "passed": true
+    },
+    {
+      "check": "no_contention_observed_record",
+      "passed": true
+    },
+    {
+      "check": "host_systemd_CPUAffinity_and_AllowedCPUs_equal5_same_invocation_and_zero_swap_peak",
+      "passed": true
+    }
+  ],
+  "service": {
+    "unit": "fission-hybrid113m-search-dgx-oracle-a1-312b4830.service",
+    "invocation_id": "538fb577032a40b0af663c03292410d3",
+    "phase_status": "complete",
+    "final_state": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "MemoryPeak": "8000000000",
+      "CPUUsageNSec": "2036742515000",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "538fb577032a40b0af663c03292410d3"
+    },
+    "registered_cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-dgx-oracle-a1-312b4830.service",
+    "memory_event_evidence": "hash-verified final in-process snapshot; systemd cgroup removed after exit",
+    "concurrency_samples": 172,
+    "busy_samples": 0,
+    "unreadable_or_exited_process_counts": [
+      0,
+      1
+    ]
+  },
+  "cpu_evidence": {
+    "sealed_worker_pre_exec_check": "os.sched_getaffinity(0) must equal {5}; checked in approved run_search_campaign.py before worker exec",
+    "direct_host_cpu_artifact_audited": true,
+    "CPUAffinity": "5",
+    "AllowedCPUs": "5",
+    "MemorySwapPeak": "0",
+    "artifact": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-oracle-calibration1536-host-evidence-20261201.json",
+    "sha256": "b3d41377ae678a6d83bcb5224b281a76e8bea261661be0c40c3bbe50c15cb35c",
+    "observed_unix": 1796112717.3732216,
+    "invocation_matches": true
+  },
+  "limitations": [
+    "This validates stored oracle outputs and their provenance, including independent recomputation of finite-window RRF; it does not rerun exact FTS5 against the database.",
+    "Database SHA and identity were compared with certified build evidence, not recomputed from the large database during this audit.",
+    "The2552.643257751013s and8GB cgroup peak describe oracle preparation and its verification, not served-query latency or the1GB retrieval memory envelope.",
+    "Known benchmark services and script processes were inspected by the campaign; unrelated or inaccessible host activity cannot be ruled out universally.",
+    "The16/64 panel split is unchanged;80 oracle records are reference preparation, not512validation measurements.",
+    "RRF agreement on100/100candidate windows is not human relevance.",
+    "Calibration was still ongoing at the audit; no completed validation recall is certified by this file."
+  ]
+}

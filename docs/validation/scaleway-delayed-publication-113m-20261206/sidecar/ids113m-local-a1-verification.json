@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "preparation_only": true,
+  "full_payload_pages_verified": 221609,
+  "bytes": 909487432,
+  "sidecar_sha256": "acfb5a49697a33142912f9ff9195f2ee7b33606447cfb823b42f8dfd9f6a15d5",
+  "source_bound_identity_verified_by_native_open": true,
+  "original_builder_unit": "fission-filtered113m-ids-local-20261206-a1.service",
+  "original_builder_completed_before_optional_cpuset_probe_failed": true,
+  "original_failure_preserved": true,
+  "verification_seconds": 1.213486638996983,
+  "fields": {
+    "memory.max": "3999997952",
+    "memory.peak": "421441536",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.max": "100000 100000",
+    "cpuset.cpus.effective": null
+  },
+  "affinity": [
+    18
+  ],
+  "library_sha256": "f4ab6c6a6e8d4ea89945bae8981fabe047dc0e198b4c2199398254e0a972d92a"
+}

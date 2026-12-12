@@ -1,0 +1,345 @@
+{
+  "status": "pass",
+  "attempt": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/oracle-filtered-tests-1796585902456336899",
+  "fixtures": [
+    {
+      "test": "adversarial duplicates, sign and cross-chunk ties",
+      "result": {
+        "status": "complete",
+        "documents": 4096,
+        "queries": 3,
+        "precision": "float64",
+        "metric": "cosine of served FP16 rows",
+        "filtered": true,
+        "algorithm": "filtered-bucket-fp64-v1",
+        "top_k": 10,
+        "elapsed_seconds": 0.06205575900094118,
+        "scored_pairs": 5584,
+        "dense_pairs": 12288,
+        "scored_pair_fraction": 0.4544270833333333,
+        "rescored_candidates": 2657,
+        "buckets": 2,
+        "roundoff_guard": 9.237055564881302e-14,
+        "final_rescore_max_abs_delta": 0.0,
+        "memory": {
+          "rss_peak_bytes": 39346176,
+          "memory.max": 1999998976,
+          "memory.peak": 25030656,
+          "memory.swap.max": 0,
+          "memory.swap.current": 0,
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        "contract_sha256": "9a1fde160a5ee6ed0ba2b3e80f1cf40e05345c4db3f09baf936e1abd4fdd01eb",
+        "source_identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/oracle-filtered-tests-1796585902456336899/ties.f16bin",
+          "device": 66306,
+          "inode": 19539130,
+          "size": 786440,
+          "mtime_ns": 1796585902457338417,
+          "ctime_ns": 1796585902457338417
+        },
+        "artifact_sha256": "c7e91ad827573ce4b1ee00862c277044bb75cee478e73f78fe6e2978e0c9bc9b",
+        "resumed_from": 0
+      },
+      "comparison": {
+        "ids_equal": true,
+        "eligible_equal": true,
+        "scores_bit_exact": true,
+        "max_abs_score_delta": 0.0,
+        "max_score_ulp_delta": 0.0
+      }
+    },
+    {
+      "test": "explicit checkpoint resume",
+      "result": {
+        "status": "complete",
+        "documents": 4096,
+        "queries": 3,
+        "precision": "float64",
+        "metric": "cosine of served FP16 rows",
+        "filtered": true,
+        "algorithm": "filtered-bucket-fp64-v1",
+        "top_k": 10,
+        "elapsed_seconds": 0.049830035990453325,
+        "scored_pairs": 5584,
+        "dense_pairs": 12288,
+        "scored_pair_fraction": 0.4544270833333333,
+        "rescored_candidates": 2657,
+        "buckets": 2,
+        "roundoff_guard": 9.237055564881302e-14,
+        "final_rescore_max_abs_delta": 0.0,
+        "memory": {
+          "rss_peak_bytes": 39542784,
+          "memory.max": 1999998976,
+          "memory.peak": 25030656,
+          "memory.swap.max": 0,
+          "memory.swap.current": 0,
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        "contract_sha256": "9a1fde160a5ee6ed0ba2b3e80f1cf40e05345c4db3f09baf936e1abd4fdd01eb",
+        "source_identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/oracle-filtered-tests-1796585902456336899/ties.f16bin",
+          "device": 66306,
+          "inode": 19539130,
+          "size": 786440,
+          "mtime_ns": 1796585902457338417,
+          "ctime_ns": 1796585902457338417
+        },
+        "artifact_sha256": "c7e91ad827573ce4b1ee00862c277044bb75cee478e73f78fe6e2978e0c9bc9b",
+        "resumed_from": 1285
+      },
+      "comparison": {
+        "ids_equal": true,
+        "eligible_equal": true,
+        "scores_bit_exact": true,
+        "max_abs_score_delta": 0.0,
+        "max_score_ulp_delta": 0.0
+      }
+    },
+    {
+      "test": "changed query contract rejected",
+      "pass_": true
+    }
+  ],
+  "matched_preparation_runs": [
+    {
+      "round": 0,
+      "mode": "dense",
+      "elapsed_seconds": 3.1943463839998003,
+      "result": {
+        "documents": 1000000,
+        "queries": 80,
+        "precision": "float64",
+        "metric": "cosine of served FP16 rows",
+        "filtered": true,
+        "elapsed_seconds": 3.1943463839998003,
+        "memory": {
+          "rss_peak_bytes": 147136512,
+          "memory.max": 1999998976,
+          "memory.peak": 131928064,
+          "memory.swap.max": 0,
+          "memory.swap.current": 0,
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        "artifact_sha256": "7608fc44bb06213cde7ea0ce6ad0eefd56affb8bb02e3b10b21ac063ec620c24"
+      },
+      "comparison": {
+        "ids_equal": true,
+        "eligible_equal": true,
+        "scores_bit_exact": true,
+        "max_abs_score_delta": 0.0,
+        "max_score_ulp_delta": 0.0
+      }
+    },
+    {
+      "round": 0,
+      "mode": "filtered",
+      "elapsed_seconds": 1.3395091730053537,
+      "result": {
+        "status": "complete",
+        "documents": 1000000,
+        "queries": 80,
+        "precision": "float64",
+        "metric": "cosine of served FP16 rows",
+        "filtered": true,
+        "algorithm": "filtered-bucket-fp64-v1",
+        "top_k": 10,
+        "elapsed_seconds": 1.3395091730053537,
+        "scored_pairs": 7646336,
+        "dense_pairs": 80000000,
+        "scored_pair_fraction": 0.0955792,
+        "rescored_candidates": 400830,
+        "buckets": 141,
+        "roundoff_guard": 9.237055564881302e-14,
+        "final_rescore_max_abs_delta": 0.0,
+        "memory": {
+          "rss_peak_bytes": 147136512,
+          "memory.max": 1999998976,
+          "memory.peak": 131928064,
+          "memory.swap.max": 0,
+          "memory.swap.current": 0,
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        "contract_sha256": "4406ba915087b6d91570fd71fbd40c5601145db6cb3aea422885da12a37125ba",
+        "source_identity": {
+          "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/base.f16bin",
+          "device": 2050,
+          "inode": 20709382,
+          "size": 192000008,
+          "mtime_ns": 1796583927046198368,
+          "ctime_ns": 1796583927046198368
+        },
+        "artifact_sha256": "eb32c652ae6f9cf5e209ad96741bec034860b582725d01f313b06f4a9c55bfb3",
+        "resumed_from": 0
+      },
+      "comparison": {
+        "ids_equal": true,
+        "eligible_equal": true,
+        "scores_bit_exact": false,
+        "max_abs_score_delta": 8.881784197001252e-16,
+        "max_score_ulp_delta": 8.0
+      }
+    },
+    {
+      "round": 1,
+      "mode": "filtered",
+      "elapsed_seconds": 1.3665283570007887,
+      "result": {
+        "status": "complete",
+        "documents": 1000000,
+        "queries": 80,
+        "precision": "float64",
+        "metric": "cosine of served FP16 rows",
+        "filtered": true,
+        "algorithm": "filtered-bucket-fp64-v1",
+        "top_k": 10,
+        "elapsed_seconds": 1.3665283570007887,
+        "scored_pairs": 7646336,
+        "dense_pairs": 80000000,
+        "scored_pair_fraction": 0.0955792,
+        "rescored_candidates": 400830,
+        "buckets": 141,
+        "roundoff_guard": 9.237055564881302e-14,
+        "final_rescore_max_abs_delta": 0.0,
+        "memory": {
+          "rss_peak_bytes": 147136512,
+          "memory.max": 1999998976,
+          "memory.peak": 131928064,
+          "memory.swap.max": 0,
+          "memory.swap.current": 0,
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        "contract_sha256": "4406ba915087b6d91570fd71fbd40c5601145db6cb3aea422885da12a37125ba",
+        "source_identity": {
+          "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/base.f16bin",
+          "device": 2050,
+          "inode": 20709382,
+          "size": 192000008,
+          "mtime_ns": 1796583927046198368,
+          "ctime_ns": 1796583927046198368
+        },
+        "artifact_sha256": "eb32c652ae6f9cf5e209ad96741bec034860b582725d01f313b06f4a9c55bfb3",
+        "resumed_from": 0
+      },
+      "comparison": {
+        "ids_equal": true,
+        "eligible_equal": true,
+        "scores_bit_exact": false,
+        "max_abs_score_delta": 8.881784197001252e-16,
+        "max_score_ulp_delta": 8.0
+      }
+    },
+    {
+      "round": 1,
+      "mode": "dense",
+      "elapsed_seconds": 3.1741419739992125,
+      "result": {
+        "documents": 1000000,
+        "queries": 80,
+        "precision": "float64",
+        "metric": "cosine of served FP16 rows",
+        "filtered": true,
+        "elapsed_seconds": 3.1741419739992125,
+        "memory": {
+          "rss_peak_bytes": 147136512,
+          "memory.max": 1999998976,
+          "memory.peak": 138158080,
+          "memory.swap.max": 0,
+          "memory.swap.current": 0,
+          "memory.events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        "artifact_sha256": "7608fc44bb06213cde7ea0ce6ad0eefd56affb8bb02e3b10b21ac063ec620c24"
+      },
+      "comparison": {
+        "ids_equal": true,
+        "eligible_equal": true,
+        "scores_bit_exact": true,
+        "max_abs_score_delta": 0.0,
+        "max_score_ulp_delta": 0.0
+      }
+    }
+  ],
+  "dense_seconds": [
+    3.1943463839998003,
+    3.1741419739992125
+  ],
+  "filtered_seconds": [
+    1.3395091730053537,
+    1.3665283570007887
+  ],
+  "mean_speedup": 2.3534368194755073,
+  "source_identity": {
+    "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/base.f16bin",
+    "device": 2050,
+    "inode": 20709382,
+    "size": 192000008,
+    "mtime_ns": 1796583927046198368,
+    "ctime_ns": 1796583927046198368
+  },
+  "original_truth_sha256": "7608fc44bb06213cde7ea0ce6ad0eefd56affb8bb02e3b10b21ac063ec620c24",
+  "affinity": [
+    9
+  ],
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "warning": "Preparation-only timings under concurrent isolated build; no served latency or billion-scale result",
+  "memory": {
+    "rss_peak_bytes": 147136512,
+    "memory.max": 1999998976,
+    "memory.peak": 138158080,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

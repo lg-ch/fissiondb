@@ -1,0 +1,85 @@
+{
+  "scope": "Independent memory-only controls after verified targeted payload eviction; no latency qualification",
+  "files": [
+    {
+      "path": "pilot1m/contract.json",
+      "bytes": 12498,
+      "sha256": "553fe3c0f8f974029fca13c7e025260ab8a1740f94fdf04654d73982c234a5ed"
+    },
+    {
+      "path": "pilot1m/report.json",
+      "bytes": 2768,
+      "sha256": "24a7cb3c222b6d59e80d5c7109d99fe420fe96391f3c1aeb003a883c8da2b0ef"
+    },
+    {
+      "path": "pilot1m/queries.jsonl",
+      "bytes": 22585,
+      "sha256": "307ec2bd835e4d5888279a53ae37da148bdfefaf3ad2f4e030e3e568091f539b"
+    },
+    {
+      "path": "pilot1m/eviction.json",
+      "bytes": 2356,
+      "sha256": "d62207499a6fad6c657e1f3c28b4eaa452d79144bea40f60e604a7aea46209a1"
+    },
+    {
+      "path": "pilot1m/terminal-memory.json",
+      "bytes": 267,
+      "sha256": "0ae79168b46545085ed9434fe610b025f6a25759de3b0fb4637a5af9bf222da6"
+    },
+    {
+      "path": "pilot1m/systemd-terminal.json",
+      "bytes": 465,
+      "sha256": "6235933ef901e8c0c8d2a0b9212b32eaadd51e9f547f4fc1ef9433f127434dca"
+    },
+    {
+      "path": "pilot1m/run-claimed.json",
+      "bytes": 138,
+      "sha256": "ef309bd24a40c7cf2a4dbab3370c7408b49ddeced6fcd3fde16c31a36b2f4bf4"
+    },
+    {
+      "path": "pilot10m/contract.json",
+      "bytes": 12594,
+      "sha256": "749022cf9bbf55d237f72bfbfd36fc258744a356ecc17f11cdf22cf1fed1f18a"
+    },
+    {
+      "path": "pilot10m/report.json",
+      "bytes": 2769,
+      "sha256": "89964edfd472ae81b8e2f8f4f62e762d71630a0a773201f5d28c5e804b29238f"
+    },
+    {
+      "path": "pilot10m/queries.jsonl",
+      "bytes": 23196,
+      "sha256": "1f9f8c15bb2ca4e75bcbe13f22b15cd07566f5d758ebc80fb80d7b91b0f3dd18"
+    },
+    {
+      "path": "pilot10m/eviction.json",
+      "bytes": 2142,
+      "sha256": "0cf679e1043e5c8493ecff90073ef137141e88d9c7ba17c2129449f78c2fc8ab"
+    },
+    {
+      "path": "pilot10m/terminal-memory.json",
+      "bytes": 267,
+      "sha256": "6303e1346e8c6bed3c448d3e12aa3824d03a7774c085fa4620768d5dbd2b0ee1"
+    },
+    {
+      "path": "pilot10m/systemd-terminal.json",
+      "bytes": 469,
+      "sha256": "228c3d22a915efd133b2c8c21343e6b2fa21233f0bdda3e6c592c4656a60b8e4"
+    },
+    {
+      "path": "pilot10m/run-claimed.json",
+      "bytes": 138,
+      "sha256": "55d5fae85b3b70a3c58c428b7530d5e66d247f73f7acdd55fb4ecf405006c542"
+    },
+    {
+      "path": "pilot_memory_control.py",
+      "bytes": 11102,
+      "sha256": "a0a92e5fdbfc1befb39eb386746d7738d55b77cc821ed29dad09c9905cb2fcc4"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 9422,
+      "sha256": "585956fe5e1139cef9159431b2dbdfecda62591b1f76a54722369d3978714ebd"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "allowed_runtime_seconds": 7200,
+  "attempt": "a1",
+  "auto_pack_bytes": 0,
+  "base": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+  "batch_size": 256,
+  "calibration_dir": "calibration-native",
+  "cases": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/inputfiles/cases.json",
+  "cell_capacity": 2048,
+  "corpus_count": 113520750,
+  "cycle_ack_catchup_seconds": 2.0,
+  "cycles": 4,
+  "dim": 1024,
+  "exact_filter_mask": true,
+  "index": "/root/mangrove-datasets/msmarco-e78737fe/index-200k",
+  "initial_plan": {
+    "calibration_queries": 16,
+    "calibration_selection": "Evaluate fixed grid before validation; choose lowest median among recall>=98% and p95<400ms; if no joint pass, lowest median quality pass; if no quality pass, highest recall then lowest median. No validation adaptation.",
+    "live_insertions": 1200128,
+    "metadata_coverage": "all 113520750 frozen documents plus all live inserts",
+    "mutation_checks": [
+      "base and new IDs",
+      "atomic vector/category/date replacement",
+      "metadata-only replacement",
+      "delete and repeat delete",
+      "no resurrection on update of deleted ID",
+      "post-ACK query visibility",
+      "checkpoint/reopen",
+      "SIGKILL after acknowledged writes, reopen and reconcile"
+    ],
+    "probe_grid": [
+      1536,
+      3072,
+      6144,
+      12288
+    ],
+    "rerank_grid": [
+      400,
+      800,
+      1600
+    ],
+    "served_p95_target_ms": 400,
+    "target_dense_recall": 0.98,
+    "validation_adaptation": false,
+    "validation_queries": 64
+  },
+  "insertions": 1200128,
+  "live": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/0-off/data/writer",
+  "max_cells": 300000,
+  "max_freshness_seconds": 900,
+  "memory_max": 4000000000,
+  "memory_swap_max": 0,
+  "metadata_sha256": "1301a445231d6ed4b2bd263ba53e5bd1ac454bfac915e00044bd83b49017de89",
+  "metadata_source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+  "min_free_disk_bytes": 50000000000,
+  "minimum_total_queries": 128,
+  "mode": "delayed-prepared-generations",
+  "native_build_evidence": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/native-a1/source-verification.json",
+    "sha256": "0ca8fb9e22150490a55b834889389c6f1d114861618b9122fc19d205a85c269f"
+  },
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/library-arm.so",
+  "native_library_sha256": "8a6638b8180e80b8a7eb76951c7fa562f8f42eda1aa2e8f9043a595530cac0a7",
+  "normalizer_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/inputfiles/native_truth_norm.so",
+  "offered_rate": 1000,
+  "ordered_fields": {
+    "published_at": "timestamp"
+  },
+  "private_bank_count": 2,
+  "profile_evidence": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/routing-choice.json",
+    "sha256": "6abcca75736fa458af189bd29f5c176ca54f2570f0c14a8a8201543ce7c99560"
+  },
+  "protocol": {
+    "fixed_query_nprobe": 12288,
+    "fixed_query_rerank": 400,
+    "initial_warmup_queries": 16,
+    "minimum_panel_per_generation": 64,
+    "mutations_per_cycle": 8,
+    "native_ack": "native durable indexed ACK; publication has its own later boundary",
+    "native_generation_serial_start": 1,
+    "offered_rate": 1000,
+    "publication_cycles": 4,
+    "rows_per_cycle": 300032,
+    "source_queue": "source-backed virtual arrival schedule, not an external durable ingestion journal",
+    "steady_is_still_bounded_trial": "No multi-day or 1B qualification implied",
+    "writer_checkpoint": "After each Fission drain and before prepared bank export; synchronous time included in unchanged offered clock."
+  },
+  "protocol_document": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/protocol_v2.json",
+    "sha256": "7e8ab38313f67e018e96baf5aca5b085cd406302c5ddbf4de85c395c13f7f98b"
+  },
+  "query_context_memory_bytes": 1000000000,
+  "residual": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k",
+  "routing": {
+    "build_ef": 192,
+    "degree": 32,
+    "ef": 128
+  },
+  "rows_per_cycle": 300032,
+  "run_name": "0-off",
+  "run_number": 2,
+  "runner_entrypoint": "run_v2.py",
+  "runner_source_names": [
+    "run_v2.py",
+    "reader.py",
+    "measure.py",
+    "generation.py",
+    "routing.py",
+    "mask.py",
+    "native_truth.py",
+    "protocol_helpers.py"
+  ],
+  "search_cpus": [
+    5,
+    6
+  ],
+  "shared_cgroup": true,
+  "source_policy": "Existing vector/index/residual/metadata sources are read-only; only private live overlay and new metadata representation are written. No BM25, no Scaleway jobs, no vector copy.",
+  "trial": "baseline",
+  "truth": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a7/frozen-inputs/inputfiles/native-truth.npz",
+  "writer_checkpoint_each_publication": true,
+  "ids_sidecar": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/sidecar-snapshot-a1/ids113m-local-a1.bin",
+  "ids_enabled": false,
+  "raw_category": "/home/chatelet/fission-cascade-categories-113m-20261119/field-2.u32",
+  "raw_date": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.i64",
+  "raw_valid": "/home/chatelet/fission-cascade-ranges-113m-20261122/published_at.valid8"
+}

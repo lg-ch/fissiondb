@@ -1,0 +1,13 @@
+{
+  "unit": "production-deep1b-nvme-prepare-20261211-a1.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryPeak": "262144",
+    "SubState": "exited",
+    "InvocationID": "cfab962deba347bdaa3ebbf78d17986d"
+  },
+  "time_ns": 1796971656343653717,
+  "reason": "Completed preparation; release RemainAfterExit so systemd-run --wait can finish; no running worker is stopped"
+}

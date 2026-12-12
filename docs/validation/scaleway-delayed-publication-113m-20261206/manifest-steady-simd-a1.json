@@ -1,0 +1,294 @@
+{
+  "created_ns": 1796589117044746537,
+  "scope": "Completed20min SIMD2CPU trial, independent exact oracle, selected raw evidence; no database or vector payload",
+  "files": [
+    {
+      "file": "steady-simd-a1/first-response-0004.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/first-response-0004.json",
+      "bytes": 398,
+      "sha256": "4f3049b3e5e994269e857326c3aa70708ddd19a7c26989d6828d4d0020bed87b"
+    },
+    {
+      "file": "steady-simd-a1/first-response-0005.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/first-response-0005.json",
+      "bytes": 399,
+      "sha256": "807bcb271e260a1f5943bb57ac364a3910424bef4395050b7fa2d9e4c387054e"
+    },
+    {
+      "file": "steady-simd-a1/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/final-unit.json",
+      "bytes": 9461,
+      "sha256": "0df5448e2636c90bccf9de992175fb052ce494677dba605307ab654f4b4d3365"
+    },
+    {
+      "file": "steady-simd-a1/writer-checkpoint-0004.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/writer-checkpoint-0004.json",
+      "bytes": 5477,
+      "sha256": "3159010a1ca6b10bfae50df77b873d165836b4726c3bf1466801b0ce64500e89"
+    },
+    {
+      "file": "steady-simd-a1/audit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/audit.json",
+      "bytes": 70344,
+      "sha256": "bb7694f2f40c2111427a91ca02b063d3921b5b0236b828f770152d0c7f9a23ef"
+    },
+    {
+      "file": "steady-simd-a1/mutations.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/mutations.jsonl",
+      "bytes": 47187,
+      "sha256": "623a99954745ae6c44a6e1acf97ff99b16034692c828f33c1164fa81e06d33da"
+    },
+    {
+      "file": "steady-simd-a1/writer-checkpoint-0003.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/writer-checkpoint-0003.json",
+      "bytes": 5466,
+      "sha256": "7a4a7e31083940e5c50f9cfc8af6f1cad257233cafca335e2f8c6fcbeb3ef33c"
+    },
+    {
+      "file": "steady-simd-a1/writer-checkpoint-0001.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/writer-checkpoint-0001.json",
+      "bytes": 5057,
+      "sha256": "9e595292b293737507a322b9aad018872ab39509ff85051a76375d1ba109a4d8"
+    },
+    {
+      "file": "steady-simd-a1/progress.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/progress.json",
+      "bytes": 457,
+      "sha256": "fc5028f001db4b01c0a4fe06f8ed354204f703bcce0146ff766b3f95b962dc3b"
+    },
+    {
+      "file": "steady-simd-a1/offer.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/offer.json",
+      "bytes": 251,
+      "sha256": "28a36fafd56b6ea32d7e593ee865ff6533dac2099476b95d70f632690452ac05"
+    },
+    {
+      "file": "steady-simd-a1/prepared-inputs.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/prepared-inputs.json",
+      "bytes": 6841,
+      "sha256": "3a2acfbd578dd54bde77e694aad2df09f67eca54cbd973f975d68129783eafda"
+    },
+    {
+      "file": "steady-simd-a1/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/terminal-unit-cgroup.json",
+      "bytes": 2765,
+      "sha256": "025da9e78ab166b339d56b34f857a0ef41cfa924fc5380c3e0039fc206675c62"
+    },
+    {
+      "file": "steady-simd-a1/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/queries.jsonl",
+      "bytes": 3844785,
+      "sha256": "67e0e5f4a66261c20a1a38198fb4fbbed2c4bb5e7dc7da4ac0acd6f2b2881e9a"
+    },
+    {
+      "file": "steady-simd-a1/reader-ready.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/reader-ready.json",
+      "bytes": 395,
+      "sha256": "009462f4fac6666c12df61ee4e6badf596bec972b25e4922ac5ab9d00838298c"
+    },
+    {
+      "file": "steady-simd-a1/batches.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/batches.jsonl",
+      "bytes": 7787713,
+      "sha256": "02c5ab2e2dafd11e1a0523aa97c0ac1261863c05a029ad218ca0027adecfe2ac"
+    },
+    {
+      "file": "steady-simd-a1/launch.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/launch.json",
+      "bytes": 13206,
+      "sha256": "4021fa4a20c7666985be7fb7648b437c24d10a0a5b80e8ccc47e356f93dbefe2"
+    },
+    {
+      "file": "steady-simd-a1/oracle-audit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-audit.json",
+      "bytes": 5590,
+      "sha256": "7e052f7df6ef353fff0e9f244bba372844377148822e09e0bc8279eea384f397"
+    },
+    {
+      "file": "steady-simd-a1/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/initialization.json",
+      "bytes": 616,
+      "sha256": "e306998723e72a5820245b6db8e8a37b14d4549ff247b8b491d295c46bac5cbe"
+    },
+    {
+      "file": "steady-simd-a1/reader-report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/reader-report.json",
+      "bytes": 791,
+      "sha256": "fba2809a6c7264185d0d90cb139f2790b8d3d438d36754e92ad318077fc168ad"
+    },
+    {
+      "file": "steady-simd-a1/clock.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/clock.json",
+      "bytes": 233,
+      "sha256": "1febdc5eaa797cdc9a052b278cb651595f89f21906c4ef84d567fbea5f76a16e"
+    },
+    {
+      "file": "steady-simd-a1/exports.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/exports.jsonl",
+      "bytes": 6857,
+      "sha256": "b067a5ab624f90ef33b2af1525f6d354fe63d2850bbaffe6fa319d7b86608e53"
+    },
+    {
+      "file": "steady-simd-a1/reader-ack.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/reader-ack.json",
+      "bytes": 444,
+      "sha256": "4d8bb054a5e57678b27afe44b2d9a0beb812d8e0d9e16616f24336849d54f894"
+    },
+    {
+      "file": "steady-simd-a1/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/effective-limits-before.json",
+      "bytes": 405,
+      "sha256": "90fa0afbf32c5ea9db51e564729e0ddcd2ed385efb82e140f25b12321e952518"
+    },
+    {
+      "file": "steady-simd-a1/reader-transitions.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/reader-transitions.jsonl",
+      "bytes": 13954,
+      "sha256": "15a046705470acc3eb0fec46482d7ac2825dabfdbad6611e0126a3b52a0a054d"
+    },
+    {
+      "file": "steady-simd-a1/first-response-0003.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/first-response-0003.json",
+      "bytes": 398,
+      "sha256": "0f2422812992abffbfc4669155761bdc17c415e70222511a314788a54bd268e4"
+    },
+    {
+      "file": "steady-simd-a1/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/warmup.jsonl",
+      "bytes": 22621,
+      "sha256": "98b337e32d18e299176e9b2f0d6586b613daaeb467423908c729e41210dd3c49"
+    },
+    {
+      "file": "steady-simd-a1/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/launch-result.json",
+      "bytes": 720,
+      "sha256": "5dc8b5192cfd8d6606cc1b0a89c320370cee3fd30df24e8148655469a1a37126"
+    },
+    {
+      "file": "steady-simd-a1/config.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/config.json",
+      "bytes": 5160,
+      "sha256": "f334df66b63328aa99100b0a8849c576a09ba9a986f904bf955ad03ebe2777cd"
+    },
+    {
+      "file": "steady-simd-a1/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/source-identities-before.json",
+      "bytes": 1892,
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2"
+    },
+    {
+      "file": "steady-simd-a1/report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/report.json",
+      "bytes": 5379,
+      "sha256": "dc2d758990d09361a0c42dbe8f371fd99e4db552d904ef0ada3c82b1741b2019"
+    },
+    {
+      "file": "steady-simd-a1/first-response-0002.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/first-response-0002.json",
+      "bytes": 396,
+      "sha256": "9873e5b3ca5004cee592aaaeabda42363b1e08c4b7e0f21ec8c8bf69ef2f2a05"
+    },
+    {
+      "file": "steady-simd-a1/terminal-memory.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/terminal-memory.json",
+      "bytes": 600,
+      "sha256": "4aaae9b2ea08ec0eb738201b62a00d1ad1ceccfd5e529471603df20b81c4162c"
+    },
+    {
+      "file": "steady-simd-a1/first-response-0001.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/first-response-0001.json",
+      "bytes": 381,
+      "sha256": "7048e32cc11d1435cfb8291a0b679910581cf489116097c3cf94c0a7d536b0a7"
+    },
+    {
+      "file": "steady-simd-a1/CURRENT.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/CURRENT.json",
+      "bytes": 389,
+      "sha256": "a10297fa3d4189effcfa9f3b63b7e9d2d9ba8b2266cb98d77bd16c0c51354564"
+    },
+    {
+      "file": "steady-simd-a1/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/source-identities-after.json",
+      "bytes": 1892,
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2"
+    },
+    {
+      "file": "steady-simd-a1/writer-checkpoint-0005.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/writer-checkpoint-0005.json",
+      "bytes": 5480,
+      "sha256": "5de108f8c310e364dc14feab0f84a6d8e6c612b46b9943894952ea529aa9869b"
+    },
+    {
+      "file": "steady-simd-a1/visible.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/visible.json",
+      "bytes": 399,
+      "sha256": "807bcb271e260a1f5943bb57ac364a3910424bef4395050b7fa2d9e4c387054e"
+    },
+    {
+      "file": "steady-simd-a1/intents.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/intents.jsonl",
+      "bytes": 6069,
+      "sha256": "70b3d9bace3f5972e951391cc5ee538a9814f4737145fd3022705049a6fe29e0"
+    },
+    {
+      "file": "steady-simd-a1/writer-checkpoint-0002.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/writer-checkpoint-0002.json",
+      "bytes": 5447,
+      "sha256": "7f31d998841a7c8d8f8523bfaef96b63621895698d7a8fe0eb594112ccb92e9a"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/g0003-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/g0003-oracle.json",
+      "bytes": 42201,
+      "sha256": "3ba52052b57be222299c92d344378bf12f57983b90d9f47aa04f41240e21a8b8"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/progress.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/progress.json",
+      "bytes": 120,
+      "sha256": "140850a2d594eb972b08b1eed6f5cbf9abde31fb85867a6e0de28411dc49abfe"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/g0001-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/g0001-oracle.json",
+      "bytes": 41024,
+      "sha256": "44d01938016017e684e6c52a91c53fa745e47c245785e4060e7abd4c8a560e00"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/audited-queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/audited-queries.jsonl",
+      "bytes": 818002,
+      "sha256": "2422c3e8d077c3fc23d5dc8ba6f36b8810eb35d4b2601fd7ba6595923c29647d"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/g0004-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/g0004-oracle.json",
+      "bytes": 42764,
+      "sha256": "40e9bc95dd0e3960a2259f1a8f48943b873da8541bdb35c2ac1a65df600daf90"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/journal-audit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/journal-audit.json",
+      "bytes": 3359,
+      "sha256": "0e61595252c8dc6db149de1a83fe575af395a4e936e4ff87238377eec8aa3463"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/g0005-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/g0005-oracle.json",
+      "bytes": 43330,
+      "sha256": "05465ab9d294a5ba79ae83aa40b08985832acd9661c4d47840fcfb1636f6dcac"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/g0002-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/g0002-oracle.json",
+      "bytes": 41637,
+      "sha256": "32ba0e4fb5bcb115216c1285a873c8fab40e3668cf1f8bebdc110a3156a85189"
+    },
+    {
+      "file": "steady-simd-a1/oracle-a1/report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-sidecar-a5/work/campaign/runs/steady-simd-a1/oracle-a1/report.json",
+      "bytes": 5590,
+      "sha256": "7e052f7df6ef353fff0e9f244bba372844377148822e09e0bc8279eea384f397"
+    }
+  ]
+}

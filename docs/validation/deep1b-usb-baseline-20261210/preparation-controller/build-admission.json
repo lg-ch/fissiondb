@@ -1,0 +1,52 @@
+{
+  "build_state_sha256": "c87954cbda7f809a6c0164a16a0626fe6f599c5efea082145a32f5c00cffe3bc",
+  "residual_receipt_sha256": "5a6eb650bc51b6bde4168e13a16c6851f8f504705d598624047798cb66424bf6",
+  "paths": {
+    "base": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+    "index": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2",
+    "residual": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2"
+  },
+  "inputs": {
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+      "device": 2050,
+      "inode": 20774939,
+      "size": 192000000008,
+      "mtime_ns": 1796588074041270894,
+      "ctime_ns": 1796588074041270894
+    },
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin",
+      "device": 2050,
+      "inode": 20774995,
+      "size": 142343283744,
+      "mtime_ns": 1796598572696180623,
+      "ctime_ns": 1796598572696180623
+    }
+  },
+  "unit": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "8adb9ac0efbe4655bde6bcf2e0e607c7"
+  },
+  "memory": {
+    "rss_peak_bytes": 34070528,
+    "memory.max": 8000000000,
+    "memory.peak": 20148224,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "admitted_ns": 1796598579770864378
+}

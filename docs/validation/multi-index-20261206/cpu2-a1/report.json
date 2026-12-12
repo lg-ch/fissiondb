@@ -1,0 +1,542 @@
+{
+  "status": "complete",
+  "scope": "private synthetic32768x64d; not113M or1B",
+  "cases": [
+    {
+      "case": "cpu2-p1-w1-c1",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 1,
+      "workers": 1,
+      "callers": 1,
+      "queries": 512,
+      "seconds": 1.3308584990008967,
+      "qps": 384.7140777057584,
+      "median_ms": 2.43659749685321,
+      "p95_ms": 4.193879802187439,
+      "recall": 0.97578125,
+      "warmup_seconds": 0.003701204012031667,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 1,
+        "workers": 1,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 1,
+          "idle": 1,
+          "maximum": 1,
+          "created": 1,
+          "reused": 512,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 104730624,
+        "memory.current": "87711744",
+        "memory.peak": "87711744",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p1-w1-c4",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 1,
+      "workers": 1,
+      "callers": 4,
+      "queries": 512,
+      "seconds": 0.9110833230079152,
+      "qps": 561.9683590625355,
+      "median_ms": 6.938318496395368,
+      "p95_ms": 7.889288797741755,
+      "recall": 0.97578125,
+      "warmup_seconds": 0.0026867190026678145,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 4,
+        "workers": 1,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 1,
+          "idle": 1,
+          "maximum": 1,
+          "created": 1,
+          "reused": 512,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 104730624,
+        "memory.current": "94113792",
+        "memory.peak": "94113792",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p1-w2-c1",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 1,
+      "workers": 2,
+      "callers": 1,
+      "queries": 512,
+      "seconds": 1.2186479070078349,
+      "qps": 420.13775845816,
+      "median_ms": 2.334124998014886,
+      "p95_ms": 2.8256958059500903,
+      "recall": 0.97578125,
+      "warmup_seconds": 0.0027162230107933283,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 1,
+        "workers": 2,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 1,
+          "idle": 1,
+          "maximum": 1,
+          "created": 1,
+          "reused": 512,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 104730624,
+        "memory.current": "97124352",
+        "memory.peak": "97124352",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p1-w2-c4",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 1,
+      "workers": 2,
+      "callers": 4,
+      "queries": 512,
+      "seconds": 0.5137608160002856,
+      "qps": 996.5726930792547,
+      "median_ms": 3.867541498038918,
+      "p95_ms": 4.726657656283351,
+      "recall": 0.97578125,
+      "warmup_seconds": 0.0023085889988578856,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 4,
+        "workers": 2,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 2,
+          "idle": 2,
+          "maximum": 2,
+          "created": 2,
+          "reused": 511,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 104730624,
+        "memory.current": "99856384",
+        "memory.peak": "99856384",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p1-w4-c1",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 1,
+      "workers": 4,
+      "callers": 1,
+      "queries": 512,
+      "seconds": 1.205560008995235,
+      "qps": 424.69889195040787,
+      "median_ms": 2.320885003427975,
+      "p95_ms": 2.816300244012382,
+      "recall": 0.97578125,
+      "warmup_seconds": 0.0024959179863799363,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 1,
+        "workers": 4,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 1,
+          "idle": 1,
+          "maximum": 1,
+          "created": 1,
+          "reused": 512,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 104730624,
+        "memory.current": "99307520",
+        "memory.peak": "99856384",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p1-w4-c4",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 1,
+      "workers": 4,
+      "callers": 4,
+      "queries": 512,
+      "seconds": 0.45963541099627037,
+      "qps": 1113.9263593512696,
+      "median_ms": 3.4617150013218634,
+      "p95_ms": 5.00306219473714,
+      "recall": 0.97578125,
+      "warmup_seconds": 0.002282701010699384,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 4,
+        "workers": 4,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 4,
+          "idle": 4,
+          "maximum": 4,
+          "created": 4,
+          "reused": 509,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 104730624,
+        "memory.current": "106491904",
+        "memory.peak": "106491904",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p4-w1-c1",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 4,
+      "workers": 1,
+      "callers": 1,
+      "queries": 512,
+      "seconds": 3.3011102550080977,
+      "qps": 155.0993333904093,
+      "median_ms": 6.321035005385056,
+      "p95_ms": 7.525792400701903,
+      "recall": 1.0,
+      "warmup_seconds": 0.007874076007283293,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 1,
+        "workers": 1,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 4,
+          "idle": 4,
+          "maximum": 4,
+          "created": 4,
+          "reused": 2048,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 106078208,
+        "memory.current": "116260864",
+        "memory.peak": "116260864",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p4-w1-c4",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 4,
+      "workers": 1,
+      "callers": 4,
+      "queries": 512,
+      "seconds": 2.6911710939893965,
+      "qps": 190.25174621692682,
+      "median_ms": 20.773658994585276,
+      "p95_ms": 22.371420800482156,
+      "recall": 1.0,
+      "warmup_seconds": 0.006846182004665025,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 4,
+        "workers": 1,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 4,
+          "idle": 4,
+          "maximum": 4,
+          "created": 4,
+          "reused": 2048,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 110731264,
+        "memory.current": "124186624",
+        "memory.peak": "124186624",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p4-w2-c1",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 4,
+      "workers": 2,
+      "callers": 1,
+      "queries": 512,
+      "seconds": 1.6024587110005086,
+      "qps": 319.5090122979384,
+      "median_ms": 3.075889006140642,
+      "p95_ms": 3.2306747991242446,
+      "recall": 1.0,
+      "warmup_seconds": 0.004695994008216076,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 1,
+        "workers": 2,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 4,
+          "idle": 4,
+          "maximum": 4,
+          "created": 4,
+          "reused": 2048,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 114663424,
+        "memory.current": "130772992",
+        "memory.peak": "130772992",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p4-w2-c4",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 4,
+      "workers": 2,
+      "callers": 4,
+      "queries": 512,
+      "seconds": 1.4684347029979108,
+      "qps": 348.6705939015992,
+      "median_ms": 11.185174007550813,
+      "p95_ms": 12.547265443572542,
+      "recall": 1.0,
+      "warmup_seconds": 0.004318951992900111,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 4,
+        "workers": 2,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 5,
+          "idle": 5,
+          "maximum": 8,
+          "created": 5,
+          "reused": 2047,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 116908032,
+        "memory.current": "136249344",
+        "memory.peak": "136249344",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p4-w4-c1",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 4,
+      "workers": 4,
+      "callers": 1,
+      "queries": 512,
+      "seconds": 1.544476113995188,
+      "qps": 331.5039937235282,
+      "median_ms": 2.789319507428445,
+      "p95_ms": 3.8049682014388964,
+      "recall": 1.0,
+      "warmup_seconds": 0.003635731991380453,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 1,
+        "workers": 4,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 4,
+          "idle": 4,
+          "maximum": 4,
+          "created": 4,
+          "reused": 2048,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 118276096,
+        "memory.current": "136949760",
+        "memory.peak": "138272768",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "case": "cpu2-p4-w4-c4",
+      "cpus": [
+        5,
+        6
+      ],
+      "parts": 4,
+      "workers": 4,
+      "callers": 4,
+      "queries": 512,
+      "seconds": 1.328482709999662,
+      "qps": 385.40208024245214,
+      "median_ms": 10.092312004417181,
+      "p95_ms": 12.745465651823904,
+      "recall": 1.0,
+      "warmup_seconds": 0.004107125991140492,
+      "scheduler": {
+        "active_requests": 0,
+        "accepted": 513,
+        "rejected": 0,
+        "failed": 0,
+        "max_requests": 4,
+        "workers": 4,
+        "closing": false,
+        "closed": false,
+        "contexts": {
+          "open": 9,
+          "idle": 9,
+          "maximum": 16,
+          "created": 9,
+          "reused": 2043,
+          "evicted": 0
+        },
+        "context_memory_bytes": 0,
+        "memory_scope": "native per-context allocation check; excludes whole-process and page cache"
+      },
+      "memory": {
+        "rss_peak_bytes": 121532416,
+        "memory.current": "146833408",
+        "memory.peak": "146833408",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    }
+  ],
+  "memory": {
+    "rss_peak_bytes": 121532416,
+    "memory.current": "139231232",
+    "memory.peak": "146833408",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "raw_sha256": "01322621c00df1999f55201d9f5218108409bee097bf5559b3822928dc2a1d87"
+}

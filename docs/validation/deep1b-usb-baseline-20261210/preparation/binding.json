@@ -1,0 +1,48 @@
+{
+  "small_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/protocol.json": "a3fca449305ee92649382e29735490a6fbd4af87635ff34f3e43f3128d288884",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/preparation.json": "5bac0fae75c909bc0aa3e4dec3e72fe6f980d00fa612748e15b1b47e2da14ed3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/metadata-ready.json": "5af03b086c57d14105f04216a939c406888e1aed9ec2bfbfe0fcbe59dfac29ef",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/cases.json": "7de0be28dff9817fa04d5f50d3aefc44e32f6577ce3143a7defb97605e364e33",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/query-vectors.npy": "b676db7664e7f378233fb7ab957bf5babf3a3583cf002d831dc1b8dffed04fbb",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/truth.npz": "63114d5ef2c7fd7f31c4b08b609acb477d5c98b584d3685eb5168ee93b9e4312",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/oracle-copy.json": "abc74fb35c05f43316d045b4afda666d10117d3ac86b1dd2dbc3f0bae520610f",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/oracle-filtered/oracle.json": "392fece2e71f9497901c0ba5238f1cd277d0b780f15549b5af60fd40fbeda215",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/oracle-filtered/oracle-contract.json": "e5ac77e37eba006aa48d6315cd84569df9099ddeb2d52b5b0e8d24ba61bd196b",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/meta.txt": "9cdc3fc25566820998aff9094421121385198606ea26a72dd2a67bae8c36dc10",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/anchors.bin": "257455a1299d917526b9851a69d501e4b5a7a1dabca278fa9024815f337fa495",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/offs.bin": "6f1c5e55b807b4172b70815ac48ebd5ae095d151bcac3417109ca6fd2ad7ed85",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/scale.bin": "ec116cfb29b4830005b1aabbc2c9ce19e88d91d0d2e135756e734e2685243aba",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/residual.meta": "ace03f28963ee9d9a4a94ccc7df8a65badb93cb9e422bd8b7848df79e8b02864",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/attempt.json": "5a6eb650bc51b6bde4168e13a16c6851f8f504705d598624047798cb66424bf6",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/ordered-fields.json": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/live.log": "416667fdda62ca3da6da7b6aa4649325c032b9d6a733e141cc4cdc408e09c6ce"
+  },
+  "large_identities": {
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+      "device": 2050,
+      "inode": 20774939,
+      "size": 192000000008,
+      "mtime_ns": 1796588074041270894,
+      "ctime_ns": 1796588074041270894
+    },
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin",
+      "device": 2050,
+      "inode": 20774995,
+      "size": 142343283744,
+      "mtime_ns": 1796598572696180623,
+      "ctime_ns": 1796598572696180623
+    },
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/base-tags.bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/base-tags.bin",
+      "device": 2050,
+      "inode": 20775009,
+      "size": 4436576200,
+      "mtime_ns": 1796598885687368496,
+      "ctime_ns": 1796598889319405489
+    }
+  },
+  "note": "Large payload identities bound after verified preparation; only explicitly listed artifacts have full SHA256 here"
+}

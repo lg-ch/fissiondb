@@ -1,0 +1,1337 @@
+{
+  "status": "pass",
+  "scope": "Functional CRUD and ordinary reopen on a private Fission overlay; no served latency/ANN recall claim",
+  "base_count": 1000000000,
+  "dimensions": 96,
+  "new_ids": 163,
+  "deleted_ids": [
+    19,
+    1000000000
+  ],
+  "modified_base_ids": [
+    17,
+    23
+  ],
+  "operation_records": 21,
+  "checks": [
+    {
+      "check": "base initially visible with original category/date",
+      "where": {
+        "bench_group2": "g1",
+        "published_at": {
+          "gte": 1735084800000000,
+          "lt": 1735084800000001
+        }
+      },
+      "allowed_ids": [
+        19
+      ],
+      "ids": [
+        19
+      ],
+      "scores": [
+        0.9999998807907104
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.02108895778656006,
+        "total_ms": 238.44593000411987,
+        "entries": 1,
+        "bytes": 192,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000000,
+          "journal_bytes": 64,
+          "deleted_count": 0,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.00016003847122192383,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "integer date lower included and upper excluded beyond2^53",
+      "where": {
+        "bench_group2": "crud_1796942027811513431",
+        "published_at": {
+          "gte": 9007199254753337,
+          "lt": 9007199254753338
+        }
+      },
+      "allowed_ids": null,
+      "ids": [
+        1000000000
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0069119930267333984,
+        "total_ms": 0.013391971588134766,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 2836,
+          "deleted_count": 0,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0001919865608215332,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "adjacent integer microsecond stays distinct",
+      "where": {
+        "bench_group2": "crud_1796942027811513431",
+        "published_at": {
+          "gte": 9007199254753338,
+          "lt": 9007199254753339
+        }
+      },
+      "allowed_ids": null,
+      "ids": [
+        1000000001
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0010560154914855957,
+        "total_ms": 0.0019039511680603027,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 2836,
+          "deleted_count": 0,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 4.798173904418945e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "updated live vector",
+      "id": 1000000000,
+      "max_abs_normalized_error": 1.7019956721764373e-08
+    },
+    {
+      "check": "old live category/date no longer matches",
+      "where": {
+        "bench_group2": "crud_1796942027811513431",
+        "published_at": 9007199254753337
+      },
+      "allowed_ids": null,
+      "ids": [],
+      "scores": [],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.00044798851013183594,
+        "total_ms": 0.0034400224685668945,
+        "entries": 0,
+        "bytes": 0,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 4164,
+          "deleted_count": 0,
+          "filter_cardinality": 0
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 4.8041343688964844e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "updated live category/date matches",
+      "where": {
+        "bench_group2": "crud_1796942027811513431_moved",
+        "published_at": 9007199254753339
+      },
+      "allowed_ids": null,
+      "ids": [
+        1000000000
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0023199915885925293,
+        "total_ms": 0.004160046577453613,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 4164,
+          "deleted_count": 0,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 3.2007694244384766e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "insert retry does not undo update",
+      "id": 1000000000,
+      "max_abs_normalized_error": 1.7019956721764373e-08
+    },
+    {
+      "check": "updated base vector",
+      "id": 17,
+      "max_abs_normalized_error": 1.0360695856803659e-08
+    },
+    {
+      "check": "old base metadata removed",
+      "where": {
+        "bench_group2": "g1",
+        "published_at": {
+          "gte": 1708473600000000,
+          "lt": 1708473600000001
+        }
+      },
+      "allowed_ids": [
+        17
+      ],
+      "ids": [],
+      "scores": [],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0010719895362854004,
+        "total_ms": 49.815931022167206,
+        "entries": 0,
+        "bytes": 0,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 5486,
+          "deleted_count": 0,
+          "filter_cardinality": 0
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0001919865608215332,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "base override enters new integer-date filter",
+      "where": {
+        "bench_group2": "crud_1796942027811513431",
+        "published_at": 9007199254753338
+      },
+      "allowed_ids": null,
+      "ids": [
+        1000000001,
+        17
+      ],
+      "scores": [
+        1.0,
+        -0.031188827008008957
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.015344023704528809,
+        "total_ms": 0.02014404535293579,
+        "entries": 2,
+        "bytes": 1024,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 5486,
+          "deleted_count": 0,
+          "filter_cardinality": 2
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0003040432929992676,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "missing date fails exists",
+      "where": {
+        "bench_group2": "crud_1796942027811513431",
+        "published_at": {
+          "exists": true
+        }
+      },
+      "allowed_ids": null,
+      "ids": [
+        17
+      ],
+      "scores": [
+        -0.031188827008008957
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.018064022064208984,
+        "total_ms": 160.61247897148132,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 5619,
+          "deleted_count": 0,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 4.798173904418945e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "broad reference before metadata-only replacement",
+      "where": {
+        "bench_group2": "g0",
+        "published_at": {
+          "gte": 1703548800000000,
+          "lt": 1766620800000000
+        }
+      },
+      "ids": [
+        23,
+        193977480,
+        274989636,
+        176596462,
+        691596918,
+        63232251,
+        474136252,
+        802137429,
+        176550882,
+        477305067
+      ],
+      "scores": [
+        1.0,
+        0.8616219758987427,
+        0.8153038024902344,
+        0.8097636103630066,
+        0.8071860671043396,
+        0.8035974502563477,
+        0.8035777807235718,
+        0.8027533292770386,
+        0.8008449673652649,
+        0.7989363670349121
+      ],
+      "native": {
+        "anchor_ms": 3.0852739810943604,
+        "io_ms": 29.161398112773895,
+        "score_ms": 201.3915660381317,
+        "rerank_ms": 2.5691919922828674,
+        "total_ms": 1072.4269499778748,
+        "entries": 8658883,
+        "bytes": 631767040,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 6429,
+          "deleted_count": 0,
+          "filter_cardinality": 454545462
+        },
+        "live": {
+          "reads": 2,
+          "code_reads": 2,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 2,
+          "direct_reads": 2,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.00014400482177734375,
+          "route_ms": 0.0006719827651977539,
+          "io_ms": 0.2309359908103943,
+          "score_ms": 0.0028640031814575195,
+          "rerank_ms": 0.0002079606056213379
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "filter_profile": [
+        1,
+        791622060,
+        8,
+        8,
+        515458774,
+        496981592,
+        24503432,
+        61771906,
+        126380391,
+        1296,
+        0,
+        8659785,
+        0,
+        960,
+        0,
+        43246312,
+        3056,
+        454545462,
+        0,
+        15259
+      ],
+      "target_returned": true,
+      "scope": "Functional visibility and implementation parity; no recall or latency claim"
+    },
+    {
+      "check": "metadata-only replacement retains identical frozen search results",
+      "where": {
+        "bench_group2": "g0",
+        "published_at": {
+          "gte": 1703548800000000,
+          "lt": 1766620800000000
+        }
+      },
+      "ids": [
+        23,
+        193977480,
+        274989636,
+        176596462,
+        691596918,
+        63232251,
+        474136252,
+        802137429,
+        176550882,
+        477305067
+      ],
+      "scores": [
+        1.0,
+        0.8616219758987427,
+        0.8153038024902344,
+        0.8097636103630066,
+        0.8071860671043396,
+        0.8035974502563477,
+        0.8035777807235718,
+        0.8027533292770386,
+        0.8008449673652649,
+        0.7989363670349121
+      ],
+      "native": {
+        "anchor_ms": 3.127369999885559,
+        "io_ms": 27.725013375282288,
+        "score_ms": 201.32803189754486,
+        "rerank_ms": 0.6688870191574097,
+        "total_ms": 703.2496129870415,
+        "entries": 8658883,
+        "bytes": 631767040,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 7217,
+          "deleted_count": 0,
+          "filter_cardinality": 454545462
+        },
+        "live": {
+          "reads": 2,
+          "code_reads": 2,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 2,
+          "direct_reads": 2,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.00011199712753295898,
+          "route_ms": 0.0008960366249084473,
+          "io_ms": 0.06750601530075073,
+          "score_ms": 0.0032320022583007812,
+          "rerank_ms": 0.00012797117233276367
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "filter_profile": [
+        1,
+        460602086,
+        8,
+        8,
+        515458774,
+        143521997,
+        24460019,
+        61634924,
+        131350268,
+        2176,
+        1312,
+        8562741,
+        0,
+        960,
+        0,
+        8805133,
+        3297,
+        454545462,
+        0,
+        15259
+      ],
+      "target_returned": true,
+      "scope": "Functional visibility and implementation parity; no recall or latency claim"
+    },
+    {
+      "check": "broad-filter updated base vector",
+      "id": 23,
+      "max_abs_normalized_error": 8.38982927575671e-09
+    },
+    {
+      "check": "vector override is searched live and excluded from frozen mask",
+      "where": {
+        "bench_group2": "g0",
+        "published_at": {
+          "gte": 1703548800000000,
+          "lt": 1766620800000000
+        }
+      },
+      "ids": [
+        23,
+        311783707,
+        415040316,
+        555070238,
+        629466928,
+        788563703,
+        686161846,
+        467821946,
+        949364093,
+        849876902
+      ],
+      "scores": [
+        1.0000001192092896,
+        0.354885458946228,
+        0.3511478006839752,
+        0.34664803743362427,
+        0.34641486406326294,
+        0.342120498418808,
+        0.3415530025959015,
+        0.33902251720428467,
+        0.3385941684246063,
+        0.3380192518234253
+      ],
+      "native": {
+        "anchor_ms": 3.0851929783821106,
+        "io_ms": 21.373400270938873,
+        "score_ms": 110.02322888374329,
+        "rerank_ms": 2.367105007171631,
+        "total_ms": 626.6425639986992,
+        "entries": 4683628,
+        "bytes": 345207296,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 8517,
+          "deleted_count": 0,
+          "filter_cardinality": 454545462
+        },
+        "live": {
+          "reads": 3,
+          "code_reads": 2,
+          "rerank_reads": 1,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 2,
+          "direct_reads": 2,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 4.798173904418945e-05,
+          "route_ms": 0.0007519721984863281,
+          "io_ms": 0.07539403438568115,
+          "score_ms": 0.005295991897583008,
+          "rerank_ms": 0.0032960176467895508
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "filter_profile": [
+        1,
+        479931091,
+        8,
+        8,
+        515458774,
+        162596227,
+        24341761,
+        56385798,
+        127831187,
+        2000,
+        1296,
+        8698217,
+        0,
+        960,
+        0,
+        8704025,
+        3408,
+        454545462,
+        1,
+        15259
+      ],
+      "target_returned": true,
+      "scope": "Functional visibility and implementation parity; no recall or latency claim"
+    },
+    {
+      "check": "base metadata clearing removes original filter",
+      "where": {
+        "bench_group2": "g0",
+        "published_at": {
+          "gte": 1735084800000000,
+          "lt": 1735084800000001
+        }
+      },
+      "allowed_ids": [
+        23
+      ],
+      "ids": [],
+      "scores": [],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0011840462684631348,
+        "total_ms": 94.9531620144844,
+        "entries": 0,
+        "bytes": 0,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 8597,
+          "deleted_count": 0,
+          "filter_cardinality": 0
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0005120038986206055,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "deleted ID cannot be fetched",
+      "id": 19,
+      "access_rejected": true
+    },
+    {
+      "check": "deleted ID cannot be fetched",
+      "id": 1000000000,
+      "access_rejected": true
+    },
+    {
+      "check": "deleted original base absent from search",
+      "where": {
+        "bench_group2": "g1",
+        "published_at": {
+          "gte": 1735084800000000,
+          "lt": 1735084800000001
+        }
+      },
+      "allowed_ids": [
+        19
+      ],
+      "ids": [],
+      "scores": [],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0013920068740844727,
+        "total_ms": 103.62115401029587,
+        "entries": 0,
+        "bytes": 0,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 8765,
+          "deleted_count": 2,
+          "filter_cardinality": 0
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 3.2007694244384766e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "deleted base absent from broad category/date search",
+      "where": {
+        "bench_group2": "g1",
+        "published_at": {
+          "gte": 1703548800000000,
+          "lt": 1766620800000000
+        }
+      },
+      "ids": [
+        987023641,
+        862117727,
+        486279004,
+        486258368,
+        816179889,
+        100597736,
+        573232064,
+        408594050,
+        938728973,
+        99194774
+      ],
+      "scores": [
+        0.8782025575637817,
+        0.8742154836654663,
+        0.8696289658546448,
+        0.8687949776649475,
+        0.867904543876648,
+        0.8674830198287964,
+        0.8664400577545166,
+        0.866370439529419,
+        0.8641068339347839,
+        0.8639513254165649
+      ],
+      "native": {
+        "anchor_ms": 3.1455479860305786,
+        "io_ms": 52.389731645584106,
+        "score_ms": 367.9728797674179,
+        "rerank_ms": 2.2810059785842896,
+        "total_ms": 917.5213609933853,
+        "entries": 16050926,
+        "bytes": 1164050432,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 8765,
+          "deleted_count": 2,
+          "filter_cardinality": 454545445
+        },
+        "live": {
+          "reads": 2,
+          "code_reads": 2,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 2,
+          "direct_reads": 2,
+          "buffer_bytes": 18391040,
+          "lock_wait_ms": 0.00015997886657714844,
+          "route_ms": 0.0007200241088867188,
+          "io_ms": 0.05577796697616577,
+          "score_ms": 0.0037439465522766113,
+          "rerank_ms": 0.00015997886657714844
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "filter_profile": [
+        1,
+        481749856,
+        8,
+        8,
+        515458774,
+        169865640,
+        24689979,
+        56229536,
+        132021164,
+        1664,
+        0,
+        8641351,
+        0,
+        960,
+        0,
+        8946161,
+        3008,
+        454545445,
+        0,
+        15259
+      ],
+      "target_returned": false,
+      "scope": "Functional visibility and implementation parity; no recall or latency claim"
+    },
+    {
+      "check": "deleted live absent from changed filter",
+      "where": {
+        "bench_group2": "crud_1796942027811513431_moved",
+        "published_at": 9007199254753339
+      },
+      "allowed_ids": null,
+      "ids": [],
+      "scores": [],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0005600452423095703,
+        "total_ms": 0.00887995958328247,
+        "entries": 0,
+        "bytes": 0,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000002,
+          "journal_bytes": 8765,
+          "deleted_count": 2,
+          "filter_cardinality": 0
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 3.2007694244384766e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "insert retry does not resurrect deleted ID",
+      "id": 1000000000,
+      "access_rejected": true
+    },
+    {
+      "check": "bulk target remains visible after split",
+      "where": {
+        "bench_group2": "crud_1796942027811513431_bulk",
+        "published_at": 9007199254753340
+      },
+      "allowed_ids": [
+        1000000002
+      ],
+      "ids": [
+        1000000002
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0038880109786987305,
+        "total_ms": 0.009759962558746338,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000162,
+          "journal_bytes": 231325,
+          "deleted_count": 2,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 3.2007694244384766e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "base update persisted after reopen",
+      "id": 17,
+      "max_abs_normalized_error": 1.0360695856803659e-08
+    },
+    {
+      "check": "live survivor persisted after reopen",
+      "id": 1000000001,
+      "max_abs_normalized_error": 4.533860453737049e-09
+    },
+    {
+      "check": "deletion persisted after reopen",
+      "id": 19,
+      "access_rejected": true
+    },
+    {
+      "check": "deletion persisted after reopen",
+      "id": 1000000000,
+      "access_rejected": true
+    },
+    {
+      "check": "category/date overrides persisted",
+      "where": {
+        "bench_group2": "crud_1796942027811513431",
+        "published_at": 9007199254753338
+      },
+      "allowed_ids": null,
+      "ids": [
+        1000000001,
+        17
+      ],
+      "scores": [
+        1.0,
+        -0.031188827008008957
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.002256035804748535,
+        "total_ms": 0.009344995021820068,
+        "entries": 2,
+        "bytes": 1024,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232716,
+          "deleted_count": 2,
+          "filter_cardinality": 2
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 3.2007694244384766e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "tail insert persisted",
+      "where": {
+        "bench_group2": "crud_1796942027811513431_tail",
+        "published_at": 9007199254753341
+      },
+      "allowed_ids": null,
+      "ids": [
+        1000000162
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.00113600492477417,
+        "total_ms": 0.00279998779296875,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232716,
+          "deleted_count": 2,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 4.798173904418945e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "check": "retry after reopen does not resurrect",
+      "id": 1000000000,
+      "access_rejected": true
+    }
+  ],
+  "max_abs_normalized_vector_error": 1.7019956721764373e-08,
+  "stats_before_close": {
+    "allocated_count": 1000000163,
+    "deleted_count": 2,
+    "maintenance_bytes": 5929,
+    "journal_bytes": 232716,
+    "idempotency_records": 163,
+    "active_count": 1000000161,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 8,
+      "splits": 6,
+      "rewritten": 652,
+      "records": 166,
+      "largest_cell": 42,
+      "owned_bytes": 2776,
+      "arena_bytes": 602112,
+      "max_cells": 300000,
+      "split_total_ms": 0.980384886264801,
+      "split_max_ms": 0.37156397104263306,
+      "last_split_ms": 0.10144299268722534,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 594948,
+      "publishes": 6,
+      "publish_total_ms": 0.0003999471664428711,
+      "publish_max_ms": 0.0002079606056213379,
+      "last_publish_ms": 1.5974044799804688e-05,
+      "center_dim": 96,
+      "center_bytes": 768,
+      "center_allocated_bytes": 1536
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 27712,
+      "required_records": 328
+    }
+  },
+  "stats_after_reopen": {
+    "allocated_count": 1000000163,
+    "deleted_count": 2,
+    "maintenance_bytes": 5929,
+    "journal_bytes": 232716,
+    "idempotency_records": 163,
+    "active_count": 1000000161,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 8,
+      "splits": 6,
+      "rewritten": 652,
+      "records": 166,
+      "largest_cell": 42,
+      "owned_bytes": 2776,
+      "arena_bytes": 602112,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 96,
+      "center_bytes": 768,
+      "center_allocated_bytes": 1536
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 27712,
+      "required_records": 328
+    }
+  },
+  "shared_metadata_sha256_from_preparation": "ddbd62544403a95a13724d0e72265ac4774819daa0eefb68ccf76d538c972a20",
+  "shared_tags_identity": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+    "device": 66306,
+    "inode": 19414794,
+    "size": 4436576200,
+    "mtime_ns": 1796598885687368496,
+    "ctime_ns": 1796941206777039500,
+    "nlink": 6
+  },
+  "immutable_sources_unchanged": true,
+  "small_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/crud-preparation.json": "d08cc57bc2a424928061d21e3286c2f674ba1dc19c0eb4689eba1385c3adb969",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/meta.txt": "9cdc3fc25566820998aff9094421121385198606ea26a72dd2a67bae8c36dc10",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/anchors.bin": "257455a1299d917526b9851a69d501e4b5a7a1dabca278fa9024815f337fa495",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/offs.bin": "6f1c5e55b807b4172b70815ac48ebd5ae095d151bcac3417109ca6fd2ad7ed85",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/scale.bin": "ec116cfb29b4830005b1aabbc2c9ce19e88d91d0d2e135756e734e2685243aba",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/residual/residual.meta": "ace03f28963ee9d9a4a94ccc7df8a65badb93cb9e422bd8b7848df79e8b02864",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/ordered-fields.json": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so": "96a461c8b749d87157e63d96a4f79789a438195a95336062d251be3af124608a"
+  },
+  "memory": {
+    "rss_peak_bytes": 769941504,
+    "memory.max": 3999997952,
+    "memory.peak": 1810456576,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "contract_sha256": "ada3425a472d4a7ae26dac653939a2427b5456199d127364ba234ad438d86dc0",
+  "finished_ns": 1796942035162642272
+}

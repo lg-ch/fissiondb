@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-12-05T20:30:58.200397+00:00",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryPeak": "[not set]",
+    "MemorySwapPeak": "[not set]",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "Id": "fission-ordered-live-stress-20261205-a2.service",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "5424253197294305a1eb38ed8079c027"
+  },
+  "cgroup": {}
+}

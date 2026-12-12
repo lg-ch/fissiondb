@@ -1,0 +1,91 @@
+{
+  "unit": "fission-frozen113m-isolated-write-ingestion-20261206-a1.service",
+  "phase": "ingestion",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-frozen113m-isolated-write-ingestion-20261206-a1.service",
+    "--property=Type=exec",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=2000000000",
+    "--property=MemorySwapMax=0",
+    "--property=AllowedCPUs=5 6",
+    "--property=CPUAffinity=5 6",
+    "--property=RuntimeMaxSec=3600",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingestion-a1.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingestion-a1.log",
+    "--setenv=PYTHONPATH=/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts",
+    "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/native/libfission-frozen-instrumented.so",
+    "--setenv=FISSION_GRAPH_RUN_DIR=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=OMP_NUM_THREADS=1",
+    "--setenv=FISSIONDB_INGEST_THREADS=1",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/ingest.py"
+  ],
+  "cache_preparation": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "seconds": 8.368995622731745e-06,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "seconds": 6.880000000819564e-07,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "seconds": 0.004789130005519837,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "seconds": 0.00012275298649910837,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "seconds": 1.4399993233382702e-06,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/data/live/fission.codes",
+      "seconds": 3.3598917070776224e-07,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/data/live/ordered-fields.json",
+      "seconds": 8.639908628538251e-07,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/data/live/base-tags.bin",
+      "seconds": 0.015581186002236791,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/data/live/fission.state",
+      "seconds": 3.5520060919225216e-06,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/data/live/fission.config",
+      "seconds": 7.839989848434925e-07,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/data/live/live.log",
+      "seconds": 1.248001353815198e-06,
+      "method": "POSIX_FADV_DONTNEED request"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/data/live/live.rows",
+      "seconds": 3.1999661587178707e-07,
+      "method": "POSIX_FADV_DONTNEED request"
+    }
+  ],
+  "prepared_sha256": "45488566885ee3dc8fef679ef1fa221badd3ad6fac929976dcab41e9f872becd",
+  "diagnostic": "write-only, separate from ABBA"
+}

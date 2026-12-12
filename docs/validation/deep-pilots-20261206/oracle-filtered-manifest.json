@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "oracle_filtered.py",
+      "bytes": 13805,
+      "sha256": "733154b08a0d42e8b34737325879f9aea8f212a97c9972df27ad92b0616b8fdd"
+    },
+    {
+      "path": "test_oracle_filtered.py",
+      "bytes": 5155,
+      "sha256": "c570a7ce9a9b7174c56d7a201fe89161cc21c2c2a687853d37d9d93d59a65c11"
+    },
+    {
+      "path": "oracle-filtered.md",
+      "bytes": 5467,
+      "sha256": "5232022f266deb3242bac87a4ce103084adf172ce82c6a2c8108308ffef8af7c"
+    },
+    {
+      "path": "oracle-filtered-test-report.json",
+      "bytes": 10787,
+      "sha256": "802d5ba203b1453da0de4e78ec0b285423884f49827e3fdb13be80390945e00d"
+    }
+  ]
+}

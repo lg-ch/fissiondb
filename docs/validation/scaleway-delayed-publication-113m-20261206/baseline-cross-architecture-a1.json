@@ -1,0 +1,8 @@
+{
+  "scope": "Scaleway frozen-only baseline versus first GB10 prepared generation (zero additions); same64 validation queries",
+  "pairs": 64,
+  "ordered_top10_ids_equal": 64,
+  "set_top10_ids_equal": 64,
+  "max_same_position_score_delta": 1.7881393432617188e-07,
+  "mismatches": []
+}

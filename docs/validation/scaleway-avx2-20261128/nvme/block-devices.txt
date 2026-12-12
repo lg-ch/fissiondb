@@ -1,0 +1,14 @@
+NAME        TYPE           SIZE ROTA MODEL                      MOUNTPOINTS
+nvme1n1     disk  1024209543168    0 SAMSUNG MZVLB1T0HALR-00000 
+├─nvme1n1p1 part     4294967296    0                            
+├─nvme1n1p2 part      536870912    0                            
+│ └─md0     raid1     535822336    0                            /boot
+└─nvme1n1p3 part  1018839433216    0                            
+  └─md1     raid1 1018704166912    0                            /
+nvme0n1     disk  1024209543168    0 SAMSUNG MZVLB1T0HALR-00000 
+├─nvme0n1p1 part      536870912    0                            /boot/efi
+├─nvme0n1p2 part     4294967296    0                            
+├─nvme0n1p3 part      536870912    0                            
+│ └─md0     raid1     535822336    0                            /boot
+└─nvme0n1p4 part  1018839433216    0                            
+  └─md1     raid1 1018704166912    0                            /

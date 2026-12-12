@@ -1,0 +1,226 @@
+{
+  "status": "complete",
+  "scope": "frozen-anchor routing agreement only; diagnostic timings include both graph and exhaustive reference, not ingestion speed",
+  "opening_seconds": 0.4800027499877615,
+  "qualification": [
+    {
+      "ef": 128,
+      "prepare_seconds": 188.56700766801077,
+      "samples": 1024,
+      "top1_agreement": 1.0,
+      "pair_agreement": 0.998046875,
+      "mean_dots": 2575.216796875,
+      "graph_plus_exact_median_ms": 7.466358001693152,
+      "native_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37141632,
+        188566985508,
+        1,
+        0
+      ],
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.peak": "266579968",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "rss_peak_bytes": 280547328
+      }
+    },
+    {
+      "ef": 256,
+      "prepare_seconds": 4.672008799389005e-06,
+      "samples": 1024,
+      "top1_agreement": 1.0,
+      "pair_agreement": 0.998046875,
+      "mean_dots": 4485.86328125,
+      "graph_plus_exact_median_ms": 7.855080999433994,
+      "native_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37141632,
+        188566985508,
+        1,
+        0
+      ],
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.peak": "266842112",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "rss_peak_bytes": 280711168
+      }
+    },
+    {
+      "ef": 512,
+      "prepare_seconds": 4.656001692637801e-06,
+      "samples": 1024,
+      "top1_agreement": 1.0,
+      "pair_agreement": 1.0,
+      "mean_dots": 7789.28515625,
+      "graph_plus_exact_median_ms": 8.447580999927595,
+      "native_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37141632,
+        188566985508,
+        1,
+        0
+      ],
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.peak": "266842112",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "rss_peak_bytes": 280711168
+      }
+    },
+    {
+      "ef": 1024,
+      "prepare_seconds": 4.43200406152755e-06,
+      "samples": 1024,
+      "top1_agreement": 1.0,
+      "pair_agreement": 1.0,
+      "mean_dots": 13316.087890625,
+      "graph_plus_exact_median_ms": 9.551007002301048,
+      "native_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37141632,
+        188566985508,
+        1,
+        0
+      ],
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.peak": "267104256",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "rss_peak_bytes": 280711168
+      }
+    },
+    {
+      "ef": 2048,
+      "prepare_seconds": 3.6959972931072116e-06,
+      "samples": 1024,
+      "top1_agreement": 1.0,
+      "pair_agreement": 1.0,
+      "mean_dots": 22382.583984375,
+      "graph_plus_exact_median_ms": 11.522599001182243,
+      "native_stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37141632,
+        188566985508,
+        1,
+        0
+      ],
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.peak": "267366400",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "rss_peak_bytes": 280711168
+      }
+    }
+  ],
+  "chosen_ef": 128,
+  "criterion_met": true,
+  "degree": 32,
+  "build_ef": 192,
+  "source_identity": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "device": 66306,
+      "inode": 195333294,
+      "bytes": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "ctime_ns": 1789344445675668233
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt",
+      "device": 66306,
+      "inode": 196870201,
+      "bytes": 43,
+      "mtime_ns": 1789509414037921585,
+      "ctime_ns": 1789509414037921585
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "device": 66306,
+      "inode": 196870169,
+      "bytes": 819200000,
+      "mtime_ns": 1789509413257085119,
+      "ctime_ns": 1789509413257085119
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "device": 66306,
+      "inode": 196870180,
+      "bytes": 1600008,
+      "mtime_ns": 1789509414034964097,
+      "ctime_ns": 1789509414034964097
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "device": 66306,
+      "inode": 196870193,
+      "bytes": 4096,
+      "mtime_ns": 1789509414037090389,
+      "ctime_ns": 1789509414037090389
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin",
+      "device": 66306,
+      "inode": 196870197,
+      "bytes": 29954363208,
+      "mtime_ns": 1789509413245014928,
+      "ctime_ns": 1789509413245014928
+    }
+  ],
+  "library_sha256": "eb817fbe46c7ee8eb5464ae994d86ccfe357b2f700ff32445a90e339b200978a",
+  "protocol_sha256": "f886723aa056bf8e81a96cff8bf9e0f34ed64085320db04adf1b309095a8378c",
+  "memory": {
+    "memory.max": "1999998976",
+    "memory.peak": "267628544",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "rss_peak_bytes": 281038848
+  }
+}

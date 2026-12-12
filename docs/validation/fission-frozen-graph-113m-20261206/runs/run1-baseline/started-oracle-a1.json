@@ -1,0 +1,19 @@
+{
+  "unit": "fission-frozen113m-run1-baseline-oracle-20261206-a1.service",
+  "properties": {
+    "MainPID": "3294988",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:23:55 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-frozen113m-run1-baseline-oracle-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "382f4318e5704c9b8cc886b195454f99"
+  }
+}

@@ -1,0 +1,10 @@
+cc -O3 -march=armv8.2-a+dotprod+fp16 -fPIC -Wall -Wextra -Wno-unused-parameter -std=c11 -fopenmp -c src/anchor.c -o src/anchor.o
+cc -O3 -march=armv8.2-a+dotprod+fp16 -fPIC -Wall -Wextra -Wno-unused-parameter -std=c11 -fopenmp -c src/anchor_live.c -o src/anchor_live.o
+cc -O3 -march=armv8.2-a+dotprod+fp16 -fPIC -Wall -Wextra -Wno-unused-parameter -std=c11 -fopenmp -c src/anchor_main.c -o src/anchor_main.o
+cc -O3 -march=armv8.2-a+dotprod+fp16 -fPIC -Wall -Wextra -Wno-unused-parameter -std=c11 -fopenmp  -fno-fast-math -ffp-contract=off -shared -o libfission_text_bmw.so src/text_bmw_native.c -lm
+src/text_bmw_native.c:6:10: fatal error: sqlite3ext.h: No such file or directory
+    6 | #include <sqlite3ext.h>
+      |          ^~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Makefile:30: libfission_text_bmw.so] Error 1
+make: *** Waiting for unfinished jobs....

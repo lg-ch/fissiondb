@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "preparation_only": true,
+  "native_source_identity_checked_before_after_build_and_on_open": true,
+  "full_payload_pages_verified": 221609,
+  "bytes": 909487432,
+  "sidecar_sha256": "e26f46af84e6beb4045fc8d138d26571ea54ed227c0cf70266482e4382683f7e",
+  "library_sha256": "68eeb186b0eaaca1c6b26484b4773b0313452493a401f4ef6409ceca23cb8329",
+  "elapsed_build_verify_seconds": 18.25782746798359,
+  "fields": {
+    "memory.max": "3999997952",
+    "memory.peak": "3999997952",
+    "memory.swap.max": "0",
+    "memory.events": "low 0\nhigh 0\nmax 13447\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.max": "200000 100000",
+    "cpuset.cpus.effective": "5-6"
+  },
+  "affinity": [
+    5,
+    6
+  ]
+}

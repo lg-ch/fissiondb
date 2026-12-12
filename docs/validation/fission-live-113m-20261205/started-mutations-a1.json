@@ -1,0 +1,15 @@
+{
+  "unit": "fission-live113m-mutations-20261205-a1.service",
+  "properties": {
+    "MainPID": "312044",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "5a52cf834bf0453a9d58e189c2172ff6"
+  }
+}

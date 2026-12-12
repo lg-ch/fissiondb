@@ -1,0 +1,294 @@
+{
+  "scope": "Selected measured topology evidence; no corpus, native binary, live payload or secret",
+  "files": [
+    {
+      "path": "audit.json",
+      "bytes": 52624,
+      "sha256": "0e49d023245e32a8b39a384de2d92dfd5f010963eea2c5f7598e3662e1c7d1a9",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/audit.json"
+    },
+    {
+      "path": "audit-table.md",
+      "bytes": 1176,
+      "sha256": "d0df5e286d8a4ab7db0c65397fd43e389076932213ba1d93134f7f224155a1de",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/audit-table.md"
+    },
+    {
+      "path": "prepared.json",
+      "bytes": 7222,
+      "sha256": "c616bd06a2957105b572fdff4d5b63738e84ef14cd094a3e4533159bd1bf8e97",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/prepared.json"
+    },
+    {
+      "path": "grid-state.json",
+      "bytes": 59,
+      "sha256": "e7b0f0bd20683dc4697a6110191f0ca7fcf35a620dccc17ffd2080eeceb58a5c",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/grid-state.json"
+    },
+    {
+      "path": "grid-report.json",
+      "bytes": 9599,
+      "sha256": "0b62dd06cd165194a2828d5972af100c581221ff1a5bf3062ba00dbe54e0a480",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/grid-report.json"
+    },
+    {
+      "path": "run.py",
+      "bytes": 10656,
+      "sha256": "cea6af4677a6188708c8cd1ed3333cfd31ebedf583e4904e170d045fb669dbb8",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/run.py"
+    },
+    {
+      "path": "run_grid.py",
+      "bytes": 4068,
+      "sha256": "c6f58a65f5d4055253a7486acd712d540e03167a157ea50974cf0e3133369322",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/run_grid.py"
+    },
+    {
+      "path": "audit.py",
+      "bytes": 18436,
+      "sha256": "e95d53b56835b6a374b20c413e831498e7a4ea13fcfe53e198d43614e96162c6",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/audit.py"
+    },
+    {
+      "path": "prepare-a1-failure.json",
+      "bytes": 404,
+      "sha256": "34991ff90d254c3589a80edd980d36698b5bb2af10f1dbf5e02a0ca4770207e6",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/prepare-a1-failure.json"
+    },
+    {
+      "path": "cpu1-r1-c1-concurrency-review.json",
+      "bytes": 524,
+      "sha256": "1ae7482324ce954e544ff39031e233c178c70530d6e59fb347d4aa276233633c",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-concurrency-review.json"
+    },
+    {
+      "path": "cpu1-r1-c1-clean-a2/queries.jsonl",
+      "bytes": 180306,
+      "sha256": "84563525b72a5ab697d23d1fcbb4e7fde8da45ade38551a31d7a22534bb6cf87",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/queries.jsonl"
+    },
+    {
+      "path": "cpu1-r1-c1-clean-a2/report.json",
+      "bytes": 1368,
+      "sha256": "e2ea30dbceedde7d47cdb363e5acdc72d42bd4edd11f31a0abc45a68a70b06fd",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/report.json"
+    },
+    {
+      "path": "cpu1-r1-c1-clean-a2/terminal-memory.json",
+      "bytes": 269,
+      "sha256": "0564621f84065b0eafafa7c6ff04d972f02ab01932f09e52080c66a00cf589bd",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/terminal-memory.json"
+    },
+    {
+      "path": "cpu1-r1-c1-clean-a2/unit-final.json",
+      "bytes": 204,
+      "sha256": "7f9e34ca27b521e29b92b961edef1463691b2218134b6c03afde0cd173348664",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2-unit-final.json"
+    },
+    {
+      "path": "cpu2-r1-c2/queries.jsonl",
+      "bytes": 180168,
+      "sha256": "83427fb3658cfa3935700b6ef9c65a5dbd945c358ba955161cc83b226877fcdc",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/queries.jsonl"
+    },
+    {
+      "path": "cpu2-r1-c2/report.json",
+      "bytes": 1375,
+      "sha256": "ec69b6f5e35a731c6ab6bb27733417730a261ffc207c1ed2241476e4b993ae90",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/report.json"
+    },
+    {
+      "path": "cpu2-r1-c2/terminal-memory.json",
+      "bytes": 269,
+      "sha256": "c02a894d62abdf4668b17b025f2af7e59875f7a0eddb083455d888222dca84aa",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/terminal-memory.json"
+    },
+    {
+      "path": "cpu2-r1-c2/unit-final.json",
+      "bytes": 204,
+      "sha256": "544ea8141aa2b6b92fcf52074c6920cb9a2aebe179cec173b6248a1f2f3fce7e",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2-unit-final.json"
+    },
+    {
+      "path": "cpu2-r2-c2/queries.jsonl",
+      "bytes": 180207,
+      "sha256": "a9e453b7f337e64a45478e7c9758a4d1bf8788db4c27e361c0e6df0a1ce158f4",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/queries.jsonl"
+    },
+    {
+      "path": "cpu2-r2-c2/report.json",
+      "bytes": 1384,
+      "sha256": "a7c02f1a42fe22580f544003a671b9185ad95cc00c2ea7243e451b645a5214d1",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/report.json"
+    },
+    {
+      "path": "cpu2-r2-c2/terminal-memory.json",
+      "bytes": 269,
+      "sha256": "4b04cf30b7ddf3cd7c437b87a962366551a49aa0dd70c983f35a3055f5a62519",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/terminal-memory.json"
+    },
+    {
+      "path": "cpu2-r2-c2/unit-final.json",
+      "bytes": 204,
+      "sha256": "acb1a22575e99d4752e8feb05886f022720e8e05ae21a4b2f8b9d94464cd825c",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2-unit-final.json"
+    },
+    {
+      "path": "cpu4-r1-c4/queries.jsonl",
+      "bytes": 180041,
+      "sha256": "2f693cdf2cee613a5027674eeb3dfdf22b5e5acae74a629f066f48cf798225f5",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/queries.jsonl"
+    },
+    {
+      "path": "cpu4-r1-c4/report.json",
+      "bytes": 1384,
+      "sha256": "417edfbf3d9bbdbaa6dcc4b6e64dd26f79f7e8839f341283c71dc443759fdb35",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/report.json"
+    },
+    {
+      "path": "cpu4-r1-c4/terminal-memory.json",
+      "bytes": 269,
+      "sha256": "2c694416cf32be11bf3c9959446efa542ccda79862d4f9f75b98fdab66234309",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/terminal-memory.json"
+    },
+    {
+      "path": "cpu4-r1-c4/unit-final.json",
+      "bytes": 204,
+      "sha256": "5e7a53a7e3c894d2ae181f7cef53a65435432a35e4edfeca237d06a193fc6710",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4-unit-final.json"
+    },
+    {
+      "path": "cpu4-r2-c4/queries.jsonl",
+      "bytes": 179998,
+      "sha256": "d120f56f3be28bbf17d523d6adb6d7132b0ba165f237ead3ca6a6ee9e65c1f4b",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/queries.jsonl"
+    },
+    {
+      "path": "cpu4-r2-c4/report.json",
+      "bytes": 1390,
+      "sha256": "32267533f80921664a8899f12d8332b22cd5edcb64cff4448a1e04512bf7d570",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/report.json"
+    },
+    {
+      "path": "cpu4-r2-c4/terminal-memory.json",
+      "bytes": 269,
+      "sha256": "0ae332bd9c17284a54c8416edc57eb24055e61b9da36a17b528b1c3030d31266",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/terminal-memory.json"
+    },
+    {
+      "path": "cpu4-r2-c4/unit-final.json",
+      "bytes": 204,
+      "sha256": "faa6c63454f2b2c4dd737c30948b9285857337223a843c583467b4e06bba5f75",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4-unit-final.json"
+    },
+    {
+      "path": "cpu4-r4-c4/queries.jsonl",
+      "bytes": 180007,
+      "sha256": "add53ed9794d77d5d0cc7a19bb09ebec16e58aebfecb161ba75337b9f102cea5",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/queries.jsonl"
+    },
+    {
+      "path": "cpu4-r4-c4/report.json",
+      "bytes": 1389,
+      "sha256": "e1794af9aaa524891537525a41a9f8607c31bef2bcd22c690a5cb34572abc395",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/report.json"
+    },
+    {
+      "path": "cpu4-r4-c4/terminal-memory.json",
+      "bytes": 270,
+      "sha256": "ac2f6e9adcf32d68549c5999ad8a7a0194193f1b6ca8c65bb6a1351fdfce2dab",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/terminal-memory.json"
+    },
+    {
+      "path": "cpu4-r4-c4/unit-final.json",
+      "bytes": 204,
+      "sha256": "14b98cc4002cda1a6be7d5197397233b6838aedd89c349c19a3a97b019e10af0",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4-unit-final.json"
+    },
+    {
+      "path": "excluded-cpu1-r1-c1/queries.jsonl",
+      "bytes": 180315,
+      "sha256": "faf383bc96b394fce18bf113c83b0ec8bddf8f8e92e3bd6f86c38ed327932b4b",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1/queries.jsonl"
+    },
+    {
+      "path": "excluded-cpu1-r1-c1/report.json",
+      "bytes": 1368,
+      "sha256": "e197f8a6653ea9b968d0653446c540de53d5ee90f74806e88878240bcbc99276",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1/report.json"
+    },
+    {
+      "path": "excluded-cpu1-r1-c1/terminal-memory.json",
+      "bytes": 269,
+      "sha256": "f3f9583af5cef83d59d4d48afa4eabc101d1de3d3ce7f1bed6ae361c4f667e9b",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1/terminal-memory.json"
+    },
+    {
+      "path": "excluded-cpu1-r1-c1/unit-final.json",
+      "bytes": 204,
+      "sha256": "db4364600b660e93c61157f265944ccf2570e344dfdc7e15e25ea7d59710ec02",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-unit-final.json"
+    },
+    {
+      "path": "python-sources/scripts/fissiondb/__init__.py",
+      "bytes": 1971,
+      "sha256": "ea3862bf52a9a3cf44c886c050b62a1e19f8b1f9905bb3ddaa7a9b5ce3453804",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py"
+    },
+    {
+      "path": "python-sources/scripts/fissiondb/_anchor_native.py",
+      "bytes": 810,
+      "sha256": "858b982239cb8c071325d1777884b4d8e44c1a9422ab1295086a2376c0fd301a",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_native.py"
+    },
+    {
+      "path": "python-sources/scripts/fissiondb/anchors.py",
+      "bytes": 52662,
+      "sha256": "a4ff413eb7477d026e00afbdf334663bef3ce436d645db6626f0f77d95b23d54",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py"
+    },
+    {
+      "path": "python-sources/scripts/fissiondb/client.py",
+      "bytes": 3276,
+      "sha256": "104cbe10ba7f30bc39097cd5a8a46ca0020746755137f63eadcf97660572be5c",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/client.py"
+    },
+    {
+      "path": "python-sources/scripts/fissiondb/metatypes.py",
+      "bytes": 6758,
+      "sha256": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py"
+    },
+    {
+      "path": "python-sources/work/fission-delayed-publication-113m-20261206/generation.py",
+      "bytes": 2498,
+      "sha256": "c34229a028d116110059c5ca00d2e8c8a188b1c8e5673816ef0a956264d0b35e",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/generation.py"
+    },
+    {
+      "path": "python-sources/work/fission-delayed-publication-113m-20261206/mask.py",
+      "bytes": 1171,
+      "sha256": "25096505c1087064d784e42cf0269419e933d26ff6c1bc55daf1ee60203e2e02",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/mask.py"
+    },
+    {
+      "path": "python-sources/work/production-scale-20261206/billion/prepare.py",
+      "bytes": 9422,
+      "sha256": "585956fe5e1139cef9159431b2dbdfecda62591b1f76a54722369d3978714ebd",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare.py"
+    },
+    {
+      "path": "reference-truth.npz",
+      "bytes": 1415474,
+      "sha256": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d",
+      "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz"
+    },
+    {
+      "path": "reference-cases.json",
+      "bytes": 38254,
+      "sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+      "source": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json"
+    }
+  ],
+  "python_source_snapshots_unavailable": []
+}

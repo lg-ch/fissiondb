@@ -1,0 +1,30 @@
+{
+  "validation_queries": 64,
+  "warmup_queries": 16,
+  "recall": 0.9859375,
+  "served_ms": {
+    "count": 64,
+    "median": 1259.5774889923632,
+    "p95": 2584.754745999817,
+    "maximum": 2687.025574967265
+  },
+  "open_seconds": 0.38519162498414516,
+  "pre_open_eviction_seconds": 1.451368180976715,
+  "cache_regime": "16 fixed warmups, then retained validation",
+  "closed_loop": {
+    "requests": 64,
+    "elapsed_seconds": 87.40995686000679,
+    "qps": 0.7321820339357965,
+    "includes": "Sequential searches, diagnostics, parity/filter checks, JSON/flush/fsync",
+    "excludes": "Eviction, opening, context creation, warmups, score audit and closure"
+  },
+  "mask_build_ms": {
+    "count": 64,
+    "median": 358.444014,
+    "p95": 1146.192044,
+    "maximum": 1151.582993
+  },
+  "filter_profile": null,
+  "recall_target_met": true,
+  "p95_target_met": false
+}

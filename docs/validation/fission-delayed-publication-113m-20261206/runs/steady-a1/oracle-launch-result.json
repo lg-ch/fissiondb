@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-delayed113m-steady-a1-oracle-20261206-a1.service",
+    "ExecMainExitTimestamp": "",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 18:22:43 CET",
+    "ExecMainStatus": "0",
+    "InvocationID": "07d91023cb814dada7cbb87ee08ec7b8",
+    "MainPID": "3654527",
+    "MemoryMax": "4000000000",
+    "MemoryPeak": "3141632",
+    "MemorySwapMax": "0",
+    "Result": "success",
+    "SubState": "running"
+  },
+  "returncode": 0,
+  "stderr": "Running as unit: fission-delayed113m-steady-a1-oracle-20261206-a1.service; invocation ID: 07d91023cb814dada7cbb87ee08ec7b8\n",
+  "stdout": ""
+}

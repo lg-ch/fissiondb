@@ -1,0 +1,9 @@
+{
+  "activation_ns": 699966269360771,
+  "bank": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/banks/bank0",
+  "closed_bank": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/banks/bank1",
+  "closed_generation": 4,
+  "closed_ns": 699967859697426,
+  "generation": 5,
+  "manifest_sha256": "4b285bcde21e0f6a4e1b60924402a871c53c499866a420214105e49c34448989"
+}

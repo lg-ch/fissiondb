@@ -1,0 +1,80 @@
+{
+  "status": "pass",
+  "scope": "Strict old/new binary equivalence on one final 113M+live CRUD snapshot",
+  "queries": 88,
+  "validation_queries": 64,
+  "crud_self_queries": 24,
+  "distinct_native_libraries": true,
+  "identical_ordered_ids_and_float32_score_bits": true,
+  "identical_query_inputs_snapshots_and_scan_counts": true,
+  "differences": [],
+  "all_88_queries_used_mask_without_fallback": true,
+  "graph_builds": 0,
+  "explicit_mutations": 0,
+  "journal_sha256": "1ff87799e74c1332b1eb951839ae19a25da043f1ecfdfea84ac625a01caee82c",
+  "journal_unchanged_across_both_children": true,
+  "logical_counters": {
+    "allocated_count": 113586294,
+    "deleted_count": 8,
+    "journal_bytes": 324066220,
+    "idempotency_records": 65544
+  },
+  "mask_stats_final": {
+    "owned_bytes": 14190096,
+    "mask_queries": 88,
+    "budget_fallback_filtered_queries": 0,
+    "unfiltered_queries": 0,
+    "mask_checked_entries": 1263881441,
+    "roaring_checked_entries": 0,
+    "build_ns": 178635672,
+    "last_selected_frozen": 561621,
+    "required_bytes": 14190096
+  },
+  "child_reports": {
+    "unmasked": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/same-snapshot/unmasked/report.json",
+      "sha256": "14722ccf86fb41dc01778c372908190963d8be57d2ef764604faa4434f8f1ac5",
+      "native_library_sha256": "eb817fbe46c7ee8eb5464ae994d86ccfe357b2f700ff32445a90e339b200978a",
+      "memory": {
+        "rss_peak_bytes": 381378560,
+        "memory.max": 3999997952,
+        "memory.peak": 2099576832,
+        "memory.current": 1860845568,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    },
+    "masked": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/same-snapshot/masked/report.json",
+      "sha256": "4a86c48296c80861b60990e930d78c36961183204ec3e003c62504ac555538e5",
+      "native_library_sha256": "0ad97c2222ae2286f28dba51c0698954d1f45b6dee7e4cbe7fcc46f3294bd79a",
+      "memory": {
+        "rss_peak_bytes": 381759488,
+        "memory.max": 3999997952,
+        "memory.peak": 2100064256,
+        "memory.current": 1847017472,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    }
+  },
+  "served_latency_claim": false,
+  "recall_claim": false,
+  "one_billion_qualification": false
+}

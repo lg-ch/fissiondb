@@ -1,0 +1,73 @@
+{
+  "time_ns": 1796588685276249176,
+  "scope": "Independent post-run read-only audit and component profile, local-a6",
+  "all_executable_hashes_preserved": true,
+  "all_nine_source_identities_equal_across_passes": true,
+  "summary": {
+    "off": {
+      "count": 128,
+      "mean_ms": {
+        "anchor_ms": 9.685672579333186,
+        "io_ms": 185.25287473155186,
+        "score_ms": 88.29810306313448,
+        "rerank_ms": 2.8711858358001336
+      },
+      "median_ms": {
+        "anchor_ms": 9.664378002285957,
+        "io_ms": 183.63619154691696,
+        "score_ms": 87.43375299870968,
+        "rerank_ms": 2.8155915066599846
+      },
+      "mean_bytes": 1028734656,
+      "mean_counters": {
+        "queries": 0,
+        "fallbacks": 0,
+        "id_read_requests": 0,
+        "id_bytes": 0,
+        "id_entries": 0,
+        "code_read_requests": 0,
+        "code_bytes": 0,
+        "selected_code_pages": 0,
+        "skipped_code_pages": 0,
+        "integrity_failures": 0
+      }
+    },
+    "on": {
+      "count": 128,
+      "mean_ms": {
+        "anchor_ms": 9.649358055787161,
+        "io_ms": 201.68666691496037,
+        "score_ms": 101.85793271299917,
+        "rerank_ms": 2.6209190618246794
+      },
+      "median_ms": {
+        "anchor_ms": 9.61233850568533,
+        "io_ms": 199.22407951951027,
+        "score_ms": 100.60302022099495,
+        "rerank_ms": 2.618055008351803
+      },
+      "mean_bytes": 344090432,
+      "mean_counters": {
+        "queries": 1,
+        "fallbacks": 0,
+        "id_read_requests": 10672.171875,
+        "id_bytes": 98389056,
+        "id_entries": 13681669.6875,
+        "code_read_requests": 45100.328125,
+        "code_bytes": 245701376,
+        "selected_code_pages": 59985.6875,
+        "skipped_code_pages": 191170.234375,
+        "integrity_failures": 0
+      },
+      "mean_code_request_bytes": 5447.884443745385,
+      "mean_id_request_bytes": 9219.21584026213,
+      "native_requests_per_query": 55772.5
+    }
+  },
+  "interpretation": [
+    "Selective reader reduces total read bytes but increases served p95 and median on GB10. Do not enable by default.",
+    "Code reads average only a few KiB and are submitted in fully drained waves <=256, in addition to the ID-read stage. These counters support testing coalescence; they do not prove its benefit.",
+    "The implementation scans every compact ID twice. Recording eligible record positions in first scan can avoid the second eligibility scan while retaining the exact original order. This remains an unmeasured idea."
+  ],
+  "source_report_sha256": "31b90c9608384ee0029579329b057bde5654e952603b59a171895d969adf1c30"
+}

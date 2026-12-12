@@ -1,0 +1,33 @@
+{
+  "scope": "preparation_only",
+  "automatic_measurement": false,
+  "implicit_resume": false,
+  "created_ns": 1796587785545846110,
+  "fixed_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare1b-controller-a1.py": "2d3943a8e02b915f90676bac0001ddfad51956fd1d026fcf8266e4ec691a1a9c",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare.py": "585956fe5e1139cef9159431b2dbdfecda62591b1f76a54722369d3978714ebd",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/evaluate1b-ready.json": "85db399a72552b17e0caa5338a6afc4512a57d32b49279c27a61c733603da3fc",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/protocol.json": "a3fca449305ee92649382e29735490a6fbd4af87635ff34f3e43f3128d288884",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/cases.json": "7de0be28dff9817fa04d5f50d3aefc44e32f6577ce3143a7defb97605e364e33",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/query-vectors.npy": "b676db7664e7f378233fb7ab957bf5babf3a3583cf002d831dc1b8dffed04fbb",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/build1b-a3.py": "4ba8ee99fae0e2eb06678c38059e9fd4ae2987f0329228f7f4319beb65634a29",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/build1b-a3-launch.json": "95d1adfe5a2fc063b29355d62373a0c8d35c629917f7e7412ddbfb6042bd2902",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/build1b-a3-contract.json": "ab673389f520be8cdb84f738ba6c22407475986ff74c2869978b9a2ed0ecaa27",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-prepare-controller-a1/prepare1b-controller-a1.py.snapshot": "2d3943a8e02b915f90676bac0001ddfad51956fd1d026fcf8266e4ec691a1a9c",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-prepare-controller-a1/prepare.py.snapshot": "585956fe5e1139cef9159431b2dbdfecda62591b1f76a54722369d3978714ebd"
+  },
+  "build_invocation": "8adb9ac0efbe4655bde6bcf2e0e607c7",
+  "build_unit": "fission-deep1b-build1b-20261206-a3.service",
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/native-a1/libfissiondb_anchor.so",
+  "proof": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1",
+  "data": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1",
+  "cgroup_memory_max": 8000000000,
+  "swap_max": 0,
+  "affinity": [
+    9
+  ],
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "checked_gate_branches": 8,
+  "note": "Only frozen evaluate1b.py prepare after exact successful build invocation; never build/measure/implicit resume"
+}

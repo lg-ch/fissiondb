@@ -1,0 +1,328 @@
+{
+  "status": "pass",
+  "head": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "binaries": [
+    {
+      "file": "fissiondb-engine",
+      "sha256": "5721242c5454f5522f0fac8538933233d61796dfcd4d45e26a2377ef6d25de62",
+      "previous_sha256": "5721242c5454f5522f0fac8538933233d61796dfcd4d45e26a2377ef6d25de62",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_anchor.so",
+      "sha256": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7",
+      "previous_sha256": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7",
+      "identical": true
+    },
+    {
+      "file": "libfission_text_bmw.so",
+      "sha256": "9293a289bcdac8894e8a66a7cb134a505814ae92c2672bc2403f364846eec353",
+      "previous_sha256": "9293a289bcdac8894e8a66a7cb134a505814ae92c2672bc2403f364846eec353",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_128_128.so",
+      "sha256": "05fa586108543b1ab6ef2c1e824f29598df85f7207bb608291c515d1a0bccfe9",
+      "previous_sha256": "05fa586108543b1ab6ef2c1e824f29598df85f7207bb608291c515d1a0bccfe9",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_128_512.so",
+      "sha256": "d176d7833902629d927351f7d0027ef83043ab9e81ce572c7c975ce7ecf09cb4",
+      "previous_sha256": "d176d7833902629d927351f7d0027ef83043ab9e81ce572c7c975ce7ecf09cb4",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_256_256.so",
+      "sha256": "6f7818c7b7dd8e9091afb635480901d65918ec870826460fce0ca4846fc2473e",
+      "previous_sha256": "6f7818c7b7dd8e9091afb635480901d65918ec870826460fce0ca4846fc2473e",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_256_512.so",
+      "sha256": "9553086afe665a4ea9eabd978118246e565a64aed4f2dbf6fe26946809671750",
+      "previous_sha256": "9553086afe665a4ea9eabd978118246e565a64aed4f2dbf6fe26946809671750",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_32_32.so",
+      "sha256": "d90bf0e3036d2c0162f300673104d096fb76297940608bffa30f0d43044b1e7b",
+      "previous_sha256": "d90bf0e3036d2c0162f300673104d096fb76297940608bffa30f0d43044b1e7b",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_384_512.so",
+      "sha256": "19ec06f0a83bb631b29860fde28cd49ab33849058a5a703d993c9614e75204c4",
+      "previous_sha256": "19ec06f0a83bb631b29860fde28cd49ab33849058a5a703d993c9614e75204c4",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_512_512.so",
+      "sha256": "e5158de3e1fee1afe6d5c80d0fecff26f76ec341bd13c58d480fd1ab31a0c9fb",
+      "previous_sha256": "e5158de3e1fee1afe6d5c80d0fecff26f76ec341bd13c58d480fd1ab31a0c9fb",
+      "identical": true
+    },
+    {
+      "file": "libfissiondb_cascade_64_64.so",
+      "sha256": "bfaec7a262b3498eac76155c403d9c891c23a8ed95b1c082a51d7382e8989f26",
+      "previous_sha256": "bfaec7a262b3498eac76155c403d9c891c23a8ed95b1c082a51d7382e8989f26",
+      "identical": true
+    }
+  ],
+  "final_source_sha256": {
+    "Makefile": "6d24bb04d8d8a6ef63855f079928df4fe926097cf11d59daa0cfe402885b0ac9",
+    "experiments/deferred_generation/export.inc": "34fff78468183a3fd1c2eaada0f95e4a9bfebe3bd34514d7eeb6f054814ce4de",
+    "experiments/deferred_generation/format.inc": "cd0c92f7767adde8d748ede5dea1026b145e892c53dee2d978101155c2c260f3",
+    "experiments/deferred_generation/open.inc": "26cf9e0eb3de8bfea6aa7af9522e5ab7dae883efa0617fb2a9d36f324009e5e0",
+    "experiments/filtered_residual_io/index.inc": "d2577fb83ee356a95b66c1cda6f3f5c7495d58d45673ea056dee7b495c5245e0",
+    "experiments/filtered_residual_io/query.inc": "74a4c3d8c8e446678f01fc9ced5e5f3c3e7f981097e1069fd28e2f088f2388ac",
+    "experiments/filtered_residual_io/types.h": "431a9ec2416e19ccebd6fd869f76b0807a8a67ae2bce2cadccd9091cbd28b98a",
+    "experiments/frozen_filter_mask/engine.inc": "f913eaa1ec919323b5340d8ad5f583923f329d80ecc657cdf7f0bdbe90f02a31",
+    "experiments/frozen_ingest_graph/engine.inc": "9affb749fda9572e9a73acb9136a621d713cf75d5c758a683c42b9d77b9a7248",
+    "experiments/frozen_ingest_graph/router.c": "41989d7b9ab3d8cf89416fcb2849a467987c8bc03928daacf2041c67e29d4989",
+    "experiments/global_route/engine.inc": "9479be69dc78e7bf8ebecd064474fb5b20ffe13200da6626f3498db50443e4b9",
+    "experiments/ingest_graph/engine.inc": "0eeaf5b72eaabb32fe709516d16038ed758930005d44c089c6cb8d1966ce1dcc",
+    "experiments/ingest_graph/router.c": "e701b86329f913d4da24e1c2ee59321d73056efeb508be9f91311844cc42ba6b",
+    "experiments/ingest_graph/sanitize.c": "f3254ba9e813194f530fdded49e65df51303e995d377d4bed17781e8d024bada",
+    "experiments/page_graph/directory.inc": "0eec1e29ac200517335251c7356fd63f2f82f6760a3e85e032738a0d3d31b456",
+    "experiments/page_graph/page_graph.c": "50398e5ff19ea2a9f50f646ff8a9c01fa94b0dc21ff319c15641afe32eefbd74",
+    "experiments/page_graph/readonly_live.c": "c706234bc12313cafc68ed8852f600d5e6e44ecbc181d075828b467c231cde65",
+    "experiments/residual_cascade/bonus.inc": "8cccee8591c2dfba497d93f2acf32a6d224783402f90430d616d9168eab6a512",
+    "experiments/residual_cascade/bonus_query.inc": "7396d5a9c8b681e3c531b61e5249091e156b7c15648c34fce133c209d1037239",
+    "experiments/residual_cascade/io_optimized.inc": "9581dba11a70b89e6d0bba9fcc42b17567c9e9f3275ba60ee0a33346ffb84f45",
+    "experiments/residual_cascade/repack.inc": "258b6170d5a7090df281b9467fcb1cd2f6d9dabdb34faafaca05b3217eef4c35",
+    "experiments/residual_cascade/residual_cascade.c": "b53f5431b6547c2056365d63310681db290fb9f9886433ac2adfc0bd6835d9e2",
+    "experiments/residual_cascade/static_cascade.c": "6ec69addde36d7938657a5283655986042a9d69eb27da94fe08904e546d0b3ab",
+    "experiments/residual_cascade/static_cascade_pages.inc": "2da351b7b5bb044fc56d7e91c2f7553d1fbf6fc72e63197495658062ee02819f",
+    "experiments/residual_cascade/static_categories.inc": "e2d05dd77d0882e5ee6ba1aaef7d2e541ef3cf4717bee808cbaa71d61453d4e3",
+    "experiments/residual_cascade/static_category_decode.inc": "6ce3fc98d6fa80e00ab7cf9212a10cb1260f8d4ccb0203d1dd9eabbb671638da",
+    "experiments/residual_cascade/static_prefix_pages.inc": "cefc4ce6d9059f6d4cfb546aafbbd38cdb1e61ee40d7c6f622e226729d2b76dd",
+    "experiments/residual_cascade/static_ranges.inc": "3e47f124b4fc5176529b1c843f5b54bd3c99b28a699b0bc7e094540d9f6fcdd9",
+    "src/anchor.c": "2b3222c2c53192a176bf8c4fb333d81cf5e9d7f2e7b97345be20f1842610a74c",
+    "src/anchor.h": "46ca18e06d1a7977ef3802eff3138c4c4806707bfa67ba31bfb833fe895301f3",
+    "src/anchor_live.c": "e05263e8930aa56e51936c34b062d207c05e7743b38174f38a18924a8a6aba43",
+    "src/anchor_live.h": "8ceb313a5868e18402da2a92ac876e8e8d6fab8ce61c3a0b9005f931cbec79ee",
+    "src/anchor_live_backup.inc": "fe2a965f5ffa27562b5d11915b8c13afca3d1b29949a0e13389206a1f365e3af",
+    "src/anchor_live_base_tags.inc": "2763c6edcd542caeb6d0d392cacf5e24fd834c169c191d555dd46dcc1b72fcd7",
+    "src/anchor_live_documents.inc": "1893b8207276ef6fefdf22d9022a5d63a8e2da13fe0d19a8df4b78591a965d5c",
+    "src/anchor_live_fission.inc": "4a768daab9f3c5c1fbafb713da52a40586b377fde66fc724c82bda6085e4cb20",
+    "src/anchor_live_fission_async.inc": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9",
+    "src/anchor_live_fission_cache.inc": "e26f59ea99db674cd1917658b6216320ebcbcc177335ba367c09a7b011187434",
+    "src/anchor_live_fission_capacity.inc": "940bca9e04ccc9c17d7919bf0f4618f1f52f7e76aa8d904bfb0bd1e74201cd88",
+    "src/anchor_live_fission_centers.inc": "3b4498b1f1dc22798521a82661b91389d8a5ed686df8e0d60d405eb93ee38922",
+    "src/anchor_live_fission_ingest.inc": "8d9add6ad351b5286c1c7784a3683944ef39014c7a54243e2a85c02827597e6b",
+    "src/anchor_live_fission_io.inc": "7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19",
+    "src/anchor_live_fission_migrate.inc": "daf30485157becf51531ca1f9baf6cac81e42d0f0230b185180610713b8a60f1",
+    "src/anchor_live_fission_slots.inc": "c6fa962cd5e1f20f0e78166b93d576d05b06ea3b23f02f037d713c955b56d2f0",
+    "src/anchor_live_fission_test.inc": "d62323a489bce0b8a8c65eddcaf418f3f9efa67a4947583445bb63e080da33c6",
+    "src/anchor_live_pack.inc": "395d25b00178aaa7430c5eef529a83da12b643c1139e7ba8faecccc37b1df49d",
+    "src/anchor_main.c": "750af6286d68fee8498f47284951beeea632d8935255df2845477b3b5035626b",
+    "src/anchor_residual.inc": "eae62284a8024d27be35051e12a327256adbc58fe28ca01607640763cfa0793e",
+    "src/anchor_residual_build.inc": "6d1bcd4d05bcdec3e67795973e2af0996d187e99f2f38b01fa1ba5b274b39a17",
+    "src/anchor_residual_io.inc": "35ba19e18dec85bb8cd0d0b9f045a46129fea383e3bc9825ab87a41ab2c498b7",
+    "src/anchor_x86.inc": "888173bdbcb92a0cf99b9e1674c47aea71b10f33449c97af872f03d8d31b5f97",
+    "src/anchor_x86_float.inc": "03681e62daf5bfd0bf21b629687987e4fe01f8b37c0a78a7d8a036e11bce3a21",
+    "src/cascade/bonus.inc": "da28455a54643353d84340d247b7234da93a3c2577bf8cafdd8a8edfe0fd30e7",
+    "src/cascade/bonus_query.inc": "1386dc11a8574e61bb63c75f6573384e8b56aa427da9f0c0ec388cf26d21f08b",
+    "src/cascade/directory.inc": "0eec1e29ac200517335251c7356fd63f2f82f6760a3e85e032738a0d3d31b456",
+    "src/cascade/io_optimized.inc": "260f9bb73b786702ad1de72acde911c515b9429800c9f1336353e50ecf9f7c36",
+    "src/cascade/page_graph.c": "f0237ad6ae8decea240486e86958e2b889ec06a3a878f82b02250083a7cb0a50",
+    "src/cascade/readonly_live.c": "c1772b2d17f91ae7c4d090e9995f8092d70654c15817d79a78851c230e9c4a84",
+    "src/cascade/repack.inc": "725d744bcff41f8c704ba02bb9a66fde9ef66295ae947b26eeaed1126c725f91",
+    "src/cascade/residual_cascade.c": "38eaba1096750a146cb9ca3cb34d5ec464ad0184f91d5ec0a0a338601dab40d4",
+    "src/cascade/router.c": "a814942e67ea81fa9e720fb7d8d5e19a1a498ad4098b02b36be83cab4d6f98ea",
+    "src/cascade/static_cascade.c": "e0be5ae54c5bab65b570723bd31fb43169924c372e08f503cc789075f9f24c6c",
+    "src/cascade/static_cascade_pages.inc": "2d74467e494e661122362176b522649402e3d2517aed684cf5e55ef82a8c66ac",
+    "src/cascade/static_categories.inc": "4c1b475d26bb67967dd0a6327a89c0d5e08ac558bdcd7812fb57f5a938bb9bb6",
+    "src/cascade/static_category_decode.inc": "bd47e31d2bb0170fca564006c8d5e861473521234668b2e0cc0488bc70370797",
+    "src/cascade/static_prefix_pages.inc": "ae3d3d895f8754043cc686769ebe6b29f315a78e3a8509efd1ad332fe1ef56be",
+    "src/cascade/static_ranges.inc": "1d6b3d516026053ff8c94ec61670739604037993fa8d8ff2d0535225bff6c550",
+    "src/text_bmw_native.c": "9c10d54e71facba6c389656b66c2db45fdb87f6cb5feaba4ac73f3b9770765b4"
+  },
+  "sources_unchanged_during_final_rebuild": true,
+  "wheel_python_and_ui_sources": [
+    {
+      "path": "__init__.py",
+      "matches": true
+    },
+    {
+      "path": "_anchor_native.py",
+      "matches": true
+    },
+    {
+      "path": "_anchor_ordered.py",
+      "matches": true
+    },
+    {
+      "path": "_anchor_schema.py",
+      "matches": true
+    },
+    {
+      "path": "_cascade_abi.py",
+      "matches": true
+    },
+    {
+      "path": "_cascade_query.py",
+      "matches": true
+    },
+    {
+      "path": "_cascade_ranges.py",
+      "matches": true
+    },
+    {
+      "path": "_ordered_meta.py",
+      "matches": true
+    },
+    {
+      "path": "_text_bmw.py",
+      "matches": true
+    },
+    {
+      "path": "_text_bmw_native.py",
+      "matches": true
+    },
+    {
+      "path": "adaptive.py",
+      "matches": true
+    },
+    {
+      "path": "anchor_group.py",
+      "matches": true
+    },
+    {
+      "path": "anchor_maintenance.py",
+      "matches": true
+    },
+    {
+      "path": "anchors.py",
+      "matches": true
+    },
+    {
+      "path": "backup.py",
+      "matches": true
+    },
+    {
+      "path": "calibration.py",
+      "matches": true
+    },
+    {
+      "path": "cascade.py",
+      "matches": true
+    },
+    {
+      "path": "cli.py",
+      "matches": true
+    },
+    {
+      "path": "client.py",
+      "matches": true
+    },
+    {
+      "path": "collection.py",
+      "matches": true
+    },
+    {
+      "path": "collection_backup.py",
+      "matches": true
+    },
+    {
+      "path": "collection_compact.py",
+      "matches": true
+    },
+    {
+      "path": "console.py",
+      "matches": true
+    },
+    {
+      "path": "console_discover.py",
+      "matches": true
+    },
+    {
+      "path": "federation.py",
+      "matches": true
+    },
+    {
+      "path": "frozen_route.py",
+      "matches": true
+    },
+    {
+      "path": "ground_truth.py",
+      "matches": true
+    },
+    {
+      "path": "live_hybrid.py",
+      "matches": true
+    },
+    {
+      "path": "mapping.py",
+      "matches": true
+    },
+    {
+      "path": "metatypes.py",
+      "matches": true
+    },
+    {
+      "path": "multi_search.py",
+      "matches": true
+    },
+    {
+      "path": "native.py",
+      "matches": true
+    },
+    {
+      "path": "query.py",
+      "matches": true
+    },
+    {
+      "path": "text.py",
+      "matches": true
+    },
+    {
+      "path": "web/app.js",
+      "matches": true
+    },
+    {
+      "path": "web/discover.css",
+      "matches": true
+    },
+    {
+      "path": "web/discover.js",
+      "matches": true
+    },
+    {
+      "path": "web/documents.js",
+      "matches": true
+    },
+    {
+      "path": "web/index.html",
+      "matches": true
+    },
+    {
+      "path": "web/style.css",
+      "matches": true
+    },
+    {
+      "path": "web/vectors.css",
+      "matches": true
+    },
+    {
+      "path": "web/vectors.js",
+      "matches": true
+    },
+    {
+      "path": "web/workspace.css",
+      "matches": true
+    },
+    {
+      "path": "web/workspace.js",
+      "matches": true
+    }
+  ],
+  "wheel_source_files_compared": 44,
+  "make_flags": "Default make product without experimental macros, private SQLite headers only",
+  "validation_reuse": "All11 binary SHA256 values identical to product-integration:409 passed/8 optional skips and wheel smoke remain applicable; no redundant409-test rerun",
+  "previous_validation_report": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/product-integration/report.json",
+  "previous_validation_report_sha256": "5b1606b9512d6c10c620255afa97a607fc994489783b8cd603f7ecc23cef08b1",
+  "backup_manifest": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/product-final-build/before.json",
+  "completed_epoch": 1796587697.17997
+}

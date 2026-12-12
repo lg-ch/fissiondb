@@ -1,0 +1,42 @@
+{
+  "utc": "2026-12-06T15:10:06.993570+00:00",
+  "authorization": "User raised acceptable RAM ceiling to 4 GB to improve live ingestion throughput; 1B remains future qualification.",
+  "original_campaign": "2GB ABBA remains unchanged, with all attempts and measurements preserved.",
+  "plan": {
+    "frozen_base": 113520750,
+    "dim": 1024,
+    "memory_max": 4000000000,
+    "memory_swap_max": 0,
+    "cpus": [
+      5,
+      6
+    ],
+    "runs": [
+      "graph-only",
+      "graph-mask"
+    ],
+    "insertions_each": 65536,
+    "batch": 256,
+    "unpaced": true,
+    "graph_ef": 128,
+    "degree": 32,
+    "build_ef": 192,
+    "query_nprobe": 12288,
+    "query_rerank": 400,
+    "query_memory_budget": 1000000000,
+    "minimum_queries": 128,
+    "warmup_calibration_queries": 16,
+    "new_private_overlays": true
+  },
+  "interpretation": "graph-only4GB vs graph2GB isolates total memory ceiling; graph-mask4GB vs graph-only4GB isolates exact filter representation. One pass per4GBmode is exploratory, no repetition CI. Mask build included in served latency, graphbuild/opening separated. No change of search/recall settings.",
+  "preconditions": "Wait for 2GB controller and optional isolated-write diagnostic to terminate successfully; no concurrent benchmark.",
+  "libraries": {
+    "work/fission-frozen-graph-113m-20261206/native/libfission-frozen-instrumented.so": "eb817fbe46c7ee8eb5464ae994d86ccfe357b2f700ff32445a90e339b200978a",
+    "work/fission-live-4gb-113m-20261206/native/libfission-frozen-instrumented.so": "0ad97c2222ae2286f28dba51c0698954d1f45b6dee7e4cbe7fcc46f3294bd79a"
+  },
+  "mask_correctness_proof": {
+    "path": "work/fission-frozen-filter-mask-20261206/prototype-verification.json",
+    "sha256": "ce95dde9fa8bc1beb28afa66195e92ae53afbdf17ada044a60a91698ee1efda1"
+  },
+  "limits": "No claim of achieved >1000vec/s or p95<400ms until measured; no 1B result implied."
+}

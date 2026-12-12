@@ -1,0 +1,12 @@
+{
+  "cpu_affinity": [
+    5,
+    6
+  ],
+  "direct_io": true,
+  "float_backend": "neon",
+  "integer_backend": "neon-dotprod",
+  "query_count": 64,
+  "query_normalization_bit_identical": true,
+  "sidecar_enabled": true
+}

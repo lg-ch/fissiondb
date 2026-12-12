@@ -1,0 +1,103 @@
+{
+  "unix": 1796122800.1385455,
+  "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+  "sealed_dependency_checks_passed": true,
+  "services": {
+    "retained-a": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Tue 2026-12-01 09:34:12 CET",
+      "ExecMainExitTimestamp": "Tue 2026-12-01 10:08:33 CET",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "999997440",
+      "MemorySwapPeak": "0",
+      "AllowedCPUs": "5",
+      "MemoryMax": "1000000000",
+      "MemorySwapMax": "0",
+      "CPUAffinity": "5",
+      "Id": "fission-hybrid113m-search-dgx-retained-a-a1-fdc92c52.service",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "3c7b440f3ba64b7ab9847372c6c31ff5"
+    },
+    "evicted-a": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Tue 2026-12-01 10:08:47 CET",
+      "ExecMainExitTimestamp": "Tue 2026-12-01 10:43:02 CET",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "999997440",
+      "MemorySwapPeak": "0",
+      "AllowedCPUs": "5",
+      "MemoryMax": "1000000000",
+      "MemorySwapMax": "0",
+      "CPUAffinity": "5",
+      "Id": "fission-hybrid113m-search-dgx-evicted-a-a1-59a5eb03.service",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "65ac46b8c5434951af2418c788fb75a9"
+    },
+    "evicted-b": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Tue 2026-12-01 10:43:07 CET",
+      "ExecMainExitTimestamp": "Tue 2026-12-01 11:17:21 CET",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "999997440",
+      "MemorySwapPeak": "0",
+      "AllowedCPUs": "5",
+      "MemoryMax": "1000000000",
+      "MemorySwapMax": "0",
+      "CPUAffinity": "5",
+      "Id": "fission-hybrid113m-search-dgx-evicted-b-a1-e452b2a4.service",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "194c3f8d7a694b2d9d040afe43556928"
+    },
+    "retained-b": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Tue 2026-12-01 11:17:27 CET",
+      "ExecMainExitTimestamp": "Tue 2026-12-01 11:51:52 CET",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "999997440",
+      "MemorySwapPeak": "0",
+      "AllowedCPUs": "5",
+      "MemoryMax": "1000000000",
+      "MemorySwapMax": "0",
+      "CPUAffinity": "5",
+      "Id": "fission-hybrid113m-search-dgx-retained-b-a1-35d8996c.service",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "33b05efbb2384d2b8e2b697090191d98"
+    }
+  },
+  "concurrency_after": {
+    "unix": 1796122800.1385078,
+    "services": [
+      {
+        "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+        "MainPID": "1641293",
+        "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+        "SubState": "running"
+      },
+      {
+        "unit": "fission-hybrid113m-search-campaign-20261201-retry2.service",
+        "MainPID": "4170428",
+        "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Tue 2026-12-01 11:58:37 CET] ; stop_time=[n/a] ; pid=4170428 ; code=(null) ; status=0/0 }",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-search-campaign-20261201-retry2.service",
+        "SubState": "running"
+      }
+    ],
+    "matching_processes": [],
+    "busy": [],
+    "unreadable_or_exited_processes": 0,
+    "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+  },
+  "report_sha256": "60eb5f9637df7629336d66ea71e78696a2bff945117e641f18f0441d6931c176",
+  "search_state_sha256": "37e4c7d78f0ac47fedb7b047e10a05ee3d78e026e8663c2d017f76538ca7e4f4",
+  "audit_diagnostic": "Initial read-only collector assertion expected systemd MemoryMax=999997440, but systemd reports configured 1000000000; the kernel cgroup rounds this to999997440. Collector corrected, no report/worker/state changed and no benchmark rerun.",
+  "note": "Post-completion real host snapshots; final in-process memory.events snapshots and raw concurrency history are independently audited. No database rehash or new benchmark."
+}

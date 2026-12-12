@@ -1,0 +1,70 @@
+{
+  "status": "versioned-amendment-before-steady-source-seal",
+  "scope": "Same-host experimental permanent writer and separate search process, prepared Fission generations in two reusable private banks; not a deployed remote replica and not 1B qualification.",
+  "frozen_count": 113520750,
+  "dimensions": 1024,
+  "resources": {
+    "total_cgroup_memory_max": 4000000000,
+    "swap_max": 0,
+    "cpus": [
+      5,
+      6
+    ],
+    "query_threads": 1,
+    "ingest_threads": 1,
+    "query_context_memory_bytes": 1000000000,
+    "includes": "writer, reader, loader, publisher, all transient contexts and page cache"
+  },
+  "query": {
+    "nprobe": 12288,
+    "rerank": 400,
+    "validation_queries": 64,
+    "initial_warmup_calibration_queries": 16,
+    "O_DIRECT": true,
+    "exact_frozen_filter_mask": true,
+    "no_validation_adaptation": true
+  },
+  "routing": {
+    "ef": 128,
+    "degree": 32,
+    "build_ef": 192,
+    "prepare_once_in_permanent_writer": true,
+    "reader_graph_build": false
+  },
+  "pilot": {
+    "cycles": 4,
+    "rows_per_cycle": 65536,
+    "batch_size": 256,
+    "offered_vectors_per_second": 1000,
+    "total_offered_insertions": 262144
+  },
+  "longer_trial_if_pilot_passes": {
+    "cycles": 4,
+    "rows_per_cycle": 300032,
+    "batch_size": 256,
+    "offered_vectors_per_second": 1000,
+    "total_offered_insertions": 1200128
+  },
+  "offered_workload": "Insert record i arrives at fixed t0+(i+1)/1000. A native 256-row group starts no earlier than its last record arrival. Slow ACK, generation export, and replica transitions do not shift t0 or erase pending arrivals. Pending input is represented by immutable source rows, not an implemented external durable queue. ACK still follows native durable index publication.",
+  "publication": "Generation0 has no additions. After each cycle, apply explicit CRUD, drain, durably checkpoint the writer to enable reuse of retired arena runs, then export into the inactive closed bank. Reader opens and checks the next prepared generation while continuing to query the old generation, then atomically publishes CURRENT between queries and closes the old bank. Before reusing a bank, require the reader activation acknowledgement that proves its closure. Native export pause, reopening, checks, pointer publication, old-context close, and first response are all separately recorded.",
+  "mutation_plan": "Per cycle: metadata-only update, vector+metadata update, delete and repeat delete for one frozen and one live group; 8 calls, plus idempotent retry and rejected update on deleted ID. No extra insertion is counted for idempotent retry. All generation-local vector, category, date and tombstone states are verified before publication.",
+  "acceptance": "Report offered, ACKed, exported and actually served counts separately. A paced 1000/s input with bounded lag is the load target; N/(final first response-t0), including final publication drain, is separately reported and is expected below the offered rate. Require every one of the four cutovers, lag<=900s, no unbounded growth claim from short pilot, complete 64-query coverage, independent exact per-generation oracle, mutation checks, no OOM/swap and total memory<=4GB. p95<400ms remains separately evaluated with no rounding pass.",
+  "limits": "Same-host split retains shared CPU/SSD; opening a prepared generation still replays the logical journal for metadata/rows. Incremental native export must not be described as incremental reader open. The pilot alone is not sustained production qualification. Initial graph construction, initialization, initial opening and warmup excluded from throughput but included in total memory. Publication and open costs inside the offered interval are never excluded. Preserve every failed attempt. Writer checkpoint v2 is a measured maintenance-policy change; do not aggregate it with pilot-a1. Full logical journal replay and whole-arena comparison remain.",
+  "cycle_catchup_acceptance": {
+    "fixed_before_measurement": true,
+    "maximum_last_batch_ack_lateness_seconds": 2.0,
+    "definition": "At each cycle end, last insert ACK minus scheduled arrival of its last source row, before CRUD/export. All four must be<=2s to claim this finite offered1000/s trial kept pace. Always report every cycle, growth and finalpublicationdrain; passing four cycles does not prove indefinite sustainability."
+  },
+  "version": 2,
+  "supersedes_for_new_trials_only": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/protocol.json",
+    "sha256": "6b9f58c150c43736890b8e48fb041fd7b80f901b9d019cdec250c6da62e0fe06",
+    "unchanged_pilot": "pilot-a1"
+  },
+  "writer_checkpoint": {
+    "frequency": "Each publication, after split drain and before native export; initial empty generation included in initial preparation only.",
+    "effect": "Durably binds source topology to current log/code inodes and journal end, then rebuilds reusable retired arena runs. Does not compact the journal, rewrite live vectors, or reduce arena high-water file size.",
+    "measurement": "Every checkpoint wall interval, before/after logical and topology counters, source state SHA, header and file identities recorded. All noninitial costs remain inside unchanged offered arrival clock, publication latency and final drain.",
+    "correctness": "Logical counters, source log/code inode and sizes, topology counts must remain equal. Prepared state end must equal durable journal end. Bank prepared-load and exact-query checks remain unchanged."
+  }
+}

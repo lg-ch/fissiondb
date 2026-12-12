@@ -1,0 +1,92 @@
+{
+  "status": "ready_for_root_controlled_preparation",
+  "comparison": "noninterleaved_reused_A_baseline_with_additional_a5_reference",
+  "candidate_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a7/libfissiondb_anchor.so",
+  "candidate_library_sha256": "b563bc9255c2ae755280beb7cebc60bdb9947b68693df172dda90b477fae9139",
+  "source_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a7/campaign.py": "9fef9017c272a50242e262aa37f99f5b277b54b8328b3e758163f05c4a23a489",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a7/common.py": "ffc1ada31719c58e423d8764cbe2476fdfc7e12ec8f2f7e96018ba4fb7225c14",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a7/prepare.py": "5cd5b04c8a5ec18b9900afe870201770281a2e5ee83474f9802aa5ea10754633",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a7/test_contract.py": "7cd3451f1e4c9545096bb11a3b87d9e344ecd17e8913139a7a3d74a0eae9d1cd",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a7/worker.py": "1a5c6d9e9cad51192848e7e80ce3fae8c006e193d36e9ef2d5042cbd76d6e0a0",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a7/README.md": "f03ad1ab6da1a3555283b4e55d01c57cc59ed728bd54904dbdae3e0443437984"
+  },
+  "proof_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/ready-a7.json": "74e9a598324f5ecda3f8dbe7a14523fffe7b0312689b42b4eb3dfd424eaa3864",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/correctness-a7.json": "96f161f3b1e32eaa72945d040359642c928742e0d8ab0cb1bbf93c8c33950d7c",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a7/build.json": "2262ba66880ebd0cb4a1f07e1f7494f8d3ceaa1fec5ef8fee01efedac2e4287b",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/existing-regression-a7-host/report.json": "aaef87fd17c1142c943197fecf5712cdb5805cfc55683d04917be6c6d13edfc9",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder-a5/report.json": "26d3e0976da3ea0ad083d18d11dc1fe1e0c801815b59c1560fd3e7b3571afc2e",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder-terminal-a5.json": "badf6ad890a607306a1df49961d508a946bd358863341bc3f2a3179e618a5e5c"
+  },
+  "tests": {
+    "status": "pass",
+    "kind": "pure_contract_tests",
+    "passed": 19,
+    "failed": 0,
+    "seconds": 0.008,
+    "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 work/production-scale-20261211/nvme-filtering-a7/test_contract.py -v",
+    "python_syntax_files": 5
+  },
+  "run_pass_indices": [
+    1,
+    2
+  ],
+  "reused_A_pass_indices": [
+    0,
+    3
+  ],
+  "additional_a5_reference_pass_indices": [
+    1,
+    2
+  ],
+  "total_memory_bytes": 4000000000,
+  "context_memory_bytes": 2500000000,
+  "posting_cache_bytes": 268435456,
+  "ordered_rank_max_shared_bytes": 1500000000,
+  "reserve_bytes": 48000000000,
+  "cpu_affinity": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "cpu_quota_percent": 400,
+  "rank_threads": 4,
+  "context_threads": 1,
+  "residual_threads": 1,
+  "parallel": {
+    "setter": "anchor_index_experimental_ordered_rank_threads",
+    "getter": "anchor_index_experimental_ordered_rank_threads_get",
+    "query_stats": "anchor_query_experimental_ordered_rank_parallel_stats",
+    "version": 1,
+    "field_count": 4,
+    "actual_four_threads_required_for_nonempty_queries": true,
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_THREAD_LIMIT": 4,
+    "OMP_NUM_THREADS": 1
+  },
+  "algorithm_changes": [
+    "New since a6: optimized in-place CRoaring dense intersection preserving BITSET output and avoiding fresh125MB output",
+    "Inherited: lossless BITSET preservation and rank4 threads"
+  ],
+  "attribution_limit": "Against a5/A references combines algorithm changes and four-core compute budget; direct closed a6 comparison can be done postmeasurement outside this harness",
+  "sidecar": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+    "sha256": "d01ba137133068896f71c3162ce8e6420085cce709e67b279eeab6a0b7b2cf83",
+    "sha256_provenance": "Existing a5 builder full-file SHA; not rehashed by harness",
+    "output_identity": {
+      "ctime_ns": 1796973637565650344,
+      "device": 66306,
+      "inode": 19415273,
+      "mtime_ns": 1796973636627606734,
+      "size": 1250144256
+    }
+  },
+  "runtime_contract_created": false,
+  "native_corpus_opened": false,
+  "benchmark_jobs_launched": false,
+  "runtime_payloads_hashed": false,
+  "runtime_payloads_copied": false,
+  "created_ns": 1796975178651418737
+}

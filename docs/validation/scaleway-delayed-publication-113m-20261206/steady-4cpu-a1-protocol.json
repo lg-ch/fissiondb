@@ -1,0 +1,77 @@
+{
+  "time_ns": 1796589008529886835,
+  "scope": "Single CPU allocation comparison, same frozen SIMD library, no sidecar in worker",
+  "baseline_config_sha256": "f334df66b63328aa99100b0a8849c576a09ba9a986f904bf955ad03ebe2777cd",
+  "baseline_audit_sha256": "bb7694f2f40c2111427a91ca02b063d3921b5b0236b828f770152d0c7f9a23ef",
+  "changed_config_fields": {
+    "attempt": {
+      "before": "simd-a1",
+      "after": "simd-4cpu-a1"
+    },
+    "live": {
+      "before": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-a1/data/writer",
+      "after": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/data/writer"
+    },
+    "run_name": {
+      "before": "steady-simd-a1",
+      "after": "steady-simd-4cpu-a1"
+    },
+    "search_cpus": {
+      "before": [
+        5,
+        6
+      ],
+      "after": [
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "affinity": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "physical_topology": {
+    "3": [
+      3,
+      0,
+      0
+    ],
+    "4": [
+      4,
+      0,
+      0
+    ],
+    "5": [
+      5,
+      0,
+      0
+    ],
+    "6": [
+      6,
+      0,
+      0
+    ]
+  },
+  "cpu_quota": "400000 100000",
+  "memory_max": 4000000000,
+  "swap_max": 0,
+  "offered_rows": 1200128,
+  "offered_vectors_per_second": 1000,
+  "warmup": 16,
+  "nprobe": 12288,
+  "rerank": 400,
+  "freshness_target_seconds": 900,
+  "query_target_p95_ms": 400,
+  "cache_preparation": "Identical targeted eviction requests as2CPU trial; mincore not added so only CPU allocation changes",
+  "no_validation_adaptation": true,
+  "runner_hashes": {
+    "enforce_limits_4cpu_a1.py": "37f43d85de7e2aecaac28e0ec5ff0345746a4f092b420f6e89e12787e41360d1",
+    "launch_steady_4cpu_a1.py": "f4763b9f2603d83bb5f57f046668639d5b73e12c8390d149af54bd9315fcf587",
+    "followup_steady_4cpu_a1.py": "7a83f34666becbf78f968890ab32449d1c4b0d53efac45359a028d5ae172cd38"
+  }
+}

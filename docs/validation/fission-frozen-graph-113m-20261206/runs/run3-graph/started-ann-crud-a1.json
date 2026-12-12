@@ -1,0 +1,19 @@
+{
+  "unit": "fission-frozen113m-run3-graph-ann-crud-20261206-a1.service",
+  "properties": {
+    "MainPID": "3328309",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:34:52 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-frozen113m-run3-graph-ann-crud-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "fc370e2730354fcba60bac19d5384bbc"
+  }
+}

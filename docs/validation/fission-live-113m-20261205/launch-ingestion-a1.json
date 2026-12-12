@@ -1,0 +1,142 @@
+{
+  "unit": "fission-live113m-ingestion-20261205-a1.service",
+  "phase": "ingestion",
+  "attempt": 1,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-live113m-ingestion-20261205-a1.service",
+    "--property=Type=exec",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=2000000000",
+    "--property=MemorySwapMax=0",
+    "--property=AllowedCPUs=5 6",
+    "--property=CPUAffinity=5 6",
+    "--property=RuntimeMaxSec=900",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion-a1.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingestion-a1.log",
+    "--setenv=PYTHONPATH=/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts",
+    "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native/libfissiondb_anchor-base-tags.so",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=OMP_NUM_THREADS=1",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingest.py"
+  ],
+  "cache_preparation": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "seconds": 0.04635484400023415,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "seconds": 6.655999641225208e-06,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "seconds": 0.0050722989999485435,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "seconds": 3.54390003849403e-05,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "seconds": 1.2800001059076749e-06,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/fission.codes",
+      "seconds": 3.360000846441835e-07,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/ordered-fields.json",
+      "seconds": 9.28000190469902e-07,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+      "seconds": 0.0009081899997909204,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/fission.state",
+      "seconds": 4.0480008465237916e-06,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/fission.config",
+      "seconds": 1.0710000424296595e-06,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/live.log",
+      "seconds": 1.2799991964129731e-06,
+      "method": "POSIX_FADV_DONTNEED"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/live.rows",
+      "seconds": 3.040004230570048e-07,
+      "method": "POSIX_FADV_DONTNEED"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native/libfissiondb_anchor-base-tags.so",
+      "sha256": "438b5987ddf0ddf5ed5461efe0a2098f5a41e10db12b02d494ed726f88c33bcb"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/ingest.py",
+      "sha256": "bb2d43c2d883fce3847f89eb5e1e58553c234e63147c4aeec45cb410df4b2bca"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/measure.py",
+      "sha256": "e53b7348c86c95f66f264ceba77f5e4f98bfc156ff822558f27007e044f6a9f7"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/config.json",
+      "sha256": "759cf17a28f94500f3d557f7dac217ee764ad9d0da86fdcf25642595513d4920"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native_truth.py",
+      "sha256": "0e5e01fc552b99fd02a920b6509a47086c3d6084263457897868f0bd33514e58"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native_truth_norm.so",
+      "sha256": "b432436429a31643e8ab76b0d9aa83b7fdb758e29645d78dc49021046067ae93"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz",
+      "sha256": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py",
+      "sha256": "9bdc79675ba5a0c5b98208f83f16c21b3b303741b0f421897ea8118b420ce2c6"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_schema.py",
+      "sha256": "2a60c3a55d05524a6ac2e3fd254334cea1ce645bff0e6d0af8254e47d6db5c8f"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_ordered.py",
+      "sha256": "926794a0600b7fc802155f0b18c9904cfca07c81b47f688653d221e975c4cb8b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor.c",
+      "sha256": "61496b6debb993479b19df42d8a1b4cfce4ba2f761cc7856e90c3b8908a4cc5b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live.c",
+      "sha256": "7099c4a9b3338d25967bde0ef428fd1e1353f9513e051383aaf2478588d1b9f5"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_base_tags.inc",
+      "sha256": "2763c6edcd542caeb6d0d392cacf5e24fd834c169c191d555dd46dcc1b72fcd7"
+    }
+  ]
+}

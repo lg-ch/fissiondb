@@ -1,0 +1,473 @@
+{
+  "status": "pass",
+  "scope": "Read-only single-process113M fixed-query comparison; no distributed/HA/1B claim",
+  "protocol_sha256": "faa30830f3b099f01c326dbea9e337f942ad19ef0f463088002ac8a7fc86e490",
+  "passes": [
+    {
+      "run": "baseline-ids-off-a5-0",
+      "mode": "off",
+      "exact_parity": true,
+      "sources_unchanged": true,
+      "actual_limits_pass": true,
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": false,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 575.2153220819309,
+          "median_ms": 500.58940751478076,
+          "p95_ms": 554.4390649301931
+        },
+        "memory": {
+          "memory.current": 3298410496,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3298410496,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 359931904
+        },
+        "open_seconds": 1.2809271200094372,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.023669408983550966,
+        "status": "complete"
+      }
+    },
+    {
+      "run": "baseline-ids-on-a5-1",
+      "mode": "on",
+      "exact_parity": true,
+      "sources_unchanged": true,
+      "actual_limits_pass": true,
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": true,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 1034.4731140648946,
+          "median_ms": 840.6829799641855,
+          "p95_ms": 974.8105349717662
+        },
+        "memory": {
+          "memory.current": 3292209152,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3292209152,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 355778560
+        },
+        "open_seconds": 1.245851116022095,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.02358666795771569,
+        "status": "complete"
+      }
+    },
+    {
+      "run": "baseline-ids-on-a5-2",
+      "mode": "on",
+      "exact_parity": true,
+      "sources_unchanged": true,
+      "actual_limits_pass": true,
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": true,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 1038.6226719710976,
+          "median_ms": 837.7042285283096,
+          "p95_ms": 971.4066949672997
+        },
+        "memory": {
+          "memory.current": 3292049408,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3292049408,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 355934208
+        },
+        "open_seconds": 1.2466265630209818,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.023685849038884044,
+        "status": "complete"
+      }
+    },
+    {
+      "run": "baseline-ids-off-a5-3",
+      "mode": "off",
+      "exact_parity": true,
+      "sources_unchanged": true,
+      "actual_limits_pass": true,
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": false,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 572.4457809701562,
+          "median_ms": 499.76039497414604,
+          "p95_ms": 550.7826660759747
+        },
+        "memory": {
+          "memory.current": 3297218560,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3297218560,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 360919040
+        },
+        "open_seconds": 1.2493253060383722,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.024044296937063336,
+        "status": "complete"
+      }
+    }
+  ],
+  "summary": {
+    "on": {
+      "latency_ms": {
+        "count": 128,
+        "median_ms": 838.592296524439,
+        "p95_ms": 974.8105349717662,
+        "max_ms": 1038.6226719710976
+      },
+      "recall10_equal_query": 0.9890625,
+      "average_native_read_bytes": 344090432
+    },
+    "off": {
+      "latency_ms": {
+        "count": 128,
+        "median_ms": 500.08586898911744,
+        "p95_ms": 554.4390649301931,
+        "max_ms": 575.2153220819309
+      },
+      "recall10_equal_query": 0.9890625,
+      "average_native_read_bytes": 1028734656
+    }
+  },
+  "distinct_validation_queries": 64,
+  "measurements": 256,
+  "all_route_and_heap_signatures_equal": true,
+  "all_returned_id_score_bits_equal": true,
+  "source_identities_and_input_hashes_equal_across_passes": true,
+  "memory_peak_captured_bytes": 3298410496,
+  "evidence": {
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/cache-pages-before-open.json": {
+      "sha256": "a470e88b48cdd680406342275c80c375725c5c9944edbaa1273062daa993d0f5",
+      "bytes": 2462
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/post-close.json": {
+      "sha256": "a82077c1e82a499652af217ff9f25a9d4bfe9e1a2d6c9826172f4ca1281dd4aa",
+      "bytes": 377
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/initialization.json": {
+      "sha256": "de9441a6d0b1368d4b4bda8b9bd6887305f76e0434581ca62c40215b6044a5e0",
+      "bytes": 616
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/launch.json": {
+      "sha256": "eb18af4e7284d5f704d5a8b5b81ef0dcaabcec65c29eb9b007d5e4573c002aef",
+      "bytes": 14412
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/source-identities-after.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/final-unit.json": {
+      "sha256": "e22607c5ffbf6fcd7d35a257e31539d24d3a9bbcc026ba23ebe9dc97e93eab80",
+      "bytes": 9269
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/terminal-unit-cgroup.json": {
+      "sha256": "9173d37bf24349236e9b0f53ed32c9dcaaec36fd47cb8fe03845a05665acbd61",
+      "bytes": 2655
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/prepared-inputs.json": {
+      "sha256": "7bbc8e3faed740ff26701ae12c4b662cf1639391f3dc9fbacae058191ae898e5",
+      "bytes": 7186
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/effective-limits-before.json": {
+      "sha256": "72a75556d693654f51dc4b2097f452eafd33323beb0732a41108f73ecd51d684",
+      "bytes": 412
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/source-identities-before.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/config.json": {
+      "sha256": "abd7d9261fb304fe2c4ef5864627e056fd73f76b98ae6c96779f27d3ec9dcba2",
+      "bytes": 5389
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/launch-result.json": {
+      "sha256": "a557c8e3ef11b2f8c1780dc393cfd81d4d9cf372d8be35959b13907efb6082da",
+      "bytes": 734
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/native-contract.json": {
+      "sha256": "d9f1979cfbbef11fea1a32f1cd63ff1e144236c0a0728f5a54bd5404b873fcd2",
+      "bytes": 216
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/baseline-report.json": {
+      "sha256": "178064526597c58ab9eb0e4b41a660d7d1231097e6c2cb09e49c1781cdc266e8",
+      "bytes": 971
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/queries.jsonl": {
+      "sha256": "9cd31d9cddb89c183877dfebde75ad5546c0a6c4c23478b1b74c02cb2ba4cdf1",
+      "bytes": 100894
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-0/warmup.jsonl": {
+      "sha256": "dc9d4b732be01fcdeebad4df311f31ba6207186e05026d5473aa19a63b15247b",
+      "bytes": 25168
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/cache-pages-before-open.json": {
+      "sha256": "90416be646ecaa66b49e7bc4e714a81e413e5deb7d94f87da756acf782abba8b",
+      "bytes": 2466
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/post-close.json": {
+      "sha256": "2365ebf6686e862b9e8b7ba38fc1e9ef25ad8bcd1e799d8d231b9cfc86ab35fe",
+      "bytes": 377
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/initialization.json": {
+      "sha256": "c1331098ca6a047fe6ba9b4ecaaea9a353f29607aadec186eabe441922ef6043",
+      "bytes": 616
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/launch.json": {
+      "sha256": "c7495549d69e3ae2d129d7cb2c204db5e0ed9f084444c52f918550500bd014e6",
+      "bytes": 14410
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/source-identities-after.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/final-unit.json": {
+      "sha256": "882a7db09c9e7572ee3559ecec761acf88a5fd692aa7deebd0ce0ff90c3195b1",
+      "bytes": 9269
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/terminal-unit-cgroup.json": {
+      "sha256": "4b15b697bc55a3a88bf0bd7022652d6917dbc1eea73820bdf759ad83ac239191",
+      "bytes": 2655
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/prepared-inputs.json": {
+      "sha256": "1c1e045f02b30dbfa3e2db0b131dbb7da1724172ccfd468f5600931dc71e0572",
+      "bytes": 7186
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/effective-limits-before.json": {
+      "sha256": "fa15c0d6841f114942b06ed38dfce9c9c7744ea77152f16094abffb3090fb8d5",
+      "bytes": 411
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/source-identities-before.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/config.json": {
+      "sha256": "68c006b40906c9801bbabcab0b3385760895486db19c6c657c235bb4de5acdfd",
+      "bytes": 5385
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/launch-result.json": {
+      "sha256": "da04fce9560fa40b9e94ba030b9a968eb276a668a651a4bbf0f702530b4c548c",
+      "bytes": 732
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/native-contract.json": {
+      "sha256": "399156a952e558124363dc4e6b75fd8b0d968d010e36bfd44209235cf947e1dd",
+      "bytes": 215
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/baseline-report.json": {
+      "sha256": "8bbb421c68f71821b275ca284c54e975e57c931b4944ea6e69223a102873cf21",
+      "bytes": 968
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/queries.jsonl": {
+      "sha256": "804997ff5e86ccffa3c544c3f78c1491f6159fafb6b0a06dea6b8d58d706a306",
+      "bytes": 104364
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-1/warmup.jsonl": {
+      "sha256": "9027e41e4cff46c7c4cbb9b9674dcd1cbd3583bb9b0cec8c9aaa3409a08f41d1",
+      "bytes": 25943
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/cache-pages-before-open.json": {
+      "sha256": "a586f89c267635040890ca576e0c2763d880db281eed00cc1763a7900abbb3a1",
+      "bytes": 2463
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/post-close.json": {
+      "sha256": "cc01fc859977c07425432d6984fe3e16611d0060c8971167f24462f0a2fb0945",
+      "bytes": 377
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/initialization.json": {
+      "sha256": "f7ca05b42761c7f162b00bd9c1a8d9f390f846d5be91b09b59f355886b49f9dc",
+      "bytes": 616
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/launch.json": {
+      "sha256": "e1e612435f22f81ed4706fe3c4a10c7311bb1633810c44dcb2f1e698c9a4ac5e",
+      "bytes": 14414
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/source-identities-after.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/final-unit.json": {
+      "sha256": "f443fbba716517bb51996afece5fbab9bbb54c11d4d89cf216c78a7fb9141c8c",
+      "bytes": 9269
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/terminal-unit-cgroup.json": {
+      "sha256": "4e6b8977e58b42bb13d11c1e94ab424d5a6063dc1beb451d9861aa60f2b7ba1c",
+      "bytes": 2655
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/prepared-inputs.json": {
+      "sha256": "14751eb58e49204f82103bf89f25d1937ab328e6ccaeb58cf395d3b03e0c156c",
+      "bytes": 7186
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/effective-limits-before.json": {
+      "sha256": "d6abe9bc0c8c37a214a16c880abd1572ef6ab0548eefbb7bd692695b0839df9c",
+      "bytes": 411
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/source-identities-before.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/config.json": {
+      "sha256": "361965a58cb8805852be989c856885aaa6c7ea63bd2ab6a88426a452a751c25f",
+      "bytes": 5385
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/launch-result.json": {
+      "sha256": "d08c00f8bb581d68a2da124255e1cafdf22bc9b8d2c0a59f6ea220c02f8f53e2",
+      "bytes": 732
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/native-contract.json": {
+      "sha256": "399156a952e558124363dc4e6b75fd8b0d968d010e36bfd44209235cf947e1dd",
+      "bytes": 215
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/baseline-report.json": {
+      "sha256": "6b8537a64f4e6201dc5e1c2dc2cee36b2b10f8c2dc4399b77b29f24384fcc10d",
+      "bytes": 970
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/queries.jsonl": {
+      "sha256": "6f3038101c1a58e3d1a127d5999dd2ddd5f7c8d9d2786a37576ff581237b9338",
+      "bytes": 104354
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-on-a5-2/warmup.jsonl": {
+      "sha256": "62ae244ed6348089fcf6d8263292b4fea1c1f3c111ac5e8620fbdbb49714217e",
+      "bytes": 25951
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/cache-pages-before-open.json": {
+      "sha256": "028b0d00165abbaee1a1424d4c66cb7c56c142b31f12dec7b7659b1b38907a7f",
+      "bytes": 2464
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/post-close.json": {
+      "sha256": "944afc3971914e3a94bf0f3836c7c0c69a98d7d4d0e2c7d85ca0ff3fb1a3674b",
+      "bytes": 377
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/initialization.json": {
+      "sha256": "be8f580ce1725753dd94dead3fbb8f6e6854344b7ddd42f63104a8434e96b1f0",
+      "bytes": 616
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/launch.json": {
+      "sha256": "68f909052d345e7cecbf041833bc45b781d9ad6ebd3ca9df9048173d0b71c4e6",
+      "bytes": 14419
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/source-identities-after.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/final-unit.json": {
+      "sha256": "8fa1da937b79e1bce48560fce315834faba8d809cb7cd5463f8941f6e0b32c1e",
+      "bytes": 9268
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/terminal-unit-cgroup.json": {
+      "sha256": "99287dd54874eee9ff2ae125101127cad1e343f8a1cd577c1f8a90c10c32d2ca",
+      "bytes": 2654
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/prepared-inputs.json": {
+      "sha256": "b62e153968a30ba7c925dbc73b756fcee071039a2a05f98620c83141311018c0",
+      "bytes": 7186
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/effective-limits-before.json": {
+      "sha256": "11576e8088a301ac5e07350a6415a985fe13d8c366a10188c0df2d6567d7b1d5",
+      "bytes": 412
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/source-identities-before.json": {
+      "sha256": "0f34a35d335b55854d3f7369da89a5edfb35ef92cb046487ac0aa50d7b0b6cdf",
+      "bytes": 2097
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/config.json": {
+      "sha256": "71bce832bc3b4286b92718c4003658525a483994513a8355270e100fb2f9c0d6",
+      "bytes": 5389
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/launch-result.json": {
+      "sha256": "d35700aee632c7b63e11211cb1c152449f1ab2b56cbb895b13f34687b0292eb3",
+      "bytes": 734
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/native-contract.json": {
+      "sha256": "d9f1979cfbbef11fea1a32f1cd63ff1e144236c0a0728f5a54bd5404b873fcd2",
+      "bytes": 216
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/baseline-report.json": {
+      "sha256": "f08f756f1c2318f217b96a0e1daa0428c88fa222b926f0b5aa9564d4aa0a6879",
+      "bytes": 971
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/queries.jsonl": {
+      "sha256": "ddf78de1e5e41ed5d96266f2176c4fbb70db666e412073d9043e97aebea1859d",
+      "bytes": 100894
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/warmup.jsonl": {
+      "sha256": "90c90e055b3358258880e0f92ef4709ae3d3f0d9a5a9b9d7befcec3f51b6d899",
+      "bytes": 25174
+    }
+  }
+}

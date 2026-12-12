@@ -1,0 +1,25 @@
+{
+  "reason": "Keep original 512-batch trial running to completion: observed batches take ~2.8 seconds and require longer than initial 900-second harness watchdog. Only watchdog extended; memory, CPU, offered rate, query parameters and worker are unchanged.",
+  "validation_fixture": "runtime-extension-probe-a2.json",
+  "before": {
+    "RuntimeMaxUSec": "15min",
+    "MainPID": "230205",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "7283ec6dba68470799959c8d30d38176"
+  },
+  "after": {
+    "RuntimeMaxUSec": "1h",
+    "MainPID": "230205",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "7283ec6dba68470799959c8d30d38176"
+  },
+  "drop_in": "/run/user/1000/systemd/user/fission-live113m-ingestion-20261205-a1.service.d/90-runtime-extension.conf",
+  "drop_in_content": "[Service]\nRuntimeMaxSec=3600s\n",
+  "unix_ns": 1796505598188904100
+}

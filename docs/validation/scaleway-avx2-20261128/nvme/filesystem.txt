@@ -1,0 +1,4 @@
+Filesystem         1B-blocks       Used    Available Use% Mounted on
+/dev/md1       1001561833472 3521310720 947088539648   1% /
+SOURCE   FSTYPE OPTIONS
+/dev/md1 ext4   rw,relatime,errors=remount-ro

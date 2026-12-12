@@ -1,0 +1,138 @@
+{
+  "status": "resumed_waiting_for_scaleway",
+  "unix": 1796122717.7332015,
+  "cause": "GB10 wrapper saved complete results then tried to start an unloaded stopped transient controller unit.",
+  "scope": "Only restart original sealed orchestration with original --run --retry-failed arguments; completed GB10 phases are reused by hash checks. No retrieval/build/database mutation.",
+  "before_units": {
+    "fission-hybrid113m-search-campaign-20261129-retry1.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "AllowedCPUs": "",
+      "MemoryMax": "infinity",
+      "MemorySwapMax": "infinity",
+      "CPUAffinity": "",
+      "Id": "fission-hybrid113m-search-campaign-20261129-retry1.service",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": ""
+    },
+    "fission-hybrid113m-search-campaign-20261201-retry2.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "AllowedCPUs": "",
+      "MemoryMax": "infinity",
+      "MemorySwapMax": "infinity",
+      "CPUAffinity": "",
+      "Id": "fission-hybrid113m-search-campaign-20261201-retry2.service",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": ""
+    },
+    "fission-hybrid113m-gb10-first-20261201-retry1.service": {
+      "MainPID": "0",
+      "Result": "exit-code",
+      "ExecMainStatus": "1",
+      "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py --run --controller /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-12-01 08:15:52 CET] ; stop_time=[Tue 2026-12-01 11:52:02 CET] ; pid=3530586 ; code=exited ; status=1 }",
+      "AllowedCPUs": "5",
+      "MemoryMax": "8000000000",
+      "MemorySwapMax": "0",
+      "CPUAffinity": "5",
+      "Id": "fission-hybrid113m-gb10-first-20261201-retry1.service",
+      "LoadState": "loaded",
+      "ActiveState": "failed",
+      "SubState": "failed",
+      "InvocationID": "98d52ea24d494c4abcae237e067e802d"
+    }
+  },
+  "before_concurrency": {
+    "unix": 1796122717.7278779,
+    "services": [
+      {
+        "unit": "fission-hybrid113m-build-campaign-20261129-retry2.service",
+        "MainPID": "1641293",
+        "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_build_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Sun 2026-11-29 20:51:53 CET] ; stop_time=[n/a] ; pid=1641293 ; code=(null) ; status=0/0 }",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-hybrid113m-build-campaign-20261129-retry2.service",
+        "SubState": "running"
+      }
+    ],
+    "matching_processes": [],
+    "busy": [],
+    "unreadable_or_exited_processes": 0,
+    "scope": "Inspect fission services and known heavy script processes; inaccessible or unrelated processes cannot be excluded."
+  },
+  "backups": {
+    "search-gb10-first.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-gb10-first.json.before-controller-repair-20261201",
+      "sha256": "2a96f7e8f3cab950fc311519820634b9de0d5679712d24dd8e3ffd2e41d744cc"
+    },
+    "search-campaign.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-campaign.json.before-controller-repair-20261201",
+      "sha256": "a6b4b7db996aa9e4d162ca52dd5fda61a91d33644f206544b4f99cc2232b6a04"
+    },
+    "search-state-dgx.json": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-state-dgx.json.before-controller-repair-20261201",
+      "sha256": "37e4c7d78f0ac47fedb7b047e10a05ee3d78e026e8663c2d017f76538ca7e4f4"
+    },
+    "gb10-first-coordinator-retry1.log": {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-first-coordinator-retry1.log.before-controller-repair-20261201",
+      "sha256": "22cb6ecf91a780b87aae7a2e9437309ddae5ef903bb18df41fdd6f93437c75a9"
+    }
+  },
+  "ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+  "controller_sha256": "1f5b521e4837de4c5263cb41ab19345fd7233366207a08e98b09d6de5515bcf8",
+  "report_sha256": "60eb5f9637df7629336d66ea71e78696a2bff945117e641f18f0441d6931c176",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-hybrid113m-search-campaign-20261201-retry2.service",
+    "--property=Type=exec",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=1000000000",
+    "--property=MemorySwapMax=0",
+    "--property=AllowedCPUs=5",
+    "--property=CPUAffinity=5",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-controller-retry2-20261201.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-controller-retry2-20261201.log",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py",
+    "--run",
+    "--retry-failed"
+  ],
+  "new_unit": "fission-hybrid113m-search-campaign-20261201-retry2.service",
+  "gb10_state_sha256_before": "37e4c7d78f0ac47fedb7b047e10a05ee3d78e026e8663c2d017f76538ca7e4f4",
+  "launch_returncode": 0,
+  "launch_stdout": "",
+  "launch_stderr": "Running as unit: fission-hybrid113m-search-campaign-20261201-retry2.service; invocation ID: ca23338907a7472cbca636fa726c8f57\n",
+  "after_unit": {
+    "MainPID": "4170428",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/run_search_campaign.py --run --retry-failed ; ignore_errors=no ; start_time=[Tue 2026-12-01 11:58:37 CET] ; stop_time=[n/a] ; pid=4170428 ; code=(null) ; status=0/0 }",
+    "AllowedCPUs": "5",
+    "MemoryMax": "1000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5",
+    "Id": "fission-hybrid113m-search-campaign-20261201-retry2.service",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "ca23338907a7472cbca636fa726c8f57"
+  },
+  "after_campaign": {
+    "status": "waiting_for_prerequisites",
+    "ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+    "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+    "waiting": [
+      "build-controller-scaleway"
+    ],
+    "updated_unix": 1796122717.791915,
+    "failure_evidence": "search-campaign-before-nul-fix.json"
+  },
+  "gb10_state_sha256_after": "37e4c7d78f0ac47fedb7b047e10a05ee3d78e026e8663c2d017f76538ca7e4f4",
+  "completed_unix": 1796122719.7663276
+}

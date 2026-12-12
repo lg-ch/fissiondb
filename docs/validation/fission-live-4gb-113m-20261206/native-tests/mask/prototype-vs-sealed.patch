@@ -1,0 +1,101 @@
+--- sealed/src/anchor.c
++++ current/src/anchor.c
+@@ -1179,6 +1179,12 @@
+     uint64_t policy_bytes;
+     double policy_ms, policy_start, policy_observed_gap;
+     const roaring_bitmap_t* allowed;
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++    uint64_t* frozen_filter_mask;
++    size_t frozen_filter_words;
++    int frozen_filter_active;
++    uint64_t frozen_filter_stats[9];
++#endif
+     int trace_n;
+     uint32_t trace_ids[64];
+     uint64_t trace_routed, trace_candidates;
+@@ -1207,6 +1213,9 @@
+     uint64_t *boff, *blen, *read_off, *read_len;
+     uint8_t** read_dst;
+ };
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++#include "../experiments/frozen_filter_mask/engine.inc"
++#endif
+ /* Offline diagnostic only. Bitsets count unique watched document IDs even
+    when an index stores multiple assignments. Never use traced timings as
+    production latency measurements. Live overlays are deliberately excluded. */
+@@ -1523,6 +1532,9 @@
+     if (!ctx) return;
+     if(ctx->registered)__atomic_sub_fetch((unsigned*)&ctx->index->contexts,1,__ATOMIC_SEQ_CST);
+     free(ctx->merge_ids);free(ctx->merge_scores);free(ctx->score_lut);
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++    free(ctx->frozen_filter_mask);
++#endif
+     /* Tear down the ring before releasing any possible in-flight IO buffers. */
+     if (ctx->ring_ok) io_uring_queue_exit(&ctx->ring);
+     s3_close(&ctx->s3);
+@@ -1577,6 +1589,9 @@
+         if(memory&&(owned>memory||scratch>memory-owned))goto fail;
+         owned+=scratch;
+     }
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++    frozen_filter_allocate(ctx,&owned,memory);
++#endif
+     ctx->block_limit = memory ? memory-owned : SIZE_MAX;
+     if (url) {
+         ctx->s3url = strdup(url);
+@@ -2120,6 +2135,9 @@
+     if(!ctx||ctx->failed||!vector||!ids||top_k<1||top_k>ctx->rerank||nallowed< -1||
+        (nallowed>0&&!allowed_ids)||ngroups<0||(ngroups&&!groups))return -1;
+     ctx->snapshot_valid=0;
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++    ctx->frozen_filter_active=0;ctx->frozen_filter_stats[7]=0;
++#endif
+     int input_dim=ctx->index->meta.input_dim;
+     for(int d=0;d<input_dim;d++)if(!isfinite(vector[d]))return -1;
+     memcpy(ctx->input,vector,(size_t)input_dim*4);
+@@ -2155,11 +2173,19 @@
+     ctx->snapshot[3]=filter?roaring_bitmap_get_cardinality(filter):UINT64_MAX;
+     ctx->snapshot_valid=1;
+     if(filter&&roaring_bitmap_get_cardinality(filter)<=4096)rc=anchor_exact_filter(ctx,vector,top_k,ids,scores,stats);
+-    else if(ctx->index->residual_fd>=0)rc=anchor_residual_search(ctx,vector,top_k,ids,scores,stats);
++    else if(ctx->index->residual_fd>=0){
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++        frozen_filter_prepare(ctx);
++#endif
++        rc=anchor_residual_search(ctx,vector,top_k,ids,scores,stats);
++    }
+     else rc=anchor_search_impl(ctx,vector,top_k,ids,scores,stats);
+     if(rc<0)ctx->failed=1;
+ done:
+     ctx->allowed=NULL;if(filter)roaring_bitmap_free(filter);
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++    ctx->frozen_filter_active=0;
++#endif
+     anchor_live_read_unlock(live);stats->total_ms=now_ms()-call_start;return rc;
+ }
+ int anchor_query_snapshot(AnchorQuery*ctx,uint64_t out[4]){
+--- sealed/src/anchor_residual_io.inc
++++ current/src/anchor_residual_io.inc
+@@ -105,12 +105,22 @@
+ }
+ static int residual_score_batch(AnchorQuery* c,const ResidualBatch* b,ResidualLiveScore* state,int* hn,AnchorStats* st){
+     const AnchorIndex* idx=c->index;double t=now_ms();
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++    const uint64_t* eligible=c->frozen_filter_active?c->frozen_filter_mask:NULL;
++#endif
+     for(int j=b->first;j<b->end;j++){
+         uint32_t cell=c->cand[j].id;int slot=j-b->first;
+         st->entries+=b->count[slot];
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++        c->frozen_filter_stats[eligible?4:5]+=b->count[slot];
++#endif
+         for(uint64_t e=0;e<b->count[slot];e++){
+             const uint8_t* p=b->records[slot]+e*72;uint32_t id;memcpy(&id,p,4);
+             if((uint64_t)id>=(uint64_t)idx->meta.n)return -1;
++#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
++            if(eligible){if(!(eligible[id>>6]&(UINT64_C(1)<<(id&63))))continue;}
++            else
++#endif
+             if(anchor_live_is_deleted(idx->live,id)||anchor_live_is_overridden(idx->live,id)||
+                (c->allowed&&!roaring_bitmap_contains(c->allowed,id)))continue;
+             anchor_trace_mark(c,id,0);float value=residual_score_live(state,cell,p+4);

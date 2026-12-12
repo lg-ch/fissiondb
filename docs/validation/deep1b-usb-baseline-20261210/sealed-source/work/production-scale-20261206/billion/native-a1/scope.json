@@ -1,0 +1,5 @@
+{
+  "build_scope": "Bulk pilot plus filter mask and deferred generation; frozen ingestion routing NOT compiled. The FISSIONDB_EXPERIMENTAL_FROZEN_INGEST_GRAPH define is unused.",
+  "source_unchanged": true,
+  "subsequent_ingestion_qualification_requires_correct_routing_macro": true
+}

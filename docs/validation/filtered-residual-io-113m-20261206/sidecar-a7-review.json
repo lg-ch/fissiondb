@@ -1,0 +1,23 @@
+{
+  "status": "static_review_no_blocker",
+  "time_ns": 1796589351957533753,
+  "scope": "Read-only a7 source/test review, no new compilation/test/measurement",
+  "sha256": {
+    "experiments/filtered_residual_io/types.h": "e89187e54290c430c5ae3dbbcdf1faf1a7e888701e95a74dc84e4d0dbdbc3686",
+    "experiments/filtered_residual_io/query.inc": "a380712a747a3f332684a43a6f9112152edb48c74d68fb4769fff018971432ce",
+    "tests/test_filtered_residual_io.py": "f3d6d252439f158c6383f31a0c6b2e6e57f15b0efa206845a41dd9cbae55b85f"
+  },
+  "findings": [],
+  "checks": [
+    "Positions capacity is floor(res_capacity/72), bounding the batch record count even with cell alignment padding; per-cell uint32 positions are safe under INT_MAX read-size bound.",
+    "Eligible positions are appended in cell/record order and consumed using selected_ends under the existing whole-query snapshot lock.",
+    "Position suffix is included in owned scratch before reads and shares the existing ids allocation/free lifecycle; page_capacity keys the buffer size on reuse.",
+    "Coalescing merges <=4-page holes only within an original cell region, never appends trailing unselected pages; requested/ skipped page counters include/exclude coalesced holes consistently.",
+    "Independent test reconstructs selected pages, unions spans, counts read/skip/requests, checks exact scratch allocation and disable/re-enable/width-change parity.",
+    "Exhaustive span test covers all 12-bit page patterns and boundaries at 6/12 pages; existing budget test checks fallback preserves parity without scratch."
+  ],
+  "limitations": [
+    "Runtime result is owner-reported: ten ARM tests passed. Reviewer did not rerun them.",
+    "No gain in latency/QPS/bytes on production corpus inferred from fixture tests."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "base_n": 113520750,
+  "cases_sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+  "fingerprint": 6518596418378061678,
+  "header_xxh64": 8484624190272072145,
+  "index_xxh64": 14064613876457730610,
+  "memory": {
+    "maxrss_bytes": 115703808,
+    "memory.current": "165027840",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.max": "1999998976",
+    "memory.peak": "165027840",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "note": "Full dictionary/header verified; only predicate-referenced payloads read. No vector search or index open.",
+  "predicates": [
+    {
+      "eligible_count": 561625,
+      "groups": [
+        1,
+        105
+      ],
+      "id": "cat0-date100",
+      "ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "matches_exact_eligible_file": true
+    },
+    {
+      "eligible_count": 561754,
+      "groups": [
+        1,
+        105
+      ],
+      "id": "cat1-date100",
+      "ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "matches_exact_eligible_file": true
+    }
+  ],
+  "seconds": 0.3575597049998578,
+  "status": "complete",
+  "store": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+  "store_identity": {
+    "ctime_ns": 1796504097940769674,
+    "device": 66306,
+    "inode": 19535417,
+    "mtime_ns": 1796504097179763741,
+    "size": 942435264
+  },
+  "store_unchanged": true,
+  "verified_payload_bytes": 33581898,
+  "verified_payload_count": 50,
+  "verifier_sha256": "eda54f07cf5bb436ee97554b5d9d5e922e556159f2ae361b7ec5e9dc631523a0"
+}

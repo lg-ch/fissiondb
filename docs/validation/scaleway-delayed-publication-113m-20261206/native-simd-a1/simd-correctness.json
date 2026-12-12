@@ -1,0 +1,22 @@
+{
+  "returncode": 0,
+  "stdout": "8352 exact graph/SIMD comparisons; graph topology, repair, route IDs/scores/dot counts and guard pages passed; backend=avx2\n",
+  "stderr": "",
+  "seconds": 0.2563965549925342,
+  "command": [
+    "gcc",
+    "-O2",
+    "-march=x86-64",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-misleading-indentation",
+    "/home/ubuntu/fission-production-20261206/payload-a1/native-simd-a1/source/tests/check_ingest_graph_simd.c",
+    "-lm",
+    "-o",
+    "/home/ubuntu/fission-production-20261206/payload-a1/native-simd-a1/check-graph"
+  ],
+  "correctness_only": true,
+  "source_unchanged": true
+}

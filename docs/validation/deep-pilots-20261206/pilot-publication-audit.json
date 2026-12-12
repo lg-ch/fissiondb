@@ -1,0 +1,74 @@
+{
+  "status": "pass",
+  "scope": "Independent publication audit of existing pilot raw results, without new queries or parameter changes",
+  "pilots": [
+    {
+      "status": "pass",
+      "count": 1000000,
+      "queries": 64,
+      "measurements": 128,
+      "ids_scores_repeat_equal": true,
+      "filters_verified": true,
+      "recall_recomputed": 0.9734375,
+      "target98_met": false,
+      "served_ms": {
+        "count": 128,
+        "median": 14.458773999649566,
+        "p95": 21.467475991812535,
+        "maximum": 22.850250999908894
+      },
+      "memory": {
+        "rss_peak_bytes": 52412416,
+        "memory.max": 3999997952,
+        "memory.peak": 139673600,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "native_library_sha256": "d82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e",
+      "snapshot_source_sha256": "a869f8b018f726f0d7b9a0e822352b919114d876c38e1a02c45d77378cf6a91b",
+      "truth_sha256": "7608fc44bb06213cde7ea0ce6ad0eefd56affb8bb02e3b10b21ac063ec620c24"
+    },
+    {
+      "status": "pass",
+      "count": 10000000,
+      "queries": 64,
+      "measurements": 128,
+      "ids_scores_repeat_equal": true,
+      "filters_verified": true,
+      "recall_recomputed": 0.9640625,
+      "target98_met": false,
+      "served_ms": {
+        "count": 128,
+        "median": 38.84183849731926,
+        "p95": 54.160610990948044,
+        "maximum": 61.12337800732348
+      },
+      "memory": {
+        "rss_peak_bytes": 71720960,
+        "memory.max": 3999997952,
+        "memory.peak": 179884032,
+        "memory.swap.max": 0,
+        "memory.swap.current": 0,
+        "memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "native_library_sha256": "d82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e",
+      "snapshot_source_sha256": "2a1a844c8f200965289c7bf73ba019c65c57ca3b86a83cbdd1816edb1302268b",
+      "truth_sha256": "ae37232eff71a1c706ede9efb440ec5875f7e978956a9af97747543c37c979a7"
+    }
+  ]
+}

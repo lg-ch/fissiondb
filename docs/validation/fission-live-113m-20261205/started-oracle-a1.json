@@ -1,0 +1,15 @@
+{
+  "unit": "fission-live113m-oracle-20261205-a1.service",
+  "properties": {
+    "MainPID": "310290",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "1829fd3f3c414521999b9d05a954ce90"
+  }
+}

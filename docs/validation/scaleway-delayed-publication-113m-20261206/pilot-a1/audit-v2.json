@@ -1,0 +1,1160 @@
+{
+  "utc": "2026-12-06T19:45:22.049359+00:00",
+  "status": "pass",
+  "scope": "Independent timing, source, prepared-generation and snapshot audit; exact numerical oracle is required as separately authenticated evidence.",
+  "run": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1",
+  "failures": [],
+  "missing": [],
+  "limitations": [],
+  "summary": {
+    "writer_checkpoint_intervals": [
+      {
+        "generation": 1,
+        "seconds": 0.007834366,
+        "inside_offered_clock": false
+      },
+      {
+        "generation": 2,
+        "seconds": 0.045909161,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 3,
+        "seconds": 0.034359057,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 4,
+        "seconds": 0.040266808,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 5,
+        "seconds": 0.041438475,
+        "inside_offered_clock": true
+      }
+    ],
+    "writer_checkpoint_seconds_inside_offered_clock": 0.161973501,
+    "offered_vectors_per_second": 1000,
+    "offered_insertions": 262144,
+    "acknowledged_insertions": 262144,
+    "published_insertions": 262144,
+    "elapsed_to_final_first_response_seconds": 352.158396735,
+    "vectors_per_second_including_final_publication_drain": 744.3923030955413,
+    "served_query_latency_ms": {
+      "count": 657,
+      "median": 513.2717379601672,
+      "p95": 629.4079259969294,
+      "max": 1172.3978950176388
+    },
+    "outer_query_call_envelope_ms": {
+      "count": 657,
+      "median": 513.389778,
+      "p95": 629.491236,
+      "max": 1172.516174
+    },
+    "query_calls": 721,
+    "query_calls_during_offered_to_final_visible": 657,
+    "per_generation_query_calls": {
+      "1": 169,
+      "2": 173,
+      "3": 176,
+      "4": 139,
+      "5": 64
+    },
+    "inter_response_gap_ms": {
+      "count": 720,
+      "median": 522.0662110000001,
+      "p95": 671.33878,
+      "max": 1172.801863
+    },
+    "first_visibility_from_arrival_seconds": {
+      "count": 262144,
+      "median": 91.7969497165,
+      "p95": 142.442396735,
+      "max": 155.549396735
+    },
+    "first_visibility_from_ack_seconds": {
+      "count": 262144,
+      "median": 53.523208445,
+      "p95": 90.273927428,
+      "max": 105.323423945
+    },
+    "mutation_first_visibility_from_ack_seconds": {
+      "count": 32,
+      "median": 16.246236339,
+      "p95": 21.876358374,
+      "max": 21.927146871
+    },
+    "per_cycle_ack_lateness": [
+      {
+        "cycle": 1,
+        "insertions": 65536,
+        "ack_ns": 694947928103296,
+        "scheduled_last_arrival_ns": 694932944483103,
+        "lateness_seconds": 14.983620193
+      },
+      {
+        "cycle": 2,
+        "insertions": 131072,
+        "ack_ns": 695031613869471,
+        "scheduled_last_arrival_ns": 694998480483103,
+        "lateness_seconds": 33.133386368
+      },
+      {
+        "cycle": 3,
+        "insertions": 196608,
+        "ack_ns": 695117642743542,
+        "scheduled_last_arrival_ns": 695064016483103,
+        "lateness_seconds": 53.626260439
+      },
+      {
+        "cycle": 4,
+        "insertions": 262144,
+        "ack_ns": 695197727846352,
+        "scheduled_last_arrival_ns": 695129552483103,
+        "lateness_seconds": 68.175363249
+      }
+    ],
+    "per_cycle_visible_throughput": [
+      {
+        "generation": 2,
+        "first_response_ns": 694954393196548,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 86.487605339,
+        "visible_vectors_per_second_between_publications": 757.7501971886339
+      },
+      {
+        "generation": 3,
+        "first_response_ns": 695042721376930,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 88.328180382,
+        "visible_vectors_per_second_between_publications": 741.960263605241
+      },
+      {
+        "generation": 4,
+        "first_response_ns": 695139617488709,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 96.896111779,
+        "visible_vectors_per_second_between_publications": 676.3532488225541
+      },
+      {
+        "generation": 5,
+        "first_response_ns": 695219566879838,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 79.949391129,
+        "visible_vectors_per_second_between_publications": 819.7185628875685
+      }
+    ],
+    "freshness_at_most900s": true,
+    "cycle_ack_catchup_within2s": false,
+    "p95_strict_under400ms": false,
+    "interpretation": "Paced input and finite publication trial; no peak>1000/s, long-term bounded backlog, network replica or1B claim.",
+    "shared_cgroup_process_ids": [
+      1218608,
+      1219451
+    ],
+    "oracle_evidence": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-audit.json",
+    "recall10_all": 0.9891816920943135,
+    "recall10_offered_to_final_visibility": 0.9891933028919331,
+    "recall10_equal_query_offered_to_final_visibility": 0.9890625,
+    "exact_oracle_query_count": 721,
+    "exact_oracle_per_generation": {
+      "1": 0.9899408284023669,
+      "2": 0.9890173410404625,
+      "3": 0.9886363636363636,
+      "4": 0.9892086330935251,
+      "5": 0.9890625
+    },
+    "numeric_boundary_ambiguous_query_count": 0,
+    "maximum_returned_score_error": 2.2261596333006395e-07,
+    "terminal_memory_events_available": true,
+    "post_close_memory_events_available": true,
+    "memory_peak_all_captured_phases_bytes": 3999997952,
+    "rss_peak_any_process_bytes": 813158400
+  },
+  "memory_captures": [
+    {
+      "origin": "reader-ready/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3413790720,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 358207488,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "generation1/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3030327296,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 312549376,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "writer-checkpoint1/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3030069248,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 312549376,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "generation2/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 368799744,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "writer-checkpoint2/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 368799744,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "generation3/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 386232320,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "writer-checkpoint3/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 386232320,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "generation4/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 400781312,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "writer-checkpoint4/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 400781312,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "generation5/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 415199232,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "writer-checkpoint5/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 415199232,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "report/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 419131392,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-report/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 813158400,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/1/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3294527488,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 312549376,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/2/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3413790720,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 358207488,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/5/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 675926016,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/6/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 675926016,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/9/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 729845760,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/10/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 729845760,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/13/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 777310208,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/14/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 777310208,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/17/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 813158400,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "reader-transitions/18/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 813158400,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192123.757568Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029397504,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192344.065203Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029405696,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192415.866490Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192447.663916Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192519.464001Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192551.558137Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192623.362081Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192655.161584Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192726.961956Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192758.765530Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029544960,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192830.660776Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192902.465113Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T192934.265238Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193006.062258Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193037.863063Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193109.665088Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193141.465144Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193213.364003Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193245.165614Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3029807104,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193316.861114Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3405549568,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193348.665137Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3933687808,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193348.665137Z.json/progress/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3907215360,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 358182912,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193420.462297Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193420.462297Z.json/progress/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 362115072,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193452.261534Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193452.261534Z.json/progress/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 369848320,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193524.061593Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193524.061593Z.json/progress/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 374697984,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193935.047028Z.json/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "observation/20261206T193935.047028Z.json/progress/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 415199232,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "final-unit/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 0,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "origin": "terminal-memory/memory",
+      "memory.max": 3999997952,
+      "memory.peak": 3999997952,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "rss_peak_bytes": 419131392,
+      "oom": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    }
+  ],
+  "proofs": {
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/config.json": {
+      "sha256": "20d2c76a9bb32b95a79f5638759ee54f123bd1d90b04b5587a6f5369aef5874f",
+      "bytes": 5122
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/launch.json": {
+      "sha256": "a018fade41aa5b12e253ededbfc94f04ce1ab7dd35feb1fdd2f574dd9088b086",
+      "bytes": 13152
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/clock.json": {
+      "sha256": "dabfec7e149782a38cdbb2587698d251824dcd3b57c86f8d8c1e5cd22f511c08",
+      "bytes": 232
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/launch-result.json": {
+      "sha256": "ac3093838d22626d9e6055c07ea8eb26685c958a1822e104e8065842fe2ec084",
+      "bytes": 708
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/reader-ready.json": {
+      "sha256": "571a997489132eb948722e0aca7d6a772aa360cdb9f9104f9a46bc412b554e71",
+      "bytes": 395
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/batches.jsonl": {
+      "sha256": "ccdc7fea1a6672cf90dc4485b9958e52a4567d7ed871d71fa2cd05072b77d687",
+      "bytes": 1686045
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/queries.jsonl": {
+      "sha256": "56d8de5a9d1888e3f876aa698283e6028784a376263a147a49925618a2e05eb3",
+      "bytes": 1246295
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/exports.jsonl": {
+      "sha256": "243e6a09960a25295bf6f6f35e3bd06e29b3fd56e016b0383b7180d1249e32d7",
+      "bytes": 6752
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/mutations.jsonl": {
+      "sha256": "be47d7e2047b023ca36363ce5252075b7aacdca6ced829b0933572a27571117e",
+      "bytes": 46863
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/reader-transitions.jsonl": {
+      "sha256": "882bc9cd16f379cd8680d5d944b28161dbd72ba56d4e515d9604f0363f114f0e",
+      "bytes": 13855
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/backlog.jsonl": {
+      "sha256": "193f13487d4786facdce4bfb56149239fc4f1e1c93ad91524099a17e344be72e",
+      "bytes": 366882
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/report.json": {
+      "sha256": "983e1bba1a92da955f1311a3a6790f0154914c951be804b862da615da493d706",
+      "bytes": 5366
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/reader-report.json": {
+      "sha256": "51ff8db8e7e0541802db539493f5fb482744b3c885c24e14116722c759a3162b",
+      "bytes": 788
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/source-identities-before.json": {
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2",
+      "bytes": 1892
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/source-identities-after.json": {
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2",
+      "bytes": 1892
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/generations/g0001.json": {
+      "sha256": "bd05d2d7ff482e8f9c6cf0a25689ee062ab579f2c05fab52d028c36910f0e9c0",
+      "bytes": 7166
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/first-response-0001.json": {
+      "sha256": "ed7e37609d9029a202b9437afcb55fa7a0a1d3ef0b770b5cd0fa78ced785a3cb",
+      "bytes": 381
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/writer-checkpoint-0001.json": {
+      "sha256": "a0e27157695d66e6584cfecaa58236bb23836abd7f8f5e2aa4c403eaf80294f5",
+      "bytes": 5021
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/generations/g0002.json": {
+      "sha256": "5589da76e2add4dfee1cc601200d36b2f0ca131e1ebc014aeb93d41837b683a3",
+      "bytes": 8280
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/first-response-0002.json": {
+      "sha256": "bb45f6fb9829f4f8ce02fa8532f0caa3bb987c742f2d7476d9f0c0fca3b51336",
+      "bytes": 394
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/writer-checkpoint-0002.json": {
+      "sha256": "c3bb36a94e4668e92d71e60f5e7fba2c4fdaac29a6ce2372c5ef2972d6b9dcab",
+      "bytes": 5394
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/generations/g0003.json": {
+      "sha256": "115f08e931e3a553373507cd9c4ab5da95e8aebd2de3c0f77f993fc7d6362f44",
+      "bytes": 13006
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/first-response-0003.json": {
+      "sha256": "c442274971e0e227f6d8ac8d85c57dee6b41259035d4a137083224815d6740d2",
+      "bytes": 396
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/writer-checkpoint-0003.json": {
+      "sha256": "3d697ae99fa528a82f73ba7b8d4f2dcf2c1c63bfe0559b3fa2134d1d12233d3a",
+      "bytes": 5407
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/generations/g0004.json": {
+      "sha256": "1d094392480e1284c363034cad36542a4526f55b0fe063fa175f069cbadb3dd8",
+      "bytes": 13893
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/first-response-0004.json": {
+      "sha256": "b73b8724aa5eb09f1cf4f06941b205181e11cb5fa7bd6248a1fb8a966e9611d7",
+      "bytes": 396
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/writer-checkpoint-0004.json": {
+      "sha256": "8bb2d4adce5bc2ed53dd3e7d6cdc41e323e1ae70b8d2cdfd2a49bcebd9e7c0ae",
+      "bytes": 5409
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/generations/g0005.json": {
+      "sha256": "bef585d050c30c31f8f665e9ec46add5ad48bd7ac4eb0a0908e52b08cd3e9759",
+      "bytes": 14988
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/first-response-0005.json": {
+      "sha256": "0f38121e58c3e4ef84f1fe33fe1ef1387adeecd9b823824d10aee231882cb1ce",
+      "bytes": 397
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/writer-checkpoint-0005.json": {
+      "sha256": "da48be7a83f97491301f4192e6040668cdbf257d971c7a1630290738b83ca29a",
+      "bytes": 5419
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/inputs/cases.json": {
+      "sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+      "bytes": 38254
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192123.757568Z.json": {
+      "sha256": "a41a729c08da9c5ff1507cbb2a10f461dd9e7e57f7a4777b1322efde2f152321",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192344.065203Z.json": {
+      "sha256": "0201878171c9d3cad7ed28f8c8faf163183b0a9a047d6e7997d23fe17074b346",
+      "bytes": 8888
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192415.866490Z.json": {
+      "sha256": "017be3c0f3c066470eec6da51cc5fa920c272ad7f5a209f624e08ea599b09946",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192447.663916Z.json": {
+      "sha256": "1a9c4877afc9c031b3074fb03cd14ed05bb1f3b7bad320ef30e660318f73c7ff",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192519.464001Z.json": {
+      "sha256": "d442997bd1437932277d923f760b5318e7f1ac63b6baa52449e3f3b23fb44a45",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192551.558137Z.json": {
+      "sha256": "2e746230c5291897a680aeb7f86459fa1ea6b55d2cbc6af6da0f1fef72941e04",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192623.362081Z.json": {
+      "sha256": "5f7b5940cc7c86f625cd06aa1745595e2c728a7bf787b9f6d539852d675ea8e3",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192655.161584Z.json": {
+      "sha256": "b85e2ed36a6d845bec5a892f6511dd371fad989da662a418a286261f608e6b3d",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192726.961956Z.json": {
+      "sha256": "53c0ecb9512bbaf47a6bf0d54168430ccdea33ba8f1b39862948fc7114eb6cd3",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192758.765530Z.json": {
+      "sha256": "93c5639abca1377cf36279665ad8d01516c29e09ad390af0e804ba00bc1ecf42",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192830.660776Z.json": {
+      "sha256": "1989f9b0008575f818776461f7d8880b1f0147fdd70c5b353565b6e72db05a4e",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192902.465113Z.json": {
+      "sha256": "4546dce5c4029a42cd44cceeb11ac270bfb5a1a75f20087460492b1791d0786f",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T192934.265238Z.json": {
+      "sha256": "4e5c85c05b6e50c5236c21d707649aee3a0f48ad8b5d4f1e83c51b2430534218",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193006.062258Z.json": {
+      "sha256": "45b77fe716ae6055b4046c113dea759e9bc22675db84d929ff866af66e9e3bea",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193037.863063Z.json": {
+      "sha256": "a9e31dc897570a7c6e17b1e44c93a095fa121ae6856f4a7c7742eb121287600a",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193109.665088Z.json": {
+      "sha256": "50a1f7260a12c11fa6acaad28cb5c602cf3befb5116f50143315d5b03d25285c",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193141.465144Z.json": {
+      "sha256": "26318d8289e66af84874c7372f8f59a9a0e3516fb7372db2c7aa6fae6a2935b6",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193213.364003Z.json": {
+      "sha256": "e179d7e08c93812494432d0d1abbc07e05034148643e3651b49e88316f10a005",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193245.165614Z.json": {
+      "sha256": "6f22e1fe94fdac58ace65c473d4d5af1f779f7e306b030682f8fe091d6587824",
+      "bytes": 8885
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193316.861114Z.json": {
+      "sha256": "8ded59c7d11fbbe5bc959f8dc31bf1da49aa3d208dac6f2ace4bf1bd63dc4f81",
+      "bytes": 9179
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193348.665137Z.json": {
+      "sha256": "f3e2a528b2ce648e02e70b4582ed645c3f6c6dd1f25bfa5c984b01521f7794b8",
+      "bytes": 9704
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193420.462297Z.json": {
+      "sha256": "376298e3fee2eb01ec6b937d8b88d80584c5e306e533253f7a3fb2f8abe2c243",
+      "bytes": 9739
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193452.261534Z.json": {
+      "sha256": "7bfa92803fe237789d1fb186af4387ff0e44d1f7dfe2cb3d35c5f25e754c9391",
+      "bytes": 9748
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193524.061593Z.json": {
+      "sha256": "3b734d67b7dc4251dee9eef394c8d70990f2d1edc5a82ed22db5b65a1a115e43",
+      "bytes": 9750
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/observations/20261206T193935.047028Z.json": {
+      "sha256": "6c3416864d69621ec35247503deb13e609940421fcbf9bc392ee1d8c3624c9e8",
+      "bytes": 9780
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-audit.json": {
+      "sha256": "384c90715409163cec3d8a49679e30ca16b1dbbb24814081818a263c8f93b69f",
+      "bytes": 5520
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-a1/audited-queries.jsonl": {
+      "sha256": "82776a3731f47b44b9958e97d0375215e2c4fbd2917b51a96598fb283eaba73e",
+      "bytes": 264749
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-a1/journal-audit.json": {
+      "sha256": "5e5d78e434b939b6df7cbae0eff9609b0b4a18909d54eeb42616b8648372f6c8",
+      "bytes": 3354
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-a1/g0001-oracle.json": {
+      "sha256": "44d01938016017e684e6c52a91c53fa745e47c245785e4060e7abd4c8a560e00",
+      "bytes": 41024
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-a1/g0002-oracle.json": {
+      "sha256": "ac95753c56fe638c105cb2b32fa3fd3f44d34874d86285bc569ad80038e56805",
+      "bytes": 41632
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-a1/g0003-oracle.json": {
+      "sha256": "c2d71400ce86a5f49693d9bfc4fe34f1bf3a1054703500d58e265f3dadc896f7",
+      "bytes": 42154
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-a1/g0004-oracle.json": {
+      "sha256": "f3924e42f2bb29f2ddcb0ec22e523ab64c9f5a81d706d4a4ed887b2472ff3eb7",
+      "bytes": 42717
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-a1/g0005-oracle.json": {
+      "sha256": "65aaeea1884370c7e59cb4d25071bdaa61c704799058328072029d6b6c191969",
+      "bytes": 43280
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/final-unit.json": {
+      "sha256": "737301d207f03cd8a6cf02538e3ddf3f3c015b824bd725cb19f50946afbb23e3",
+      "bytes": 9409
+    },
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/terminal-memory.json": {
+      "sha256": "c23013b2a8bfcc0d8107eb144c729dea028786fe2fb4de2eb9b595fa463c0cc7",
+      "bytes": 599
+    }
+  },
+  "auditor_sha256": "97772cbedafba5929631b5e5955eb0c7d247b4e0a8ae236ac88dfbd73687da3a"
+}

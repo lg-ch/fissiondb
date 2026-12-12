@@ -1,0 +1,16 @@
+{
+  "status": "prepared_not_applied",
+  "native_library_sha256": "b563bc9255c2ae755280beb7cebc60bdb9947b68693df172dda90b477fae9139",
+  "files": [
+    {
+      "path": "scripts/fissiondb/anchors.py",
+      "before_sha256": "a4ff413eb7477d026e00afbdf334663bef3ce436d645db6626f0f77d95b23d54",
+      "after_sha256": "0a86d3c66f915f2ae5bcdff0ba127c833f640f14d59f1ce26e231542b35a6ff4"
+    },
+    {
+      "path": "scripts/serve_anchors.py",
+      "before_sha256": "38179e6391a99698f62111350780981ad68fe751596b8f61676a94452f677f58",
+      "after_sha256": "da44a7fc8e07665a1dfc8915ff48a413ab0e5858e4426a9f1858af0a2cf8fc94"
+    }
+  ]
+}

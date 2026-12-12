@@ -1,0 +1,230 @@
+{
+  "format": "fission-production-limitations-static-review-v1",
+  "created_utc": "2026-12-06T17:01:01.726539+00:00",
+  "scope": "Read-only static review of opt-in same-host deferred-generation prototype; suggestions are future work, not additions to the current measured trial.",
+  "measured_sources_edited": false,
+  "native_sources_edited": false,
+  "workloads_started": false,
+  "tests_started": false,
+  "claims": "No performance extrapolation, no 1B qualification, no causal claim from source inspection. Current bounded trial conclusions must come from its separate audit.",
+  "findings": [
+    {
+      "priority": 1,
+      "id": "restart_service_from_current",
+      "limitation": "Durable CURRENT publication exists, but reader startup insists on generation 1 and exclusive creation of trace files; the trial runner refuses an existing writer directory. End-to-end service restart is not implemented.",
+      "evidence": [
+        {
+          "path": "work/fission-delayed-publication-113m-20261206/reader.py",
+          "line": 115
+        },
+        {
+          "path": "work/fission-delayed-publication-113m-20261206/run_v2.py",
+          "line": 46
+        },
+        {
+          "path": "work/fission-delayed-publication-113m-20261206/test_protocol.py",
+          "line": 47
+        }
+      ],
+      "next_step": "Recover the validated current manifest/bank, reconcile offer and close ACKs, preserve interrupted banks, resume publication serial and ingestion offset.",
+      "required_validation": "Actual writer/reader service SIGKILL and restart before and after CURRENT replacement, without double applying acknowledged operations; measure unavailable interval."
+    },
+    {
+      "priority": 2,
+      "id": "bounded_logical_state_and_idempotency",
+      "limitation": "Every reader replays the complete logical journal and rewrites live.rows. Every idempotency receipt is retained as a heap Request in writer and reader handles, using a fixed bucket count. Memory and opening work grow with live history.",
+      "evidence": [
+        {
+          "path": "src/anchor_live.c",
+          "line": 24
+        },
+        {
+          "path": "src/anchor_live.c",
+          "line": 173
+        },
+        {
+          "path": "src/anchor_live.c",
+          "line": 339
+        }
+      ],
+      "next_step": "Persist coherent logical state/derived rows plus an indexed on-disk idempotency store, with bounded journal-tail replay and a defined retention contract.",
+      "required_validation": "Large accumulated live history and churn, two simultaneous reader generations plus writer under the total cgroup budget; exact CRUD and retry semantics after restart."
+    },
+    {
+      "priority": 3,
+      "id": "export_and_open_scan_cost",
+      "limitation": "Export verifies the old bank journal/code/state and compares the entire source code arena; comparison and payload publication occur while holding writer locks. Reader opening again checks complete payload checksums and validates active codes. Incremental bytes copied do not mean incremental bytes read.",
+      "evidence": [
+        {
+          "path": "experiments/deferred_generation/export.inc",
+          "line": 91
+        },
+        {
+          "path": "experiments/deferred_generation/export.inc",
+          "line": 99
+        },
+        {
+          "path": "experiments/deferred_generation/export.inc",
+          "line": 126
+        },
+        {
+          "path": "experiments/deferred_generation/open.inc",
+          "line": 44
+        },
+        {
+          "path": "src/anchor_live_fission.inc",
+          "line": 222
+        }
+      ],
+      "next_step": "Use immutable segments or durable dirty-block/version tracking with safe snapshot ownership and verifiable incremental receipts, bounding writer pause.",
+      "required_validation": "Publication and opening work against increasing live history, including source compaction, corruption, interruption and concurrent ingestion."
+    },
+    {
+      "priority": 4,
+      "id": "storage_and_consolidation",
+      "limitation": "Writer and two banks each hold mutable live journals, derived vectors and codes. Checkpoint enables retired arena run reuse but does not reduce its high-water size. Existing compaction retains idempotency receipts, rebuilds Fission and forces full bank journal refresh.",
+      "evidence": [
+        {
+          "path": "src/anchor_live_fission_slots.inc",
+          "line": 1
+        },
+        {
+          "path": "src/anchor_live_fission.inc",
+          "line": 204
+        },
+        {
+          "path": "src/anchor_live.c",
+          "line": 693
+        },
+        {
+          "path": "src/anchor_live.c",
+          "line": 720
+        },
+        {
+          "path": "experiments/deferred_generation/export.inc",
+          "line": 110
+        }
+      ],
+      "next_step": "Define storage admission, consolidation, retained receipts and failed-bank retention, including safe background integration of live vectors into an immutable base.",
+      "required_validation": "Long-running inserts plus repeated updates/deletes and crash-safe consolidation while accounting for transient disk reserve and query/freshness effects."
+    },
+    {
+      "priority": 5,
+      "id": "durable_external_arrival_queue",
+      "limitation": "Arrivals are a deterministic virtual schedule backed by immutable source vectors. There is no durable external queue for accepted but not yet indexed events; native ACK denotes indexing and durability, with visibility later.",
+      "evidence": [
+        {
+          "path": "work/fission-delayed-publication-113m-20261206/run_v2.py",
+          "line": 277
+        },
+        {
+          "path": "work/fission-delayed-publication-113m-20261206/setup_v2.py",
+          "line": 44
+        }
+      ],
+      "next_step": "Implement durable acceptance and consumer offsets, retry identity, backpressure and queue capacity. Keep accepted, indexed and visible boundaries distinct.",
+      "required_validation": "Ingress accepted just before crashes, retries after uncertain ACK, backlog recovery and saturation/freshness behavior without loss or duplicate logical operations."
+    },
+    {
+      "priority": 6,
+      "id": "startup_graph_rebuild",
+      "limitation": "Writer graph preparation constructs the frozen routing graph in memory on each open and occurs before the offered clock in this trial. Reader generation opening skips this graph.",
+      "evidence": [
+        {
+          "path": "experiments/frozen_ingest_graph/engine.inc",
+          "line": 37
+        },
+        {
+          "path": "work/fission-delayed-publication-113m-20261206/run_v2.py",
+          "line": 266
+        },
+        {
+          "path": "work/fission-delayed-publication-113m-20261206/reader.py",
+          "line": 85
+        }
+      ],
+      "next_step": "Persist and validate the graph against immutable index identity/profile, or explicitly budget its rebuild and resulting intake backlog.",
+      "required_validation": "Cold startup and writer restart catch-up, including corrupted/stale graph rejection and total startup memory."
+    },
+    {
+      "priority": 7,
+      "id": "bank_immutability_and_reader_fanout",
+      "limitation": "Sealed journal/codes/state stay unchanged, but opening a bank truncates and rebuilds non-authoritative live.rows and acquires exclusive directory/journal locks. It is not a generally read-only directory or a shared bank for multiple independent reader processes.",
+      "evidence": [
+        {
+          "path": "src/anchor_live.c",
+          "line": 307
+        },
+        {
+          "path": "src/anchor_live.c",
+          "line": 339
+        }
+      ],
+      "next_step": "Separate reader scratch from immutable generation files or publish validated derived rows, then define generation pinning and shared-reader lifetime rules.",
+      "required_validation": "Multiple readers opening the same generation, crashes during derived-state construction and safe reuse only after all readers release it."
+    },
+    {
+      "priority": 8,
+      "id": "same_host_fault_domain",
+      "limitation": "Both banks and writer share one host/filesystem, and base tags are hardlinked. The prototype provides generation isolation, not independent-machine replication or a transferable snapshot format.",
+      "evidence": [
+        {
+          "path": "experiments/deferred_generation/export.inc",
+          "line": 40
+        },
+        {
+          "path": "experiments/deferred_generation/README.md",
+          "line": 15
+        }
+      ],
+      "next_step": "If a remote replica is required, define content-addressed transfer/resume, destination identity rebinding and independent durability/activation.",
+      "required_validation": "Network interruption and host loss plus verified remote activation; do not infer availability from local process isolation."
+    }
+  ],
+  "evidence_file_receipts": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/deferred_generation/README.md",
+      "sha256": "ef767362de41ea016327c4f9cb0277203ee4cee2ca8bd7ea313711d6580fce2e"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/deferred_generation/export.inc",
+      "sha256": "34fff78468183a3fd1c2eaada0f95e4a9bfebe3bd34514d7eeb6f054814ce4de"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/deferred_generation/open.inc",
+      "sha256": "26cf9e0eb3de8bfea6aa7af9522e5ab7dae883efa0617fb2a9d36f324009e5e0"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/frozen_ingest_graph/engine.inc",
+      "sha256": "9affb749fda9572e9a73acb9136a621d713cf75d5c758a683c42b9d77b9a7248"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live.c",
+      "sha256": "e05263e8930aa56e51936c34b062d207c05e7743b38174f38a18924a8a6aba43"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission.inc",
+      "sha256": "4a768daab9f3c5c1fbafb713da52a40586b377fde66fc724c82bda6085e4cb20"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_slots.inc",
+      "sha256": "c6fa962cd5e1f20f0e78166b93d576d05b06ea3b23f02f037d713c955b56d2f0"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/reader.py",
+      "sha256": "2aafca3d2230b03c5417e0db197099a3ab1d4b9fb1e18f4b249d4bb1336b7525"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/run_v2.py",
+      "sha256": "29243b0aac81902187054c6e9929a8f04107b0eb5d7c329be961a0a37ab9e907"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/setup_v2.py",
+      "sha256": "4142bafe827f4f1680091094c17a8b4f1b43ec3dc69cfbc837945a8441c27f75"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/test_protocol.py",
+      "sha256": "06ca9204b054639cba8dbbaae9b9f06995ba87c1ab81892b0537e5b0f482f3b2"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "unit": "production-deep1b-nvme-campaign-20261211-a5.service",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=production-deep1b-nvme-campaign-20261211-a5.service",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=1000000000",
+    "--property=MemorySwapMax=0",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/campaign-a1.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/campaign-a1.log",
+    "--setenv=PYTHONUNBUFFERED=1",
+    "--setenv=OMP_NUM_THREADS=1",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/campaign.py",
+    "run",
+    "--proof",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/preparation-a1",
+    "--output",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/campaign-a1",
+    "--unit-prefix",
+    "fission-deep1b-nvme-20261211-a5"
+  ],
+  "started_ns": 1796973880246201113
+}

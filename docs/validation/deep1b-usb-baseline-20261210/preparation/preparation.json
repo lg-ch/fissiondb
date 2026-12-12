@@ -1,0 +1,163 @@
+{
+  "status": "complete",
+  "scope": "Real DEEP1B96d capacity simulation, distinct from semantic113M1024d; no live-ingestion or multi-client capacity claim",
+  "count": 1000000000,
+  "dimensions": 96,
+  "base": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+  "index": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2",
+  "residual": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2",
+  "live": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live",
+  "base_identity": {
+    "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+    "device": 2050,
+    "inode": 20774939,
+    "size": 192000000008,
+    "mtime_ns": 1796588074041270894,
+    "ctime_ns": 1796588074041270894
+  },
+  "query_source_identity": {
+    "path": "/media/chatelet/mangrove/datasets/deep1b/query.10K.fbin",
+    "device": 2050,
+    "inode": 108594358,
+    "size": 3840008,
+    "mtime_ns": 1619872729000000000,
+    "ctime_ns": 1781382202260152735
+  },
+  "metadata": {
+    "status": "complete",
+    "output": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/base-tags.bin",
+    "output_identity": {
+      "device": 2050,
+      "inode": 20775009,
+      "size": 4436576200,
+      "mtime_ns": 1796598885687368496,
+      "ctime_ns": 1796598889319405489
+    },
+    "base_n": 1000000000,
+    "fingerprint": 12017185102432101010,
+    "source_sha256": {
+      "category": "1f4c953b082cb036374af25676c2bcba87a43053060659977d6605c5090a57c6",
+      "dates": "c72c3f28517fa072b5626fc57da5225ab27ef7bb7d518ec0e5fcff667e7e32e3",
+      "presence": "5d40d3530cc7ef7bb54ef70f2b3a16413b2020789495e60dceab0e576d3ba7fc"
+    },
+    "sources_unchanged": true,
+    "sha256": "ddbd62544403a95a13724d0e72265ac4774819daa0eefb68ccf76d538c972a20",
+    "code_sha256": {
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/build_base_tags.py": "87f7c2c33618753c3f23bd90877e33daf0163606f60d285e42bdc63482798765",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_ordered.py": "926794a0600b7fc802155f0b18c9904cfca07c81b47f688653d221e975c4cb8b",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+    },
+    "code_unchanged": true,
+    "grouped_ids": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/metadata-proof/date-group-ids.u32",
+    "grouped_bytes": 3636363636,
+    "distinct_dates": 365,
+    "present_documents": 909090909,
+    "category_field": "bench_group2",
+    "category_names": [
+      "g0",
+      "g1"
+    ],
+    "date_field": "published_at",
+    "seconds": 179.86944928500452,
+    "memory_after": {
+      "maxrss_bytes": 3959640064,
+      "memory.max": "8000000000",
+      "memory.peak": "7002095616",
+      "memory.current": "1238499328",
+      "memory.events": "low 0\nhigh 1985\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0"
+    },
+    "disk_admission": [
+      {
+        "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live",
+        "free_bytes": 3439896375296,
+        "required_bytes_bound": 384136135120,
+        "reserve_bytes": 50000000000,
+        "admitted": true
+      }
+    ],
+    "entries": 3691,
+    "unique_payloads": 402,
+    "date_groups": 399,
+    "index_bytes": 1033480,
+    "payload_bytes": 4435542640,
+    "file_bytes": 4436576200,
+    "header_xxh64": 6794705663340687858,
+    "index_xxh64": 8028410752495777285
+  },
+  "metadata_source_sha256": {
+    "category.u32": "1f4c953b082cb036374af25676c2bcba87a43053060659977d6605c5090a57c6",
+    "date.i64": "c72c3f28517fa072b5626fc57da5225ab27ef7bb7d518ec0e5fcff667e7e32e3",
+    "present.u8": "5d40d3530cc7ef7bb54ef70f2b3a16413b2020789495e60dceab0e576d3ba7fc"
+  },
+  "oracle": {
+    "status": "complete",
+    "documents": 1000000000,
+    "queries": 128,
+    "precision": "float64",
+    "metric": "cosine of served FP16 rows",
+    "filtered": true,
+    "algorithm": "filtered-bucket-fp64-v1",
+    "top_k": 10,
+    "elapsed_seconds": 1904.5624172069947,
+    "scored_pairs": 12234121955,
+    "dense_pairs": 128000000000,
+    "scored_pair_fraction": 0.0955790777734375,
+    "rescored_candidates": 911572673,
+    "buckets": 211,
+    "roundoff_guard": 9.237055564881302e-14,
+    "final_rescore_max_abs_delta": 0.0,
+    "memory": {
+      "rss_peak_bytes": 3959640064,
+      "memory.max": 8000000000,
+      "memory.peak": 7002095616,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.events": {
+        "low": 0,
+        "high": 6677,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "contract_sha256": "e5ac77e37eba006aa48d6315cd84569df9099ddeb2d52b5b0e8d24ba61bd196b",
+    "source_identity": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+      "device": 2050,
+      "inode": 20774939,
+      "size": 192000000008,
+      "mtime_ns": 1796588074041270894,
+      "ctime_ns": 1796588074041270894
+    },
+    "artifact_sha256": "63114d5ef2c7fd7f31c4b08b609acb477d5c98b584d3685eb5168ee93b9e4312",
+    "resumed_from": 0
+  },
+  "oracle_copy": {
+    "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/oracle-filtered/truth.npz",
+    "destination": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1/truth.npz",
+    "sha256": "63114d5ef2c7fd7f31c4b08b609acb477d5c98b584d3685eb5168ee93b9e4312",
+    "copied_explicitly": true
+  },
+  "protocol_sha256": "a3fca449305ee92649382e29735490a6fbd4af87635ff34f3e43f3128d288884",
+  "metadata_ready_sha256": "5af03b086c57d14105f04216a939c406888e1aed9ec2bfbfe0fcbe59dfac29ef",
+  "elapsed_this_invocation_seconds": 2214.237670760005,
+  "memory": {
+    "rss_peak_bytes": 3959640064,
+    "memory.max": 8000000000,
+    "memory.peak": 7002095616,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 6678,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

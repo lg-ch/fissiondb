@@ -1,0 +1,655 @@
+{
+  "validation_queries": 64,
+  "warmup_queries": 16,
+  "recall": 0.9859375,
+  "served_ms": {
+    "count": 64,
+    "median": 910.2777155057993,
+    "p95": 1495.4125490039587,
+    "maximum": 1601.006638025865
+  },
+  "open_seconds": 0.3781014980049804,
+  "pre_open_eviction_seconds": 1.818454108957667,
+  "cache_regime": "16 fixed warmups, then retained validation",
+  "closed_loop": {
+    "requests": 64,
+    "elapsed_seconds": 59.22526872297749,
+    "qps": 1.0806198330539625,
+    "includes": "Sequential searches, diagnostics, parity/filter checks, JSON/flush/fsync",
+    "excludes": "Eviction, opening, context creation, warmups, score audit and closure"
+  },
+  "mask_build_ms": {
+    "count": 64,
+    "median": 8.788234,
+    "p95": 20.565846,
+    "maximum": 21.026895
+  },
+  "filter_profile": {
+    "total_filter_ns": {
+      "count": 64,
+      "median": 668941069.0,
+      "p95": 1235039689.0,
+      "maximum": 1375207314.0
+    },
+    "base_payload_requests": {
+      "count": 64,
+      "median": 19.0,
+      "p95": 29.0,
+      "maximum": 29.0
+    },
+    "base_payload_reads": {
+      "count": 64,
+      "median": 19.0,
+      "p95": 29.0,
+      "maximum": 29.0
+    },
+    "base_payload_bytes": {
+      "count": 64,
+      "median": 425651097.0,
+      "p95": 1025179664.0,
+      "maximum": 1025179688.0
+    },
+    "base_read_ns": {
+      "count": 64,
+      "median": 162620262.5,
+      "p95": 394631180.0,
+      "maximum": 564486722.0
+    },
+    "base_integrity_ns": {
+      "count": 64,
+      "median": 19781995.0,
+      "p95": 48046692.0,
+      "maximum": 48220688.0
+    },
+    "base_decode_ns": {
+      "count": 64,
+      "median": 49331256.0,
+      "p95": 108705009.0,
+      "maximum": 118560356.0
+    },
+    "base_union_ns": {
+      "count": 64,
+      "median": 331524815.0,
+      "p95": 523897306.0,
+      "maximum": 579000382.0
+    },
+    "metadata_exclude_ns": {
+      "count": 64,
+      "median": 640.0,
+      "p95": 864.0,
+      "maximum": 1008.0
+    },
+    "live_union_ns": {
+      "count": 64,
+      "median": 0.0,
+      "p95": 0.0,
+      "maximum": 0.0
+    },
+    "group_intersection_ns": {
+      "count": 64,
+      "median": 10365993.5,
+      "p95": 74310755.0,
+      "maximum": 74539295.0
+    },
+    "alias_skips": {
+      "count": 64,
+      "median": 0.0,
+      "p95": 0.0,
+      "maximum": 0.0
+    },
+    "dedup_peak_bytes": {
+      "count": 64,
+      "median": 840.0,
+      "p95": 1080.0,
+      "maximum": 1320.0
+    },
+    "dedup_fallback_groups": {
+      "count": 64,
+      "median": 0.0,
+      "p95": 0.0,
+      "maximum": 0.0
+    },
+    "mask_export_ns": {
+      "count": 64,
+      "median": 8787842.0,
+      "p95": 20565430.0,
+      "maximum": 21026624.0
+    },
+    "override_clear_ns": {
+      "count": 64,
+      "median": 408.0,
+      "p95": 640.0,
+      "maximum": 752.0
+    },
+    "mask_selected_before_overrides": {
+      "count": 64,
+      "median": 74719799.5,
+      "p95": 224159411.0,
+      "maximum": 224159432.0
+    },
+    "mask_overrides_removed": {
+      "count": 64,
+      "median": 0.0,
+      "p95": 0.0,
+      "maximum": 0.0
+    },
+    "mask_containers_exported": {
+      "count": 64,
+      "median": 15259.0,
+      "p95": 15259.0,
+      "maximum": 15259.0
+    }
+  },
+  "filter_cache": null,
+  "validation_filter_novelty": {
+    "first_occurrence": {
+      "count": 62,
+      "served_ms": {
+        "count": 62,
+        "median": 914.2176235036459,
+        "p95": 1495.4125490039587,
+        "maximum": 1601.006638025865
+      },
+      "filter_profile": {
+        "total_filter_ns": {
+          "count": 62,
+          "median": 668941069.0,
+          "p95": 1235039689.0,
+          "maximum": 1375207314.0
+        },
+        "base_payload_requests": {
+          "count": 62,
+          "median": 19.0,
+          "p95": 29.0,
+          "maximum": 29.0
+        },
+        "base_payload_reads": {
+          "count": 62,
+          "median": 19.0,
+          "p95": 29.0,
+          "maximum": 29.0
+        },
+        "base_payload_bytes": {
+          "count": 62,
+          "median": 425651097.0,
+          "p95": 1025179664.0,
+          "maximum": 1025179688.0
+        },
+        "base_read_ns": {
+          "count": 62,
+          "median": 162620262.5,
+          "p95": 394631180.0,
+          "maximum": 564486722.0
+        },
+        "base_integrity_ns": {
+          "count": 62,
+          "median": 19781995.0,
+          "p95": 48046692.0,
+          "maximum": 48220688.0
+        },
+        "base_decode_ns": {
+          "count": 62,
+          "median": 49331256.0,
+          "p95": 108705009.0,
+          "maximum": 118560356.0
+        },
+        "base_union_ns": {
+          "count": 62,
+          "median": 338247097.5,
+          "p95": 523897306.0,
+          "maximum": 579000382.0
+        },
+        "metadata_exclude_ns": {
+          "count": 62,
+          "median": 640.0,
+          "p95": 864.0,
+          "maximum": 1008.0
+        },
+        "live_union_ns": {
+          "count": 62,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "group_intersection_ns": {
+          "count": 62,
+          "median": 10365993.5,
+          "p95": 74310755.0,
+          "maximum": 74539295.0
+        },
+        "alias_skips": {
+          "count": 62,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "dedup_peak_bytes": {
+          "count": 62,
+          "median": 840.0,
+          "p95": 1080.0,
+          "maximum": 1320.0
+        },
+        "dedup_fallback_groups": {
+          "count": 62,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_export_ns": {
+          "count": 62,
+          "median": 8794089.5,
+          "p95": 20565430.0,
+          "maximum": 21026624.0
+        },
+        "override_clear_ns": {
+          "count": 62,
+          "median": 408.0,
+          "p95": 640.0,
+          "maximum": 752.0
+        },
+        "mask_selected_before_overrides": {
+          "count": 62,
+          "median": 74719799.5,
+          "p95": 224159411.0,
+          "maximum": 224159432.0
+        },
+        "mask_overrides_removed": {
+          "count": 62,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_containers_exported": {
+          "count": 62,
+          "median": 15259.0,
+          "p95": 15259.0,
+          "maximum": 15259.0
+        }
+      },
+      "filter_cache": null
+    },
+    "repeated_predicate": {
+      "count": 2,
+      "served_ms": {
+        "count": 2,
+        "median": 585.643283528043,
+        "p95": 848.5182730364613,
+        "maximum": 848.5182730364613
+      },
+      "filter_profile": {
+        "total_filter_ns": {
+          "count": 2,
+          "median": 426880896.0,
+          "p95": 690727095.0,
+          "maximum": 690727095.0
+        },
+        "base_payload_requests": {
+          "count": 2,
+          "median": 14.5,
+          "p95": 21.0,
+          "maximum": 21.0
+        },
+        "base_payload_reads": {
+          "count": 2,
+          "median": 14.5,
+          "p95": 21.0,
+          "maximum": 21.0
+        },
+        "base_payload_bytes": {
+          "count": 2,
+          "median": 368365923.0,
+          "p95": 575884242.0,
+          "maximum": 575884242.0
+        },
+        "base_read_ns": {
+          "count": 2,
+          "median": 118207636.5,
+          "p95": 189878558.0,
+          "maximum": 189878558.0
+        },
+        "base_integrity_ns": {
+          "count": 2,
+          "median": 17050780.0,
+          "p95": 26566057.0,
+          "maximum": 26566057.0
+        },
+        "base_decode_ns": {
+          "count": 2,
+          "median": 36434493.0,
+          "p95": 59858417.0,
+          "maximum": 59858417.0
+        },
+        "base_union_ns": {
+          "count": 2,
+          "median": 181627573.5,
+          "p95": 303535067.0,
+          "maximum": 303535067.0
+        },
+        "metadata_exclude_ns": {
+          "count": 2,
+          "median": 656.0,
+          "p95": 768.0,
+          "maximum": 768.0
+        },
+        "live_union_ns": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "group_intersection_ns": {
+          "count": 2,
+          "median": 10148613.0,
+          "p95": 11682477.0,
+          "maximum": 11682477.0
+        },
+        "alias_skips": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "dedup_peak_bytes": {
+          "count": 2,
+          "median": 780.0,
+          "p95": 840.0,
+          "maximum": 840.0
+        },
+        "dedup_fallback_groups": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_export_ns": {
+          "count": 2,
+          "median": 8455455.0,
+          "p95": 8761866.0,
+          "maximum": 8761866.0
+        },
+        "override_clear_ns": {
+          "count": 2,
+          "median": 472.0,
+          "p95": 560.0,
+          "maximum": 560.0
+        },
+        "mask_selected_before_overrides": {
+          "count": 2,
+          "median": 60398507.5,
+          "p95": 112079708.0,
+          "maximum": 112079708.0
+        },
+        "mask_overrides_removed": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_containers_exported": {
+          "count": 2,
+          "median": 15259.0,
+          "p95": 15259.0,
+          "maximum": 15259.0
+        }
+      },
+      "filter_cache": null
+    }
+  },
+  "all_phase_filter_novelty": {
+    "first_occurrence": {
+      "count": 78,
+      "served_ms": {
+        "count": 78,
+        "median": 920.6475174869411,
+        "p95": 1584.2468900373206,
+        "maximum": 1745.469061017502
+      },
+      "filter_profile": {
+        "total_filter_ns": {
+          "count": 78,
+          "median": 673274041.5,
+          "p95": 1319689886.0,
+          "maximum": 1579661446.0
+        },
+        "base_payload_requests": {
+          "count": 78,
+          "median": 19.0,
+          "p95": 29.0,
+          "maximum": 29.0
+        },
+        "base_payload_reads": {
+          "count": 78,
+          "median": 19.0,
+          "p95": 29.0,
+          "maximum": 29.0
+        },
+        "base_payload_bytes": {
+          "count": 78,
+          "median": 425651097.0,
+          "p95": 1025179682.0,
+          "maximum": 1025179704.0
+        },
+        "base_read_ns": {
+          "count": 78,
+          "median": 185067322.5,
+          "p95": 414545885.0,
+          "maximum": 819825831.0
+        },
+        "base_integrity_ns": {
+          "count": 78,
+          "median": 19746484.5,
+          "p95": 48046692.0,
+          "maximum": 48220688.0
+        },
+        "base_decode_ns": {
+          "count": 78,
+          "median": 52982768.0,
+          "p95": 111994977.0,
+          "maximum": 152979604.0
+        },
+        "base_union_ns": {
+          "count": 78,
+          "median": 331199972.0,
+          "p95": 523897306.0,
+          "maximum": 579000382.0
+        },
+        "metadata_exclude_ns": {
+          "count": 78,
+          "median": 672.0,
+          "p95": 928.0,
+          "maximum": 1008.0
+        },
+        "live_union_ns": {
+          "count": 78,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "group_intersection_ns": {
+          "count": 78,
+          "median": 11272596.0,
+          "p95": 74482112.0,
+          "maximum": 74651933.0
+        },
+        "alias_skips": {
+          "count": 78,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "dedup_peak_bytes": {
+          "count": 78,
+          "median": 840.0,
+          "p95": 1080.0,
+          "maximum": 1320.0
+        },
+        "dedup_fallback_groups": {
+          "count": 78,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_export_ns": {
+          "count": 78,
+          "median": 8794089.5,
+          "p95": 20697620.0,
+          "maximum": 48827719.0
+        },
+        "override_clear_ns": {
+          "count": 78,
+          "median": 400.0,
+          "p95": 672.0,
+          "maximum": 752.0
+        },
+        "mask_selected_before_overrides": {
+          "count": 78,
+          "median": 74719799.5,
+          "p95": 224159414.0,
+          "maximum": 224159432.0
+        },
+        "mask_overrides_removed": {
+          "count": 78,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_containers_exported": {
+          "count": 78,
+          "median": 15259.0,
+          "p95": 15259.0,
+          "maximum": 15259.0
+        }
+      },
+      "filter_cache": null
+    },
+    "repeated_predicate": {
+      "count": 2,
+      "served_ms": {
+        "count": 2,
+        "median": 585.643283528043,
+        "p95": 848.5182730364613,
+        "maximum": 848.5182730364613
+      },
+      "filter_profile": {
+        "total_filter_ns": {
+          "count": 2,
+          "median": 426880896.0,
+          "p95": 690727095.0,
+          "maximum": 690727095.0
+        },
+        "base_payload_requests": {
+          "count": 2,
+          "median": 14.5,
+          "p95": 21.0,
+          "maximum": 21.0
+        },
+        "base_payload_reads": {
+          "count": 2,
+          "median": 14.5,
+          "p95": 21.0,
+          "maximum": 21.0
+        },
+        "base_payload_bytes": {
+          "count": 2,
+          "median": 368365923.0,
+          "p95": 575884242.0,
+          "maximum": 575884242.0
+        },
+        "base_read_ns": {
+          "count": 2,
+          "median": 118207636.5,
+          "p95": 189878558.0,
+          "maximum": 189878558.0
+        },
+        "base_integrity_ns": {
+          "count": 2,
+          "median": 17050780.0,
+          "p95": 26566057.0,
+          "maximum": 26566057.0
+        },
+        "base_decode_ns": {
+          "count": 2,
+          "median": 36434493.0,
+          "p95": 59858417.0,
+          "maximum": 59858417.0
+        },
+        "base_union_ns": {
+          "count": 2,
+          "median": 181627573.5,
+          "p95": 303535067.0,
+          "maximum": 303535067.0
+        },
+        "metadata_exclude_ns": {
+          "count": 2,
+          "median": 656.0,
+          "p95": 768.0,
+          "maximum": 768.0
+        },
+        "live_union_ns": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "group_intersection_ns": {
+          "count": 2,
+          "median": 10148613.0,
+          "p95": 11682477.0,
+          "maximum": 11682477.0
+        },
+        "alias_skips": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "dedup_peak_bytes": {
+          "count": 2,
+          "median": 780.0,
+          "p95": 840.0,
+          "maximum": 840.0
+        },
+        "dedup_fallback_groups": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_export_ns": {
+          "count": 2,
+          "median": 8455455.0,
+          "p95": 8761866.0,
+          "maximum": 8761866.0
+        },
+        "override_clear_ns": {
+          "count": 2,
+          "median": 472.0,
+          "p95": 560.0,
+          "maximum": 560.0
+        },
+        "mask_selected_before_overrides": {
+          "count": 2,
+          "median": 60398507.5,
+          "p95": 112079708.0,
+          "maximum": 112079708.0
+        },
+        "mask_overrides_removed": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_containers_exported": {
+          "count": 2,
+          "median": 15259.0,
+          "p95": 15259.0,
+          "maximum": 15259.0
+        }
+      },
+      "filter_cache": null
+    }
+  },
+  "filter_novelty_note": "Actual canonical-predicate history; first predicate occurrence may share cached postings with earlier filters",
+  "recall_target_met": true,
+  "p95_target_met": false
+}

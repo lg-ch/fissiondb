@@ -1,0 +1,14 @@
+{
+  "time_ns": 1796585744658941725,
+  "reason": "Parent authorized stopping only observer so scalar pilot remains reference, SIMD steady follows only verified parity",
+  "observer_before": "MainPID=1218917\nId=production-scaleway-followup-20261206-a1.service\nActiveState=active\nSubState=running\nInvocationID=9ad8f2d26e9143219a44b055c5e8e44c\n",
+  "observer_after": "MainPID=0\nId=production-scaleway-followup-20261206-a1.service\nActiveState=inactive\nSubState=dead\nInvocationID=\n",
+  "worker_before": "MainPID=1218608\nId=fission-scaleway-delayed113m-pilot-a1-20261206.service\nActiveState=active\nSubState=running\nInvocationID=f620a664403b47e895d9705a80e742df\n",
+  "worker_after": "MainPID=1218608\nId=fission-scaleway-delayed113m-pilot-a1-20261206.service\nActiveState=active\nSubState=running\nInvocationID=f620a664403b47e895d9705a80e742df\n",
+  "observer_status": {
+    "time_ns": 1796585022860644759,
+    "phase": "measuring",
+    "run": "pilot-a1"
+  },
+  "worker_untouched": true
+}

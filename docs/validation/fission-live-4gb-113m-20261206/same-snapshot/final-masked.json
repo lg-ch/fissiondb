@@ -1,0 +1,17 @@
+{
+  "unit": "fission-live4gb113m-paired-masked-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "27328240bdf044a5a2fb1bb624a53c39"
+  }
+}

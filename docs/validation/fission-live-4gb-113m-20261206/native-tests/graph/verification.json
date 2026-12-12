@@ -1,0 +1,58 @@
+{
+  "created_utc": "2026-12-06T14:36:15.104856+00:00",
+  "status": "passed",
+  "distinct_tests_passed": 4,
+  "suite": "tests/test_frozen_ingest_graph.py",
+  "test_source_sha256": "d150836a98c90fd2e0531b0a4f748dd69e68f0c076d4962e67594bd133731d3f",
+  "runs": [
+    {
+      "command": "PYTHONPATH=scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m pytest -q tests/test_frozen_ingest_graph.py",
+      "when": "Before tied-anchor test was appended",
+      "environment": "host, outside sandbox to allow io_uring",
+      "exit_code": 0,
+      "result": "3 passed in 3.20s",
+      "log": "native-tests-host.log"
+    },
+    {
+      "command": "PYTHONPATH=scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m pytest -q tests/test_frozen_ingest_graph.py -k tied",
+      "environment": "sandbox; read-only routing diagnostic does not use io_uring",
+      "exit_code": 0,
+      "result": "1 passed, 3 deselected in 2.72s",
+      "log": "native-ties.log"
+    }
+  ],
+  "preserved_failure": {
+    "command": "Same full pytest command before host retry and before tied-anchor test",
+    "environment": "sandbox",
+    "exit_code": 1,
+    "result": "2 failed, 1 passed in 3.05s",
+    "reason": "Native search context creation denied because io_uring is unavailable in this sandbox. Same 3 tests pass outside sandbox. This is not a library correctness failure.",
+    "log": "sandbox-tests-failed.log"
+  },
+  "test_library": "O2 isolated shared library built by fixture with -DFISSIONDB_EXPERIMENTAL_FROZEN_ROUTING and separate router.c; production benchmark library is separately O3 built and recorded by parent",
+  "default_compile": {
+    "command": "cc -O2 -march=armv8.2-a+dotprod+fp16 -fPIC -Wall -Wextra -Werror -Wno-unused-parameter -Wno-misleading-indentation -std=c11 -fopenmp -shared -Wl,--no-undefined src/anchor.c src/anchor_live.c -lm -fopenmp -luring -lroaring -lxxhash -lpthread -lcurl -o /tmp/frozen-routing-default.so",
+    "exit_code": 0,
+    "sha256": "22ac5aa248f3cc0ab1d449b6850466adaba5fc4fef16465a112f55ed7affdfb2",
+    "experimental_frozen_symbols_present": false,
+    "log": "default-compile.log"
+  },
+  "files": {
+    "sandbox-tests-failed.log": {
+      "sha256": "63c3053426f913a24f5100efb626df1ad15b23f786d23c4924db84fcdd63c9aa",
+      "bytes": 9183
+    },
+    "native-tests-host.log": {
+      "sha256": "06ce66b5df3276bf15bd01ddf009c3d6e635fbf72b120413be68b3abc29bf4ac",
+      "bytes": 98
+    },
+    "native-ties.log": {
+      "sha256": "e7143f02ad0708cb60f5beebd66c95ef509805c42094d81f90b38b3cac2db293",
+      "bytes": 112
+    },
+    "default-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

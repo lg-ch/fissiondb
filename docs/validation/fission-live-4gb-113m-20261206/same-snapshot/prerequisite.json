@@ -1,0 +1,18 @@
+{
+  "unit": "fission-live4gb113m-controller-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "AllowedCPUs": "",
+    "MemoryMax": "500000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "7b7f70981f454663a94f2fc1756e998d"
+  },
+  "launch_sha256": "641f76dae884988c5e24727c4d5aa0975d60afa4e475014cf362d9fae04748ec"
+}

@@ -1,0 +1,17 @@
+{
+  "MainPID": "0",
+  "Result": "exit-code",
+  "ExecMainStartTimestamp": "Thu 2026-12-10 21:50:23 CET",
+  "ExecMainExitTimestamp": "Thu 2026-12-10 22:12:24 CET",
+  "ExecMainStatus": "1",
+  "MemoryPeak": "3999997952",
+  "CPUQuotaPerSecUSec": "1s",
+  "MemoryHigh": "infinity",
+  "MemoryMax": "4000000000",
+  "MemorySwapMax": "0",
+  "LoadState": "loaded",
+  "ActiveState": "failed",
+  "SubState": "failed",
+  "InvocationID": "2060f969bdeb454ea532c4b5dfa7c1fe",
+  "captured_ns": 1796937197936211231
+}

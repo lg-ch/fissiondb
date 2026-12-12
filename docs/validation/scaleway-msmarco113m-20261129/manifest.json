@@ -1,0 +1,78 @@
+{
+  "a/progress.json": {
+    "size": 1230,
+    "sha256": "af4c1a63faa5633c1d9f8980176f1967899fcb0e657c70ff1efc47eb03043944"
+  },
+  "a/queries.jsonl.gz": {
+    "size": 253025,
+    "sha256": "bd56010b0b3e3adeb73457d6b150b1e9667280047d896a7d7da0b7329b3d9e27"
+  },
+  "a/report.json": {
+    "size": 17887,
+    "sha256": "b6764941424b36dc00d34cf68dd8ff4a4ed6255444eb38a22ceb983b47555d51"
+  },
+  "b/progress.json": {
+    "size": 1230,
+    "sha256": "f2abe4da620d5436f2b84dd6e9642c12f5281ceede9e72a7e73b3f00ac39a562"
+  },
+  "b/queries.jsonl.gz": {
+    "size": 253035,
+    "sha256": "e9e2bc9b4f63dd04e90c6d4f474674098000750b223fe949173e5e1bafebad01"
+  },
+  "b/report.json": {
+    "size": 17846,
+    "sha256": "9b17e6398a55e9b8bcfda217ee7da6d1ecb2eab6b7a3211230e9a317a07a1a3a"
+  },
+  "bench_crossarch.py": {
+    "size": 21801,
+    "sha256": "4ab41b05cc3b02823fe800dd9ee05191a0fb39130f12473db54df0e742c18a83"
+  },
+  "campaign.log": {
+    "size": 560,
+    "sha256": "a8527b8dfe06d92a96feae3954eac0f4e4fa03b7061e48d69dee3b04cf9962ba"
+  },
+  "mdstat-after.txt": {
+    "size": 318,
+    "sha256": "5a6e6894505eb3daa78e25ed4b5b400b25cd4e36a4aae9e9389ed6be991dc54f"
+  },
+  "mdstat-before.txt": {
+    "size": 317,
+    "sha256": "3e0877a58fcf3f6a53c564da449d23dae0fe747cbdd693f529f08eb1d2dbb8fb"
+  },
+  "pass-a-service.log": {
+    "size": 12825,
+    "sha256": "7daf5eeb6978a870af59d2d240299124aebfd2548ca1501ab41c2606cb24c6f4"
+  },
+  "pass-b-service.log": {
+    "size": 12784,
+    "sha256": "9f39a0886bbbd3d16bc5f473c1829f002b096d485b90a65fcd119fe0d56872bb"
+  },
+  "resume-record.json": {
+    "size": 748,
+    "sha256": "3443a889ef3bd1f1174c6c96d6daa4fda84aee2f923fad4c485208e04bda028e"
+  },
+  "run-remote.sh": {
+    "size": 1858,
+    "sha256": "725c37fce43a9db0f253be4affa5bcd16149c423041159ccc22e29408c9e9705"
+  },
+  "summary.json": {
+    "size": 5207,
+    "sha256": "9026fb8b35202553595f9cb1ef93df93f987e495eab03ccf9c0e0edb8a02f114"
+  },
+  "transfer-manifest.json": {
+    "size": 1976,
+    "sha256": "8966c3bcc60a4154955581dce5523620336435cbe90324a1805577388860bc73"
+  },
+  "verification.log": {
+    "size": 201,
+    "sha256": "bf409c5b3692ca88dd3e7d8665c4d3f1c3b74367646ff5f5864f7aad0187c5f1"
+  },
+  "verified-and-rebound.json": {
+    "size": 1227,
+    "sha256": "520a622334017fd1dbd271d866fa695f2225ad5154d9d9d562286d8586b64dea"
+  },
+  "verify_rebind.py": {
+    "size": 1643,
+    "sha256": "2976f279417aa85297808167455fb285cbe9a40ece99607da09306cd9c88a238"
+  }
+}

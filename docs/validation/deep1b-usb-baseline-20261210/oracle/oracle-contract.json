@@ -1,0 +1,24 @@
+{
+  "version": "filtered-bucket-fp64-v1",
+  "source": {
+    "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+    "device": 2050,
+    "inode": 20774939,
+    "size": 192000000008,
+    "mtime_ns": 1796588074041270894,
+    "ctime_ns": 1796588074041270894
+  },
+  "count": 1000000000,
+  "dimensions": 96,
+  "queries": 128,
+  "top_k": 10,
+  "query_sha256": "622753cc83bcca33653994f8d540e4f6881c9b17554c047681fd0062b6d264d0",
+  "query_dtype": "float32",
+  "cases_sha256": "401db697926d81933e223eb22ed0cb2d54b919c34dbb42eba8873c2885315c08",
+  "chunk_rows": 32768,
+  "checkpoint_chunks": 32,
+  "numpy_version": "1.26.4",
+  "source_code_sha256": "733154b08a0d42e8b34737325879f9aea8f212a97c9972df27ad92b0616b8fdd",
+  "normalization": "float64 L2 normalization of served FP16 rows, identical einsum norm",
+  "scoring": "eligible-only GEMM, near-cutoff canonical np.einsum FP64 rescore, score descending then ID ascending"
+}

@@ -1,0 +1,35 @@
+{
+  "verified": true,
+  "database_before": {
+    "size": 277395464192,
+    "device": 66306,
+    "inode": 19173357,
+    "mtime_ns": 1796108900677102398,
+    "ctime_ns": 1796108900677102398
+  },
+  "database_after": {
+    "size": 277395464192,
+    "device": 66306,
+    "inode": 19173357,
+    "mtime_ns": 1796108900677102398,
+    "ctime_ns": 1796108900677102398
+  },
+  "bytes_read": 277395464192,
+  "sha256": "5b98c85d14e1367bc21d6839157b289ae0622c55fd41e9ff91b37cd0287619af",
+  "expected_sha256": "5b98c85d14e1367bc21d6839157b289ae0622c55fd41e9ff91b37cd0287619af",
+  "seconds": 336.6654989719391,
+  "memory_initial": {
+    "memory.max": "8000000000",
+    "memory.swap.max": "0",
+    "memory.peak": "6549504",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "memory_final": {
+    "memory.max": "8000000000",
+    "memory.swap.max": "0",
+    "memory.peak": "8000000000",
+    "memory.events": "low 0\nhigh 0\nmax 125499\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "completed_unix": 1796109293.9156346,
+  "read_only": true
+}

@@ -1,0 +1,19 @@
+{
+  "unit": "fission-live4gb113m-run2-graph-mask-ann-crud-20261206-a1.service",
+  "properties": {
+    "MainPID": "3432865",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 17:09:39 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-live4gb113m-run2-graph-mask-ann-crud-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "543aca71c0454533a015b055b2ac157d"
+  }
+}

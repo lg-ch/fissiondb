@@ -1,0 +1,11 @@
+{
+  "time_ns": 1796975232625785913,
+  "unit": "production-deep1b-nvme-prepare-20261211-a7.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "SubState": "exited",
+    "InvocationID": "67f7308cf2ac4bac93e8aec0da2e7ec0"
+  }
+}

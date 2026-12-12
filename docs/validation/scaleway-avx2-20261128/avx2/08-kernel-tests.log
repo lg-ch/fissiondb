@@ -1,0 +1,7 @@
+..s.........................sss                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_cpu_kernels.py:42: AVX-512BW unavailable on this runner; AVX2 tested separately
+SKIPPED [1] tests/test_cascade_kernel.py:271: opt-in CPU throughput check
+SKIPPED [1] tests/test_cascade_kernel.py:285: opt-in CPU throughput check
+SKIPPED [1] tests/test_cascade_kernel.py:299: opt-in CPU throughput check
+27 passed, 4 skipped in 13.50s

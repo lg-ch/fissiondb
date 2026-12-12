@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_filtering_bulk_export.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_frozen_filter_mask.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_base_tags_native.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_base_tags_delivery.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_anchor_ordered_base.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/test_fission_ordered_live.py"
+  ],
+  "started_ns": 1796973621393926240,
+  "library_sha256": "33fea6062cb5d3b907de01bcb0bf8b0e3cb1888d4183c9902d87f44f5f41a7e3",
+  "returncode": 0,
+  "finished_ns": 1796973636005236572,
+  "status": "pass"
+}

@@ -1148,6 +1148,9 @@ static double now_ms(void) {
 #include "anchor.h"
 #include "anchor_live.h"
 #include <xxhash.h>
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+#include "../experiments/filtered_residual_io/types.h"
+#endif
 struct AnchorIndex {
     AMeta meta;
     int a8_mode, bfd, basefd, residual_fd, residual_direct_fd;
@@ -1159,7 +1162,21 @@ struct AnchorIndex {
     char directory[1024];
     AnchorLive* live;
     unsigned contexts;
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    FilteredResidualIndex* filtered_ids;
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    pthread_mutex_t frozen_mutex;
+    int frozen_mutex_ready;
+    void *frozen_graph,*frozen_work;
+    float *frozen_scales;
+    uint32_t frozen_ef,frozen_degree,frozen_build_ef;
+    uint64_t frozen_stats[12];
+#endif
 };
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+#include "../experiments/frozen_ingest_graph/engine.inc"
+#endif
 struct AnchorQuery {
     const AnchorIndex* index;
     int nprobe, rerank, threads, ring_ok, failed, registered;
@@ -1168,11 +1185,26 @@ struct AnchorQuery {
     uint64_t policy_bytes;
     double policy_ms, policy_start, policy_observed_gap;
     const roaring_bitmap_t* allowed;
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+    uint64_t* frozen_filter_mask;
+    size_t frozen_filter_words;
+    int frozen_filter_active;
+    uint64_t frozen_filter_stats[9];
+    AnchorFilterProfile filter_profile;
+#endif
     int trace_n;
     uint32_t trace_ids[64];
     uint64_t trace_routed, trace_candidates;
     roaring_bitmap_t* trace_unique;
     uint64_t trace_entries;
+    uint64_t snapshot[4];
+    int snapshot_valid;
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+    uint64_t global_token, global_query_hash;
+    int global_ready, global_active, global_count, global_limit;
+    ScId* global_candidates;
+    float* global_inverse_norms;
+#endif
     uint32_t* merge_ids;
     float* merge_scores;
     uint64_t block_limit;
@@ -1188,12 +1220,18 @@ struct AnchorQuery {
     uint8_t *blk, *rows_all, *survivor_codes;
     uint8_t *res_buffer[2];
     size_t res_capacity;
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    FilteredResidualQuery filtered_ids;
+#endif
     int res_width, res_overlap, res_direct, res_live_direct;
     AnchorLiveIO live_io;
     double live_lock_wait_ms;
     uint64_t *boff, *blen, *read_off, *read_len;
     uint8_t** read_dst;
 };
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+#include "../experiments/frozen_filter_mask/engine.inc"
+#endif
 /* Offline diagnostic only. Bitsets count unique watched document IDs even
    when an index stores multiple assignments. Never use traced timings as
    production latency measurements. Live overlays are deliberately excluded. */
@@ -1251,6 +1289,15 @@ int anchor_query_live_stats(AnchorQuery*c,uint64_t out[8],double timings[5]){
 void anchor_index_close(AnchorIndex* idx) {
     if (!idx) return;
     anchor_live_close(idx->live);
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    if(idx->filtered_ids){FilteredResidualIndex*f=idx->filtered_ids;
+        if(f->fd>=0)close(f->fd);if(f->direct_fd>=0)close(f->direct_fd);
+        free(f->page_hashes);free(f);}
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    frozen_route_clear(idx);
+    if(idx->frozen_mutex_ready)pthread_mutex_destroy(&idx->frozen_mutex);
+#endif
     if (idx->residual_fd >= 0) close(idx->residual_fd);
     if (idx->residual_direct_fd >= 0) close(idx->residual_direct_fd);
     if (idx->bfd >= 0) close(idx->bfd);
@@ -1258,7 +1305,75 @@ void anchor_index_close(AnchorIndex* idx) {
     free(idx->A); free(idx->A8); free(idx->offs); free(idx->scale); free(idx->sgn); free(idx);
 }
 int anchor_index_dim(const AnchorIndex* idx) { return idx ? idx->meta.input_dim : 0; }
-uint64_t anchor_index_bytes(const AnchorIndex* idx) { return idx ? idx->bytes+anchor_live_code_cache_bytes(idx->live) : 0; }
+#ifdef FISSIONDB_EXPERIMENTAL_FILTER_POSTING_CACHE
+#ifndef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+#error Filter posting cache diagnostics require the frozen filter profile
+#endif
+int anchor_index_experimental_filter_cache(AnchorIndex*idx,uint64_t budget){
+    if(!idx||__atomic_load_n(&idx->contexts,__ATOMIC_SEQ_CST))return -1;
+    return anchor_live_filter_cache_configure(idx->live,budget);
+}
+int anchor_query_experimental_filter_cache_stats(AnchorQuery*ctx,uint64_t out[12]){
+    if(!ctx||!out||ctx->failed||!ctx->snapshot_valid||ctx->filter_profile.values[0]!=1)return -1;
+    memcpy(out,ctx->filter_profile.cache_values,sizeof(ctx->filter_profile.cache_values));
+    if(!out[0])anchor_live_filter_cache_state(ctx->index->live,out);
+    return 0;
+}
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_FILTER_FUSION
+#ifndef FISSIONDB_EXPERIMENTAL_FILTER_POSTING_CACHE
+#error Filter fusion requires immutable posting cache support
+#endif
+int anchor_query_experimental_filter_fusion_stats(AnchorQuery*ctx,uint64_t out[8]){
+    if(!ctx||!out||ctx->failed||!ctx->snapshot_valid||ctx->filter_profile.values[0]!=1)return -1;
+    memcpy(out,ctx->filter_profile.fusion_values,sizeof(ctx->filter_profile.fusion_values));
+    out[0]=1;out[1]=UINT64_C(256)*1024*1024;
+    return 0;
+}
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_ORDERED_RANK
+#ifndef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+#error Ordered rank diagnostics require the frozen filter profile
+#endif
+int anchor_index_experimental_ordered_rank(AnchorIndex*idx,const char*path,uint64_t limit){
+    if(!idx||__atomic_load_n(&idx->contexts,__ATOMIC_SEQ_CST))return -1;
+    return anchor_live_ordered_rank_configure(idx->live,path,limit);
+}
+int anchor_query_experimental_ordered_rank_stats(AnchorQuery*ctx,uint64_t out[12]){
+    if(!ctx||!out||ctx->failed||!ctx->snapshot_valid||ctx->filter_profile.values[0]!=1)return -1;
+    memcpy(out,ctx->filter_profile.rank_values,sizeof(ctx->filter_profile.rank_values));
+    anchor_live_ordered_rank_state(ctx->index->live,out);return 0;
+}
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_ORDERED_RANK_PARALLEL
+#ifndef FISSIONDB_EXPERIMENTAL_ORDERED_RANK
+#error Parallel ordered rank requires the ordered rank implementation
+#endif
+int anchor_index_experimental_ordered_rank_threads(AnchorIndex*idx,int threads){
+    if(!idx||__atomic_load_n(&idx->contexts,__ATOMIC_SEQ_CST))return -1;
+    return anchor_live_ordered_rank_threads_configure(idx->live,threads);
+}
+int anchor_index_experimental_ordered_rank_threads_get(AnchorIndex*idx){
+    return idx?anchor_live_ordered_rank_threads_get(idx->live):-1;
+}
+int anchor_query_experimental_ordered_rank_parallel_stats(AnchorQuery*ctx,uint64_t out[4]){
+    if(!ctx||!out||ctx->failed||!ctx->snapshot_valid||ctx->filter_profile.values[0]!=1)return -1;
+    memcpy(out,ctx->filter_profile.rank_parallel_values,sizeof(ctx->filter_profile.rank_parallel_values));
+    out[0]=1;int threads=anchor_live_ordered_rank_threads_get(ctx->index->live);
+    out[1]=threads>0?(uint64_t)threads:0;return 0;
+}
+#endif
+uint64_t anchor_index_bytes(const AnchorIndex* idx) {
+    if(!idx)return 0;
+    uint64_t bytes=idx->bytes+anchor_live_code_cache_bytes(idx->live)+anchor_live_base_tags_bytes(idx->live);
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    bytes+=__atomic_load_n(&idx->frozen_stats[8],__ATOMIC_RELAXED);
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    if(idx->filtered_ids)bytes+=sizeof(*idx->filtered_ids)+idx->filtered_ids->header[16]*8;
+#endif
+    return bytes;
+}
 static int anchor_load_file(const char* dir, const char* name, void* dst, size_t bytes) {
     char path[1024]; snprintf(path, sizeof(path), "%s/%s", dir, name);
     FILE* f = fopen(path, "rb");
@@ -1273,6 +1388,10 @@ AnchorIndex* anchor_index_open(const char* dir, const char* base_path, int a8_mo
     idx->bfd = idx->basefd = idx->residual_fd = idx->residual_direct_fd = -1; idx->a8_mode = !!a8_mode;
     if (snprintf(idx->directory,sizeof(idx->directory),"%s",dir)>=(int)sizeof(idx->directory)) { free(idx); return NULL; }
     FILE* f = NULL;
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    if(pthread_mutex_init(&idx->frozen_mutex,NULL))goto fail;
+    idx->frozen_mutex_ready=1;
+#endif
     if (meta_load(dir, &idx->meta)) goto fail;
     int dim = idx->meta.dim, K = idx->meta.K, cd = idx->meta.cdim;
     int bits = idx->meta.tqbits;
@@ -1366,6 +1485,11 @@ static int anchor_insert_impl(AnchorIndex* idx,const float* vector,const char* c
     if(!idx||!idx->live||!vector||!id)return -1;
     if(token){int found=anchor_live_lookup(idx->live,token,digest,id);if(found)return found==1?0:found;}
     int dim=idx->meta.dim,M=idx->meta.M,input_dim=idx->meta.input_dim;
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    (void)M;
+    frozen_route_add_stat(idx,0,1);frozen_route_add_stat(idx,1,1);
+    uint64_t normalize_started=frozen_route_now();
+#endif
     float* unit=malloc((size_t)dim*4);int8_t* q8=malloc(dim);
     if(!unit||!q8){free(unit);free(q8);return -1;}
     double norm=0;for(int d=0;d<input_dim;d++) {
@@ -1376,13 +1500,23 @@ static int anchor_insert_impl(AnchorIndex* idx,const float* vector,const char* c
     double magnitude=sqrt(norm);
     float mx=0;for(int d=0;d<dim;d++){unit[d]=d<input_dim?(float)(vector[d]/magnitude):0;if(fabsf(unit[d])>mx)mx=fabsf(unit[d]);}
     for(int d=0;d<dim;d++)q8[d]=(int8_t)lrintf(unit[d]*(127.f/(mx+1e-9f)));
-    uint32_t cells[4]={0};float scores[4]={-INFINITY,-INFINITY,-INFINITY,-INFINITY};
+    uint32_t cells[4]={0};
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    frozen_route_add_stat(idx,2,frozen_route_now()-normalize_started);
+    frozen_route_pick(idx,unit,q8,cells);
+    uint64_t append_started=frozen_route_now();
+#else
+    float scores[4]={-INFINITY,-INFINITY,-INFINITY,-INFINITY};
     for(int k=0;k<idx->meta.K;k++) {
         float score=idx->a8_mode?(float)doti8(q8,idx->A8+(size_t)k*dim,dim):dotf(unit,idx->A+(size_t)k*dim,dim);
         if(score>scores[M-1]){int j=M-1;while(j>0&&score>scores[j-1]){scores[j]=scores[j-1];cells[j]=cells[j-1];j--;}
             scores[j]=score;cells[j]=(uint32_t)k;}
     }
+#endif
     int rc=update?anchor_live_update(idx->live,*id,unit,cells,keys,nkeys):token?anchor_live_append_once(idx->live,unit,cells,keys,nkeys,token,digest,id):anchor_live_append(idx->live,unit,cells,keys,nkeys,id);
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    frozen_route_add_stat(idx,4,frozen_route_now()-append_started);
+#endif
     free(unit);free(q8);return rc;
 }
 int anchor_index_insert(AnchorIndex* idx,const float* v,const char* const* keys,int n,uint32_t* id) {
@@ -1398,25 +1532,43 @@ int anchor_index_insert_batch(AnchorIndex* idx,int n,const float* vectors,const 
     if(committed)*committed=0;
     if(!idx||!idx->live||n<1||n>256||!vectors||!ids||!committed)return -1;
     int dim=idx->meta.dim,M=idx->meta.M,input_dim=idx->meta.input_dim,rc=-1;
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    frozen_route_add_stat(idx,0,1);frozen_route_add_stat(idx,1,(uint64_t)n);
+#endif
     float* units=malloc((size_t)n*dim*4);int8_t* q8=malloc(dim);uint32_t* cells=malloc((size_t)n*M*4);
     if(!units||!q8||!cells)goto done;
     /* Route before taking the journal write lock, so queries continue during
        the expensive scan of all anchors. Only publication needs exclusivity. */
     for(int row=0;row<n;row++){
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+        uint64_t normalize_started=frozen_route_now();
+#endif
         const float* v=vectors+(size_t)row*input_dim;float* unit=units+(size_t)row*dim;
         double norm=0;for(int d=0;d<input_dim;d++){if(!isfinite(v[d]))goto done;norm+=(double)v[d]*v[d];}
         if(norm<=0)goto done;
         double magnitude=sqrt(norm);float mx=0;
         for(int d=0;d<dim;d++){unit[d]=d<input_dim?(float)(v[d]/magnitude):0;mx=fmaxf(mx,fabsf(unit[d]));}
         for(int d=0;d<dim;d++)q8[d]=(int8_t)lrintf(unit[d]*(127.f/(mx+1e-9f)));
-        float scores[4]={-INFINITY,-INFINITY,-INFINITY,-INFINITY};uint32_t* chosen=cells+(size_t)row*M;
+        uint32_t* chosen=cells+(size_t)row*M;
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+        frozen_route_add_stat(idx,2,frozen_route_now()-normalize_started);
+        frozen_route_pick(idx,unit,q8,chosen);
+#else
+        float scores[4]={-INFINITY,-INFINITY,-INFINITY,-INFINITY};
         for(int k=0;k<idx->meta.K;k++){
             float score=idx->a8_mode?(float)doti8(q8,idx->A8+(size_t)k*dim,dim):dotf(unit,idx->A+(size_t)k*dim,dim);
             if(score>scores[M-1]){int j=M-1;while(j>0&&score>scores[j-1]){scores[j]=scores[j-1];chosen[j]=chosen[j-1];j--;}
                 scores[j]=score;chosen[j]=(uint32_t)k;}
         }
+#endif
     }
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    uint64_t append_started=frozen_route_now();
+#endif
     rc=anchor_live_append_batch(idx->live,n,units,cells,keys,counts,tokens,digests,ids,committed);
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_ROUTING
+    frozen_route_add_stat(idx,4,frozen_route_now()-append_started);
+#endif
 done:
     free(units);free(q8);free(cells);return rc;
 }
@@ -1453,13 +1605,26 @@ int anchor_index_tag_keys(AnchorIndex* idx,char* out,int cap) {
     return idx&&idx->live?anchor_live_keys(idx->live,out,cap):-1;
 }
 
+int anchor_index_has_tag_prefix(AnchorIndex* idx,const char* prefix) {
+    return idx&&idx->live?anchor_live_has_tag_prefix(idx->live,prefix):-1;
+}
+
 void anchor_query_close(AnchorQuery* ctx) {
     if(ctx&&ctx->trace_unique)roaring_bitmap_free(ctx->trace_unique);
     if (!ctx) return;
     if(ctx->registered)__atomic_sub_fetch((unsigned*)&ctx->index->contexts,1,__ATOMIC_SEQ_CST);
     free(ctx->merge_ids);free(ctx->merge_scores);free(ctx->score_lut);
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+    free(ctx->global_candidates);free(ctx->global_inverse_norms);
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+    free(ctx->frozen_filter_mask);
+#endif
     /* Tear down the ring before releasing any possible in-flight IO buffers. */
     if (ctx->ring_ok) io_uring_queue_exit(&ctx->ring);
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    free(ctx->filtered_ids.ids);free(ctx->filtered_ids.pages);
+#endif
     s3_close(&ctx->s3);
     free(ctx->s3url); free(ctx->qn); free(ctx->qr); free(ctx->vf);
     free(ctx->input);free(ctx->res_buffer[0]);free(ctx->res_buffer[1]);
@@ -1512,6 +1677,9 @@ AnchorQuery* anchor_query_create(const AnchorIndex* idx, int np, int rr, int thr
         if(memory&&(owned>memory||scratch>memory-owned))goto fail;
         owned+=scratch;
     }
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+    frozen_filter_allocate(ctx,&owned,memory);
+#endif
     ctx->block_limit = memory ? memory-owned : SIZE_MAX;
     if (url) {
         ctx->s3url = strdup(url);
@@ -1590,6 +1758,10 @@ static int anchor_search_impl(AnchorQuery* ctx, const float* vector, int top_k,
         for (int d = 0; d < dim; d++) n2 += ctx->qn[d] * ctx->qn[d];
         float inv = 1.0f / (sqrtf(n2) + 1e-9f);
         for (int d = 0; d < dim; d++) ctx->qn[d] *= inv;
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+        if(ctx->global_active){nprobe=ctx->global_count;ctx->policy_used=nprobe;}
+        else {
+#endif
         for (int c = 0; c < nprobe; c++) ctx->cand[c] = (ScId){-2e9f, UINT32_MAX};
 
         {
@@ -1629,6 +1801,9 @@ static int anchor_search_impl(AnchorQuery* ctx, const float* vector, int top_k,
         }
 
         nprobe=anchor_adapt_probes(ctx);
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+        }
+#endif
         double T1 = now_ms();
         /* scoring TQ : rotation requete + int8, top-rerank */
         rot_seeded(ctx->qn, ctx->qr, idx->sgn, dim);
@@ -2052,8 +2227,22 @@ static int anchor_exact_filter(AnchorQuery* ctx,const float* vector,int top_k,ui
 int anchor_query_search_filtered(AnchorQuery* ctx,const float* vector,int top_k,
     const uint32_t* allowed_ids,int nallowed,const char* const* keys,const int* groups,int ngroups,
     uint32_t* ids,float* scores,AnchorStats* stats) {
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+    if(ctx)ctx->filter_profile.values[0]=0;
+#endif
     if(!ctx||ctx->failed||!vector||!ids||top_k<1||top_k>ctx->rerank||nallowed< -1||
        (nallowed>0&&!allowed_ids)||ngroups<0||(ngroups&&!groups))return -1;
+    ctx->snapshot_valid=0;
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    memset(ctx->filtered_ids.candidate_signature,0,sizeof(ctx->filtered_ids.candidate_signature));
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+    if(!ctx->global_active)ctx->global_ready=0;
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+    ctx->frozen_filter_active=0;ctx->frozen_filter_stats[7]=0;
+    memset(&ctx->filter_profile,0,sizeof(ctx->filter_profile));ctx->filter_profile.values[0]=1;
+#endif
     int input_dim=ctx->index->meta.input_dim;
     for(int d=0;d<input_dim;d++)if(!isfinite(vector[d]))return -1;
     memcpy(ctx->input,vector,(size_t)input_dim*4);
@@ -2077,23 +2266,59 @@ int anchor_query_search_filtered(AnchorQuery* ctx,const float* vector,int top_k,
     int rc=-1;
     if(nallowed>=0) {filter=nallowed?roaring_bitmap_of_ptr((size_t)nallowed,allowed_ids):roaring_bitmap_create();if(!filter)goto done;}
     if(ngroups) {
-        roaring_bitmap_t* tags=anchor_live_filter(live,keys,groups,ngroups);
+        roaring_bitmap_t* tags=
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+            anchor_live_filter_profiled(live,keys,groups,ngroups,&ctx->filter_profile);
+#else
+            anchor_live_filter(live,keys,groups,ngroups);
+#endif
         if(!tags)goto done;
         if(filter){roaring_bitmap_and_inplace(filter,tags);roaring_bitmap_free(tags);}else filter=tags;
     }
     anchor_live_exclude_deleted(live,filter);
     ctx->allowed=filter;
-    if(filter&&roaring_bitmap_get_cardinality(filter)<=4096)rc=anchor_exact_filter(ctx,vector,top_k,ids,scores,stats);
-    else if(ctx->index->residual_fd>=0)rc=anchor_residual_search(ctx,vector,top_k,ids,scores,stats);
+    ctx->snapshot[0]=ctx->index->meta.n+anchor_live_count(live);
+    ctx->snapshot[1]=anchor_live_journal_bytes(live);
+    ctx->snapshot[2]=anchor_live_deleted_count(live);
+    ctx->snapshot[3]=filter?roaring_bitmap_get_cardinality(filter):UINT64_MAX;
+    ctx->snapshot_valid=1;
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+    if(ctx->global_active&&ctx->global_count==0){
+        for(int i=0;i<top_k;i++){ids[i]=UINT32_MAX;if(scores)scores[i]=-INFINITY;}
+        rc=0;
+    } else
+#endif
+    if(filter&&roaring_bitmap_get_cardinality(filter)<=4096
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+       &&!ctx->global_active
+#endif
+    )rc=anchor_exact_filter(ctx,vector,top_k,ids,scores,stats);
+    else if(ctx->index->residual_fd>=0){
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+        frozen_filter_prepare(ctx);
+#endif
+        rc=anchor_residual_search(ctx,vector,top_k,ids,scores,stats);
+    }
     else rc=anchor_search_impl(ctx,vector,top_k,ids,scores,stats);
     if(rc<0)ctx->failed=1;
 done:
     ctx->allowed=NULL;if(filter)roaring_bitmap_free(filter);
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+    ctx->frozen_filter_active=0;
+#endif
     anchor_live_read_unlock(live);stats->total_ms=now_ms()-call_start;return rc;
+}
+int anchor_query_snapshot(AnchorQuery*ctx,uint64_t out[4]){
+    if(!ctx||ctx->failed||!ctx->snapshot_valid||!out)return -1;
+    memcpy(out,ctx->snapshot,sizeof(ctx->snapshot));return 0;
 }
 int anchor_query_search(AnchorQuery* ctx,const float* vector,int top_k,uint32_t* ids,float* scores,AnchorStats* stats) {
     return anchor_query_search_filtered(ctx,vector,top_k,NULL,-1,NULL,NULL,0,ids,scores,stats);
 }
+
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+#include "../experiments/global_route/engine.inc"
+#endif
 
 int cmd_anchor_bench(int argc, char** argv) {
     if (argc < 8) return 1;
@@ -2191,3 +2416,8 @@ int anchor_index_documents(AnchorIndex*i,uint64_t after,int limit,const char*con
         uint32_t*ids,uint32_t*offsets,char*dst,int cap,uint64_t info[5]){
     return i?anchor_live_documents(i->live,after,limit,keys,groups,ngroups,ids,offsets,dst,cap,info):-1;
 }
+
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+int anchor_index_experimental_publish_generation(AnchorIndex*i,const char*d,uint64_t g,uint64_t o[24]){return i?anchor_live_experimental_publish_generation(i->live,d,g,o):-1;}
+int anchor_index_experimental_generation_stats(AnchorIndex*i,uint64_t o[12]){return i?anchor_live_experimental_generation_stats(i->live,o):-1;}
+#endif

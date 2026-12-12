@@ -1,0 +1,82 @@
+{
+  "disk_admission": {
+    "free_bytes": 50378211328,
+    "output_bytes": 1250144256,
+    "reserve_bytes": 48000000000,
+    "scratch_allowance_bytes": 16777216
+  },
+  "elapsed_s": 48.70588073896943,
+  "header_hash": 2174616150912750857,
+  "memory": {
+    "maxrss_bytes": 1848815616,
+    "memory.current": "1663782912",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.max": "3999997952",
+    "memory.peak": "1950416896",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "output": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+  "output_identity": {
+    "ctime_ns": 1796973637565650344,
+    "device": 66306,
+    "inode": 19415273,
+    "mtime_ns": 1796973636627606734,
+    "size": 1250144256
+  },
+  "output_sha256": "d01ba137133068896f71c3162ce8e6420085cce709e67b279eeab6a0b7b2cf83",
+  "plan": {
+    "base_n": 1000000000,
+    "block_count": 15259,
+    "checksums_offset": 3432,
+    "data_offset": 126976,
+    "dictionary_count": 365,
+    "field": "published_at",
+    "file_bytes": 1250144256,
+    "fingerprint": 12017185102432101010,
+    "kind": "timestamp",
+    "rank_bits": 9,
+    "selected_keys": 3688,
+    "selected_payloads": 399,
+    "source_file_bytes": 4436576200,
+    "source_header_hash": 6794705663340687858,
+    "source_identity": {
+      "ctime_ns": 1796941206777039500,
+      "device": 66306,
+      "inode": 19414794,
+      "mtime_ns": 1796598885687368496,
+      "size": 4436576200
+    },
+    "source_index_hash": 8028410752495777285,
+    "tree_depth": 4,
+    "unique_intervals": 399
+  },
+  "present_count": 909090909,
+  "provenance": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/ordered_rank/build.py": "d006255db6e7f802630a1293950f08ac48309c6b4ac105a7746a68c0cb1a7302",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/ordered_rank/builder_core.c": "5a81fc4211427f2000c6f0aaad2091abf2eb02c8c38dd1c44c2ccd56160f3eba",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/experiments/ordered_rank/format.h": "b52df59f066f9827a635d98563d5e4d54258a5d6db51d6cc916245cfb48ffa86",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder_core-a5.so": "f67e296d20b019895b6922c907b8aac4db1a4ee9007be7eb3fb85ddfcf88942b"
+  },
+  "source": "/home/chatelet/fission-production-scale-20261210/deep1b/live/base-tags.bin",
+  "source_identity_after": {
+    "ctime_ns": 1796941206777039500,
+    "device": 66306,
+    "inode": 19414794,
+    "mtime_ns": 1796598885687368496,
+    "size": 4436576200
+  },
+  "started_ns": 1796973588861802868,
+  "status": "pass",
+  "verification": {
+    "leaf_cardinality_sum": 909090909,
+    "leaf_count": 365,
+    "payload_bytes": 4185079486,
+    "payload_reads": 399,
+    "prefix_keys_verified": 3688,
+    "source_checksums_verified": 399,
+    "unique_intervals_verified": 399
+  },
+  "work_dir": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder-a5",
+  "working_memory_admission_bytes": 2142429120
+}

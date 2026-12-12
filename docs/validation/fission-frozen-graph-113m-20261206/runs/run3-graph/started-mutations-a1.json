@@ -1,0 +1,19 @@
+{
+  "unit": "fission-frozen113m-run3-graph-mutations-20261206-a1.service",
+  "properties": {
+    "MainPID": "3296816",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:24:30 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-frozen113m-run3-graph-mutations-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "504c54e39c3f4f52a7cc6c82c09d05ea"
+  }
+}

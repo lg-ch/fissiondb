@@ -1,0 +1,377 @@
+{
+  "format": "fissiondb-selected-evidence-v1",
+  "campaign": "deep1b-filter-posting-cache-20261211-a3",
+  "status": "complete",
+  "performance_decision": "do_not_ship_p95_regression",
+  "created_ns": 1796972508343866032,
+  "count": 61,
+  "total_bytes": 1737910,
+  "entries": [
+    {
+      "path": "campaign/audit.json",
+      "bytes": 40120,
+      "sha256": "3c41e51a33c4a1b4dbe3dfc290531aaaf10b4933afe68393e93b430625f4b6e7",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/audit.json"
+    },
+    {
+      "path": "campaign/state.json",
+      "bytes": 10537,
+      "sha256": "bcbb926ade0f2d7352730982862930462c52f7884fdf83a7dcd347148f9ba976",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/state.json"
+    },
+    {
+      "path": "campaign/terminal-units.json",
+      "bytes": 1209,
+      "sha256": "5b55f1e52a49671296c03cdb29b2d1c3978af3434385850a7ebfb0c539508719",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/terminal-units.json"
+    },
+    {
+      "path": "campaign/pass0-old/pass-contract.json",
+      "bytes": 1522,
+      "sha256": "f5783dfe7ca72a3593a2862e7baf4a69fbb921f28363823dfbf4cd1922b62659",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass0-old/pass-contract.json"
+    },
+    {
+      "path": "campaign/pass0-old/pre-open-eviction.json",
+      "bytes": 124764,
+      "sha256": "91485ae7d11048c418f822491dbbcb66f78a9a2fd67daf39e616bbeaea55b681",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass0-old/pre-open-eviction.json"
+    },
+    {
+      "path": "campaign/pass0-old/queries.jsonl",
+      "bytes": 167007,
+      "sha256": "920b46837eb75961f88f381f8b358dc9403b6201cac4aeb46996ea9bd727cb39",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass0-old/queries.jsonl"
+    },
+    {
+      "path": "campaign/pass0-old/report.json",
+      "bytes": 18177,
+      "sha256": "f22111d06aca9be9980e660a6c624031fb5135196a2a0584f79a144af3406299",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass0-old/report.json"
+    },
+    {
+      "path": "campaign/pass0-old/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass0-old/score-audit.json"
+    },
+    {
+      "path": "campaign/pass0-old/served-summary.json",
+      "bytes": 15982,
+      "sha256": "86e842462c39101547328cc7261a38e2e53eb378b293f5b9293635151c1b0e82",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass0-old/served-summary.json"
+    },
+    {
+      "path": "campaign/pass0-old/terminal-memory.json",
+      "bytes": 272,
+      "sha256": "305029ee7507f416dbe99b44483431c9cf302671c14df9e476994081a4502e8e",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass0-old/terminal-memory.json"
+    },
+    {
+      "path": "campaign/launch-pass0.json",
+      "bytes": 2113,
+      "sha256": "38c33714c0b120c0c35bd1c32cf66f5cb643ca2fea457d58ecaa29d210ae1166",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/launch-pass0.json"
+    },
+    {
+      "path": "campaign/terminal-pass0.json",
+      "bytes": 445,
+      "sha256": "3eb255193d9e4dc59c5a1809b11885d16367d91d0914cfa0bbb5506d0d23dabf",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/terminal-pass0.json"
+    },
+    {
+      "path": "campaign/pass1-new/pass-contract.json",
+      "bytes": 1522,
+      "sha256": "d7c52aca997ad5bf2d92662827005a9f4ceddfe57fc2ca3bace88264ba8b474d",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass1-new/pass-contract.json"
+    },
+    {
+      "path": "campaign/pass1-new/pre-open-eviction.json",
+      "bytes": 124522,
+      "sha256": "6b6632459e00baa037c7fe066a0f35e09868ef15be76733376b837a65a6177e2",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass1-new/pre-open-eviction.json"
+    },
+    {
+      "path": "campaign/pass1-new/queries.jsonl",
+      "bytes": 188766,
+      "sha256": "fa7f7f080738dda7493efa9d0aed729f732a85950ac23c91743624601b808451",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass1-new/queries.jsonl"
+    },
+    {
+      "path": "campaign/pass1-new/report.json",
+      "bytes": 29009,
+      "sha256": "e3790e89799779f7af2e2ff91e0e452cf1cac40c9bd725ffcb108f60d1e133d3",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass1-new/report.json"
+    },
+    {
+      "path": "campaign/pass1-new/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass1-new/score-audit.json"
+    },
+    {
+      "path": "campaign/pass1-new/served-summary.json",
+      "bytes": 25982,
+      "sha256": "7a53d01dda7a6aa745768cf49d1d03968d2f91d1ae7863288956c4a5f740b297",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass1-new/served-summary.json"
+    },
+    {
+      "path": "campaign/pass1-new/terminal-memory.json",
+      "bytes": 274,
+      "sha256": "eddfd145e4cdab4c28412166954c13b90a2687e48215b8ceef47702bb59c2330",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass1-new/terminal-memory.json"
+    },
+    {
+      "path": "campaign/launch-pass1.json",
+      "bytes": 2113,
+      "sha256": "39f2f94b4fcb73348fab3c60a1de26a748466547b60c7ebd44a7f90e13a6f394",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/launch-pass1.json"
+    },
+    {
+      "path": "campaign/terminal-pass1.json",
+      "bytes": 445,
+      "sha256": "7b381429647ecb84a62bcade010d36d1ce35be56a0963457f2aa54711c98e6ff",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/terminal-pass1.json"
+    },
+    {
+      "path": "campaign/pass2-new/pass-contract.json",
+      "bytes": 1522,
+      "sha256": "96c3d4982f7215534dfb4ee6c20f1d765a664d1b5b370cc2be7e890c8a306f6f",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass2-new/pass-contract.json"
+    },
+    {
+      "path": "campaign/pass2-new/pre-open-eviction.json",
+      "bytes": 124245,
+      "sha256": "89ae76a8559aef4ec7d0bd3571a0555fd1129d36e3a4a9c88f03ecf3a0632406",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass2-new/pre-open-eviction.json"
+    },
+    {
+      "path": "campaign/pass2-new/queries.jsonl",
+      "bytes": 188746,
+      "sha256": "969f85cc97ed685903449ed0fba0695e57f88d18121db8c413f6597513d24b83",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass2-new/queries.jsonl"
+    },
+    {
+      "path": "campaign/pass2-new/report.json",
+      "bytes": 29010,
+      "sha256": "e1e194ad2edc8984055632bbd62c78d81f5c7d82c76d74ef2ad71a50b1ac7042",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass2-new/report.json"
+    },
+    {
+      "path": "campaign/pass2-new/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass2-new/score-audit.json"
+    },
+    {
+      "path": "campaign/pass2-new/served-summary.json",
+      "bytes": 25983,
+      "sha256": "771334604abdbe5a5879c242ef680ce0f0f481465e039fb6439aed2f896f88f3",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass2-new/served-summary.json"
+    },
+    {
+      "path": "campaign/pass2-new/terminal-memory.json",
+      "bytes": 274,
+      "sha256": "14576e76f0e4dd582c8e735b0d219867c12c6212fa7ad57ff8e924bca4ccecb0",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass2-new/terminal-memory.json"
+    },
+    {
+      "path": "campaign/launch-pass2.json",
+      "bytes": 2113,
+      "sha256": "18277c5a7757c93d756dd1b38b279c8690229f9aa6d75da86149ae86466ab2ba",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/launch-pass2.json"
+    },
+    {
+      "path": "campaign/terminal-pass2.json",
+      "bytes": 445,
+      "sha256": "650d0928bacbc19ab3ea356f9566d9736662607c4559fb2e4c429ae013d992a5",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/terminal-pass2.json"
+    },
+    {
+      "path": "campaign/pass3-old/pass-contract.json",
+      "bytes": 1522,
+      "sha256": "81bd416f9ea419f389d019319c2772ebedc1e885b4f9f34b5c7984386feaf5a0",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass3-old/pass-contract.json"
+    },
+    {
+      "path": "campaign/pass3-old/pre-open-eviction.json",
+      "bytes": 122251,
+      "sha256": "bbca5ce40ecec293c75ce847002eb461dd34ba3195f9483ed5cf6cdac395926a",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass3-old/pre-open-eviction.json"
+    },
+    {
+      "path": "campaign/pass3-old/queries.jsonl",
+      "bytes": 166995,
+      "sha256": "294ef1522fc4207170190ef843b72c16278a5cb739ad01f1436b0fc3439a5183",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass3-old/queries.jsonl"
+    },
+    {
+      "path": "campaign/pass3-old/report.json",
+      "bytes": 18176,
+      "sha256": "eb7b3b65167cd1fa7df08071bc210d8141711456a7b193bfe4a41ccf114151cb",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass3-old/report.json"
+    },
+    {
+      "path": "campaign/pass3-old/score-audit.json",
+      "bytes": 96,
+      "sha256": "978500f598f3920a2ff255c3d422ccf9d8e28b444d3ae21a2e12146423e9abc1",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass3-old/score-audit.json"
+    },
+    {
+      "path": "campaign/pass3-old/served-summary.json",
+      "bytes": 15981,
+      "sha256": "d57d183c8dda587079278c7f8a52cabbedd0c85770927c772d541be467c3bb29",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass3-old/served-summary.json"
+    },
+    {
+      "path": "campaign/pass3-old/terminal-memory.json",
+      "bytes": 272,
+      "sha256": "291772dc1137da09503f3aba863b9200e551d984129026c6eb18ca1b07970401",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/pass3-old/terminal-memory.json"
+    },
+    {
+      "path": "campaign/launch-pass3.json",
+      "bytes": 2113,
+      "sha256": "5e5a9b3c4a37946afd5308415d8e356724178b2ea5e66764855687fed471624b",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/launch-pass3.json"
+    },
+    {
+      "path": "campaign/terminal-pass3.json",
+      "bytes": 445,
+      "sha256": "7b672eb3c3eb5c194ea4c2289d798d030e972d52b2d2a1876eca9d88e80186e2",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign-a1/terminal-pass3.json"
+    },
+    {
+      "path": "preparation/contract.json",
+      "bytes": 16798,
+      "sha256": "4295925e77c1d2b1f273054b64426cfbe8c2bcebb8a53a4df81d3045e70437e8",
+      "source": "work/production-scale-20261211/nvme-filtering/preparation-a1/contract.json"
+    },
+    {
+      "path": "preparation/binding.json",
+      "bytes": 9579,
+      "sha256": "e5e85502d365bdd521c3350d3fe4fc42dff3dbb009f35b0bf633b8bf06acff92",
+      "source": "work/production-scale-20261211/nvme-filtering/preparation-a1/binding.json"
+    },
+    {
+      "path": "preparation/preparation-start.json",
+      "bytes": 64327,
+      "sha256": "3f92b7948339e6ccb75168e3054c72beefcc8c3935afb4bd15969eff5d1a0ca7",
+      "source": "work/production-scale-20261211/nvme-filtering/preparation-a1/preparation-start.json"
+    },
+    {
+      "path": "launch/launch-preparation-a1.json",
+      "bytes": 2212,
+      "sha256": "c2178f928b07ca1bf2bd4bef67337538d34e3654e2cf5b181e58b0cd727f3f8a",
+      "source": "work/production-scale-20261211/nvme-filtering/launch-preparation-a1.json"
+    },
+    {
+      "path": "launch/launch-campaign-a1.json",
+      "bytes": 1484,
+      "sha256": "2ff5206a30ad86f37c55c5850be74aa097cf7ea952a38df408e6f500b9cfb1c0",
+      "source": "work/production-scale-20261211/nvme-filtering/launch-campaign-a1.json"
+    },
+    {
+      "path": "launch/preparation-terminal-a1.json",
+      "bytes": 425,
+      "sha256": "70482066aa83829c77dd8d8757d7f39d3ff50c8e45af0e71be944ad3ccd6b7c1",
+      "source": "work/production-scale-20261211/nvme-filtering/preparation-terminal-a1.json"
+    },
+    {
+      "path": "harness/common.py",
+      "bytes": 14997,
+      "sha256": "56c1f71331c6593a497956f3a01af4e6daf749d366d006ea3e4b3253ea847014",
+      "source": "work/production-scale-20261211/nvme-filtering/common.py"
+    },
+    {
+      "path": "harness/worker.py",
+      "bytes": 11512,
+      "sha256": "bb7864b43cbb503485b8712722688636ca24d1d89d9ff93f1b29e0496ad88d98",
+      "source": "work/production-scale-20261211/nvme-filtering/worker.py"
+    },
+    {
+      "path": "harness/prepare.py",
+      "bytes": 10305,
+      "sha256": "b1982dc2480334dcb79adb9f7f560e35ba7ab5916a3889da7676e3f99d4a8e23",
+      "source": "work/production-scale-20261211/nvme-filtering/prepare.py"
+    },
+    {
+      "path": "harness/campaign.py",
+      "bytes": 15772,
+      "sha256": "023e1d1bdf51890e5a836ea96bd43975428b800d29ad421934eebf65d44f977d",
+      "source": "work/production-scale-20261211/nvme-filtering/campaign.py"
+    },
+    {
+      "path": "harness/test_contract.py",
+      "bytes": 6693,
+      "sha256": "1b7c23ec7c6a542149988fa883e9bfbf881878fd755ec36fc0dd52364b6740cd",
+      "source": "work/production-scale-20261211/nvme-filtering/test_contract.py"
+    },
+    {
+      "path": "harness/README.md",
+      "bytes": 4254,
+      "sha256": "3433f4a1e4b405f01bd6903b0fd180079d29a9ddc2373ca4c4e6de9c0aa47f04",
+      "source": "work/production-scale-20261211/nvme-filtering/README.md"
+    },
+    {
+      "path": "harness/harness-ready.json",
+      "bytes": 3315,
+      "sha256": "37fdeea2c30cfe5f6683d06c79234ca92cdd7b3a717c55f63f3f03b9c0a28aa2",
+      "source": "work/production-scale-20261211/nvme-filtering/harness-ready.json"
+    },
+    {
+      "path": "candidate/ready-a3.json",
+      "bytes": 7700,
+      "sha256": "4536abd5da3801ad86b47323f7c496edf92990bd5db85944b458376c5ffda24a",
+      "source": "work/production-scale-20261211/filtering/ready-a3.json"
+    },
+    {
+      "path": "candidate/correctness-a3.json",
+      "bytes": 1313,
+      "sha256": "ed14c05aee40d641c6b580615433faf88e8cc02ff056f9ebb1cef5faa6be9bc9",
+      "source": "work/production-scale-20261211/filtering/correctness-a3.json"
+    },
+    {
+      "path": "candidate/build.json",
+      "bytes": 6719,
+      "sha256": "634e3d9ac1a4ffe9eb772ec3eb8e66b3c29e1ca4a5fe3f04422c0460e3f1cf8c",
+      "source": "work/production-scale-20261211/filtering/native-a3/build.json"
+    },
+    {
+      "path": "tests/existing-regression-sandbox/report.json",
+      "bytes": 728,
+      "sha256": "aeca694b2b7e05ace4a7e9fcf79841ecf79a44bd8d0215e316316b33e4ef51a2",
+      "source": "work/production-scale-20261211/filtering/existing-regression-a3/report.json"
+    },
+    {
+      "path": "tests/existing-regression-sandbox/pytest.log",
+      "bytes": 84125,
+      "sha256": "169637248602745e148745ce80e546c325895863fd0a3ba8018e2ef1c8688fa1",
+      "source": "work/production-scale-20261211/filtering/existing-regression-a3/pytest.log"
+    },
+    {
+      "path": "tests/existing-regression-host/report.json",
+      "bytes": 879,
+      "sha256": "9ad3fc066dd93e36ed4d8643ce8870e2e8a21ad49b1505867881e7fdc7d5d22a",
+      "source": "work/production-scale-20261211/filtering/existing-regression-a3-host/report.json"
+    },
+    {
+      "path": "tests/existing-regression-host/pytest.log",
+      "bytes": 100,
+      "sha256": "e4df3e752ea5f2d9b8343ecf843792feb3f4e7ba4113969cec110c1b0ada20f1",
+      "source": "work/production-scale-20261211/filtering/existing-regression-a3-host/pytest.log"
+    },
+    {
+      "path": "tests/contract-tests.log",
+      "bytes": 1395,
+      "sha256": "4dc8454d41435d89f14b44e63f2d855e0522564dda94f6b7bf862c9154a8b183",
+      "source": "work/production-scale-20261211/nvme-filtering/contract-tests.log"
+    },
+    {
+      "path": "diagnostic-p95.json",
+      "bytes": 18020,
+      "sha256": "c9e52b77ebc0273876081019f04b59adc1ee0b1ecb1c517c489d4890fcc208b8",
+      "source": "work/production-scale-20261211/nvme-filtering/diagnostic-p95-a1.json"
+    }
+  ]
+}

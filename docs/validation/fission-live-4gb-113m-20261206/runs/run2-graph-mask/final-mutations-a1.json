@@ -1,0 +1,21 @@
+{
+  "unit": "fission-live4gb113m-run2-graph-mask-mutations-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "signal",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:59:51 CET",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 17:04:52 CET",
+    "ExecMainCode": "2",
+    "ExecMainStatus": "9",
+    "ControlGroup": "",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "InvocationID": "80997345ecfb4f92b43779c62566871b"
+  },
+  "intentional_sigkill": true,
+  "terminal_memory_peak_not_used": "in-process cgroup memory.peak is authoritative"
+}

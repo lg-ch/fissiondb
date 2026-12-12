@@ -1,0 +1,266 @@
+{
+  "status": "pass",
+  "scope": "113M read-only ABBA with preparations frozen; no1B/HA claim",
+  "all_id_score_bits_and_candidates_equal": true,
+  "distinct_queries": 64,
+  "measurements": 256,
+  "memory_peak_cgroup_observed_bytes": 3295395840,
+  "cache_residency_limitation": "Non-owned read-only collection sources are not observable via mincore. Targeted eviction requested; complete charging of those source pages to this fresh cgroup is not certified.",
+  "summary": {
+    "off": {
+      "latency_ms": {
+        "count": 128,
+        "median_ms": 305.44329000258585,
+        "p95_ms": 346.9588220032165,
+        "max_ms": 386.0350089962594
+      },
+      "recall10": 0.9890625,
+      "average_native_read_bytes": 1028734656
+    },
+    "on": {
+      "latency_ms": {
+        "count": 128,
+        "median_ms": 332.2064189997036,
+        "p95_ms": 393.3759710052982,
+        "max_ms": 466.5046330046607
+      },
+      "recall10": 0.9890625,
+      "average_native_read_bytes": 344090432
+    }
+  },
+  "passes": [
+    {
+      "mode": "off",
+      "run": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a6/0-off",
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": false,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 386.0350089962594,
+          "median_ms": 304.0551600061008,
+          "p95_ms": 350.0087650027126
+        },
+        "memory": {
+          "memory.current": 3294461952,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3294461952,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 358047744
+        },
+        "open_seconds": 0.6045566639950266,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.013398244002019055,
+        "status": "complete"
+      }
+    },
+    {
+      "mode": "on",
+      "run": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a6/1-on",
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": true,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 410.6263379944721,
+          "median_ms": 333.7407840008382,
+          "p95_ms": 383.4548869926948
+        },
+        "memory": {
+          "memory.current": 3289120768,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3289120768,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 352870400
+        },
+        "open_seconds": 0.6027209440071601,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.012722418992780149,
+        "status": "complete"
+      }
+    },
+    {
+      "mode": "on",
+      "run": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a6/2-on",
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": true,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 466.5046330046607,
+          "median_ms": 331.75830499385484,
+          "p95_ms": 396.7931939987466
+        },
+        "memory": {
+          "memory.current": 3277561856,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3277561856,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 341749760
+        },
+        "open_seconds": 0.6195231000019703,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.011938287992961705,
+        "status": "complete"
+      }
+    },
+    {
+      "mode": "off",
+      "run": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/scaleway/local-sidecar-a6/3-off",
+      "report": {
+        "candidate_signature_contract": "XXH64 of ordered ScId routed cells and pre-sort candidate heap; both counts included; identical implementation for both modes",
+        "configuration": {
+          "direct_io": true,
+          "exact_filter_mask": true,
+          "nprobe": 12288,
+          "rerank": 400,
+          "sidecar_enabled": false,
+          "threads": 1
+        },
+        "latency_ms": {
+          "count": 64,
+          "max_ms": 358.7324979889672,
+          "median_ms": 305.5586569971638,
+          "p95_ms": 337.34186299261637
+        },
+        "memory": {
+          "memory.current": 3295395840,
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.max": 3999997952,
+          "memory.peak": 3295395840,
+          "memory.swap.current": 0,
+          "memory.swap.max": 0,
+          "rss_peak_bytes": 359350272
+        },
+        "open_seconds": 0.622310513004777,
+        "queries": 64,
+        "recall10": 0.9890625,
+        "sidecar_open_seconds": 0.01443885499611497,
+        "status": "complete"
+      }
+    }
+  ],
+  "isolation_before": {
+    "fission-deep1b-build1b-20261206-a3.service": {
+      "properties": {
+        "MainPID": "4098123",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-build1b-20261206-a3.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "8adb9ac0efbe4655bde6bcf2e0e607c7"
+      },
+      "cgroup_events": {
+        "populated": "1",
+        "frozen": "1"
+      }
+    },
+    "fission-deep1b-prepare1b-20261206-a1.service": {
+      "properties": {
+        "MainPID": "4148335",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-prepare1b-20261206-a1.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "fce0e7f040804c7b86983e5d20c92d97"
+      },
+      "cgroup_events": {
+        "populated": "1",
+        "frozen": "1"
+      }
+    }
+  },
+  "isolation_after": {
+    "fission-deep1b-build1b-20261206-a3.service": {
+      "properties": {
+        "MainPID": "4098123",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-build1b-20261206-a3.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "8adb9ac0efbe4655bde6bcf2e0e607c7"
+      },
+      "cgroup_events": {
+        "populated": "1",
+        "frozen": "1"
+      }
+    },
+    "fission-deep1b-prepare1b-20261206-a1.service": {
+      "properties": {
+        "MainPID": "4148335",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-prepare1b-20261206-a1.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "fce0e7f040804c7b86983e5d20c92d97"
+      },
+      "cgroup_events": {
+        "populated": "1",
+        "frozen": "1"
+      }
+    }
+  },
+  "input_manifest_sha256": "1aa79eba4510d78f3ab4ddf2ee00a0038a29ab5761046b8123a9c46cb462afed"
+}

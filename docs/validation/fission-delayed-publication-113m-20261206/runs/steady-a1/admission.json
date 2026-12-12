@@ -1,0 +1,17 @@
+{
+  "status": "admitted_for_bounded_experiment",
+  "pilot_independent_audit": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/independent-trial-audit-a1.json",
+    "sha256": "1952cdbdb55d657df88f633084d3771612abaf548df4700320c6833c88929706"
+  },
+  "pilot_strict_p95_under400ms": false,
+  "pilot_p95_ms": 408.587946993066,
+  "reason": "Integrity passed; timing targets remain separate, not hidden. Extend offered workload to20minutes with periodic source checkpoint to reuse retired arena runs; no query or recall tuning.",
+  "protocol": "protocol_v2.json",
+  "no_query_parameter_change": true,
+  "no_native_library_change": true,
+  "checkpoint_cost_in_unchanged_offered_clock": true,
+  "target_offered_insertions": 1200128,
+  "offered_rate": 1000,
+  "claimed_peak_capacity": false
+}

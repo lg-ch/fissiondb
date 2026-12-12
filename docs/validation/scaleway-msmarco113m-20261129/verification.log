@@ -1,0 +1,6 @@
+SHA256 verified workload.npz
+SHA256 verified reference.jsonl
+SHA256 verified cascade256/meta.bin
+SHA256 verified cascade256/prefix.bin
+SHA256 verified cascade256/suffix.bin
+SHA256 verified base.f16bin

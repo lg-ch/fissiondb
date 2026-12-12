@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "phase": "prepared_not_measured",
+  "proof": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1",
+  "data": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1",
+  "preparation_sha256": "5bac0fae75c909bc0aa3e4dec3e72fe6f980d00fa612748e15b1b47e2da14ed3",
+  "binding_sha256": "f6ae1ff66e8c49d6b9d16dc90f0ae698deb4db979bec36700af69fd6f73efb4b",
+  "oracle_sha256": "392fece2e71f9497901c0ba5238f1cd277d0b780f15549b5af60fd40fbeda215",
+  "memory": {
+    "rss_peak_bytes": 34070528,
+    "memory.max": 8000000000,
+    "memory.peak": 7002095616,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 8794,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "finished_ns": 1796600798380498755,
+  "automatic_measurement": false,
+  "note": "Metadata and exact oracle only. Search and CRUD require separate explicit launches."
+}

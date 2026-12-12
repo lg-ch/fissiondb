@@ -1,0 +1,12 @@
+{
+  "time_ns": 1796973674019793155,
+  "unit": "production-deep1b-ordered-rank-build-20261211-a5.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryPeak": "2408448",
+    "SubState": "exited",
+    "InvocationID": "3784bc6c5f494a989cbe0ce1ed9149da"
+  }
+}

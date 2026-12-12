@@ -1,0 +1,2517 @@
+{
+  "status": "pass",
+  "scope": "Exact functional cache/CRUD and ordinary reopen; no latency or ANN recall claim",
+  "count": 1000000000,
+  "dimensions": 96,
+  "where": {
+    "bench_group2": "g0",
+    "published_at": {
+      "gte": 1704067200000000,
+      "lt": 1735603200000000
+    }
+  },
+  "initial_exact_cardinality": 454545461,
+  "final_exact_cardinality": 454545461,
+  "new_id": 1000000163,
+  "modified_base_ids": [
+    31,
+    37
+  ],
+  "deleted_new_ids": [
+    31,
+    1000000163
+  ],
+  "checks": [
+    {
+      "check": "baseline cache disabled",
+      "allowed_ids": null,
+      "ids": [
+        31,
+        899070496,
+        49135363,
+        185312623,
+        722318966,
+        417896327,
+        729388181,
+        964881864,
+        50416495,
+        476620816
+      ],
+      "scores": [
+        1.0,
+        0.8336147665977478,
+        0.8258156776428223,
+        0.8155357837677002,
+        0.8142163753509521,
+        0.8123443722724915,
+        0.8108248710632324,
+        0.8105548620223999,
+        0.8072055578231812,
+        0.8071832656860352
+      ],
+      "native": {
+        "anchor_ms": 3.0531100034713745,
+        "io_ms": 30.89328908920288,
+        "score_ms": 219.13775610923767,
+        "rerank_ms": 2.6265329718589783,
+        "total_ms": 1948.9856749773026,
+        "entries": 9675457,
+        "bytes": 704851968,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232716,
+          "deleted_count": 2,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 8,
+          "code_reads": 8,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.00017595291137695312,
+          "route_ms": 0.0011519789695739746,
+          "io_ms": 0.2114560604095459,
+          "score_ms": 0.011920034885406494,
+          "rerank_ms": 0.00012803077697753906
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 0,
+        "owned_bytes_after": 0,
+        "hits": 0,
+        "misses": 23,
+        "evictions": 0,
+        "uncached_fallbacks": 23,
+        "payload_bytes_read": 1054803790,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 7472,
+        "load_ns": 1278225419,
+        "lazy_union_ns": 303685934
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 0,
+        "eligible_groups": 0,
+        "accelerated_groups": 0,
+        "fallback_groups": 0,
+        "blocks_scanned": 0,
+        "plane_bytes_touched": 0,
+        "compile_ns": 0,
+        "evaluate_ns": 0,
+        "predicate_cardinality": 0,
+        "open_verify_ns": 0,
+        "intervals_before_merge": 0
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 0,
+        "actual_max_threads": 0,
+        "blocks_evaluated": 0
+      }
+    },
+    {
+      "check": "baseline exact targets",
+      "allowed_ids": [
+        31,
+        37
+      ],
+      "ids": [
+        31
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.018943965435028076,
+        "total_ms": 961.7737389802933,
+        "entries": 1,
+        "bytes": 192,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232716,
+          "deleted_count": 2,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.00011199712753295898,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 0,
+        "owned_bytes_after": 0,
+        "hits": 0,
+        "misses": 23,
+        "evictions": 0,
+        "uncached_fallbacks": 23,
+        "payload_bytes_read": 1054803790,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 3904,
+        "load_ns": 628512738,
+        "lazy_union_ns": 269204732
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 0,
+        "eligible_groups": 0,
+        "accelerated_groups": 0,
+        "fallback_groups": 0,
+        "blocks_scanned": 0,
+        "plane_bytes_touched": 0,
+        "compile_ns": 0,
+        "evaluate_ns": 0,
+        "predicate_cardinality": 0,
+        "open_verify_ns": 0,
+        "intervals_before_merge": 0
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 0,
+        "actual_max_threads": 0,
+        "blocks_evaluated": 0
+      }
+    },
+    {
+      "check": "cache first occurrence",
+      "allowed_ids": null,
+      "ids": [
+        31,
+        899070496,
+        49135363,
+        185312623,
+        722318966,
+        417896327,
+        729388181,
+        964881864,
+        50416495,
+        476620816
+      ],
+      "scores": [
+        1.0,
+        0.8336147665977478,
+        0.8258156776428223,
+        0.8155357837677002,
+        0.8142163753509521,
+        0.8123443722724915,
+        0.8108248710632324,
+        0.8105548620223999,
+        0.8072055578231812,
+        0.8071832656860352
+      ],
+      "native": {
+        "anchor_ms": 2.9243900179862976,
+        "io_ms": 29.055939078330994,
+        "score_ms": 219.89907163381577,
+        "rerank_ms": 1.005761981010437,
+        "total_ms": 405.3674429655075,
+        "entries": 9675457,
+        "bytes": 704851968,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232716,
+          "deleted_count": 2,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 8,
+          "code_reads": 8,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.00015997886657714844,
+          "route_ms": 0.0011519789695739746,
+          "io_ms": 0.1868959665298462,
+          "score_ms": 0.013296008110046387,
+          "rerank_ms": 0.00016003847122192383
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 125123808,
+        "admitted_bytes": 127367297,
+        "lookup_wait_ns": 48,
+        "load_ns": 75878643,
+        "lazy_union_ns": 36346262
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16289,
+        "evaluate_ns": 22284843,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "cache warm before any new mutation",
+      "allowed_ids": null,
+      "ids": [
+        31,
+        899070496,
+        49135363,
+        185312623,
+        722318966,
+        417896327,
+        729388181,
+        964881864,
+        50416495,
+        476620816
+      ],
+      "scores": [
+        1.0,
+        0.8336147665977478,
+        0.8258156776428223,
+        0.8155357837677002,
+        0.8142163753509521,
+        0.8123443722724915,
+        0.8108248710632324,
+        0.8105548620223999,
+        0.8072055578231812,
+        0.8071832656860352
+      ],
+      "native": {
+        "anchor_ms": 2.9114779829978943,
+        "io_ms": 27.497330963611603,
+        "score_ms": 220.57752698659897,
+        "rerank_ms": 0.9496340155601501,
+        "total_ms": 304.1682469844818,
+        "entries": 9675457,
+        "bytes": 704851968,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232716,
+          "deleted_count": 2,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 8,
+          "code_reads": 8,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.00011199712753295898,
+          "route_ms": 0.0010560154914855957,
+          "io_ms": 0.1873449683189392,
+          "score_ms": 0.013055980205535889,
+          "rerank_ms": 0.00012797117233276367
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 240,
+        "load_ns": 0,
+        "lazy_union_ns": 12610952
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16480,
+        "evaluate_ns": 21507994,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base metadata cleared after warm cache: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        899070496,
+        49135363,
+        185312623,
+        722318966,
+        417896327,
+        729388181,
+        964881864,
+        50416495,
+        476620816,
+        335920483
+      ],
+      "scores": [
+        0.8336147665977478,
+        0.8258156776428223,
+        0.8155357837677002,
+        0.8142163753509521,
+        0.8123443722724915,
+        0.8108248710632324,
+        0.8105548620223999,
+        0.8072055578231812,
+        0.8071832656860352,
+        0.8023467063903809
+      ],
+      "native": {
+        "anchor_ms": 3.090422034263611,
+        "io_ms": 27.672761023044586,
+        "score_ms": 219.94790267944336,
+        "rerank_ms": 1.0608500242233276,
+        "total_ms": 305.17839401960373,
+        "entries": 9675457,
+        "bytes": 704851968,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232796,
+          "deleted_count": 2,
+          "filter_cardinality": 454545460
+        },
+        "live": {
+          "reads": 8,
+          "code_reads": 8,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.00041604042053222656,
+          "route_ms": 0.0011200308799743652,
+          "io_ms": 0.18348801136016846,
+          "score_ms": 0.013952016830444336,
+          "rerank_ms": 0.00014400482177734375
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 240,
+        "load_ns": 0,
+        "lazy_union_ns": 12718041
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 13936,
+        "evaluate_ns": 20145128,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base metadata cleared after warm cache: exact target IDs",
+      "allowed_ids": [
+        31,
+        37
+      ],
+      "ids": [],
+      "scores": [],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0011839866638183594,
+        "total_ms": 43.73414999246597,
+        "entries": 0,
+        "bytes": 0,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 232796,
+          "deleted_count": 2,
+          "filter_cardinality": 0
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 6.401538848876953e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 128,
+        "load_ns": 0,
+        "lazy_union_ns": 12616553
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16432,
+        "evaluate_ns": 21334714,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base metadata restored through live overlay: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        31,
+        899070496,
+        49135363,
+        185312623,
+        722318966,
+        417896327,
+        729388181,
+        964881864,
+        50416495,
+        476620816
+      ],
+      "scores": [
+        1.0,
+        0.8336147665977478,
+        0.8258156776428223,
+        0.8155357837677002,
+        0.8142163753509521,
+        0.8123443722724915,
+        0.8108248710632324,
+        0.8105548620223999,
+        0.8072055578231812,
+        0.8071832656860352
+      ],
+      "native": {
+        "anchor_ms": 2.939718008041382,
+        "io_ms": 26.60813820362091,
+        "score_ms": 217.21528697013855,
+        "rerank_ms": 0.9564979672431946,
+        "total_ms": 299.3707340359688,
+        "entries": 9675457,
+        "bytes": 704851968,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 233584,
+          "deleted_count": 2,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 8,
+          "code_reads": 8,
+          "rerank_reads": 0,
+          "submits": 1,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 4.8041343688964844e-05,
+          "route_ms": 0.0013280510902404785,
+          "io_ms": 0.18745601177215576,
+          "score_ms": 0.013599991798400879,
+          "rerank_ms": 0.00014400482177734375
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 12654281
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 15680,
+        "evaluate_ns": 20973673,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base metadata restored through live overlay: exact target IDs",
+      "allowed_ids": [
+        31,
+        37
+      ],
+      "ids": [
+        31
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.02094399929046631,
+        "total_ms": 43.464965999126434,
+        "entries": 1,
+        "bytes": 192,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 233584,
+          "deleted_count": 2,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.00033599138259887695,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 256,
+        "load_ns": 0,
+        "lazy_union_ns": 12595465
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16128,
+        "evaluate_ns": 21160506,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base vector and metadata override enters warm filter: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        37,
+        962894501,
+        178211747,
+        380417866,
+        117025107,
+        483214923,
+        918852159,
+        887201952,
+        59715357,
+        129671220
+      ],
+      "scores": [
+        1.000000238418579,
+        0.43645116686820984,
+        0.4115452468395233,
+        0.4070398807525635,
+        0.39610016345977783,
+        0.39517396688461304,
+        0.3902308940887451,
+        0.38940340280532837,
+        0.3887321949005127,
+        0.3873688578605652
+      ],
+      "native": {
+        "anchor_ms": 2.9103899598121643,
+        "io_ms": 21.71457087993622,
+        "score_ms": 151.06310403347015,
+        "rerank_ms": 2.70966899394989,
+        "total_ms": 229.913468003273,
+        "entries": 6473340,
+        "bytes": 474399232,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 234884,
+          "deleted_count": 2,
+          "filter_cardinality": 454545462
+        },
+        "live": {
+          "reads": 9,
+          "code_reads": 8,
+          "rerank_reads": 1,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 3.2007694244384766e-05,
+          "route_ms": 0.001201033592224121,
+          "io_ms": 0.3389279842376709,
+          "score_ms": 0.012928009033203125,
+          "rerank_ms": 0.0029920339584350586
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 176,
+        "load_ns": 0,
+        "lazy_union_ns": 12831913
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 21904,
+        "evaluate_ns": 21077211,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base vector and metadata override enters warm filter: exact target IDs",
+      "allowed_ids": [
+        31,
+        37
+      ],
+      "ids": [
+        37,
+        31
+      ],
+      "scores": [
+        1.0,
+        0.08496691286563873
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.028512001037597656,
+        "total_ms": 43.25671100616455,
+        "entries": 2,
+        "bytes": 704,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 234884,
+          "deleted_count": 2,
+          "filter_cardinality": 2
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 4.8041343688964844e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 160,
+        "load_ns": 0,
+        "lazy_union_ns": 12961818
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 18208,
+        "evaluate_ns": 20955962,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base deletion cannot leak through cached postings: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        37,
+        962894501,
+        178211747,
+        380417866,
+        117025107,
+        483214923,
+        918852159,
+        887201952,
+        59715357,
+        129671220
+      ],
+      "scores": [
+        1.000000238418579,
+        0.43645116686820984,
+        0.4115452468395233,
+        0.4070398807525635,
+        0.39610016345977783,
+        0.39517396688461304,
+        0.3902308940887451,
+        0.38940340280532837,
+        0.3887321949005127,
+        0.3873688578605652
+      ],
+      "native": {
+        "anchor_ms": 2.929606020450592,
+        "io_ms": 19.534356832504272,
+        "score_ms": 145.47859793901443,
+        "rerank_ms": 1.1197459697723389,
+        "total_ms": 221.11013901233673,
+        "entries": 6473340,
+        "bytes": 474399232,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 234968,
+          "deleted_count": 3,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 9,
+          "code_reads": 8,
+          "rerank_reads": 1,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.0006719827651977539,
+          "route_ms": 0.0011519789695739746,
+          "io_ms": 0.41700899600982666,
+          "score_ms": 0.01700800657272339,
+          "rerank_ms": 0.023711979389190674
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 272,
+        "load_ns": 0,
+        "lazy_union_ns": 12550473
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 17360,
+        "evaluate_ns": 21221019,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "base deletion cannot leak through cached postings: exact target IDs",
+      "allowed_ids": [
+        31,
+        37
+      ],
+      "ids": [
+        37
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.012591958045959473,
+        "total_ms": 43.042757987976074,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000163,
+          "journal_bytes": 234968,
+          "deleted_count": 3,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 3.2007694244384766e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 12783353
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16240,
+        "evaluate_ns": 20827050,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "live insert enters unchanged warm filter: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        1000000163,
+        719400254,
+        188739289,
+        949069263,
+        596309676,
+        124153006,
+        741949644,
+        223152183,
+        654799056,
+        505103722
+      ],
+      "scores": [
+        0.9999998211860657,
+        0.409239798784256,
+        0.4042234718799591,
+        0.3987133204936981,
+        0.39699292182922363,
+        0.3871736526489258,
+        0.38629934191703796,
+        0.38504740595817566,
+        0.381221204996109,
+        0.381204754114151
+      ],
+      "native": {
+        "anchor_ms": 2.9458940029144287,
+        "io_ms": 18.38928711414337,
+        "score_ms": 74.90958791971207,
+        "rerank_ms": 3.513974964618683,
+        "total_ms": 150.4267020225525,
+        "entries": 3190973,
+        "bytes": 237630464,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 236332,
+          "deleted_count": 3,
+          "filter_cardinality": 454545462
+        },
+        "live": {
+          "reads": 10,
+          "code_reads": 8,
+          "rerank_reads": 2,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.00014400482177734375,
+          "route_ms": 0.001024007797241211,
+          "io_ms": 0.3937920331954956,
+          "score_ms": 0.014991998672485352,
+          "rerank_ms": 0.0058879852294921875
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 64,
+        "load_ns": 0,
+        "lazy_union_ns": 12544713
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16768,
+        "evaluate_ns": 20636890,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "live insert enters unchanged warm filter: exact target IDs",
+      "allowed_ids": [
+        31,
+        37,
+        1000000163
+      ],
+      "ids": [
+        1000000163,
+        37
+      ],
+      "scores": [
+        1.0,
+        0.03118884563446045
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.016352951526641846,
+        "total_ms": 43.09482300281525,
+        "entries": 2,
+        "bytes": 1024,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 236332,
+          "deleted_count": 3,
+          "filter_cardinality": 2
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 9.59634780883789e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 12776042
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 18384,
+        "evaluate_ns": 20760570,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "updated live row at strict upper endpoint is absent: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        542477986,
+        694416667,
+        189230027,
+        431118846,
+        523583475,
+        104932739,
+        325983780,
+        644390402,
+        471729949,
+        706601039
+      ],
+      "scores": [
+        0.9964911937713623,
+        0.9951868057250977,
+        0.9951251745223999,
+        0.994510293006897,
+        0.9937977194786072,
+        0.9936516880989075,
+        0.9935380816459656,
+        0.9933292865753174,
+        0.9933254718780518,
+        0.9933104515075684
+      ],
+      "native": {
+        "anchor_ms": 2.969685971736908,
+        "io_ms": 38.783496379852295,
+        "score_ms": 303.92047595977783,
+        "rerank_ms": 3.3112229704856873,
+        "total_ms": 401.05311197042465,
+        "entries": 13546554,
+        "bytes": 983843328,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 237632,
+          "deleted_count": 3,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 9,
+          "code_reads": 8,
+          "rerank_reads": 1,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.0005440115928649902,
+          "route_ms": 0.0012800097465515137,
+          "io_ms": 0.2806090712547302,
+          "score_ms": 0.01356804370880127,
+          "rerank_ms": 0.004639983177185059
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 128,
+        "load_ns": 0,
+        "lazy_union_ns": 12543081
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 17680,
+        "evaluate_ns": 21821484,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "updated live row at strict upper endpoint is absent: exact target IDs",
+      "allowed_ids": [
+        31,
+        37,
+        1000000163
+      ],
+      "ids": [
+        37
+      ],
+      "scores": [
+        -0.03118884563446045
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.012223958969116211,
+        "total_ms": 42.41792696714401,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 237632,
+          "deleted_count": 3,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0004799962043762207,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 160,
+        "load_ns": 0,
+        "lazy_union_ns": 12725434
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 17696,
+        "evaluate_ns": 20329562,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "updated live row reenters unchanged filter: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        1000000163,
+        719400254,
+        188739289,
+        949069263,
+        596309676,
+        124153006,
+        741949644,
+        223152183,
+        654799056,
+        505103722
+      ],
+      "scores": [
+        0.9999998211860657,
+        0.409239798784256,
+        0.4042234718799591,
+        0.3987133204936981,
+        0.39699292182922363,
+        0.3871736526489258,
+        0.38629934191703796,
+        0.38504740595817566,
+        0.381221204996109,
+        0.381204754114151
+      ],
+      "native": {
+        "anchor_ms": 2.960070013999939,
+        "io_ms": 11.123459875583649,
+        "score_ms": 74.62186694145203,
+        "rerank_ms": 0.9793619513511658,
+        "total_ms": 140.64566200971603,
+        "entries": 3190977,
+        "bytes": 237630464,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 238932,
+          "deleted_count": 3,
+          "filter_cardinality": 454545462
+        },
+        "live": {
+          "reads": 10,
+          "code_reads": 8,
+          "rerank_reads": 2,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.0005120038986206055,
+          "route_ms": 0.0009760260581970215,
+          "io_ms": 0.2629770040512085,
+          "score_ms": 0.015263974666595459,
+          "rerank_ms": 0.006496012210845947
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 12912634
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16720,
+        "evaluate_ns": 20497402,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "updated live row reenters unchanged filter: exact target IDs",
+      "allowed_ids": [
+        31,
+        37,
+        1000000163
+      ],
+      "ids": [
+        1000000163,
+        37
+      ],
+      "scores": [
+        1.0,
+        0.03118884563446045
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.017696022987365723,
+        "total_ms": 42.26861399412155,
+        "entries": 2,
+        "bytes": 1024,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 238932,
+          "deleted_count": 3,
+          "filter_cardinality": 2
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0005440115928649902,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 12524649
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 17056,
+        "evaluate_ns": 20362282,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "live deletion cannot leak through cache: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        37,
+        962894501,
+        178211747,
+        380417866,
+        117025107,
+        483214923,
+        918852159,
+        887201952,
+        59715357,
+        129671220
+      ],
+      "scores": [
+        1.000000238418579,
+        0.43645116686820984,
+        0.4115452468395233,
+        0.4070398807525635,
+        0.39610016345977783,
+        0.39517396688461304,
+        0.3902308940887451,
+        0.38940340280532837,
+        0.3887321949005127,
+        0.3873688578605652
+      ],
+      "native": {
+        "anchor_ms": 2.9084060192108154,
+        "io_ms": 19.592795073986053,
+        "score_ms": 148.47069787979126,
+        "rerank_ms": 0.9806260466575623,
+        "total_ms": 223.47807103395462,
+        "entries": 6473346,
+        "bytes": 474399232,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 239016,
+          "deleted_count": 4,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 9,
+          "code_reads": 8,
+          "rerank_reads": 1,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.0006240010261535645,
+          "route_ms": 0.0011200308799743652,
+          "io_ms": 0.27267301082611084,
+          "score_ms": 0.017439961433410645,
+          "rerank_ms": 0.018271982669830322
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 13049771
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 18048,
+        "evaluate_ns": 20895210,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "live deletion cannot leak through cache: exact target IDs",
+      "allowed_ids": [
+        31,
+        37,
+        1000000163
+      ],
+      "ids": [
+        37
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.01294398307800293,
+        "total_ms": 43.66010499000549,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 239016,
+          "deleted_count": 4,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0005759596824645996,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 13024139
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 17984,
+        "evaluate_ns": 20920234,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 1155199840,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "ordinary reopen preserves cached-filter CRUD semantics: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        37,
+        962894501,
+        178211747,
+        380417866,
+        117025107,
+        483214923,
+        918852159,
+        887201952,
+        59715357,
+        129671220
+      ],
+      "scores": [
+        1.000000238418579,
+        0.43645116686820984,
+        0.4115452468395233,
+        0.4070398807525635,
+        0.39610016345977783,
+        0.39517396688461304,
+        0.3902308940887451,
+        0.38940340280532837,
+        0.3887321949005127,
+        0.3873688578605652
+      ],
+      "native": {
+        "anchor_ms": 2.918582022190094,
+        "io_ms": 23.047409117221832,
+        "score_ms": 147.27836763858795,
+        "rerank_ms": 1.1252820491790771,
+        "total_ms": 308.5026859641075,
+        "entries": 6473346,
+        "bytes": 474399232,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 239016,
+          "deleted_count": 4,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 9,
+          "code_reads": 8,
+          "rerank_reads": 1,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.0002079606056213379,
+          "route_ms": 0.0012959837913513184,
+          "io_ms": 0.37040096521377563,
+          "score_ms": 0.01792001724243164,
+          "rerank_ms": 0.020751953125
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 125123808,
+        "admitted_bytes": 127367297,
+        "lookup_wait_ns": 112,
+        "load_ns": 74300346,
+        "lazy_union_ns": 20123306
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16480,
+        "evaluate_ns": 21838093,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 203603841,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "ordinary reopen preserves cached-filter CRUD semantics: exact target IDs",
+      "allowed_ids": [
+        31,
+        37,
+        1000000163
+      ],
+      "ids": [
+        37
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.0151519775390625,
+        "total_ms": 43.40573799610138,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 239016,
+          "deleted_count": 4,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 0.0005599856376647949,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 144,
+        "load_ns": 0,
+        "lazy_union_ns": 12677274
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 17600,
+        "evaluate_ns": 21379389,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 203603841,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "ordinary reopen repeated warm filter: broad predicate",
+      "allowed_ids": null,
+      "ids": [
+        37,
+        962894501,
+        178211747,
+        380417866,
+        117025107,
+        483214923,
+        918852159,
+        887201952,
+        59715357,
+        129671220
+      ],
+      "scores": [
+        1.000000238418579,
+        0.43645116686820984,
+        0.4115452468395233,
+        0.4070398807525635,
+        0.39610016345977783,
+        0.39517396688461304,
+        0.3902308940887451,
+        0.38940340280532837,
+        0.3887321949005127,
+        0.3873688578605652
+      ],
+      "native": {
+        "anchor_ms": 2.9252859950065613,
+        "io_ms": 21.324902892112732,
+        "score_ms": 147.88962298631668,
+        "rerank_ms": 0.9659219980239868,
+        "total_ms": 223.67522996664047,
+        "entries": 6473346,
+        "bytes": 474399232,
+        "probes": 2048,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 239016,
+          "deleted_count": 4,
+          "filter_cardinality": 454545461
+        },
+        "live": {
+          "reads": 9,
+          "code_reads": 8,
+          "rerank_reads": 1,
+          "submits": 2,
+          "overlap_batches": 0,
+          "max_pending": 8,
+          "direct_reads": 8,
+          "buffer_bytes": 16777216,
+          "lock_wait_ms": 0.0006879568099975586,
+          "route_ms": 0.0011199712753295898,
+          "io_ms": 0.2407679557800293,
+          "score_ms": 0.016512036323547363,
+          "rerank_ms": 0.010288000106811523
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 256,
+        "load_ns": 0,
+        "lazy_union_ns": 12492954
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 17152,
+        "evaluate_ns": 20700651,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 203603841,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    },
+    {
+      "check": "ordinary reopen repeated warm filter: exact target IDs",
+      "allowed_ids": [
+        31,
+        37,
+        1000000163
+      ],
+      "ids": [
+        37
+      ],
+      "scores": [
+        1.0
+      ],
+      "native": {
+        "anchor_ms": 0.0,
+        "io_ms": 0.0,
+        "score_ms": 0.0,
+        "rerank_ms": 0.012575984001159668,
+        "total_ms": 44.225930988788605,
+        "entries": 1,
+        "bytes": 512,
+        "probes": 0,
+        "budget_limited": false,
+        "anchor_gap": 0.0,
+        "deadline_exceeded": false,
+        "snapshot": {
+          "count": 1000000164,
+          "journal_bytes": 239016,
+          "deleted_count": 4,
+          "filter_cardinality": 1
+        },
+        "live": {
+          "reads": 0,
+          "code_reads": 0,
+          "rerank_reads": 0,
+          "submits": 0,
+          "overlap_batches": 0,
+          "max_pending": 0,
+          "direct_reads": 0,
+          "buffer_bytes": 0,
+          "lock_wait_ms": 4.8041343688964844e-05,
+          "route_ms": 0.0,
+          "io_ms": 0.0,
+          "score_ms": 0.0,
+          "rerank_ms": 0.0
+        },
+        "residual_cache": {
+          "cells": 0,
+          "bytes": 0
+        }
+      },
+      "cache": {
+        "version": 1,
+        "budget_bytes": 268435456,
+        "owned_bytes_after": 127367297,
+        "hits": 1,
+        "misses": 0,
+        "evictions": 0,
+        "uncached_fallbacks": 0,
+        "payload_bytes_read": 0,
+        "admitted_bytes": 0,
+        "lookup_wait_ns": 272,
+        "load_ns": 0,
+        "lazy_union_ns": 12296265
+      },
+      "ordered_rank": {
+        "version": 1,
+        "shared_bytes": 1250144576,
+        "eligible_groups": 1,
+        "accelerated_groups": 1,
+        "fallback_groups": 0,
+        "blocks_scanned": 15259,
+        "plane_bytes_touched": 1250017280,
+        "compile_ns": 16928,
+        "evaluate_ns": 20016314,
+        "predicate_cardinality": 909090909,
+        "open_verify_ns": 203603841,
+        "intervals_before_merge": 22
+      },
+      "parallel_rank": {
+        "version": 1,
+        "configured_threads": 4,
+        "actual_max_threads": 4,
+        "blocks_evaluated": 15259
+      }
+    }
+  ],
+  "operation_records": 45,
+  "initial_stats": {
+    "allocated_count": 1000000163,
+    "deleted_count": 2,
+    "maintenance_bytes": 5929,
+    "journal_bytes": 232716,
+    "idempotency_records": 163,
+    "active_count": 1000000161,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 8,
+      "splits": 6,
+      "rewritten": 652,
+      "records": 166,
+      "largest_cell": 42,
+      "owned_bytes": 2776,
+      "arena_bytes": 602112,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 96,
+      "center_bytes": 768,
+      "center_allocated_bytes": 1536
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 27712,
+      "required_records": 328
+    }
+  },
+  "before_reopen": {
+    "allocated_count": 1000000164,
+    "deleted_count": 4,
+    "maintenance_bytes": 10865,
+    "journal_bytes": 239016,
+    "idempotency_records": 164,
+    "active_count": 1000000160,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 8,
+      "splits": 6,
+      "rewritten": 652,
+      "records": 170,
+      "largest_cell": 43,
+      "owned_bytes": 2776,
+      "arena_bytes": 602112,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 96,
+      "center_bytes": 768,
+      "center_allocated_bytes": 1536
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 28384,
+      "required_records": 336
+    }
+  },
+  "after_reopen": {
+    "allocated_count": 1000000164,
+    "deleted_count": 4,
+    "maintenance_bytes": 10865,
+    "journal_bytes": 239016,
+    "idempotency_records": 164,
+    "active_count": 1000000160,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 8,
+      "splits": 6,
+      "rewritten": 652,
+      "records": 170,
+      "largest_cell": 43,
+      "owned_bytes": 2776,
+      "arena_bytes": 602112,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 96,
+      "center_bytes": 768,
+      "center_allocated_bytes": 1536
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 28384,
+      "required_records": 336
+    }
+  },
+  "final_private_files": {
+    "fission.codes": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/fission.codes",
+        "device": 66306,
+        "inode": 19415250,
+        "size": 602112,
+        "mtime_ns": 1796975342195044506,
+        "ctime_ns": 1796975342195044506,
+        "nlink": 1
+      },
+      "sha256": "b6f3727e72038df4d5c60f34cb03bc145e016986d32766448d360fc47bf5c1e5"
+    },
+    "fission.config": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/fission.config",
+        "device": 66306,
+        "inode": 19415252,
+        "size": 40,
+        "mtime_ns": 1796942030237273965,
+        "ctime_ns": 1796942030241274102,
+        "nlink": 1
+      },
+      "sha256": "528e2787d68ac924fc33d3391ad5972958c415619029e71f9c6eefcbce8e0019"
+    },
+    "fission.state": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/fission.state",
+        "device": 66306,
+        "inode": 19415274,
+        "size": 1400,
+        "mtime_ns": 1796975343701047594,
+        "ctime_ns": 1796975343701047594,
+        "nlink": 1
+      },
+      "sha256": "6603e0c400b3f2ab8be24eb9448a43757f2b90623f2a32898e11c7e40abac9da"
+    },
+    "live.lock": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.lock",
+        "device": 66306,
+        "inode": 19415244,
+        "size": 0,
+        "mtime_ns": 1796941444678781672,
+        "ctime_ns": 1796941444678781672,
+        "nlink": 1
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live.log": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.log",
+        "device": 66306,
+        "inode": 19415234,
+        "size": 239016,
+        "mtime_ns": 1796975342858045855,
+        "ctime_ns": 1796975342858045855,
+        "nlink": 1
+      },
+      "sha256": "1ed2907feb7d492050576bfc21eb5c4a113f69bf7222e2e1adb5733d2d4e51b0"
+    },
+    "live.rows": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.rows",
+        "device": 66306,
+        "inode": 19415245,
+        "size": 83968,
+        "mtime_ns": 1796975342858045855,
+        "ctime_ns": 1796975342858045855,
+        "nlink": 1
+      },
+      "sha256": "fbc24b32206819d7bd511f450b499c23c9d7e9439b05b21e61d2705e765c5008"
+    },
+    "ordered-fields.json": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/ordered-fields.json",
+        "device": 66306,
+        "inode": 19415235,
+        "size": 79,
+        "mtime_ns": 1796941206782590577,
+        "ctime_ns": 1796941206782590577,
+        "nlink": 1
+      },
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+    }
+  },
+  "immutable_sources_unchanged": true,
+  "new_hardlinks": 0,
+  "large_payload_copies": 0,
+  "memory": {
+    "rss_peak_bytes": 1941954560,
+    "memory.max": 3999997952,
+    "memory.peak": 2873008128,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "contract_sha256": "78ad3b4b19b1982c5c3dfca0981d9ba949fe2be4273797b160e425667637f813",
+  "finished_ns": 1796975343833340491
+}

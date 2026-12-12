@@ -1,0 +1,89 @@
+{
+  "origin_head": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "source_campaign": "fission-delayed-publication-113m-20261206",
+  "host": "existing Scaleway EPYC 7232P",
+  "corpus": {
+    "rows": 113520750,
+    "dim": 1024,
+    "base_reused": true,
+    "new_network_corpus_bytes": 0
+  },
+  "native_view": {
+    "kind": "explicit residual-only",
+    "blocks_bin": "absent; native context requires residual before search",
+    "anchors": "deterministically reconstructed seed52; exact full-file SHA required",
+    "residual": "inverse Cascade256 layout; every nonempty prefix cell and every suffix page checksum; empty cells carry zero hash and no payload; exact full-file SHA required",
+    "base_tags": "built locally from resident category/date/valid columns; full SHA must equal GB10"
+  },
+  "hardware_control": {
+    "physical_cpus": [
+      5,
+      6
+    ],
+    "taskset": true,
+    "cpu_quota_percent": 200,
+    "global_memory_max_bytes": 4000000000,
+    "memory_swap_max": 0,
+    "effective_checks": [
+      "sched_getaffinity",
+      "cpu.max",
+      "memory.max",
+      "memory.swap.max/current"
+    ],
+    "topology": "existing md1 RAID1, unchanged"
+  },
+  "query": {
+    "nprobe": 12288,
+    "rerank": 400,
+    "threads": 1,
+    "exact_category_and_date_filter": true,
+    "direct_residual_and_vector_io": true,
+    "warmup": 16,
+    "distinct_validation": 64,
+    "no_validation_tuning": true
+  },
+  "stages": [
+    "query-only baseline",
+    "4x65536 insertion pilot at1000 offered/s +32CRUD mutation events",
+    "if verified pilot passes,4x300032 insertion bounded20min offered1000/s",
+    "offline exact per-generation oracle +independent timing/process/source audit"
+  ],
+  "publication": {
+    "maximum_freshness_seconds": 900,
+    "private_banks": 2,
+    "permanent_writer": true,
+    "source_checkpoint_each_cycle": true,
+    "not_network_replication": true
+  },
+  "preparation_incidents": [
+    {
+      "attempt": "a1",
+      "cause": "User manager Linger=no stopped transient service after SSH logout",
+      "preservation": "failed-preparation-a1, private81.8MB anchor prefix",
+      "repair": "system transient unit User=ubuntu, no host Linger change"
+    },
+    {
+      "attempt": "a2",
+      "cause": "residual.meta omitted when rejected transfer command did not run",
+      "preservation": "prepare-failed-a2.json and empty private residual directory",
+      "repair": "54-byte contract file copied; completed anchor SHA reused"
+    },
+    {
+      "attempt": "a3",
+      "cause": "inverse-layout script incorrectly expected XXH64(empty) for empty source cells; builder contract is zero hash, no payload",
+      "preservation": "failed-preparation-a3-empty-cell-prefix",
+      "repair": "versioned reconstruct_residual_v2.py handles empty cells explicitly"
+    }
+  ],
+  "transfer_review": {
+    "a1": "Automatic review rejected819MB anchor transfer",
+    "a2": "Safe alternative accepted: ~4.05MB source/small metadata only; no anchor payload"
+  },
+  "scope_limits": [
+    "No1B claim",
+    "No multi-day ingestion claim",
+    "No network replica claim",
+    "Metadata synthetic",
+    "Old BM25 campaign never resumed"
+  ]
+}

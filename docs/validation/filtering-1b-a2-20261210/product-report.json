@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "created_ns": 1796937963800939014,
+  "head": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "tests": {
+    "total": 425,
+    "skipped": 8,
+    "failures": 0,
+    "errors": 0
+  },
+  "before_binaries": {
+    "fissiondb-engine": "5721242c5454f5522f0fac8538933233d61796dfcd4d45e26a2377ef6d25de62",
+    "libfissiondb_anchor.so": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7",
+    "libfission_text_bmw.so": "9293a289bcdac8894e8a66a7cb134a505814ae92c2672bc2403f364846eec353",
+    "libfissiondb_cascade_128_128.so": "05fa586108543b1ab6ef2c1e824f29598df85f7207bb608291c515d1a0bccfe9",
+    "libfissiondb_cascade_128_512.so": "d176d7833902629d927351f7d0027ef83043ab9e81ce572c7c975ce7ecf09cb4",
+    "libfissiondb_cascade_256_256.so": "6f7818c7b7dd8e9091afb635480901d65918ec870826460fce0ca4846fc2473e",
+    "libfissiondb_cascade_256_512.so": "9553086afe665a4ea9eabd978118246e565a64aed4f2dbf6fe26946809671750",
+    "libfissiondb_cascade_32_32.so": "d90bf0e3036d2c0162f300673104d096fb76297940608bffa30f0d43044b1e7b",
+    "libfissiondb_cascade_384_512.so": "19ec06f0a83bb631b29860fde28cd49ab33849058a5a703d993c9614e75204c4",
+    "libfissiondb_cascade_512_512.so": "e5158de3e1fee1afe6d5c80d0fecff26f76ec341bd13c58d480fd1ab31a0c9fb",
+    "libfissiondb_cascade_64_64.so": "bfaec7a262b3498eac76155c403d9c891c23a8ed95b1c082a51d7382e8989f26"
+  },
+  "after_binaries": {
+    "fissiondb-engine": "dff7e56f7597a35c266c136cbf6a8bcfce40f7f6e27eb3483baeeeb105808056",
+    "libfissiondb_anchor.so": "3ea0ab890bf37d2ca4782926b7cf9fccb8f6b5c77b855978b594171b0a2b3086",
+    "libfission_text_bmw.so": "9293a289bcdac8894e8a66a7cb134a505814ae92c2672bc2403f364846eec353",
+    "libfissiondb_cascade_128_128.so": "30992d4d58b41305d36087beebf5d8bb16789d12af37065e8a3aae8d380d1a9f",
+    "libfissiondb_cascade_128_512.so": "c61506bb2af4397ab21ce4fb0ccf63a533e2efb9deac9728c2d8116a25d6c9e9",
+    "libfissiondb_cascade_256_256.so": "bad593f540a65548dbe83c59ff9d06d9ec22b32af384cfe47af72bca1827f76e",
+    "libfissiondb_cascade_256_512.so": "6f8270296a5f39c1773009394fbf14e1ade015ac6a57506188d032d8be5617f9",
+    "libfissiondb_cascade_32_32.so": "765501bdf573f015ef626309b1c73af260eb52074e1f179092001aaac2f2bebf",
+    "libfissiondb_cascade_384_512.so": "8079e8d3becbd36c10d0279837b10241722cd32813ed6e8cbd0b6de7109cb4dc",
+    "libfissiondb_cascade_512_512.so": "c52b2cd33d0f13b77dbe89342e4378c5bae9c8c495b24d18bc29ec6cc1bd493a",
+    "libfissiondb_cascade_64_64.so": "d88f299248b76b331e1bf272182cc2271ddd48460b536f79fa65351e901ade2d"
+  },
+  "experimental_macros_enabled": false,
+  "wheel": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/dist/fissiondb-0.3.0.dev0-cp312-cp312-linux_aarch64.whl",
+    "sha256": "653917b918ccc5aabd319a0780e5cfdda1233aa572af4e883541a6def7b18f3a",
+    "bytes": 7294933
+  },
+  "smoke": {
+    "status": "pass",
+    "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/product-integration/wheel-installed/fissiondb/libfissiondb_anchor.so",
+    "experimental_global_route": false,
+    "wheel_assets": [
+      "app.js",
+      "discover.css",
+      "discover.js",
+      "documents.js",
+      "index.html",
+      "style.css",
+      "vectors.css",
+      "vectors.js",
+      "workspace.css",
+      "workspace.js"
+    ],
+    "checks": [
+      "namespace IDs",
+      "pattern search",
+      "exact timestamp beyond2**53",
+      "int64max",
+      "vector+metadata update",
+      "context reuse after append",
+      "idempotent append",
+      "idempotent deletion",
+      "empty filter",
+      "reopen"
+    ]
+  },
+  "scope": "Default product integration and correctness only; no latency or throughput qualification"
+}

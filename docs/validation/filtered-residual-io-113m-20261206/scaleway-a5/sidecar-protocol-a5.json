@@ -1,0 +1,45 @@
+{
+  "time_ns": 1796587160655304258,
+  "scope": "Read-only exact sidecar I/O comparison after the steady SIMD worker and audit terminate. No production default change.",
+  "order": [
+    "off",
+    "on",
+    "on",
+    "off"
+  ],
+  "nprobe": 12288,
+  "rerank": 400,
+  "warmup_queries": 16,
+  "validation_queries": 64,
+  "same_frozen_cases_and_exact_oracles": true,
+  "memory_max": 4000000000,
+  "swap_max": 0,
+  "actual_affinity": [
+    5,
+    6
+  ],
+  "cpu_quota": "200000 100000",
+  "fresh_cgroup_each_pass": true,
+  "o_direct": true,
+  "native_context_memory": 1000000000,
+  "same_binary_both_modes": true,
+  "candidate_signature": "ordered routed ScId hash, pre-sort heap ScId hash, heap count, probe count",
+  "latency_includes": [
+    "exact metadata/filter compilation",
+    "sidecar ID reads/checks",
+    "selected code reads/scoring",
+    "exact vector rerank"
+  ],
+  "opening_copy_eviction_excluded_but_memory_included": true,
+  "gates": [
+    "no OOM/swap",
+    "source identities unchanged",
+    "same IDs/score bits/candidates/filter cardinality between all passes",
+    "64 unique frozen validation queries each pass"
+  ],
+  "no_adaptation_after_validation": true,
+  "source_archive_sha256": "1350bb5d06dcd0ad439306fa396f50e63c743d83ee4783a3c00a8a9389982fc6",
+  "cache_preparation": "targeted POSIX_FADV_DONTNEED followed by mincore zero for every collection source, inside the fresh cgroup before any opening; no global drop",
+  "cache_probe_added_before_any_measurement_ns": 1796587402286126055,
+  "source_version": "a5"
+}

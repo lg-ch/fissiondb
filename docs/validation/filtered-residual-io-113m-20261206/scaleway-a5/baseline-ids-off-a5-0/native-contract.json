@@ -1,0 +1,12 @@
+{
+  "cpu_affinity": [
+    5,
+    6
+  ],
+  "direct_io": true,
+  "float_backend": "avx2-fma",
+  "integer_backend": "avx2",
+  "query_count": 64,
+  "query_normalization_bit_identical": true,
+  "sidecar_enabled": false
+}

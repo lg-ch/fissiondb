@@ -1,0 +1,260 @@
+{
+  "status": "design_review_only_not_implemented_or_benchmarked",
+  "created_utc": "2026-12-06T16:10:52.220234+00:00",
+  "reviewer": "/root/frozen_graph_engine",
+  "scope": "Read-only design against the immutable compiled W4 native source snapshot. No measured runner, source, index, proof or result is changed.",
+  "native_snapshot_library_sha256": "0ad97c2222ae2286f28dba51c0698954d1f45b6dee7e4cbe7fcc46f3294bd79a",
+  "recommendation": {
+    "feasible_in_principle": true,
+    "summary": "A bounded live-result capture can remove the immutable frozen scan from live.read without full MVCC. Compute all selected live exact scores while holding the existing read lock, copy only IDs and float32 scores, then scan and rerank frozen records using the captured mask and immutable base. Merge without reading live state again.",
+    "preferred_first_scope": "Opt-in only: local residual index with Fission live component, finite query/scores, single-thread residual search, non-small filtered query, active complete frozen eligibility mask, no adaptive query policy.",
+    "safety_status": "A concrete design with identified invariants, not an implemented or validated optimization. It requires deterministic differential and concurrency tests before a benchmark.",
+    "why_smaller_than_mvcc": "Every mutable datum needed by this query is consumed before unlock. The remainder holds only owned scalar results, an owned eligibility mask and existing immutable index/file references. No old Fission centers, slots, journal offsets or descriptor generations need retention.",
+    "no_predicted_throughput_or_latency": true
+  },
+  "existing_candidate_budgets": {
+    "configured_rerank": 400,
+    "frozen_approximate_heap": "M * rerank = 800 on this M=2 corpus, then at most 400 unique frozen IDs",
+    "frozen_exact_vectors_max": 400,
+    "live_approximate_heap": "2 * rerank = 800, then at most 400 unique live IDs",
+    "live_exact_vectors_max": 400,
+    "final_merged_capacity": 400,
+    "returned_top_k": "10 for validation; 100 for the separate CRUD self-query diagnostic",
+    "important": "Current rerank=400 is not a global maximum of 400 exact vector reads. Up to 400 frozen plus 400 live vectors are reranked. Preserve both existing budgets and the merged capacity; imposing 400 total exact reranks would change candidate selection."
+  },
+  "current_order": [
+    "Acquire live.read; construct an owned allowed bitmap, remove tombstones, capture count/journal/deleted/filter-cardinality and build the frozen eligibility mask.",
+    "Normalize query exactly as the residual path does; route over immutable A8 anchors, rotate query, scan frozen residual cells into the M*R approximate heap.",
+    "Sort/deduplicate frozen candidates to R; read immutable float16 base vectors, perform the existing row normalization/dot kernel and sort the exact frozen results.",
+    "While still holding live.read, route live Fission cells, read/checksum current residual records, apply current versions/deletions/allowed, select up to R unique live candidates.",
+    "Read those selected vectors from the current journal and compute the existing float32 scalar accumulation; merge into the already sorted frozen result list using strict > and duplicate checks.",
+    "Return top_k, clean up owned filter and release live.read."
+  ],
+  "proposed_first_implementation_order": [
+    {
+      "phase": "Prepare under existing read lock",
+      "obligations": [
+        "Keep input validation and query copy unchanged. Construct the same owned filter, remove deleted IDs and capture the same logical snapshot.",
+        "If the fast-path prerequisites fail, use the complete original locked search; decide this before unlocking.",
+        "Build the exact frozen mask at this snapshot. Normalize qn and calculate qr with the identical residual arithmetic.",
+        "For the simplest first change, also retain immutable anchor routing and residual_buffers preparation here. This leaves some routing work under lock but avoids adding a second buffer-allocation strategy."
+      ]
+    },
+    {
+      "phase": "Capture live while locked",
+      "obligations": [
+        "Initialize AnchorLiveIO using the prepared query-owned buffers and a fresh ResidualFissionScore.",
+        "Call the existing Fission search with count=0 and capacity=R into a dedicated capture buffer. Selection and exact scoring must remain unchanged; do not lower nprobe or use a different exact dot kernel.",
+        "Store all returned <=R unique IDs and their exact float32 score bits. The results are stably ordered by exact score because the existing insertion loop only moves on strict >.",
+        "Complete all live code and journal I/O, current-version checks, checksums and Fission counters before returning from capture. No outstanding read, center pointer, journal offset or borrowed cached-code pointer may survive as a dependency."
+      ]
+    },
+    {
+      "phase": "Release once",
+      "obligations": [
+        "Record a query-local snapshot-capture-complete flag and whether live.read is still held; every error and cleanup path must release exactly once.",
+        "Leave the captured snapshot fields unchanged through response completion. A writer may now append, update, delete, split, checkpoint, compact or replace the live journal.",
+        "Keep the query/index lifetime pinned by the existing API ownership; concurrent index destruction is not made safe by this proposal."
+      ]
+    },
+    {
+      "phase": "Frozen work after unlock",
+      "obligations": [
+        "Use only immutable meta/A8/offsets/signs/residual files/basefd plus owned query state and the captured frozen mask.",
+        "Create a fresh frozen score state (cell=UINT32_MAX); the earlier live callback reused vf/c8 scratch. Preserve qn/qr and frozen candidate order.",
+        "Require the active-mask branch; no fallback to anchor_live_is_deleted, anchor_live_is_overridden, anchor_live_has_fission, current offsets or live metadata after unlock.",
+        "Retain the existing frozen ID < base_n bounds check and read frozen vectors directly from immutable basefd. A later update must not redirect this rerank to its new live vector.",
+        "Preserve the frozen M*R heap, unique-candidate selection, score arithmetic and score-only qsort input/order exactly."
+      ]
+    },
+    {
+      "phase": "Owned-result merge and cleanup",
+      "obligations": [
+        "Seed the final list with the existing sorted frozen exact results, then merge the captured live scores with the same strict-greater insertion and duplicate behavior, capacity R. Do not qsort the combined union or add a new ID tie-break.",
+        "Do not retain only top_k live candidates: up to R live candidates must remain available until fusion with frozen candidates.",
+        "Return top_k and the original captured snapshot. Free/reset owned capture state and mask flags for the next query; cleanup must not reread current live state.",
+        "Count capture time, immutable scan/rerank and merge inside served total_ms. Preserve or explicitly redefine stage timers; moving live work before the current rerank timer must not hide it."
+      ]
+    }
+  ],
+  "tie_and_score_equivalence_argument": {
+    "live_selection_independent_of_frozen": "Routing, approximate heap capacity, sorting and unique-candidate selection occur before the seeded frozen merge and do not depend on its scores/count. At most R live candidates are selected.",
+    "capture_does_not_prune_live_candidates": "Starting the existing exact insertion with count=0 and capacity=R retains all <=R selected unique live candidates. Exact-score sorting is stable for ties because shifts only occur on >.",
+    "merge_equivalence": "The old result is stable top-R of the frozen exact list followed by the live selected sequence. Stable-sorting the complete live sequence first preserves the within-score order; merging it after the unchanged frozen list yields the same stable top-R. Equal scores keep frozen before live and preserve the original order within live ties. Explicit duplicate checks should remain.",
+    "disjointness": "The snapshot mask excludes true frozen vector overrides, and live insertions have IDs >= base_n. Metadata-only frozen changes remain eligible in frozen. The ordinary valid frozen and live result sets are therefore disjoint at the captured state.",
+    "score_bits": "Reuse exactly the current residual normalization, frozen row_f16_padded/dotf and live float score += q[d]*v[d] accumulation. Substituting SIMD/double accumulation, renormalizing captured vectors, sorting by ID on ties or recomputing live scores later can change bits/order.",
+    "limits": "Finite scores are required. Preserve signed-zero bits and tie behavior. Frozen qsort comparators currently do not specify an ID tie-break, so keep that existing sort unchanged rather than claiming a new portable total order."
+  },
+  "owned_capture_and_memory": {
+    "preferred_live_capture": "Dedicated query-owned uint32 IDs and float32 scores, R entries each, charged to the existing memory budget.",
+    "bytes_at_R400": 3200,
+    "existing_mask_bytes_at_113520750": 14190096,
+    "vector_copy_not_required": true,
+    "alternative_full_vector_copy_bytes_at_R400_D1024": 1638400,
+    "why_scores_preferred": "All exact live scores can already be completed under lock with the bounded existing I/O buffers. Copying vectors adds memory, another copy and a risk of changing score arithmetic without eliminating the live reads.",
+    "alias_warning": "Current code overwrites merge_ids/merge_scores with frozen results after frozen rerank. Prefer a separate 3200-byte buffer first. Reusing the existing arrays is possible only after proving that the fast branch removes every overwrite until merge; res_buffer, vf, c8, heap and fin_all are not capture storage.",
+    "budget_failure": "If optional capture allocation or mask allocation is unavailable, retain the original locked path. Keep both bounded I/O buffers and existing live scratch accounted for. Allocation after early unlock must never trigger a return to a mutable live fallback.",
+    "no_total_memory_guarantee": "Writer progress during the unlocked scan changes overlap and cache pressure. Validate whole-cgroup peak, RSS, OOM and swap again under the chosen cap; the 3200-byte estimate is only incremental capture storage, not a 4GB or 1B qualification."
+  },
+  "fallbacks": {
+    "unfiltered": "Keep the original locked path initially. Current frozen_filter_prepare returns inactive when allowed is NULL, so frozen scoring still consults mutable deleted/override state. Supporting early unlock would require a separately captured complete frozen eligibility/exclusion mask even without a user filter, including all tombstones and true vector overrides at S. A naive all-ID scan can be costly; do not silently treat no filter as all valid.",
+    "empty_or_small_filter": "Keep anchor_exact_filter unchanged for <=4096 eligible IDs. It reads live replacement vectors and current row/journal state; a 400-entry capture is not a complete snapshot of an exact filter with up to 4096 eligible records.",
+    "mask_budget_or_allocation_failure": "No early unlock. The old Roaring/deleted/override checks are safe only under the read lock.",
+    "adaptive_policy": "Keep the original locked path for any enabled adaptation in the first version. Moving live work before the frozen scan changes elapsed-time stopping; even identical data need not yield identical candidate sets.",
+    "non_fission_or_non_residual": "Keep packed/tail, ordinary TQ, S3 and unsupported multithread paths unchanged. Their live dependencies and candidate-selection rules require separate analysis.",
+    "capture_io_or_validation_failure": "Fail/poison the query using current error semantics and drain/cancel its ring before cleanup. Do not unlock then retry against newer live state."
+  },
+  "consistency_and_lifecycle": [
+    "S is one state observed while live.read is held, including the live routing topology and versions, not merely four logical counters. All returned rows must satisfy S even if updates/deletes ACK before the query returns.",
+    "A query that starts after an ACK must observe a snapshot at or after that ACK. A write overlapping a query may be absent from its captured S. Existing temporal audit bounds remain applicable.",
+    "After capture, later deletes must not erase already captured results and later updates must not replace their captured scores. Rechecking current metadata at the end would mix snapshots.",
+    "Two independent overlays or equal logical count/journal fields do not guarantee equal Fission layouts. Strict equivalence tests must fix the same topology at capture using barriers or a quiescent shared overlay.",
+    "Do not retain current journal offsets or file descriptors for later live rerank: checkpoint/compaction can replace the journal and reclaim storage after unlock. Completing all live exact reads before unlock avoids generation retention.",
+    "After unlock, no mutable Fission centers, cells, chunks, free lists, code-cache pointers, override table, tombstone bitmap or live file handles may be consulted. Query-owned live I/O counters and captured values may be read.",
+    "Python query locking and index ownership already serialize query close with a running query. The native C API still requires the caller not to destroy the index concurrently; this proposal does not add lifetime reclamation."
+  ],
+  "required_tests_before_qualification": [
+    "Exact differential on the same quiescent overlay: every returned ID, float32 score bit, candidate budget, predicate cardinality and snapshot field for filtered queries, with rerank 1/10/400 and varied top_k.",
+    "Tie-heavy cases across frozen/live boundary, duplicate source vectors, signed zero, all-equal scores, fewer-than-R candidates and duplicates across approximate cells. Preserve frozen tie order and stable live order; no new final qsort.",
+    "Forced barrier after live capture and before frozen scan: update/delete the captured live and frozen IDs, change categories/dates and insert new rows. Result must equal a reference for S, not the latest state at return.",
+    "At that barrier force a Fission split, center/cell/chunk reallocation, cache invalidation, checkpoint and journal replacement/compaction. The query must use no mutable pointer or file after unlock.",
+    "Test-only guard or assertions that fail on any live accessor or live-fd read after the early-unlock flag; verify ring SQ/CQ and batch pending state are quiescent at the boundary.",
+    "Budget/allocation failure, absent mask, unfiltered queries, empty/small filters, adaptive policies and unsupported index types must select the original locked path and preserve results/errors.",
+    "Repeated queries reuse the same context after update/delete and after an error; no stale captured results, active-mask flag, lock state or dangling buffer survives.",
+    "Finite-score arithmetic and corrupt frozen-ID checks remain unchanged. Live code checksum/read errors must fail before unlock, with no silent retry or mixed snapshot.",
+    "Concurrent query/index close through the Python API and documented native lifetime tests; no double unlock, pending I/O use-after-free or deadlock.",
+    "Only after correctness tests: new isolated opt-in campaign with immutable old/new binaries, same113M data, counts, filters, probes and two candidate budgets, audit ACK+drain, p95/recall, full64-query concurrent coverage, CRUD/SIGKILL recovery, global memory/OOM/swap and lock-held/capture/frozen/merge timings. Preserve all prior measurements."
+  ],
+  "independent_cross_check": {
+    "reviewer": "/root/frozen_graph_audit",
+    "mode": "Read-only reasoning on the same W4 snapshot; no implementation or benchmark.",
+    "agreement": "Live count=0/capacity=400 capture preserves the selected live set; stable exact merge with frozen priority can preserve top400. Requires qn/qr and I/O initialization, fresh frozen scratch after live scoring, no live accessor after unlock, and capture storage distinct from arrays overwritten by frozen processing."
+  },
+  "references": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 2158,
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91",
+      "reason": "The read lock currently spans predicate construction, snapshot capture and the entire residual search, until line 2189."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 2170,
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91",
+      "reason": "Four logical snapshot fields are copied into query-owned memory while the read lock is held."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 2175,
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91",
+      "reason": "Filters with cardinality <=4096 use a separate exact path; this proposal leaves it unchanged."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 1136,
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91",
+      "reason": "Frozen qsort comparator compares only score and does not impose an ID tie-break; preserve that existing sort and input order."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 1287,
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91",
+      "reason": "Index bytes include graph ownership; query-owned allocations and optional mask allocation feed the context memory budget."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 1561,
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91",
+      "reason": "Context allocation accounts index/context arrays and live scratch before assigning the remaining bounded I/O budget."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor.c",
+      "line": 1631,
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91",
+      "reason": "Adaptive selection and elapsed-time stopping can change probe counts when phases move; first prototype must retain the old locked path for adaptive policies."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual.inc",
+      "line": 165,
+      "sha256": "c84827be7a37af6b0e10471b671f4a40ed7b83905d1a877e53395621ca5ec2f3",
+      "reason": "Current sequence: query normalization, frozen routing, frozen scoring, frozen exact rerank, live search/rerank, final top_k."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual.inc",
+      "line": 181,
+      "sha256": "c84827be7a37af6b0e10471b671f4a40ed7b83905d1a877e53395621ca5ec2f3",
+      "reason": "Frozen approximate heap is M*rerank, deduplicated to rerank; exact vectors come directly from immutable basefd."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual.inc",
+      "line": 192,
+      "sha256": "c84827be7a37af6b0e10471b671f4a40ed7b83905d1a877e53395621ca5ec2f3",
+      "reason": "Fission search receives independent nprobe, query, allowed filter and rerank capacity; frozen results only seed the final exact merge."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual.inc",
+      "line": 144,
+      "sha256": "c84827be7a37af6b0e10471b671f4a40ed7b83905d1a877e53395621ca5ec2f3",
+      "reason": "Live score callback uses query-owned qn/qr but overwrites vf/c8 scratch and keeps a temporary center pointer."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_io.inc",
+      "line": 108,
+      "sha256": "7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19",
+      "reason": "Live route/candidate selection is independent of the incoming frozen result list."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_io.inc",
+      "line": 145,
+      "sha256": "7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19",
+      "reason": "Live approximate heap is 2*capacity, deduplicated to at most capacity candidates before exact journal-vector reads."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_io.inc",
+      "line": 158,
+      "sha256": "7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19",
+      "reason": "Exact live scalar accumulation and strict-greater stable insertion determine score bits and tie order."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission_io.inc",
+      "line": 169,
+      "sha256": "7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19",
+      "reason": "Outstanding I/O is drained or cancelled and temporary routes/hits/selected arrays are freed before returning."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual_io.inc",
+      "line": 25,
+      "sha256": "1dc3f0fc6809baf0651e24f569ef6814a76ecfd54f24bf0d05567d80883510ef",
+      "reason": "Allocate/reserve bounded query-owned residual I/O buffers before the live capture; these buffers are reused by the later immutable scan."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_residual_io.inc",
+      "line": 119,
+      "sha256": "1dc3f0fc6809baf0651e24f569ef6814a76ecfd54f24bf0d05567d80883510ef",
+      "reason": "Frozen ID range is checked before eligibility lookup; active mask bypasses mutable deleted/override membership checks."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/experiments/frozen_filter_mask/engine.inc",
+      "line": 35,
+      "sha256": "f913eaa1ec919323b5340d8ad5f583923f329d80ecc657cdf7f0bdbe90f02a31",
+      "reason": "Mask construction is snapshot-dependent; unfiltered or failed optional allocation currently leaves the mask inactive."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live.c",
+      "line": 169,
+      "sha256": "7099c4a9b3338d25967bde0ef428fd1e1353f9513e051383aaf2478588d1b9f5",
+      "reason": "Override table, deleted bitmap and log fd are mutable live state and must never be dereferenced after early unlock."
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/native/source/src/anchor_live_fission.inc",
+      "line": 118,
+      "sha256": "359db07d650cb934c8d28ad5acfbad45017987ee5821941a3717b09ca3bb60cc",
+      "reason": "Live current-version selection depends on count, deleted IDs and latest override offset under the read lock."
+    }
+  ],
+  "code_modified": false,
+  "benchmark_launched": false,
+  "implementation_validated": false,
+  "performance_target_claimed": false,
+  "one_billion_qualification": false
+}

@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "time_ns": 1796942097212955148,
+  "unit": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Thu 2026-12-10 23:33:47 CET",
+    "ExecMainExitTimestamp": "Thu 2026-12-10 23:33:55 CET",
+    "ExecMainStatus": "0",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "34bf94ca0e404d7f85a97196dc2c2e78"
+  },
+  "abba_runtime_binding_unchanged_after_CRUD": true,
+  "binding_sha256": "c098dd71ac278e9a43f7249af3c7a498202035fb1583feb48c006cf81ca0deba",
+  "disk_available_bytes": 49835667456
+}

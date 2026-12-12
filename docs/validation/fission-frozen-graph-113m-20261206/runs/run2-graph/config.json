@@ -1,0 +1,88 @@
+{
+  "corpus_count": 113520750,
+  "dim": 1024,
+  "index": "/root/mangrove-datasets/msmarco-e78737fe/index-200k",
+  "base": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+  "residual": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k",
+  "live": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/data/live",
+  "ordered_fields": {
+    "published_at": "timestamp"
+  },
+  "cell_capacity": 2048,
+  "max_cells": 300000,
+  "auto_pack_bytes": 0,
+  "memory_max": 2000000000,
+  "memory_swap_max": 0,
+  "search_cpus": [
+    5,
+    6
+  ],
+  "truth": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz",
+  "cases": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+  "source_policy": "Existing vector/index/residual/metadata sources are read-only; only private live overlay and new metadata representation are written. No BM25, no Scaleway jobs, no vector copy.",
+  "initial_plan": {
+    "calibration_queries": 16,
+    "validation_queries": 64,
+    "probe_grid": [
+      1536,
+      3072,
+      6144,
+      12288
+    ],
+    "target_dense_recall": 0.98,
+    "served_p95_target_ms": 400,
+    "validation_adaptation": false,
+    "live_insertions": 65536,
+    "metadata_coverage": "all 113520750 frozen documents plus all live inserts",
+    "mutation_checks": [
+      "base and new IDs",
+      "atomic vector/category/date replacement",
+      "metadata-only replacement",
+      "delete and repeat delete",
+      "no resurrection on update of deleted ID",
+      "post-ACK query visibility",
+      "checkpoint/reopen",
+      "SIGKILL after acknowledged writes, reopen and reconcile"
+    ],
+    "rerank_grid": [
+      400,
+      800,
+      1600
+    ],
+    "calibration_selection": "Evaluate fixed grid before validation; choose lowest median among recall>=98% and p95<400ms; if no joint pass, lowest median quality pass; if no quality pass, highest recall then lowest median. No validation adaptation."
+  },
+  "calibration_dir": "calibration-native",
+  "normalizer_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native_truth_norm.so",
+  "metadata_source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+  "metadata_sha256": "1301a445231d6ed4b2bd263ba53e5bd1ac454bfac915e00044bd83b49017de89",
+  "native_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/native/libfission-frozen-instrumented.so",
+  "native_library_sha256": "eb817fbe46c7ee8eb5464ae994d86ccfe357b2f700ff32445a90e339b200978a",
+  "profile_evidence": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/routing-choice.json",
+    "sha256": "6abcca75736fa458af189bd29f5c176ca54f2570f0c14a8a8201543ce7c99560"
+  },
+  "minimum_total_queries": 128,
+  "protocol": {
+    "order": "ABBA",
+    "batch_rows": 256,
+    "offered_rate": "unpaced maximum throughput",
+    "fixed_query_nprobe": 12288,
+    "fixed_query_rerank": 400,
+    "distinct_queries": 64,
+    "concurrent_panel_coverage": "reported as observed; no pacing to inflate overlap",
+    "drain": "producer flushes immediately after final ACK while reader continues",
+    "graph_build": "eager before queries and ingestion, charged separately under same 2GB cgroup",
+    "cache": "read-only DONTNEED requests before each service; retained during measurements",
+    "warmup": "16 calibration-panel queries at frozen12288/400 before producer; excluded from served timings",
+    "new_overlays": true,
+    "graph_ef_frozen_before_validation": true
+  },
+  "run_name": "run2-graph",
+  "run_number": 2,
+  "mode": "graph",
+  "routing": {
+    "ef": 128,
+    "degree": 32,
+    "build_ef": 192
+  }
+}

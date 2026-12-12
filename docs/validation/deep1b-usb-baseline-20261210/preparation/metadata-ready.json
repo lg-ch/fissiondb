@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "inputs": {
+    "receipt_sha256": "5a6eb650bc51b6bde4168e13a16c6851f8f504705d598624047798cb66424bf6",
+    "base_identity": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+      "device": 2050,
+      "inode": 20774939,
+      "size": 192000000008,
+      "mtime_ns": 1796588074041270894,
+      "ctime_ns": 1796588074041270894
+    },
+    "residual_identity": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/residual-a2/res512.bin",
+      "device": 2050,
+      "inode": 20774995,
+      "size": 142343283744,
+      "mtime_ns": 1796598572696180623,
+      "ctime_ns": 1796598572696180623
+    },
+    "index_sha256": {
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/meta.txt": "9cdc3fc25566820998aff9094421121385198606ea26a72dd2a67bae8c36dc10",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/anchors.bin": "257455a1299d917526b9851a69d501e4b5a7a1dabca278fa9024815f337fa495",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/offs.bin": "6f1c5e55b807b4172b70815ac48ebd5ae095d151bcac3417109ca6fd2ad7ed85",
+      "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/index-524288-a2/scale.bin": "ec116cfb29b4830005b1aabbc2c9ce19e88d91d0d2e135756e734e2685243aba"
+    }
+  },
+  "data": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1",
+  "live": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live",
+  "metadata": {
+    "status": "complete",
+    "output": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/base-tags.bin",
+    "output_identity": {
+      "device": 2050,
+      "inode": 20775009,
+      "size": 4436576200,
+      "mtime_ns": 1796598885687368496,
+      "ctime_ns": 1796598889319405489
+    },
+    "base_n": 1000000000,
+    "fingerprint": 12017185102432101010,
+    "source_sha256": {
+      "category": "1f4c953b082cb036374af25676c2bcba87a43053060659977d6605c5090a57c6",
+      "dates": "c72c3f28517fa072b5626fc57da5225ab27ef7bb7d518ec0e5fcff667e7e32e3",
+      "presence": "5d40d3530cc7ef7bb54ef70f2b3a16413b2020789495e60dceab0e576d3ba7fc"
+    },
+    "sources_unchanged": true,
+    "sha256": "ddbd62544403a95a13724d0e72265ac4774819daa0eefb68ccf76d538c972a20",
+    "code_sha256": {
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/build_base_tags.py": "87f7c2c33618753c3f23bd90877e33daf0163606f60d285e42bdc63482798765",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_ordered.py": "926794a0600b7fc802155f0b18c9904cfca07c81b47f688653d221e975c4cb8b",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+      "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+    },
+    "code_unchanged": true,
+    "grouped_ids": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/metadata-proof/date-group-ids.u32",
+    "grouped_bytes": 3636363636,
+    "distinct_dates": 365,
+    "present_documents": 909090909,
+    "category_field": "bench_group2",
+    "category_names": [
+      "g0",
+      "g1"
+    ],
+    "date_field": "published_at",
+    "seconds": 179.86944928500452,
+    "memory_after": {
+      "maxrss_bytes": 3959640064,
+      "memory.max": "8000000000",
+      "memory.peak": "7002095616",
+      "memory.current": "1238499328",
+      "memory.events": "low 0\nhigh 1985\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0"
+    },
+    "disk_admission": [
+      {
+        "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live",
+        "free_bytes": 3439896375296,
+        "required_bytes_bound": 384136135120,
+        "reserve_bytes": 50000000000,
+        "admitted": true
+      }
+    ],
+    "entries": 3691,
+    "unique_payloads": 402,
+    "date_groups": 399,
+    "index_bytes": 1033480,
+    "payload_bytes": 4435542640,
+    "file_bytes": 4436576200,
+    "header_xxh64": 6794705663340687858,
+    "index_xxh64": 8028410752495777285
+  },
+  "metadata_source_sha256": {
+    "category.u32": "1f4c953b082cb036374af25676c2bcba87a43053060659977d6605c5090a57c6",
+    "date.i64": "c72c3f28517fa072b5626fc57da5225ab27ef7bb7d518ec0e5fcff667e7e32e3",
+    "present.u8": "5d40d3530cc7ef7bb54ef70f2b3a16413b2020789495e60dceab0e576d3ba7fc"
+  },
+  "elapsed_seconds": 309.47629312700883,
+  "protocol_sha256": "a3fca449305ee92649382e29735490a6fbd4af87635ff34f3e43f3128d288884"
+}

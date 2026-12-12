@@ -1,0 +1,20 @@
+{
+  "scope": "Standard product final rebuild, no experimental macros, binary equality preserves prior correctness qualification",
+  "files": [
+    {
+      "file": "before.json",
+      "sha256": "490e9c01f53bdec2063415db42de788c450479bb2a7ff0821fdb0ad33cf10316",
+      "bytes": 10366
+    },
+    {
+      "file": "final-source-before.json",
+      "sha256": "5e072be1cdc0201b9c94d57b2e46acec2baa1796b1a296c2b23ad339f61f28d2",
+      "bytes": 7449
+    },
+    {
+      "file": "report.json",
+      "sha256": "726be6df1021e9e4f97d4dda6653206f89f35a302872abeb5c378fe1a84a0424",
+      "bytes": 14134
+    }
+  ]
+}

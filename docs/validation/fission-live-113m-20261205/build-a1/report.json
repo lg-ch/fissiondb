@@ -1,0 +1,64 @@
+{
+  "base_n": 113520750,
+  "category_field": "bench_group2",
+  "category_names": [
+    "g0",
+    "g1"
+  ],
+  "code_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_ordered.py": "926794a0600b7fc802155f0b18c9904cfca07c81b47f688653d221e975c4cb8b",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/build_base_tags.py": "87f7c2c33618753c3f23bd90877e33daf0163606f60d285e42bdc63482798765"
+  },
+  "code_unchanged": true,
+  "date_field": "published_at",
+  "date_groups": 10841,
+  "disk_admission": [
+    {
+      "admitted": true,
+      "free_bytes": 191776788480,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live",
+      "required_bytes_bound": 43728103120,
+      "reserve_bytes": 50000000000
+    }
+  ],
+  "distinct_dates": 10000,
+  "entries": 100847,
+  "file_bytes": 942435264,
+  "fingerprint": 6518596418378061678,
+  "grouped_bytes": 449544724,
+  "grouped_ids": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/build-a1/date-group-ids.u32",
+  "header_xxh64": 8484624190272072145,
+  "index_bytes": 28237160,
+  "index_xxh64": 14064613876457730610,
+  "memory_after": {
+    "maxrss_bytes": 571527168,
+    "memory.current": "351207424",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.max": "1999998976",
+    "memory.peak": "572858368",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "output": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+  "output_identity": {
+    "ctime_ns": 1796504097940769674,
+    "device": 66306,
+    "inode": 19535417,
+    "mtime_ns": 1796504097179763741,
+    "size": 942435264
+  },
+  "payload_bytes": 914198024,
+  "present_documents": 112386181,
+  "seconds": 36.338037800000166,
+  "sha256": "1301a445231d6ed4b2bd263ba53e5bd1ac454bfac915e00044bd83b49017de89",
+  "source_sha256": {
+    "category": "7b91dd006c3c0cd8fa40320978078d060797a0bc1fddf61f73c426c606187f59",
+    "dates": "e912b6804f5f159464999e2983ed86e02e42d7984d7945cd5d4428d465c113dd",
+    "presence": "c7a4d246a41d02c20d15a46f86c03a3881a782ca93c77f9e3f93cbd8476dd8b4"
+  },
+  "sources_unchanged": true,
+  "status": "complete",
+  "unique_payloads": 10844
+}

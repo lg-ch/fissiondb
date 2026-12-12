@@ -1,0 +1,16 @@
+{
+  "MainPID": "0",
+  "Result": "success",
+  "ExecMainStartTimestampMonotonic": "474237857087",
+  "ExecMainExitTimestampMonotonic": "474267137413",
+  "ExecMainStatus": "0",
+  "MemoryPeak": "2685263872",
+  "CPUQuotaPerSecUSec": "4s",
+  "MemoryHigh": "infinity",
+  "MemoryMax": "4000000000",
+  "MemorySwapMax": "0",
+  "LoadState": "loaded",
+  "ActiveState": "active",
+  "SubState": "exited",
+  "InvocationID": "4e74ef4c766743a5b65b561338842856"
+}

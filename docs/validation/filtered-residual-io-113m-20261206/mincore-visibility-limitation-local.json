@@ -1,0 +1,29 @@
+{
+  "kernel": "6.17.0-1014-nvidia",
+  "euid": 1000,
+  "source": "https://raw.githubusercontent.com/torvalds/linux/v6.17/mm/mincore.c",
+  "mechanism": "can_do_mincore requires owner/capability or MAY_WRITE; otherwise do_mincore returns1 for every page, not residency",
+  "files": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "owner": 0,
+      "mode": "0o644",
+      "readable": true,
+      "writable": false
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "owner": 0,
+      "mode": "0o644",
+      "readable": true,
+      "writable": false
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "owner": 0,
+      "mode": "0o640",
+      "readable": true,
+      "writable": false
+    }
+  ]
+}

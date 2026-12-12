@@ -1,0 +1,74 @@
+{
+  "status": "pass",
+  "phase": "post_recovery_broad_filter_ann_crud",
+  "completed_targets": 24,
+  "scope": "Self-retrieval at100 and deletion visibility on 24 mutated targets; separate from panel recall and the 400ms target.",
+  "base_corpus_count": 113520750,
+  "frozen_choice": {
+    "nprobe": 12288,
+    "rerank": 400,
+    "threads": 1,
+    "memory_bytes": 1000000000
+  },
+  "top_k": 100,
+  "live_targets": 16,
+  "deleted_targets": 8,
+  "outcomes": {
+    "found": 16,
+    "missing_target": 0,
+    "inconclusive_ties": 0,
+    "self_score_mismatch": 0,
+    "deleted_absent": 8,
+    "deleted_visible": 0
+  },
+  "self_retrieval_at100_observed": 1.0,
+  "missing_target_ids": [],
+  "tie_ambiguous_target_ids": [],
+  "integrity_failure_target_ids": [],
+  "latency_separate_diagnostic": {
+    "count": 24,
+    "median_ms": 663.2836944999999,
+    "p95_ms": 731.231998,
+    "max_ms": 743.102447
+  },
+  "all_snapshots_broad_ann": true,
+  "all_returned_ids_and_scores_verified": true,
+  "maximum_returned_score_error": 8.528351380654442e-07,
+  "opening_seconds": 192.85200552300375,
+  "journal_hash_before_seconds": 0.3570602670079097,
+  "journal_hash_after_seconds": 0.1450976300111506,
+  "journal_sha256": "1ff87799e74c1332b1eb951839ae19a25da043f1ecfdfea84ac625a01caee82c",
+  "logical_counters_unchanged": {
+    "allocated_count": 113586294,
+    "deleted_count": 8,
+    "journal_bytes": 324066220,
+    "idempotency_records": 65544
+  },
+  "journal_unchanged": true,
+  "explicit_mutations_or_pack": false,
+  "derived_open_close_maintenance_possible": true,
+  "primary_panel_recall_measured": false,
+  "primary_400ms_goal_evaluated": false,
+  "score_tolerance": 3e-06,
+  "tie_tolerance": 6e-06,
+  "memory": {
+    "rss_peak_bytes": 412356608,
+    "memory.max": 1999998976,
+    "memory.peak": 1960415232,
+    "memory.current": 1663033344,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "ledger_sha256": "6259cfb002b20322a128f5a77b3eba99473e40b9781762b502a7822e65952bd1",
+  "recovery_report_sha256": "cfe151b16bbe5ea34f292a1e24e4e105e9dc6f4790929596f8f72b4b7ee035e7",
+  "raw_queries_sha256": "37f54affc1d303c3425ea55769adb4540d936747370596b010274fc2f3a25943",
+  "audit_sha256": "33ba07045b3977fe625560a0859aad7e28b834961d0e27f1c73266fe20d088ba"
+}

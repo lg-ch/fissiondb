@@ -1,0 +1,54 @@
+{
+  "scope": "fio on one filesystem, O_DIRECT, one job; not FissionDB query latency",
+  "file_size_bytes": 8589934592,
+  "rows": [
+    {
+      "case": "randread-4k-qd32",
+      "bytes_per_second": 404872018,
+      "decimal_GB_per_second": 0.404872018,
+      "IOPS": 98844.107795,
+      "mean_completion_us": 314.79893919,
+      "p95_completion_us": 346.112
+    },
+    {
+      "case": "randread-64k-qd1",
+      "bytes_per_second": 313089139,
+      "decimal_GB_per_second": 0.313089139,
+      "IOPS": 4777.361132,
+      "mean_completion_us": 182.837422074,
+      "p95_completion_us": 185.344
+    },
+    {
+      "case": "randread-64k-qd32",
+      "bytes_per_second": 3139869374,
+      "decimal_GB_per_second": 3.139869374,
+      "IOPS": 47909.00455,
+      "mean_completion_us": 651.936746577,
+      "p95_completion_us": 1155.072
+    },
+    {
+      "case": "randread-64k-qd8",
+      "bytes_per_second": 1662637277,
+      "decimal_GB_per_second": 1.662637277,
+      "IOPS": 25369.481526,
+      "mean_completion_us": 296.71065566500005,
+      "p95_completion_us": 518.144
+    },
+    {
+      "case": "read-1M-qd1",
+      "bytes_per_second": 2051908207,
+      "decimal_GB_per_second": 2.051908207,
+      "IOPS": 1956.852157,
+      "mean_completion_us": 212.566400751,
+      "p95_completion_us": 264.192
+    },
+    {
+      "case": "read-1M-qd32",
+      "bytes_per_second": 4511009479,
+      "decimal_GB_per_second": 4.511009479,
+      "IOPS": 4300.434761,
+      "mean_completion_us": 7292.279598139,
+      "p95_completion_us": 10682.368
+    }
+  ]
+}

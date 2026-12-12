@@ -1,0 +1,33 @@
+{
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=production-deep1b-nvme-prepare-20261210-a3.service",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=8000000000",
+    "--property=MemorySwapMax=0",
+    "--property=CPUQuota=100%",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/prepare-a3.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/prepare-a3.log",
+    "--setenv=OMP_NUM_THREADS=1",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=FISSIONDB_INGEST_THREADS=1",
+    "--setenv=PYTHONUNBUFFERED=1",
+    "/usr/bin/taskset",
+    "-c",
+    "10",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/prepare.py",
+    "--migration",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/storage/migration-receipt-a2.json",
+    "--candidate-ready",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/ready.json",
+    "--output",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: production-deep1b-nvme-prepare-20261210-a3.service; invocation ID: 067b6e8d8e0b49379b089ce216193f28\n",
+  "started_ns": 1796941441607407324
+}

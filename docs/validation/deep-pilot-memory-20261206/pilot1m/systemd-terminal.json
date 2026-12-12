@@ -1,0 +1,14 @@
+{
+  "unit": "fission-deep-pilot1m-memory-20261206-a1.service",
+  "state": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryPeak": "262144",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "d0b77c53878544818c18f729af4a0bc3"
+  },
+  "collected_ns": 1796587411510402988,
+  "note": "Worker memory.peak recorded before exit is authoritative; systemd may expose only the remaining exited-unit bookkeeping."
+}

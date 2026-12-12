@@ -1,0 +1,43 @@
+{
+  "status": "prepared_not_run",
+  "runner_sha256": "c7eddc9df3c07ede72cce27f8ecf61a606476a8756894b6f9a0904c2a226d9d8",
+  "library_sha256": "b563bc9255c2ae755280beb7cebc60bdb9947b68693df172dda90b477fae9139",
+  "argv": [
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/crud/crud_ordered_rank_a6.py",
+    "--base",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+    "--index",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index",
+    "--residual",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/residual",
+    "--live",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live",
+    "--library",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a7/libfissiondb_anchor.so",
+    "--prior-report",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/report.json",
+    "--output",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/crud/ordered-rank-a7",
+    "--ordered-rank",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+    "--reserve-bytes",
+    "48000000000"
+  ],
+  "time_ns": 1796975009670955102,
+  "rank_threads": 4,
+  "ann_threads": 1,
+  "affinity": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "checks": [
+    "py_compile",
+    "CLIhelp",
+    "unchanged floor-sum oracle from a5 runner"
+  ],
+  "scope": "Continue unchanged private CRUDoverlay only; frozen sources untouched; functional only, no latency claim",
+  "runner_reused": "Identical a6 functional runner, no prior run or mutation"
+}

@@ -1,0 +1,27 @@
+{
+  "at_utc": "2026-12-05T21:03:01.266131+00:00",
+  "reason": "Native row_f16_to_unit renormalizes base rows; prior hybrid dot-raw oracle does not match native score contract. Preserve calibration a1 as unqualified for recall.",
+  "previous_calibration": "calibration/report.json",
+  "previous_choice": "choice-dotraw-unqualified.json",
+  "new_reference": "Compute normalized exhaustive top100 over complete existing eligible sets, same80queries/predicates.",
+  "calibration_grid": {
+    "nprobe": [
+      1536,
+      3072,
+      6144,
+      12288
+    ],
+    "rerank": [
+      400,
+      800,
+      1600
+    ]
+  },
+  "rationale_grid": "Calibration-only extension to test whether rerank pruning, rather than routing, limits recall without inflating probe latency. No validation query has been run.",
+  "selection": "Evaluate fixed grid before validation; choose lowest median among recall>=98% and p95<400ms; if no joint pass, lowest median quality pass; if no quality pass, highest recall then lowest median. No validation adaptation.",
+  "verified_native_truth": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz",
+    "sha256": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d",
+    "report_sha256": "ebe2884331b7b1d9ca4206e27fe25117e4dfb284aceffb85a3c96a63e0d8b377"
+  }
+}

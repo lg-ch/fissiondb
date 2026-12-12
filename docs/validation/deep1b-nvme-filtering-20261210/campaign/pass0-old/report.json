@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "pass_index": 0,
+  "variant": "old",
+  "error": null,
+  "terminal_error": null,
+  "measured_summary": {
+    "validation_queries": 64,
+    "warmup_queries": 16,
+    "recall": 0.9859375,
+    "served_ms": {
+      "count": 64,
+      "median": 1259.5774889923632,
+      "p95": 2584.754745999817,
+      "maximum": 2687.025574967265
+    },
+    "open_seconds": 0.38519162498414516,
+    "pre_open_eviction_seconds": 1.451368180976715,
+    "cache_regime": "16 fixed warmups, then retained validation",
+    "closed_loop": {
+      "requests": 64,
+      "elapsed_seconds": 87.40995686000679,
+      "qps": 0.7321820339357965,
+      "includes": "Sequential searches, diagnostics, parity/filter checks, JSON/flush/fsync",
+      "excludes": "Eviction, opening, context creation, warmups, score audit and closure"
+    },
+    "mask_build_ms": {
+      "count": 64,
+      "median": 358.444014,
+      "p95": 1146.192044,
+      "maximum": 1151.582993
+    },
+    "filter_profile": null,
+    "recall_target_met": true,
+    "p95_target_met": false,
+    "score_max_absolute_error": 3.429463748538808e-07
+  },
+  "validation_rows": 64,
+  "total_rows": 80,
+  "usb_ids_score_bits_candidates_filters_identical": true,
+  "memory": {
+    "rss_peak_bytes": 751570944,
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 1461,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "memory_includes_open_hashes_eviction_audit_close": true,
+  "completed_ns": 1796941560151878368,
+  "source_contract_sha256": "334ed4ed68f5f4c2219648e6804b0fa25bc648471111ccb42be8c566bbaf6ca9",
+  "binding_sha256": "c098dd71ac278e9a43f7249af3c7a498202035fb1583feb48c006cf81ca0deba"
+}

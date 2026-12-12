@@ -1,0 +1,49 @@
+{
+  "documents": 113520750,
+  "configuration": {
+    "probes": 6144,
+    "pool": 4000,
+    "rerank": 400,
+    "top_k": 10,
+    "rank_window": 100,
+    "lexical_window": 100,
+    "rank_constant": 60
+  },
+  "inputs_sha256": {
+    "panel.json": "37090fdf7ae16c2d8bdb4273cb8eca9bffe275457f6daea8893fc86ff4992877",
+    "fields.json": "d7d07a40bfe52751f0329e6c9dc40ef15d4fbf7097891764f31158a9fc9a97fb",
+    "cases.json": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+    "dense-truth.npz": "491e6f61acc93a86b95bb8a6460044ea3528558df9e6936b7ae14555fe16999a",
+    "dense-truth.json": "93aa8c23571bd37837bd64c7aa6ab03c725290c9239945691342b4e1acf48af6"
+  },
+  "selected_calibration_report_sha256": "35c36dcb44fd0c620599906568030c91f29c0d8d873f66ed0f2df74e04540ccb",
+  "calibration_reports": [
+    {
+      "path": "calibration-1536/report.json",
+      "sha256": "8671b2cafec81bb20c7489b5586728a44182cd278825c3a66fb89f6310eadae4",
+      "quality_passed": false
+    },
+    {
+      "path": "calibration-3072/report.json",
+      "sha256": "06d2e1d5d148c225e5c4cf516c8588c7748b53ee5ceb8be21844e3e8a46bc1c1",
+      "quality_passed": false
+    },
+    {
+      "path": "calibration-6144/report.json",
+      "sha256": "35c36dcb44fd0c620599906568030c91f29c0d8d873f66ed0f2df74e04540ccb",
+      "quality_passed": true
+    },
+    {
+      "path": "calibration-12288/report.json",
+      "sha256": "a667ad61658f9bbec1b143c0e0ea1fc002549264d6decc62bef8ae5012ecb34d",
+      "quality_passed": true
+    }
+  ],
+  "selection_policy": "First declared configuration meeting both means>=0.95; last declared configuration if none passes; no validation retuning.",
+  "quality_targets": {
+    "dense_recall_at_10": 0.95,
+    "rrf_agreement_at_10": 0.95
+  },
+  "calibration_quality_passed": true,
+  "quality_failure": null
+}

@@ -1,0 +1,1281 @@
+{
+  "status": "pass",
+  "started_ns": 1796585488841615590,
+  "finished_ns": 1796585489734943076,
+  "scope": "Measured local reader topology only; shared immutable storage, no network or writer overlap",
+  "configurations": 6,
+  "measured_requests": 768,
+  "distinct_queries": 64,
+  "requests_per_case": 128,
+  "ids_scores_equal_across_all_cases": true,
+  "recall_recomputed_from_exact_truth": true,
+  "raw_artifacts": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/queries.jsonl",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/queries.jsonl",
+        "device": 66306,
+        "inode": 19538839,
+        "size": 180306,
+        "mtime_ns": 1796585233258668079,
+        "ctime_ns": 1796585233258668079
+      },
+      "sha256": "84563525b72a5ab697d23d1fcbb4e7fde8da45ade38551a31d7a22534bb6cf87"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/report.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/report.json",
+        "device": 66306,
+        "inode": 19538840,
+        "size": 1368,
+        "mtime_ns": 1796585233268238780,
+        "ctime_ns": 1796585233270667915
+      },
+      "sha256": "e2ea30dbceedde7d47cdb363e5acdc72d42bd4edd11f31a0abc45a68a70b06fd"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/terminal-memory.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu1-r1-c1-clean-a2/terminal-memory.json",
+        "device": 66306,
+        "inode": 19538841,
+        "size": 269,
+        "mtime_ns": 1796585233314737615,
+        "ctime_ns": 1796585233317667271
+      },
+      "sha256": "0564621f84065b0eafafa7c6ff04d972f02ab01932f09e52080c66a00cf589bd"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/queries.jsonl",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/queries.jsonl",
+        "device": 66306,
+        "inode": 19538831,
+        "size": 180168,
+        "mtime_ns": 1796585096756505835,
+        "ctime_ns": 1796585096756505835
+      },
+      "sha256": "83427fb3658cfa3935700b6ef9c65a5dbd945c358ba955161cc83b226877fcdc"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/report.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/report.json",
+        "device": 66306,
+        "inode": 19538832,
+        "size": 1375,
+        "mtime_ns": 1796585096766398159,
+        "ctime_ns": 1796585096771505914
+      },
+      "sha256": "ec69b6f5e35a731c6ab6bb27733417730a261ffc207c1ed2241476e4b993ae90"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/terminal-memory.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r1-c2/terminal-memory.json",
+        "device": 66306,
+        "inode": 19538833,
+        "size": 269,
+        "mtime_ns": 1796585096823442329,
+        "ctime_ns": 1796585096828506211
+      },
+      "sha256": "c02a894d62abdf4668b17b025f2af7e59875f7a0eddb083455d888222dca84aa"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/queries.jsonl",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/queries.jsonl",
+        "device": 66306,
+        "inode": 19538847,
+        "size": 180207,
+        "mtime_ns": 1796585264445255838,
+        "ctime_ns": 1796585264445255838
+      },
+      "sha256": "a9e453b7f337e64a45478e7c9758a4d1bf8788db4c27e361c0e6df0a1ce158f4"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/report.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/report.json",
+        "device": 66306,
+        "inode": 19538848,
+        "size": 1384,
+        "mtime_ns": 1796585264453376822,
+        "ctime_ns": 1796585264457255685
+      },
+      "sha256": "a7c02f1a42fe22580f544003a671b9185ad95cc00c2ea7243e451b645a5214d1"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/terminal-memory.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu2-r2-c2/terminal-memory.json",
+        "device": 66306,
+        "inode": 19538849,
+        "size": 269,
+        "mtime_ns": 1796585264544407150,
+        "ctime_ns": 1796585264549254513
+      },
+      "sha256": "4b04cf30b7ddf3cd7c437b87a962366551a49aa0dd70c983f35a3055f5a62519"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/queries.jsonl",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/queries.jsonl",
+        "device": 66306,
+        "inode": 19538853,
+        "size": 180041,
+        "mtime_ns": 1796585294908881295,
+        "ctime_ns": 1796585294908881295
+      },
+      "sha256": "2f693cdf2cee613a5027674eeb3dfdf22b5e5acae74a629f066f48cf798225f5"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/report.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/report.json",
+        "device": 66306,
+        "inode": 19538854,
+        "size": 1384,
+        "mtime_ns": 1796585294916881200,
+        "ctime_ns": 1796585294921881141
+      },
+      "sha256": "417edfbf3d9bbdbaa6dcc4b6e64dd26f79f7e8839f341283c71dc443759fdb35"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/terminal-memory.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r1-c4/terminal-memory.json",
+        "device": 66306,
+        "inode": 19538855,
+        "size": 269,
+        "mtime_ns": 1796585294960880678,
+        "ctime_ns": 1796585294965880619
+      },
+      "sha256": "2c694416cf32be11bf3c9959446efa542ccda79862d4f9f75b98fdab66234309"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/queries.jsonl",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/queries.jsonl",
+        "device": 66306,
+        "inode": 19538859,
+        "size": 179998,
+        "mtime_ns": 1796585327482509756,
+        "ctime_ns": 1796585327482509756
+      },
+      "sha256": "d120f56f3be28bbf17d523d6adb6d7132b0ba165f237ead3ca6a6ee9e65c1f4b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/report.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/report.json",
+        "device": 66306,
+        "inode": 19538863,
+        "size": 1390,
+        "mtime_ns": 1796585327492306368,
+        "ctime_ns": 1796585327496509602
+      },
+      "sha256": "32267533f80921664a8899f12d8332b22cd5edcb64cff4448a1e04512bf7d570"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/terminal-memory.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r2-c4/terminal-memory.json",
+        "device": 66306,
+        "inode": 19538864,
+        "size": 269,
+        "mtime_ns": 1796585327583156380,
+        "ctime_ns": 1796585327586508615
+      },
+      "sha256": "0ae332bd9c17284a54c8416edc57eb24055e61b9da36a17b528b1c3030d31266"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/queries.jsonl",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/queries.jsonl",
+        "device": 66306,
+        "inode": 19538871,
+        "size": 180007,
+        "mtime_ns": 1796585359148175523,
+        "ctime_ns": 1796585359148175523
+      },
+      "sha256": "add53ed9794d77d5d0cc7a19bb09ebec16e58aebfecb161ba75337b9f102cea5"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/report.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/report.json",
+        "device": 66306,
+        "inode": 19538872,
+        "size": 1389,
+        "mtime_ns": 1796585359153666892,
+        "ctime_ns": 1796585359156175442
+      },
+      "sha256": "e1794af9aaa524891537525a41a9f8607c31bef2bcd22c690a5cb34572abc395"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/terminal-memory.json",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/cpu4-r4-c4/terminal-memory.json",
+        "device": 66306,
+        "inode": 19538873,
+        "size": 270,
+        "mtime_ns": 1796585359270463387,
+        "ctime_ns": 1796585359273174255
+      },
+      "sha256": "ac2f6e9adcf32d68549c5999ad8a7a0194193f1b6ca8c65bb6a1351fdfce2dab"
+    }
+  ],
+  "table": [
+    {
+      "name": "cpu1-r1-c1-clean-a2",
+      "cpus": 1,
+      "replicas": 1,
+      "clients": 1,
+      "queries": 128,
+      "qps": 3.292997339883325,
+      "p95_ms": 345.71966200019233,
+      "median_ms": 299.805197500973,
+      "recall": 0.9890625,
+      "rss_peak_bytes": 376270848,
+      "cgroup_peak_bytes": 1422159872,
+      "worker_cgroup_peak_bytes": 1422159872,
+      "systemd_memory_peak_bytes": 1422102528,
+      "cgroup_limit_bytes": 3999997952,
+      "swap_bytes": 0,
+      "oom": 0
+    },
+    {
+      "name": "cpu2-r1-c2",
+      "cpus": 2,
+      "replicas": 1,
+      "clients": 2,
+      "queries": 128,
+      "qps": 4.253674705164144,
+      "p95_ms": 551.8899839953519,
+      "median_ms": 462.5892854965059,
+      "recall": 0.9890625,
+      "rss_peak_bytes": 460316672,
+      "cgroup_peak_bytes": 1509408768,
+      "worker_cgroup_peak_bytes": 1509408768,
+      "systemd_memory_peak_bytes": 1371795456,
+      "cgroup_limit_bytes": 3999997952,
+      "swap_bytes": 0,
+      "oom": 0
+    },
+    {
+      "name": "cpu2-r2-c2",
+      "cpus": 2,
+      "replicas": 2,
+      "clients": 2,
+      "queries": 128,
+      "qps": 4.725861523263616,
+      "p95_ms": 470.0198649952654,
+      "median_ms": 420.8171529971878,
+      "recall": 0.9890625,
+      "rss_peak_bytes": 699547648,
+      "cgroup_peak_bytes": 1749426176,
+      "worker_cgroup_peak_bytes": 1749426176,
+      "systemd_memory_peak_bytes": 1749426176,
+      "cgroup_limit_bytes": 3999997952,
+      "swap_bytes": 0,
+      "oom": 0
+    },
+    {
+      "name": "cpu4-r1-c4",
+      "cpus": 4,
+      "replicas": 1,
+      "clients": 4,
+      "queries": 128,
+      "qps": 5.028238671464784,
+      "p95_ms": 918.5594909940846,
+      "median_ms": 782.0122084958712,
+      "recall": 0.9890625,
+      "rss_peak_bytes": 613359616,
+      "cgroup_peak_bytes": 1669488640,
+      "worker_cgroup_peak_bytes": 1669488640,
+      "systemd_memory_peak_bytes": 1669410816,
+      "cgroup_limit_bytes": 3999997952,
+      "swap_bytes": 0,
+      "oom": 0
+    },
+    {
+      "name": "cpu4-r2-c4",
+      "cpus": 4,
+      "replicas": 2,
+      "clients": 4,
+      "queries": 128,
+      "qps": 4.7537672839371545,
+      "p95_ms": 923.2076409971341,
+      "median_ms": 831.6206294985022,
+      "recall": 0.9890625,
+      "rss_peak_bytes": 837091328,
+      "cgroup_peak_bytes": 1893482496,
+      "worker_cgroup_peak_bytes": 1893482496,
+      "systemd_memory_peak_bytes": 1893482496,
+      "cgroup_limit_bytes": 3999997952,
+      "swap_bytes": 0,
+      "oom": 0
+    },
+    {
+      "name": "cpu4-r4-c4",
+      "cpus": 4,
+      "replicas": 4,
+      "clients": 4,
+      "queries": 128,
+      "qps": 5.119569930117022,
+      "p95_ms": 944.904656993458,
+      "median_ms": 760.9767470057704,
+      "recall": 0.9890625,
+      "rss_peak_bytes": 1327882240,
+      "cgroup_peak_bytes": 2385346560,
+      "worker_cgroup_peak_bytes": 2385346560,
+      "systemd_memory_peak_bytes": 2385346560,
+      "cgroup_limit_bytes": 3999997952,
+      "swap_bytes": 0,
+      "oom": 0
+    }
+  ],
+  "workers": {
+    "cpu1-r1-c1-clean-a2": {
+      "unit": "fission-topology113m-cpu1-r1-c1-clean-a2-20261206-a1.service",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Sun 2026-12-06 20:26:32 CET",
+      "ExecMainStartTimestampMonotonic": "84167148913",
+      "ExecMainExitTimestamp": "Sun 2026-12-06 20:27:13 CET",
+      "ExecMainExitTimestampMonotonic": "84208295549",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "1422102528",
+      "MemoryMax": "4000000000",
+      "MemorySwapMax": "0",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "c415fd23a9334c4893225436f397e992"
+    },
+    "cpu2-r1-c2": {
+      "unit": "fission-topology113m-cpu2-r1-c2-20261206-a1.service",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Sun 2026-12-06 20:24:23 CET",
+      "ExecMainStartTimestampMonotonic": "84038868087",
+      "ExecMainExitTimestamp": "Sun 2026-12-06 20:24:56 CET",
+      "ExecMainExitTimestampMonotonic": "84071809896",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "1371795456",
+      "MemoryMax": "4000000000",
+      "MemorySwapMax": "0",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "5fdc880b76764ad093661b56b5240e63"
+    },
+    "cpu2-r2-c2": {
+      "unit": "fission-topology113m-cpu2-r2-c2-20261206-a1.service",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Sun 2026-12-06 20:27:14 CET",
+      "ExecMainStartTimestampMonotonic": "84209280060",
+      "ExecMainExitTimestamp": "Sun 2026-12-06 20:27:44 CET",
+      "ExecMainExitTimestampMonotonic": "84239529282",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "1749426176",
+      "MemoryMax": "4000000000",
+      "MemorySwapMax": "0",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "deaf99ef31c54a1194d4c6caecfcfac6"
+    },
+    "cpu4-r1-c4": {
+      "unit": "fission-topology113m-cpu4-r1-c4-20261206-a1.service",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Sun 2026-12-06 20:27:46 CET",
+      "ExecMainStartTimestampMonotonic": "84241387052",
+      "ExecMainExitTimestamp": "Sun 2026-12-06 20:28:15 CET",
+      "ExecMainExitTimestampMonotonic": "84269950761",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "1669410816",
+      "MemoryMax": "4000000000",
+      "MemorySwapMax": "0",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "cd8044e197834b088d78dec2ef179286"
+    },
+    "cpu4-r2-c4": {
+      "unit": "fission-topology113m-cpu4-r2-c4-20261206-a1.service",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Sun 2026-12-06 20:28:16 CET",
+      "ExecMainStartTimestampMonotonic": "84271494053",
+      "ExecMainExitTimestamp": "Sun 2026-12-06 20:28:47 CET",
+      "ExecMainExitTimestampMonotonic": "84302579347",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "1893482496",
+      "MemoryMax": "4000000000",
+      "MemorySwapMax": "0",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "59a55397f919453fa881b2e52df340bd"
+    },
+    "cpu4-r4-c4": {
+      "unit": "fission-topology113m-cpu4-r4-c4-20261206-a1.service",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Sun 2026-12-06 20:28:48 CET",
+      "ExecMainStartTimestampMonotonic": "84303580139",
+      "ExecMainExitTimestamp": "Sun 2026-12-06 20:29:19 CET",
+      "ExecMainExitTimestampMonotonic": "84334258704",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "2385346560",
+      "MemoryMax": "4000000000",
+      "MemorySwapMax": "0",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "e03345fa4ab24b7d9d95c90d23e57955"
+    }
+  },
+  "banks": [
+    {
+      "generation": 1,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-0",
+      "files": {
+        "generation.seal": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-0/generation.seal",
+          "device": 66306,
+          "inode": 19538791,
+          "size": 200,
+          "mtime_ns": 1796584963522809749,
+          "ctime_ns": 1796584963525809764
+        },
+        "live.log": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-0/live.log",
+          "device": 66306,
+          "inode": 19538786,
+          "size": 64,
+          "mtime_ns": 1796584963506809665,
+          "ctime_ns": 1796584963506809665
+        },
+        "fission.state": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-0/fission.state",
+          "device": 66306,
+          "inode": 19538789,
+          "size": 136,
+          "mtime_ns": 1796584963514809707,
+          "ctime_ns": 1796584963517809723
+        },
+        "base-tags.bin": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-0/base-tags.bin",
+          "device": 66306,
+          "inode": 19538780,
+          "size": 942435264,
+          "mtime_ns": 1796584961965801599,
+          "ctime_ns": 1796584963615810235
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-1",
+      "files": {
+        "generation.seal": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-1/generation.seal",
+          "device": 66306,
+          "inode": 19538799,
+          "size": 200,
+          "mtime_ns": 1796584963553809911,
+          "ctime_ns": 1796584963557809932
+        },
+        "live.log": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-1/live.log",
+          "device": 66306,
+          "inode": 19538794,
+          "size": 64,
+          "mtime_ns": 1796584963537809827,
+          "ctime_ns": 1796584963537809827
+        },
+        "fission.state": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-1/fission.state",
+          "device": 66306,
+          "inode": 19538797,
+          "size": 136,
+          "mtime_ns": 1796584963545809869,
+          "ctime_ns": 1796584963549809890
+        },
+        "base-tags.bin": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-1/base-tags.bin",
+          "device": 66306,
+          "inode": 19538780,
+          "size": 942435264,
+          "mtime_ns": 1796584961965801599,
+          "ctime_ns": 1796584963615810235
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-2",
+      "files": {
+        "generation.seal": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-2/generation.seal",
+          "device": 66306,
+          "inode": 19538807,
+          "size": 200,
+          "mtime_ns": 1796584963585810079,
+          "ctime_ns": 1796584963589810099
+        },
+        "live.log": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-2/live.log",
+          "device": 66306,
+          "inode": 19538802,
+          "size": 64,
+          "mtime_ns": 1796584963569809995,
+          "ctime_ns": 1796584963569809995
+        },
+        "fission.state": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-2/fission.state",
+          "device": 66306,
+          "inode": 19538805,
+          "size": 136,
+          "mtime_ns": 1796584963577810037,
+          "ctime_ns": 1796584963581810057
+        },
+        "base-tags.bin": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-2/base-tags.bin",
+          "device": 66306,
+          "inode": 19538780,
+          "size": 942435264,
+          "mtime_ns": 1796584961965801599,
+          "ctime_ns": 1796584963615810235
+        }
+      }
+    },
+    {
+      "generation": 4,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-3",
+      "files": {
+        "generation.seal": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-3/generation.seal",
+          "device": 66306,
+          "inode": 19538815,
+          "size": 200,
+          "mtime_ns": 1796584963615810235,
+          "ctime_ns": 1796584963619810256
+        },
+        "live.log": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-3/live.log",
+          "device": 66306,
+          "inode": 19538810,
+          "size": 64,
+          "mtime_ns": 1796584963600810157,
+          "ctime_ns": 1796584963600810157
+        },
+        "fission.state": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-3/fission.state",
+          "device": 66306,
+          "inode": 19538813,
+          "size": 136,
+          "mtime_ns": 1796584963608810199,
+          "ctime_ns": 1796584963611810214
+        },
+        "base-tags.bin": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/bank-3/base-tags.bin",
+          "device": 66306,
+          "inode": 19538780,
+          "size": 942435264,
+          "mtime_ns": 1796584961965801599,
+          "ctime_ns": 1796584963615810235
+        }
+      }
+    }
+  ],
+  "source_checks": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "identity": {
+        "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+        "device": 66306,
+        "inode": 195333294,
+        "size": 232490496008,
+        "mtime_ns": 1789344445675668233,
+        "ctime_ns": 1789344445675668233
+      },
+      "comparison": "identical to preparation"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "identity": {
+        "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+        "device": 66306,
+        "inode": 196870207,
+        "size": 16338743568,
+        "mtime_ns": 1789511367583019634,
+        "ctime_ns": 1794950857957715538
+      },
+      "comparison": "identical to preparation"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/writer/base-tags.bin",
+      "identity": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/data/writer/base-tags.bin",
+        "device": 66306,
+        "inode": 19538780,
+        "size": 942435264,
+        "mtime_ns": 1796584961965801599,
+        "ctime_ns": 1796584963615810235
+      },
+      "comparison": "identical to preparation"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "sha256": "db12daf9392f6ff23a143738f47acf3ac1b4c4689e06160acb6dad750a9ea035",
+      "comparison": "identical to preparation"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "sha256": "a44bd024d483f07b98af9c550fca6bb553557e55d8837770e3d4ab4f42bfc263",
+      "comparison": "identical to preparation"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "sha256": "4340c95b0b2bdf4b37d37047383ec9c4373a94d97d54e22ffc8737b8abedb80b",
+      "comparison": "identical to preparation"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt",
+      "sha256": "71be6b5043e74ba2e0fae2dab430235dedd47b78735dd8bbad3a3d0218aec426",
+      "comparison": "identical to preparation"
+    }
+  ],
+  "metadata_sha256": "1301a445231d6ed4b2bd263ba53e5bd1ac454bfac915e00044bd83b49017de89",
+  "library_sha256": "32416876923f2fe68307afaff3c892a265312e037c9efecc572cd182ec7728ab",
+  "code_sha256": "cea6af4677a6188708c8cd1ed3333cfd31ebedf583e4904e170d045fb669dbb8",
+  "excluded": {
+    "name": "cpu1-r1-c1",
+    "evidence": {
+      "status": "excluded_conservatively",
+      "reason": "Compilation of unrelated global-route library completed immediately before worker start; exact compilerPID lifetime not captured. Repeat this case in a demonstrably quiet slot; preserve original results.",
+      "compiler_file_window_utc": [
+        "2026-12-06T19:23:33.665072002Z",
+        "2026-12-06T19:23:36.820956864Z"
+      ],
+      "worker_start_local": "2026-12-06 20:23:37 CET",
+      "actual_overlap_proven": false,
+      "other_cases": "cpu2-r1-c2 starts later and is not implicated"
+    }
+  },
+  "python_sources": {
+    "capture": "after_measurements",
+    "not_a_retroactive_worker_import_capture": true,
+    "timing_comparison": "Approximate wall time from current realtime-minus-monotonic offset",
+    "files": [
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py",
+        "sha256": "ea3862bf52a9a3cf44c886c050b62a1e19f8b1f9905bb3ddaa7a9b5ce3453804",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/__init__.py",
+          "device": 66306,
+          "inode": 19300754,
+          "size": 1971,
+          "mtime_ns": 1796584664552236297,
+          "ctime_ns": 1796584664552236297
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_native.py",
+        "sha256": "858b982239cb8c071325d1777884b4d8e44c1a9422ab1295086a2376c0fd301a",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_native.py",
+          "device": 66306,
+          "inode": 19300755,
+          "size": 810,
+          "mtime_ns": 1792937377314509354,
+          "ctime_ns": 1792937377314509354
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_ordered.py",
+        "sha256": "926794a0600b7fc802155f0b18c9904cfca07c81b47f688653d221e975c4cb8b",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_ordered.py",
+          "device": 66306,
+          "inode": 19302713,
+          "size": 7806,
+          "mtime_ns": 1796502207052016225,
+          "ctime_ns": 1796502207052016225
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_schema.py",
+        "sha256": "2a60c3a55d05524a6ac2e3fd254334cea1ce645bff0e6d0af8254e47d6db5c8f",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_schema.py",
+          "device": 66306,
+          "inode": 19302710,
+          "size": 3289,
+          "mtime_ns": 1796504225408757796,
+          "ctime_ns": 1796504225408757796
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_abi.py",
+        "sha256": "62ec11263774d2bcf1838fffd53af0eeb46275e93ea72cfb2780f9b4138d6e51",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_abi.py",
+          "device": 66306,
+          "inode": 19302611,
+          "size": 2751,
+          "mtime_ns": 1795702145560123311,
+          "ctime_ns": 1795702145560123311
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_query.py",
+        "sha256": "d00b781232f58dfe44cb3af1a3a88ec5c70c460b97029be2b9b2c64fb4735743",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_query.py",
+          "device": 66306,
+          "inode": 19302654,
+          "size": 21653,
+          "mtime_ns": 1795702674834725375,
+          "ctime_ns": 1795702674834725375
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_ranges.py",
+        "sha256": "984fc9565733bfeba92f02c98a4d83413167b360c99cab388674d4c07f3a5b75",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_cascade_ranges.py",
+          "device": 66306,
+          "inode": 19302655,
+          "size": 13835,
+          "mtime_ns": 1795702674834987630,
+          "ctime_ns": 1795702674834987630
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py",
+        "sha256": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py",
+          "device": 66306,
+          "inode": 19296575,
+          "size": 5721,
+          "mtime_ns": 1795363790452813925,
+          "ctime_ns": 1795363790452813925
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw.py",
+        "sha256": "a8c29256d05b5e08b1681b4374337a23adefe73d9447c5a9cc94a2d23ce6aab7",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw.py",
+          "device": 66306,
+          "inode": 19296561,
+          "size": 33228,
+          "mtime_ns": 1792963007956856735,
+          "ctime_ns": 1795337942728762394
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py",
+        "sha256": "e6c338040089f7963a53c53729d3beb9d98f07da6e7d1fc0b791dcc82f9eb4a3",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_text_bmw_native.py",
+          "device": 66306,
+          "inode": 19296587,
+          "size": 10897,
+          "mtime_ns": 1795703183661261990,
+          "ctime_ns": 1795703183661261990
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/adaptive.py",
+        "sha256": "14a4cc2db6b98b8e23acac76379f8ec0ff28b5652b852ab28f4831f48bf2dfa5",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/adaptive.py",
+          "device": 66306,
+          "inode": 19300756,
+          "size": 12406,
+          "mtime_ns": 1792937377314509354,
+          "ctime_ns": 1792937377314509354
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchor_group.py",
+        "sha256": "ca426121cc17397f05376ad07e2372b1d2b4b7a7eaa5cf0a2873a5eb519635dd",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchor_group.py",
+          "device": 66306,
+          "inode": 19298872,
+          "size": 15894,
+          "mtime_ns": 1796584201652742499,
+          "ctime_ns": 1796584201652742499
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchor_maintenance.py",
+        "sha256": "5cd2022e782800f2a235ed9508fbc8f6edae4876c54abd1032ba0c050f8bb6c3",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchor_maintenance.py",
+          "device": 66306,
+          "inode": 19300757,
+          "size": 2709,
+          "mtime_ns": 1792937377314509354,
+          "ctime_ns": 1792937377314509354
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py",
+        "sha256": "a4ff413eb7477d026e00afbdf334663bef3ce436d645db6626f0f77d95b23d54",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py",
+          "device": 66306,
+          "inode": 19300758,
+          "size": 52662,
+          "mtime_ns": 1796584489400381231,
+          "ctime_ns": 1796584489400381231
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/backup.py",
+        "sha256": "ec69d2c431f0d710c3c28ffceda18161f8ba99d3d08786a10a622fee12f25a76",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/backup.py",
+          "device": 66306,
+          "inode": 19300759,
+          "size": 7276,
+          "mtime_ns": 1796503675803892622,
+          "ctime_ns": 1796503675803892622
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/calibration.py",
+        "sha256": "34b9642c96a59669d0ba4ccab796d1addf012ad695273b5b007823c716cd918d",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/calibration.py",
+          "device": 66306,
+          "inode": 19300760,
+          "size": 13281,
+          "mtime_ns": 1792937377314509354,
+          "ctime_ns": 1792937377314509354
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/cascade.py",
+        "sha256": "f52e4a22bee23bae640f62fac98be92dbc1e5baa0d9fdaa5a81105a906c4aa93",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/cascade.py",
+          "device": 66306,
+          "inode": 19302628,
+          "size": 2543,
+          "mtime_ns": 1795702361348267718,
+          "ctime_ns": 1795702361348267718
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/cli.py",
+        "sha256": "910d8b7b892bf639c1dfed91085f115c74b08424082b81559d7a325ec3c5ff35",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/cli.py",
+          "device": 66306,
+          "inode": 19300761,
+          "size": 5528,
+          "mtime_ns": 1796501935003271562,
+          "ctime_ns": 1796501935003271562
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/client.py",
+        "sha256": "104cbe10ba7f30bc39097cd5a8a46ca0020746755137f63eadcf97660572be5c",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/client.py",
+          "device": 66306,
+          "inode": 19300762,
+          "size": 3276,
+          "mtime_ns": 1792937377314509354,
+          "ctime_ns": 1792937377314509354
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/collection.py",
+        "sha256": "e207ef292f6ae6c9177f6971dbdc46856e354bd8b4dae4fe28e8cf030a30040e",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/collection.py",
+          "device": 66306,
+          "inode": 19302633,
+          "size": 14114,
+          "mtime_ns": 1795702700443718346,
+          "ctime_ns": 1795702700443718346
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/collection_backup.py",
+        "sha256": "6224b9a373bc51e8f76484f55754bd6ddcad6fbd22c48fedf83d52189007de34",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/collection_backup.py",
+          "device": 66306,
+          "inode": 19295487,
+          "size": 11518,
+          "mtime_ns": 1795706385771692406,
+          "ctime_ns": 1795706385771692406
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/collection_compact.py",
+        "sha256": "6b44b091a2a4ba5e4994ff25c051aaf02f2a7a3d49f06663469e1f473c3171c5",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/collection_compact.py",
+          "device": 66306,
+          "inode": 19298799,
+          "size": 20654,
+          "mtime_ns": 1795705346339732814,
+          "ctime_ns": 1795705346339732814
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/console.py",
+        "sha256": "91b5055986ebe8a5ddb710137b69737e29431491ae36ee51b3ffd989cde0f27b",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/console.py",
+          "device": 66306,
+          "inode": 19298873,
+          "size": 52563,
+          "mtime_ns": 1796584062981707939,
+          "ctime_ns": 1796584062981707939
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/console_discover.py",
+        "sha256": "bca14ea6991e3cc162688831ebd6b203ef4e21c7896b53109e8a7819673dd165",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/console_discover.py",
+          "device": 66306,
+          "inode": 19295582,
+          "size": 19182,
+          "mtime_ns": 1795725420579870800,
+          "ctime_ns": 1795725420579870800
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/federation.py",
+        "sha256": "a41d17f9315e94d083c8f0c3f361181895d1476caaac5bdc584ffb77360804a4",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/federation.py",
+          "device": 66306,
+          "inode": 19298034,
+          "size": 7085,
+          "mtime_ns": 1795465158408772333,
+          "ctime_ns": 1795465158408772333
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/frozen_route.py",
+        "sha256": "2c64612ba44687f986a5720af26c8ef9f7a1734207b446aed7503e70ee55e6a3",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/frozen_route.py",
+          "device": 66306,
+          "inode": 19306496,
+          "size": 9457,
+          "mtime_ns": 1796584525184495021,
+          "ctime_ns": 1796584525184495021
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/ground_truth.py",
+        "sha256": "b38612540ded5b99f83428428cf13a93d02e741b797a40c1ab72cd9494ee9284",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/ground_truth.py",
+          "device": 66306,
+          "inode": 19300763,
+          "size": 3560,
+          "mtime_ns": 1792937377314509354,
+          "ctime_ns": 1792937377314509354
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/live_hybrid.py",
+        "sha256": "20c1ac0b0056b3183949ac2297fbfe5363ff93fd9d16b5d06d35fedc078afd2c",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/live_hybrid.py",
+          "device": 66306,
+          "inode": 19297357,
+          "size": 40115,
+          "mtime_ns": 1795705493526254218,
+          "ctime_ns": 1795705493526254218
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/mapping.py",
+        "sha256": "6ceb5871166b72ea8871f4a0c0499b8280a44e724df52a1de968c52a7aa1edd8",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/mapping.py",
+          "device": 66306,
+          "inode": 19301142,
+          "size": 15573,
+          "mtime_ns": 1795724934185727874,
+          "ctime_ns": 1795724934185727874
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py",
+        "sha256": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py",
+          "device": 66306,
+          "inode": 19300764,
+          "size": 6758,
+          "mtime_ns": 1792937377314509354,
+          "ctime_ns": 1792937377314509354
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/multi_search.py",
+        "sha256": "473cc388f861277baca3b3f636230000f9a14ead22e89319e7c9b4cd043ed37d",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/multi_search.py",
+          "device": 66306,
+          "inode": 19295562,
+          "size": 8048,
+          "mtime_ns": 1795703079997430592,
+          "ctime_ns": 1795703079997430592
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/native.py",
+        "sha256": "e00db87f7574a2226695ae06fe65eef8897dab29cdc3ea321426f486a619efba",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/native.py",
+          "device": 66306,
+          "inode": 19301143,
+          "size": 1311,
+          "mtime_ns": 1795702017092927668,
+          "ctime_ns": 1795702017092927668
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/query.py",
+        "sha256": "4991e53e5d9144bf22c9e89b0723a8c52f07893169010b4e498f019aa9bd139c",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/query.py",
+          "device": 66306,
+          "inode": 19301585,
+          "size": 16357,
+          "mtime_ns": 1795724866829028057,
+          "ctime_ns": 1795724866829028057
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py",
+        "sha256": "f53e75ad6e461e787ebc957fb59313a86207589da346debef6349c7d7709f21a",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/text.py",
+          "device": 66306,
+          "inode": 19295022,
+          "size": 37982,
+          "mtime_ns": 1795460053497448683,
+          "ctime_ns": 1795460053497448683
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/generation.py",
+        "sha256": "c34229a028d116110059c5ca00d2e8c8a188b1c8e5673816ef0a956264d0b35e",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/generation.py",
+          "device": 66306,
+          "inode": 19537307,
+          "size": 2498,
+          "mtime_ns": 1796575251772990498,
+          "ctime_ns": 1796575251772990498
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/mask.py",
+        "sha256": "25096505c1087064d784e42cf0269419e933d26ff6c1bc55daf1ee60203e2e02",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/mask.py",
+          "device": 66306,
+          "inode": 19537295,
+          "size": 1171,
+          "mtime_ns": 1796574622273892877,
+          "ctime_ns": 1796574622273892877
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare.py",
+        "sha256": "585956fe5e1139cef9159431b2dbdfecda62591b1f76a54722369d3978714ebd",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare.py",
+          "device": 66306,
+          "inode": 19538012,
+          "size": 9422,
+          "mtime_ns": 1796583783049355429,
+          "ctime_ns": 1796583783049355429
+        },
+        "imported_during_audit": true,
+        "role": "observed_runner_import",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/audit.py",
+        "sha256": "e95d53b56835b6a374b20c413e831498e7a4ea13fcfe53e198d43614e96162c6",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/audit.py",
+          "device": 66306,
+          "inode": 19538878,
+          "size": 18436,
+          "mtime_ns": 1796585488762243450,
+          "ctime_ns": 1796585488762243450
+        },
+        "imported_during_audit": true,
+        "role": "audit_only",
+        "timestamps_precede_first_worker": false
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/run.py",
+        "sha256": "cea6af4677a6188708c8cd1ed3333cfd31ebedf583e4904e170d045fb669dbb8",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/run.py",
+          "device": 66306,
+          "inode": 19538267,
+          "size": 10656,
+          "mtime_ns": 1796584958027780985,
+          "ctime_ns": 1796584958027780985
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": true
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/run_grid.py",
+        "sha256": "c6f58a65f5d4055253a7486acd712d540e03167a157ea50974cf0e3133369322",
+        "identity": {
+          "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/topology113m/run_grid.py",
+          "device": 66306,
+          "inode": 19538820,
+          "size": 4068,
+          "mtime_ns": 1796585114524538140,
+          "ctime_ns": 1796585114524538140
+        },
+        "imported_during_audit": false,
+        "role": "source_superset",
+        "timestamps_precede_first_worker": false
+      }
+    ]
+  },
+  "limitations": [
+    "Prepared banks have independent native handles/state, but share base vectors, residual, anchors and metadata inode/page cache.",
+    "QPS is closed-loop throughput including client post-processing; served_ms covers query.search only.",
+    "Opening, targeted eviction and one calibration warmup per context are excluded from served latency and included in cgroup observation.",
+    "Python sources are captured at audit time; workers did not record an import-source manifest at their start.",
+    "No extrapolation to distributed replicas, multiple NVMe, concurrent live ingestion, or a billion vectors."
+  ]
+}

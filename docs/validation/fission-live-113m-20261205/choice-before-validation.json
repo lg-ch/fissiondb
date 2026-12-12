@@ -1,0 +1,209 @@
+{
+  "status": "complete",
+  "phase": "calibration",
+  "corpus_count": 113520750,
+  "opening_seconds": 1.1384560460001012,
+  "grid_results": [
+    {
+      "probes": 1536,
+      "rerank": 400,
+      "recall10": 0.925,
+      "latency": {
+        "count": 16,
+        "median_ms": 101.40888349997113,
+        "p95_ms": 146.80283200050326,
+        "max_ms": 146.80283200050326
+      }
+    },
+    {
+      "probes": 1536,
+      "rerank": 800,
+      "recall10": 0.925,
+      "latency": {
+        "count": 16,
+        "median_ms": 99.8509675000605,
+        "p95_ms": 126.8044500002361,
+        "max_ms": 126.8044500002361
+      }
+    },
+    {
+      "probes": 1536,
+      "rerank": 1600,
+      "recall10": 0.925,
+      "latency": {
+        "count": 16,
+        "median_ms": 104.00239499949748,
+        "p95_ms": 138.92439899973397,
+        "max_ms": 138.92439899973397
+      }
+    },
+    {
+      "probes": 3072,
+      "rerank": 400,
+      "recall10": 0.9375,
+      "latency": {
+        "count": 16,
+        "median_ms": 164.48889700041036,
+        "p95_ms": 208.76057799978298,
+        "max_ms": 208.76057799978298
+      }
+    },
+    {
+      "probes": 3072,
+      "rerank": 800,
+      "recall10": 0.9375,
+      "latency": {
+        "count": 16,
+        "median_ms": 166.2227710003208,
+        "p95_ms": 209.63245399980224,
+        "max_ms": 209.63245399980224
+      }
+    },
+    {
+      "probes": 3072,
+      "rerank": 1600,
+      "recall10": 0.9375,
+      "latency": {
+        "count": 16,
+        "median_ms": 167.608377999386,
+        "p95_ms": 217.6831820006555,
+        "max_ms": 217.6831820006555
+      }
+    },
+    {
+      "probes": 6144,
+      "rerank": 400,
+      "recall10": 0.9625,
+      "latency": {
+        "count": 16,
+        "median_ms": 299.9087994999172,
+        "p95_ms": 378.3279630006291,
+        "max_ms": 378.3279630006291
+      }
+    },
+    {
+      "probes": 6144,
+      "rerank": 800,
+      "recall10": 0.9625,
+      "latency": {
+        "count": 16,
+        "median_ms": 298.89057399986996,
+        "p95_ms": 373.55469400063157,
+        "max_ms": 373.55469400063157
+      }
+    },
+    {
+      "probes": 6144,
+      "rerank": 1600,
+      "recall10": 0.9625,
+      "latency": {
+        "count": 16,
+        "median_ms": 300.3917565001757,
+        "p95_ms": 374.907532999714,
+        "max_ms": 374.907532999714
+      }
+    },
+    {
+      "probes": 12288,
+      "rerank": 400,
+      "recall10": 0.96875,
+      "latency": {
+        "count": 16,
+        "median_ms": 561.6736919996583,
+        "p95_ms": 689.5296969996707,
+        "max_ms": 689.5296969996707
+      }
+    },
+    {
+      "probes": 12288,
+      "rerank": 800,
+      "recall10": 0.96875,
+      "latency": {
+        "count": 16,
+        "median_ms": 562.7623605000736,
+        "p95_ms": 699.7634469998957,
+        "max_ms": 699.7634469998957
+      }
+    },
+    {
+      "probes": 12288,
+      "rerank": 1600,
+      "recall10": 0.96875,
+      "latency": {
+        "count": 16,
+        "median_ms": 566.5928845000963,
+        "p95_ms": 687.8467690003163,
+        "max_ms": 687.8467690003163
+      }
+    }
+  ],
+  "chosen_probes": 12288,
+  "rerank": 400,
+  "target_recall_met": false,
+  "joint_targets_met": false,
+  "selection": "Evaluate fixed grid before validation; choose lowest median among recall>=98% and p95<400ms; if no joint pass, lowest median quality pass; if no quality pass, highest recall then lowest median. No validation adaptation.",
+  "index": {
+    "allocated_count": 113520750,
+    "deleted_count": 0,
+    "maintenance_bytes": 0,
+    "journal_bytes": 64,
+    "idempotency_records": 0,
+    "active_count": 113520750,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 0,
+      "splits": 0,
+      "rewritten": 0,
+      "records": 0,
+      "largest_cell": 0,
+      "owned_bytes": 648,
+      "arena_bytes": 0,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 1024,
+      "center_bytes": 0,
+      "center_allocated_bytes": 0
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 32,
+      "required_records": 0
+    }
+  },
+  "memory": {
+    "rss_peak_bytes": 349327360,
+    "memory.max": 1999998976,
+    "memory.peak": 1467990016,
+    "memory.current": 1189011456,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "truth_sha256": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d"
+}

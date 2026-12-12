@@ -1,0 +1,153 @@
+{
+  "status": "review_complete_with_temporal_followup_required",
+  "created_utc": "2026-12-06T15:31:31.597228+00:00",
+  "reviewer": "/root/frozen_graph_engine",
+  "scope": "Read-only review of W4 independent auditor, mask memory accounting and strict score equivalence; publisher review by its author is supplementary, not a second independent implementation.",
+  "full_auditor_reviewed_before_temporal_amendment": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/audit-temporal-amendment-20261206/w4-auditor-before.py",
+    "sha256": "30db529f28557eb0ac9d45a568f7a92c13b63095871ed4d8df4ed897f3e08fd3"
+  },
+  "auditor_version_at_mask_negative_recheck": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/audit_comparison.py",
+    "sha256": "217ce672ecdbf5b8682728c08214cf215679fea466fef6cd42e3240660186a61",
+    "only_mask_helper_rechecked_on_this_version": true
+  },
+  "mask_negative_checks": {
+    "status": "pass",
+    "inputs": "Synthetic in-memory counter rows only; these values are not measured performance results.",
+    "positive_cases": 1,
+    "negative_cases": 6,
+    "function": "verify_mask_sequence",
+    "function_sha256": "30121af5b65d3985e66de0937deeb908be7d5ee85ede827a94f3f9053bb8bb2e",
+    "function_identical_to_reviewed_pre_amendment_version": true,
+    "checks": [
+      {
+        "case": "valid_mask_evidence",
+        "expected_rejected": false,
+        "observed_rejected": false,
+        "failures": []
+      },
+      {
+        "case": "invalid_owned_bytes",
+        "changed_field": "owned_bytes",
+        "injected_value": 0,
+        "expected_rejected": true,
+        "observed_rejected": true,
+        "failures": [
+          "synthetic-review: mask allocation"
+        ]
+      },
+      {
+        "case": "invalid_required_bytes",
+        "changed_field": "required_bytes",
+        "injected_value": 1,
+        "expected_rejected": true,
+        "observed_rejected": true,
+        "failures": [
+          "synthetic-review: mask allocation"
+        ]
+      },
+      {
+        "case": "invalid_budget_fallback_filtered_queries",
+        "changed_field": "budget_fallback_filtered_queries",
+        "injected_value": 1,
+        "expected_rejected": true,
+        "observed_rejected": true,
+        "failures": [
+          "synthetic-review: unexpected mask fallback/path"
+        ]
+      },
+      {
+        "case": "invalid_roaring_checked_entries",
+        "changed_field": "roaring_checked_entries",
+        "injected_value": 1,
+        "expected_rejected": true,
+        "observed_rejected": true,
+        "failures": [
+          "synthetic-review: unexpected mask fallback/path"
+        ]
+      },
+      {
+        "case": "invalid_mask_queries",
+        "changed_field": "mask_queries",
+        "injected_value": 0,
+        "expected_rejected": true,
+        "observed_rejected": true,
+        "failures": [
+          "synthetic-review: initial mask query count"
+        ]
+      },
+      {
+        "case": "invalid_build_ns",
+        "changed_field": "build_ns",
+        "injected_value": 3000000,
+        "expected_rejected": true,
+        "observed_rejected": true,
+        "failures": [
+          "synthetic-review: mask build not inside served native time"
+        ]
+      }
+    ],
+    "index_opened": false,
+    "native_library_loaded": false
+  },
+  "observations": [
+    "The 14190096-byte mask is charged to context-owned bytes; graph ownership is included through anchor_index_bytes. Optional allocation preserves room for two bounded IO buffers.",
+    "Mask audit requires owned==required, one mask use per eligible query, zero budget fallback, zero Roaring path counters and build time inside native served time.",
+    "Kernel memory limit/peak, OOM events and zero swap are checked separately from context budget; absence of OOM is not inferred solely from RSS.",
+    "Same-snapshot audit independently converts serialized float32 scores to uint32 bits and compares IDs, bits, query inputs, logical snapshots and scan counters across all 88 queries.",
+    "Ingestion recall is independently merged from exact frozen top100 and all eligible visible live candidates; returned scores are separately recomputed from normalized immutable source vectors.",
+    "Publisher requires both canonical final audits with CRUD, and W4 same_snapshot_required plus exact post-CRUD report/hash bindings; integrity success is separate from throughput, latency, coverage and recall targets."
+  ],
+  "findings": [
+    {
+      "priority": "P1",
+      "area": "ingestion snapshot temporal admissibility",
+      "problem": "A structurally valid but stale base-only snapshot could pass after already completed ACKs because both ingestion audits lacked query/ACK temporal bounds.",
+      "required_fix": "Require snapshot count and journal prefix between batches ACKed by query start and batches started by query end. Preserve either prefix for overlapping batches.",
+      "owner": "/root/frozen_graph_audit",
+      "remediation_reported_by_owner": "Implemented in W2/W4 auditor only, with positive/negative checks and a noncanonical W2 audit.",
+      "remediation_proof": {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/snapshot-temporal-audit-amendment-20261206.json",
+        "sha256": "8e5e1625f32c04d50c949b8ccb67d5d528335d3ec0699c13249ace25aaa2f873"
+      },
+      "final_amended_auditor_reviewed_here": false,
+      "pending": "Canonical final audits after all jobs/CRUD/same-snapshot finish; this review does not certify their future results."
+    }
+  ],
+  "additional_blocking_findings": [],
+  "publisher_versions_after_selection_only_amendment": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/publish_results.py": {
+      "sha256": "c55eb6adaeb0e571de0b21c50a1ba0b4c234de89ca3e2b1c38c5e2594c5dd718",
+      "syntax": "pass",
+      "publisher_self_secret_marker_scan": "pass"
+    },
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-4gb-113m-20261206/publish_results.py": {
+      "sha256": "2b7284dd687db8d214b11e23fe1e1c63e16369789ef360aa922e6ec91ef89b65",
+      "syntax": "pass",
+      "publisher_self_secret_marker_scan": "pass"
+    }
+  },
+  "publication_selection_amendment": {
+    "W2": [
+      "snapshot-temporal-audit-amendment-20261206.json"
+    ],
+    "W4": [
+      "snapshot-temporal-audit-amendment-20261206.json",
+      "independent-auditor-review.json",
+      "independent-publisher-review.json",
+      "next-step-review.json",
+      "prior-2gb/snapshot-temporal-audit-amendment-20261206.json"
+    ],
+    "provisional_audit_selected_as_final": false
+  },
+  "benchmark_launched": false,
+  "publication_performed": false,
+  "measured_runners_modified": false,
+  "native_sources_modified": false,
+  "limitations": [
+    "Publisher authored by this reviewer; its review is not an independent second author audit.",
+    "Only synthetic helper checks executed; no new query, ingestion, benchmark or final result certification.",
+    "Temporal amendment and later canonical auditor versions require their own final evidence; this is not a blanket approval of later edits."
+  ]
+}

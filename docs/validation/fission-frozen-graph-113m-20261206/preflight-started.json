@@ -1,0 +1,12 @@
+{
+  "MainPID": "3135346",
+  "Result": "success",
+  "ExecMainStatus": "0",
+  "AllowedCPUs": "5-6",
+  "MemoryMax": "2000000000",
+  "MemorySwapMax": "0",
+  "CPUAffinity": "5-6",
+  "ActiveState": "active",
+  "SubState": "running",
+  "InvocationID": "5515cbc839ff400fbd0811608fac9baa"
+}

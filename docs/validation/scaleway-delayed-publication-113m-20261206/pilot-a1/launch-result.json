@@ -1,0 +1,21 @@
+{
+  "properties": {
+    "ActiveState": "active",
+    "AllowedCPUs": "5-6",
+    "CPUAffinity": "5-6",
+    "ControlGroup": "/system.slice/fission-scaleway-delayed113m-pilot-a1-20261206.service",
+    "ExecMainCode": "0",
+    "ExecMainExitTimestamp": "",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 19:19:29 UTC",
+    "ExecMainStatus": "0",
+    "InvocationID": "f620a664403b47e895d9705a80e742df",
+    "MainPID": "1218608",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "Result": "success",
+    "SubState": "running"
+  },
+  "returncode": 0,
+  "stderr": "Running as unit: fission-scaleway-delayed113m-pilot-a1-20261206.service; invocation ID: f620a664403b47e895d9705a80e742df\n",
+  "stdout": ""
+}

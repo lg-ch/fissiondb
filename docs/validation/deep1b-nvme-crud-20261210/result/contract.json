@@ -1,0 +1,141 @@
+{
+  "status": "running",
+  "scope": "Private DEEP CRUD/fission qualification beside immutable measured artifacts.\n\nThis is functional validation using targeted predicates and ID constraints,\nnot ANN recall, throughput, served latency, or crash-recovery qualification.\nEvery mutation is confined to an unused private overlay prepared before ABBA.\nIts frozen tags share a read-only inode linked before ABBA's identity freeze.\nVectors, index, residual and shared tags are verified unchanged before/after.\n",
+  "count": 1000000000,
+  "dimensions": 96,
+  "inputs": {
+    "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+      "device": 66306,
+      "inode": 19414784,
+      "size": 192000000008,
+      "mtime_ns": 1796588074041270894,
+      "ctime_ns": 1796940140415807275
+    },
+    "/home/chatelet/fission-production-scale-20261210/deep1b/residual/res512.bin": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/residual/res512.bin",
+      "device": 66306,
+      "inode": 19414791,
+      "size": 142343283744,
+      "mtime_ns": 1796598572696180623,
+      "ctime_ns": 1796940790910643941
+    },
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+      "device": 66306,
+      "inode": 19414794,
+      "size": 4436576200,
+      "mtime_ns": 1796598885687368496,
+      "ctime_ns": 1796941206777039500
+    }
+  },
+  "small_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/crud-preparation.json": "d08cc57bc2a424928061d21e3286c2f674ba1dc19c0eb4689eba1385c3adb969",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/meta.txt": "9cdc3fc25566820998aff9094421121385198606ea26a72dd2a67bae8c36dc10",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/anchors.bin": "257455a1299d917526b9851a69d501e4b5a7a1dabca278fa9024815f337fa495",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/offs.bin": "6f1c5e55b807b4172b70815ac48ebd5ae095d151bcac3417109ca6fd2ad7ed85",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/scale.bin": "ec116cfb29b4830005b1aabbc2c9ce19e88d91d0d2e135756e734e2685243aba",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/residual/residual.meta": "ace03f28963ee9d9a4a94ccc7df8a65badb93cb9e422bd8b7848df79e8b02864",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/ordered-fields.json": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so": "96a461c8b749d87157e63d96a4f79789a438195a95336062d251be3af124608a"
+  },
+  "output": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2",
+  "library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so",
+  "memory_max": 4000000000,
+  "nprobe": 2048,
+  "rerank": 400,
+  "bulk_count": 160,
+  "capacity": 64,
+  "source_code_sha256": "c606908d06cbf977dbcb49f74db1977f04f6db2870b3493d9d3862a0bda1d3e5",
+  "initial_memory": {
+    "rss_peak_bytes": 34344960,
+    "memory.max": 3999997952,
+    "memory.peak": 19587072,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "prepared_overlay": {
+    "status": "unused_prepared_overlay",
+    "shared_tags_identity": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+      "device": 66306,
+      "inode": 19414794,
+      "size": 4436576200,
+      "mtime_ns": 1796598885687368496,
+      "ctime_ns": 1796941206777039500,
+      "nlink": 6
+    },
+    "private_initial_files": {
+      "live.lock": {
+        "identity": {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.lock",
+          "device": 66306,
+          "inode": 19415244,
+          "size": 0,
+          "mtime_ns": 1796941444678781672,
+          "ctime_ns": 1796941444678781672,
+          "nlink": 1
+        },
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "live.log": {
+        "identity": {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.log",
+          "device": 66306,
+          "inode": 19415234,
+          "size": 64,
+          "mtime_ns": 1796941444979805174,
+          "ctime_ns": 1796941444979805174,
+          "nlink": 1
+        },
+        "sha256": "62ec9f07b02edb12d64f7aa7568c7da66bb753dddd637cade165f320dcce0abd"
+      },
+      "live.rows": {
+        "identity": {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.rows",
+          "device": 66306,
+          "inode": 19415245,
+          "size": 0,
+          "mtime_ns": 1796941444979805174,
+          "ctime_ns": 1796941444979805174,
+          "nlink": 1
+        },
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ordered-fields.json": {
+        "identity": {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/ordered-fields.json",
+          "device": 66306,
+          "inode": 19415235,
+          "size": 79,
+          "mtime_ns": 1796941206782590577,
+          "ctime_ns": 1796941206782590577,
+          "nlink": 1
+        },
+        "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+      }
+    },
+    "large_payload_copies": 0,
+    "new_hardlinks": 0
+  },
+  "shared_tags_identity": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+    "device": 66306,
+    "inode": 19414794,
+    "size": 4436576200,
+    "mtime_ns": 1796598885687368496,
+    "ctime_ns": 1796941206777039500,
+    "nlink": 6
+  },
+  "shared_tags_sha256_from_preparation": "ddbd62544403a95a13724d0e72265ac4774819daa0eefb68ccf76d538c972a20",
+  "shared_tags_integrity": "Source transfer SHA with fsync, no independent destination full reread; unchanged device/inode/size/mtime/ctime/nlink and native per-payload checksums thereafter",
+  "started_ns": 1796942027790145081
+}

@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-12-06T14:30:46.155468+00:00",
+  "scope": "Opt-in frozen-anchor ingestion graph on immutable native 113520750 base; 65536 new live IDs per ABBA run, native Fission enabled; no BM25 or Scaleway.",
+  "routing_qualification": {
+    "source_rows": [
+      200000,
+      201024
+    ],
+    "samples": 1024,
+    "efs": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "degree": 32,
+    "build_ef": 192,
+    "selection": "Smallest ef with exact ordered two-anchor agreement >=0.995; otherwise largest ef as explicitly failed routing criterion. No validation-driven tuning.",
+    "scores": "Original globally scaled A8 integer dot, scales=1, ties lower anchor ID."
+  },
+  "validation": {
+    "order": [
+      "baseline",
+      "graph",
+      "graph",
+      "baseline"
+    ],
+    "insertions_each": 65536,
+    "batch_size": 256,
+    "paced": false,
+    "minimum_search_queries_each": 128,
+    "distinct_queries": 64,
+    "nprobe": 12288,
+    "rerank": 400,
+    "memory_max_bytes": 2000000000,
+    "memory_swap_max": 0,
+    "cpus": [
+      5,
+      6
+    ],
+    "ingest_threads": 1,
+    "search_threads": 1,
+    "target_ingestion_vps": 1000,
+    "target_dense_recall": 0.98,
+    "target_served_p95_ms": 400,
+    "timing": "Separate opening, explicit graph build, warm-up, ingestion until ACK, final split drain overlapping reader, served search during actual writer interval and tail. Construction included separately in amortized rate; no hidden pacing.",
+    "oracle": "Reuse certified frozen normalized top100 plus exact dynamic additions for each atomic snapshot."
+  },
+  "integrity": "New private overlays only. Preserve previous results and corpus identities. CRUD, idempotency, SIGKILL/reopen and ANN survivor/deletion visibility on graph path. No extrapolation to 1B.",
+  "limits": "Concurrent panel coverage reported exactly even if writer completes before 64 distinct queries; all tail excluded from concurrent metrics. Agreement of anchor assignments is distinct from document recall."
+}

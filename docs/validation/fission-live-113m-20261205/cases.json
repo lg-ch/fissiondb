@@ -1,0 +1,1159 @@
+{
+  "documents": 113520750,
+  "assignment": "Alternating frozen panel ordinal modulo2; 8/8 calibration and32/32 validation",
+  "predicates": [
+    {
+      "id": "cat0-date100",
+      "where": {
+        "bench_group2": "g0",
+        "published_at": {
+          "gte": 1697760000000000,
+          "lt": 1706400000000000
+        }
+      },
+      "eligible_count": 561625,
+      "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+      "eligible_file": "eligible/cat0-date100.u32"
+    },
+    {
+      "id": "cat1-date100",
+      "where": {
+        "bench_group2": "g1",
+        "published_at": {
+          "gte": 1429574400000000,
+          "lt": 1438214400000000
+        }
+      },
+      "eligible_count": 561754,
+      "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+      "eligible_file": "eligible/cat1-date100.u32"
+    }
+  ],
+  "cases": [
+    {
+      "id": "cat_and_date",
+      "queries": [
+        {
+          "query_id": "563799",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3100625",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2031771",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "842827",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3045412",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "816390",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1108500",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "1116388",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "854995",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3047111",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1102843",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2004810",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3100013",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3100545",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3100489",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2029021",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3100533",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3015502",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "693059",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "917605",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3071509",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2052583",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1130665",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "1133169",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "323347",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "292792",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1111577",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "276356",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "576538",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2032626",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2034676",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3100335",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1135564",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "1052210",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "891781",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "1109194",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1114847",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2040518",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "717323",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2005861",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3100302",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "1119637",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3089840",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "315378",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1104049",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2006929",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2012431",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2048377",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3081968",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2010280",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1103153",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "1106986",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3100594",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "67637",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "1104024",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2048830",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "964837",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3002409",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2002146",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "126670",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3100282",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2051304",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3021100",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "1120094",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3100325",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3055822",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2010057",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2037251",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2036404",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2055737",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2029269",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3020401",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "3065726",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "2039513",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2034771",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "629937",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "332000",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "252915",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        },
+        {
+          "query_id": "2055211",
+          "id": "cat0-date100",
+          "where": {
+            "bench_group2": "g0",
+            "published_at": {
+              "gte": 1697760000000000,
+              "lt": 1706400000000000
+            }
+          },
+          "eligible_count": 561625,
+          "eligible_ids_sha256": "8d3da4fa3f780020acdc07ba3978a2146e6d575fe9d6d950a1d21ed4000d7970",
+          "eligible_file": "eligible/cat0-date100.u32"
+        },
+        {
+          "query_id": "3100856",
+          "id": "cat1-date100",
+          "where": {
+            "bench_group2": "g1",
+            "published_at": {
+              "gte": 1429574400000000,
+              "lt": 1438214400000000
+            }
+          },
+          "eligible_count": 561754,
+          "eligible_ids_sha256": "8b60c4ba7efc5e3589065fb4d84dedd7617b071e7a5d9e4936765c756c0f2bc4",
+          "eligible_file": "eligible/cat1-date100.u32"
+        }
+      ]
+    }
+  ]
+}

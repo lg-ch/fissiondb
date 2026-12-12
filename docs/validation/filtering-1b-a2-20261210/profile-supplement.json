@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "test": "tests/test_frozen_filter_mask.py -k profile",
+  "result": "1 passed, 4 deselected in 5.58s",
+  "checks": [
+    "invalid native query invalidates diagnostic API without touching output",
+    "two query contexts search concurrently with isolated profiles"
+  ],
+  "test_sha256": "d35302f39de8840a869b1d32dbac5cfa41a238382a29d89a54e6efb0659ce137"
+}

@@ -1,0 +1,47 @@
+{
+  "allocated_count": 113651822,
+  "deleted_count": 0,
+  "maintenance_bytes": 0,
+  "journal_bytes": 647632401,
+  "idempotency_records": 131072,
+  "active_count": 113651822,
+  "ordered_fields": {
+    "published_at": "timestamp"
+  },
+  "fission": {
+    "cells": 181,
+    "splits": 179,
+    "rewritten": 374727,
+    "records": 131072,
+    "largest_cell": 2043,
+    "owned_bytes": 300936,
+    "arena_bytes": 124809216,
+    "max_cells": 300000,
+    "split_total_ms": 0.0,
+    "split_max_ms": 0.0,
+    "last_split_ms": 0.0,
+    "pending_cells": 0,
+    "preparing": 0,
+    "queries_during_prepare": 0,
+    "delta_records": 0,
+    "backpressure_waits": 0,
+    "scratch_bytes": 0,
+    "peak_scratch_bytes": 0,
+    "publishes": 0,
+    "publish_total_ms": 0.0,
+    "publish_max_ms": 0.0,
+    "last_publish_ms": 0.0,
+    "center_dim": 1024,
+    "center_bytes": 185344,
+    "center_allocated_bytes": 262144
+  },
+  "residual_cache": {
+    "budget_bytes": 0,
+    "allocated_bytes": 0,
+    "payload_bytes": 0,
+    "valid_cells": 0,
+    "cached_records": 0,
+    "required_bytes": 22023024,
+    "required_records": 262144
+  }
+}

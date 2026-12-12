@@ -1,0 +1,463 @@
+{
+  "bank": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1",
+  "bank_files_after_export": {
+    "base-tags.bin": {
+      "bytes": 942435264,
+      "ctime_ns": 1796576692979416709,
+      "device": 66306,
+      "inode": 19537517,
+      "mtime_ns": 1796576188312401774,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/base-tags.bin"
+    },
+    "fission.codes": {
+      "bytes": 432058368,
+      "ctime_ns": 1796577297983328152,
+      "device": 66306,
+      "inode": 19537567,
+      "mtime_ns": 1796577297983328152,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/fission.codes"
+    },
+    "fission.config": {
+      "bytes": 40,
+      "ctime_ns": 1796577298143034364,
+      "device": 66306,
+      "inode": 19537570,
+      "mtime_ns": 1796577298143034364,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/fission.config",
+      "sha256": "bad3b9a28a1a912cec59b3af1591ca8ede8d4df85ae689fac9e21f57680a0de5"
+    },
+    "fission.state": {
+      "bytes": 1355544,
+      "ctime_ns": 1796577298143034364,
+      "device": 66306,
+      "inode": 19537583,
+      "mtime_ns": 1796577298141034372,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/fission.state",
+      "sha256": "f02ea1ccf7f79fce4ba19822a4d14a107953f3f4acfc90f2ebac6b3a8f040f9c"
+    },
+    "generation.seal": {
+      "bytes": 200,
+      "ctime_ns": 1796577298148034343,
+      "device": 66306,
+      "inode": 19537569,
+      "mtime_ns": 1796577298145034356,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/generation.seal",
+      "sha256": "00bd5ebad8437eb4877078988e4610eb4e3d869c9e32541f83b56e1ae7d6ce9e"
+    },
+    "live.lock": {
+      "bytes": 0,
+      "ctime_ns": 1796576689204384203,
+      "device": 66306,
+      "inode": 19537565,
+      "mtime_ns": 1796576689204384203,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/live.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live.log": {
+      "bytes": 4447609161,
+      "ctime_ns": 1796577296734519705,
+      "device": 66306,
+      "inode": 19537566,
+      "mtime_ns": 1796577296734519705,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/live.log"
+    },
+    "live.rows": {
+      "bytes": 1228931072,
+      "ctime_ns": 1796576708773356669,
+      "device": 66306,
+      "inode": 19537539,
+      "mtime_ns": 1796576708773356669,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/live.rows"
+    },
+    "ordered-fields.json": {
+      "bytes": 79,
+      "ctime_ns": 1796576689175383954,
+      "device": 66306,
+      "inode": 19537563,
+      "mtime_ns": 1796576689175383954,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/ordered-fields.json",
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+    }
+  },
+  "checks": [
+    {
+      "deleted": false,
+      "id": 0,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000001
+      },
+      "source_id": 0
+    },
+    {
+      "deleted": false,
+      "id": 1,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1706400000000000
+      },
+      "source_id": 2007919
+    },
+    {
+      "deleted": true,
+      "id": 2,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1501804800000000
+      },
+      "source_id": 2
+    },
+    {
+      "deleted": false,
+      "id": 113520750,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000001
+      },
+      "source_id": 0
+    },
+    {
+      "deleted": false,
+      "id": 113520751,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1706400000000000
+      },
+      "source_id": 2007930
+    },
+    {
+      "deleted": true,
+      "id": 113520752,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1501804800000000
+      },
+      "source_id": 2
+    },
+    {
+      "deleted": false,
+      "id": 4,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000002
+      },
+      "source_id": 4
+    },
+    {
+      "deleted": false,
+      "id": 5,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1438214400000000
+      },
+      "source_id": 2015838
+    },
+    {
+      "deleted": true,
+      "id": 6,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1456876800000000
+      },
+      "source_id": 6
+    },
+    {
+      "deleted": false,
+      "id": 113820782,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000002
+      },
+      "source_id": 300032
+    },
+    {
+      "deleted": false,
+      "id": 113820783,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1438214400000000
+      },
+      "source_id": 2015849
+    },
+    {
+      "deleted": true,
+      "id": 113820784,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1181260800000000
+      },
+      "source_id": 300034
+    },
+    {
+      "deleted": false,
+      "id": 8,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000003
+      },
+      "source_id": 8
+    },
+    {
+      "deleted": false,
+      "id": 9,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1706400000000000
+      },
+      "source_id": 2023757
+    },
+    {
+      "deleted": true,
+      "id": 10,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1053216000000000
+      },
+      "source_id": 10
+    },
+    {
+      "deleted": false,
+      "id": 114120814,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000003
+      },
+      "source_id": 600064
+    },
+    {
+      "deleted": false,
+      "id": 114120815,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1706400000000000
+      },
+      "source_id": 2023768
+    },
+    {
+      "deleted": true,
+      "id": 114120816,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1730246400000000
+      },
+      "source_id": 600066
+    }
+  ],
+  "completed_ns": 76273100276188,
+  "cycle": 3,
+  "drain_ended_ns": 76264424426961,
+  "drain_started_ns": 76264171594227,
+  "format": "fission-delayed-generation-v1",
+  "generation": 4,
+  "insertions": 900096,
+  "journal_header_hex": "4d4e475241564c3104000000000000006ed78ecfe7b4765a6e30c406000000000004000000000000400d0300000000000200000000000000d169da61bf70bf75",
+  "last_insert_ack_ns": 76264016264311,
+  "memory": {
+    "memory.current": 3999748096,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 49588,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 558465024
+  },
+  "mutation_events": 24,
+  "native": {
+    "base_tags_shared_bytes": 942435264,
+    "call_end_ns": 76273098650307,
+    "call_seconds": 8.658416725,
+    "call_start_ns": 76264440233582,
+    "code_bank_bytes_read": 550330368,
+    "code_bytes": 432058368,
+    "code_bytes_written": 432058368,
+    "code_source_bytes_read": 432058368,
+    "code_xxh64": 14652200368164153388,
+    "deleted": 6,
+    "fission_cells": 1226,
+    "fission_chunks": 10046,
+    "fission_records": 900102,
+    "fullcopy_reason_flags": 0,
+    "generation": 4,
+    "journal_bytes_copied": 2965030306,
+    "journal_end": 4447609161,
+    "journal_prefix_reused": 1482578855,
+    "journal_prefix_verify_bytes_read": 1482578855,
+    "journal_xxh64": 6403751226031534847,
+    "rc": 0,
+    "requests": 900096,
+    "seal_bytes": 200,
+    "state_bytes_written": 1355544,
+    "state_xxh64": 15821915056121388273,
+    "total_count": 114420846,
+    "total_ns": 8658371253,
+    "writer_lock_held_ns": 6267072351
+  },
+  "non_authoritative_reader_rebuilt_files": [
+    "live.rows"
+  ],
+  "prior_bank_files": {
+    "base-tags.bin": {
+      "bytes": 942435264,
+      "ctime_ns": 1796576692979416709,
+      "device": 66306,
+      "inode": 19537517,
+      "mtime_ns": 1796576188312401774,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/base-tags.bin"
+    },
+    "fission.codes": {
+      "bytes": 275165184,
+      "ctime_ns": 1796576692878415839,
+      "device": 66306,
+      "inode": 19537567,
+      "mtime_ns": 1796576692878415839,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/fission.codes"
+    },
+    "fission.config": {
+      "bytes": 40,
+      "ctime_ns": 1796576692976416683,
+      "device": 66306,
+      "inode": 19537570,
+      "mtime_ns": 1796576692976416683,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/fission.config",
+      "sha256": "bad3b9a28a1a912cec59b3af1591ca8ede8d4df85ae689fac9e21f57680a0de5"
+    },
+    "fission.state": {
+      "bytes": 464200,
+      "ctime_ns": 1796576692976416683,
+      "device": 66306,
+      "inode": 19537569,
+      "mtime_ns": 1796576692975718549,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/fission.state",
+      "sha256": "a4a6f27fc74327d8fd276cde6e8e398bd93630beec882f2bd17f5ea3a932cea1"
+    },
+    "generation.seal": {
+      "bytes": 200,
+      "ctime_ns": 1796576692981416726,
+      "device": 66306,
+      "inode": 19537571,
+      "mtime_ns": 1796576692979416709,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/generation.seal",
+      "sha256": "02206e639ac9d5c9bf008418f24437190f3a84d94c8d0eb424c5b6a25f366c05"
+    },
+    "live.lock": {
+      "bytes": 0,
+      "ctime_ns": 1796576689204384203,
+      "device": 66306,
+      "inode": 19537565,
+      "mtime_ns": 1796576689204384203,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/live.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live.log": {
+      "bytes": 1482578855,
+      "ctime_ns": 1796576692165284932,
+      "device": 66306,
+      "inode": 19537566,
+      "mtime_ns": 1796576692165284932,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/live.log"
+    },
+    "live.rows": {
+      "bytes": 1228931072,
+      "ctime_ns": 1796576708773356669,
+      "device": 66306,
+      "inode": 19537539,
+      "mtime_ns": 1796576708773356669,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/live.rows"
+    },
+    "ordered-fields.json": {
+      "bytes": 79,
+      "ctime_ns": 1796576689175383954,
+      "device": 66306,
+      "inode": 19537563,
+      "mtime_ns": 1796576689175383954,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/banks/bank1/ordered-fields.json",
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+    }
+  },
+  "seal_sha256": "00bd5ebad8437eb4877078988e4610eb4e3d869c9e32541f83b56e1ae7d6ce9e",
+  "small_files": {
+    "fission.config": {
+      "bytes": 40,
+      "sha256": "bad3b9a28a1a912cec59b3af1591ca8ede8d4df85ae689fac9e21f57680a0de5"
+    },
+    "fission.state": {
+      "bytes": 1355544,
+      "sha256": "f02ea1ccf7f79fce4ba19822a4d14a107953f3f4acfc90f2ebac6b3a8f040f9c"
+    },
+    "generation.seal": {
+      "bytes": 200,
+      "sha256": "00bd5ebad8437eb4877078988e4610eb4e3d869c9e32541f83b56e1ae7d6ce9e"
+    },
+    "live.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ordered-fields.json": {
+      "bytes": 79,
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+    }
+  },
+  "source_prefix": [
+    0,
+    900096
+  ],
+  "writer_checkpoint": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/writer-checkpoint-0004.json",
+    "sha256": "f81f07e4cbbadca08f6a0f014eeedd338acd4b52cc2ff04c9874573f3bc6551b",
+    "wall_seconds": 0.011550335
+  },
+  "writer_stats": {
+    "active_count": 114420840,
+    "allocated_count": 114420846,
+    "deleted_count": 6,
+    "fission": {
+      "arena_bytes": 432058368,
+      "backpressure_waits": 3,
+      "cells": 1226,
+      "center_allocated_bytes": 2097152,
+      "center_bytes": 1255424,
+      "center_dim": 1024,
+      "delta_records": 2412,
+      "largest_cell": 2047,
+      "last_publish_ms": 0.0004000067710876465,
+      "last_split_ms": 280.8659750074148,
+      "max_cells": 300000,
+      "owned_bytes": 2271880,
+      "peak_scratch_bytes": 11811644,
+      "pending_cells": 0,
+      "preparing": 0,
+      "publish_max_ms": 0.10926300287246704,
+      "publish_total_ms": 2.7217837125062943,
+      "publishes": 1226,
+      "queries_during_prepare": 0,
+      "records": 900102,
+      "rewritten": 2535245,
+      "scratch_bytes": 0,
+      "split_max_ms": 564.6683879941702,
+      "split_total_ms": 94058.40801288188,
+      "splits": 1224
+    },
+    "idempotency_records": 900096,
+    "journal_bytes": 4447609161,
+    "maintenance_bytes": 34536,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "residual_cache": {
+      "allocated_bytes": 0,
+      "budget_bytes": 0,
+      "cached_records": 0,
+      "payload_bytes": 0,
+      "required_bytes": 151236448,
+      "required_records": 1800200,
+      "valid_cells": 0
+    }
+  }
+}

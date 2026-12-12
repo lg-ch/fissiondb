@@ -1,0 +1,31 @@
+{
+  "approved": true,
+  "user_instruction": "mesure deja le recalll on verra apr\u00e8s pour scaleway",
+  "created_unix": 1796108601.7040749,
+  "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "scope": "Only phase ordering changes: GB10 full113M measured before Scaleway is ready. Scientific configuration unchanged.",
+  "adapter": {
+    "path": "work/scaleway-avx2-20261128/hybrid113m/run_gb10_first_campaign.py",
+    "sha256": "8b15c86cef67fc84a23d2d35b2f928a11fc911d574e07b5575a2f0976328a34c"
+  },
+  "sealed_ready_sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0",
+  "previous_campaign_state_sha256": "98191f872f6e7103f25ef37d8f78d86f0dbaa68835bfbd79389d686e3084d4b1",
+  "sequence": [
+    "SQLite checkpoint TRUNCATE of the already-checkpointed private GB10 WAL, outside measurements, requiring unchanged certified database identity",
+    "Exact local lexical oracle80 queries under8GB/no swap",
+    "All four frozen calibration tiers on16 queries each",
+    "Original immutable configuration freeze",
+    "Four original validation passes on64 queries each, separate1GB/no-swap/one-CPU cgroups",
+    "Resume original two-host coordinator using the same completed phase evidence"
+  ],
+  "tests": [
+    "Pure adapter control-flow fixture verified correct phase order and256 validation rows, only GB10",
+    "Pure failed-calibration fixture prevents freeze/validation"
+  ],
+  "not_claimed": [
+    "No crossarchitecture result or512-row completion until Scaleway finishes",
+    "RRF agreement is not human relevance"
+  ],
+  "coordination": "Stop only the idle original search coordinator; acquire the same search-controller.lock. Build controller and Scaleway worker continue. Resume original coordinator only after releasing lock on GB10 success.",
+  "checkpoint_recovery": "If SQLite changes certified database identity, stop before oracle and require independent content-hash verification; never unlink WAL by hand."
+}

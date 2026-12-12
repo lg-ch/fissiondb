@@ -1,0 +1,21 @@
+{
+  "properties": {
+    "ActiveState": "active",
+    "AllowedCPUs": "5-6",
+    "CPUAffinity": "5-6",
+    "ControlGroup": "/system.slice/fission-scaleway-delayed113m-steady-simd-a1-20261206.service",
+    "ExecMainCode": "0",
+    "ExecMainExitTimestamp": "",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 19:46:02 UTC",
+    "ExecMainStatus": "0",
+    "InvocationID": "b230650eee7e4e00959add17359e587f",
+    "MainPID": "1220846",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "Result": "success",
+    "SubState": "running"
+  },
+  "returncode": 0,
+  "stderr": "Running as unit: fission-scaleway-delayed113m-steady-simd-a1-20261206.service; invocation ID: b230650eee7e4e00959add17359e587f\n",
+  "stdout": ""
+}

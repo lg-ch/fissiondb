@@ -1,0 +1,75 @@
+{
+  "method": "POSIX_FADV_DONTNEED then non-touching mincore",
+  "files": [
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/base.f16bin",
+      "pages": 46876,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 192000008
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/residual/res512.bin",
+      "pages": 34397,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 140889024
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/residual/residual.meta",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 63
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/meta.txt",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 44
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/anchors.bin",
+      "pages": 1024,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 4194304
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/offs.bin",
+      "pages": 17,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 65544
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/scale.bin",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 512
+    },
+    {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/blocks.bin",
+      "pages": 32486,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 133061856
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/pilot1m-memory-a1/live/base-tags.bin",
+      "pages": 1344,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 5503264
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/pilot1m-memory-a1/live/ordered-fields.json",
+      "pages": 1,
+      "resident_pages": 0,
+      "page_size": 4096,
+      "bytes": 79
+    }
+  ]
+}

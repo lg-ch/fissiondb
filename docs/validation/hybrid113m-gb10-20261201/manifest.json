@@ -1,0 +1,247 @@
+{
+  "scope": "GB10 only: 256 observations /64 distinct validation queries/full113520750 corpus; not final512 crossarchitecture report",
+  "created_utc": "2026-12-01T11:00:35.398091+00:00",
+  "source_commit": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "files": [
+    {
+      "path": "report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-gb10-report.json",
+      "bytes": 290220,
+      "sha256": "60eb5f9637df7629336d66ea71e78696a2bff945117e641f18f0441d6931c176"
+    },
+    {
+      "path": "audit.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-validation-audit-20261201.json",
+      "bytes": 104683,
+      "sha256": "cb1c212551dd9222f5d75c80386984b3e43b4e728e15010966e6cf52c4cf095c"
+    },
+    {
+      "path": "metrics.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-validation-metrics-20261201.json",
+      "bytes": 335062,
+      "sha256": "e4a56c0356c28d0d67082eee1e395d5ac0d8755270bd0285984d8a96ef102cf1"
+    },
+    {
+      "path": "oracle-audit.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-lexical-oracle-audit-20261201.json",
+      "bytes": 14074,
+      "sha256": "5b5cbb6d2025f948e06fb6db343335914de9d66ddd05ff560b9dcd53410760f0"
+    },
+    {
+      "path": "freeze-audit.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-calibration-freeze-audit-20261201.json",
+      "bytes": 18834,
+      "sha256": "50ebcb801cacfbbf03c39b27d8367d0b81fd04f93285489ed8c34491a934eb3f"
+    },
+    {
+      "path": "frozen-config.json",
+      "source_path": "/home/chatelet/fission-hybrid113m-20261129/search/frozen/config.json",
+      "bytes": 1806,
+      "sha256": "f30fabdb00715b52b6af1ad9aa598db17ca82a91d71c940cfd44c7cc76486241"
+    },
+    {
+      "path": "oracle-reference.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/oracle/reference.json",
+      "bytes": 927853,
+      "sha256": "76924e92908c46df1873731c3ad015ffb11ff751472f0bbd09015b4ddf3c3d92"
+    },
+    {
+      "path": "oracle-raw.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/oracle/lexical-reference.jsonl",
+      "bytes": 556565,
+      "sha256": "58ccaf7e162a34be11c01d1fc142d2e7f1d3d0e4f61eb8c850bb4c320ab6f563"
+    },
+    {
+      "path": "host-evidence.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-validation-final-host-evidence-20261201.json",
+      "bytes": 4803,
+      "sha256": "8bcedf64074aaf467913df3da05d37b5581e8b501115af71f9dbff3443f104bf"
+    },
+    {
+      "path": "controller-repair.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-controller-resume-repair-20261201.json",
+      "bytes": 7155,
+      "sha256": "e7a4543dc90e0df79b16efae3600270cbd07429ef6c219991cc56a5157a1b2cf"
+    },
+    {
+      "path": "checkpoint-content-verification.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-checkpoint-content-verification-20261201.json",
+      "bytes": 1058,
+      "sha256": "eda67b9c4dc9940194c5fb2916bcb3dfce9fe1a9d825590f697646bdd8f21aa4"
+    },
+    {
+      "path": "checkpoint-maintenance.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-checkpoint-maintenance-20261201.json",
+      "bytes": 2065,
+      "sha256": "9f3d0c0243963e52a5ae0b099f9858e4fee0bee1b56c23b5eefd7b77a207793b"
+    },
+    {
+      "path": "checkpoint-publication.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-checkpoint-publication-20261201.json",
+      "bytes": 672,
+      "sha256": "4455e5ab5982b19ce9b20beb4f47da638baac69e919411553acb0dcc02507c6b"
+    },
+    {
+      "path": "search-ready.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-ready.json",
+      "bytes": 15970,
+      "sha256": "5c6866f5548009b21df3cdc03abcff910a6ec8df3f7d90eacdaa272d785119c0"
+    },
+    {
+      "path": "protocol-plan.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/protocol-plan.json",
+      "bytes": 25649,
+      "sha256": "b9bbee05646524ea6c8cf68895bdb3a20325994e424c18ce0014483b6ce76ef2"
+    },
+    {
+      "path": "protocolreview.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/protocolreview.json",
+      "bytes": 12096,
+      "sha256": "19d516e6fb559a93168a88079630ae5db316493cd3931b0385e3e72ed1378013"
+    },
+    {
+      "path": "gb10-first-order-amendment.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/gb10-first-order-amendment-20261201.json",
+      "bytes": 1961,
+      "sha256": "f5ca6390fbfcc4f2a4b2d3669228050ef67d1d36aa983a109ba3dd1a6fb48c44"
+    },
+    {
+      "path": "dense-truth-report.json",
+      "source_path": "/home/chatelet/fission-hybrid113m-20261129/truth/dense-truth.json",
+      "bytes": 14800,
+      "sha256": "93aa8c23571bd37837bd64c7aa6ab03c725290c9239945691342b4e1acf48af6"
+    },
+    {
+      "path": "query-panel.json",
+      "source_path": "/home/chatelet/fission-hybrid113m-20261129/truth/panel.json",
+      "bytes": 2485850,
+      "sha256": "37090fdf7ae16c2d8bdb4273cb8eca9bffe275457f6daea8893fc86ff4992877"
+    },
+    {
+      "path": "query-cases.json",
+      "source_path": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+      "bytes": 38254,
+      "sha256": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729"
+    },
+    {
+      "path": "calibration-1536/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-1536/report.json",
+      "bytes": 38031,
+      "sha256": "8671b2cafec81bb20c7489b5586728a44182cd278825c3a66fb89f6310eadae4"
+    },
+    {
+      "path": "calibration-1536/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-1536/queries.jsonl",
+      "bytes": 227909,
+      "sha256": "e61e043faf2f4acb7d869cf241c98a101163cdc9b45c58e4748a7607b31f9d11"
+    },
+    {
+      "path": "calibration-3072/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-3072/report.json",
+      "bytes": 38081,
+      "sha256": "06d2e1d5d148c225e5c4cf516c8588c7748b53ee5ceb8be21844e3e8a46bc1c1"
+    },
+    {
+      "path": "calibration-3072/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-3072/queries.jsonl",
+      "bytes": 227352,
+      "sha256": "37a53558b160bcfc9424b32a8c4f63b67056ad6a9a1b14a51d12d3eb3b0bb168"
+    },
+    {
+      "path": "calibration-6144/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-6144/report.json",
+      "bytes": 38065,
+      "sha256": "35c36dcb44fd0c620599906568030c91f29c0d8d873f66ed0f2df74e04540ccb"
+    },
+    {
+      "path": "calibration-6144/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-6144/queries.jsonl",
+      "bytes": 226610,
+      "sha256": "1234a53c7c80d3d1356dd5ec819986f4fc89d845d2576a04606d4f3a84d63f4f"
+    },
+    {
+      "path": "calibration-12288/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-12288/report.json",
+      "bytes": 38094,
+      "sha256": "a667ad61658f9bbec1b143c0e0ea1fc002549264d6decc62bef8ae5012ecb34d"
+    },
+    {
+      "path": "calibration-12288/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/calibration-12288/queries.jsonl",
+      "bytes": 225554,
+      "sha256": "85484178cc087aaf952d875680839c5e244d4079cd34067a3eec87b10c6a8629"
+    },
+    {
+      "path": "retained-a/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-a/report.json",
+      "bytes": 42203,
+      "sha256": "801befe642c7b165c89662de6a13a21367ad917a76a0cf2ef423b484e9025b8d"
+    },
+    {
+      "path": "retained-a/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-a/queries.jsonl",
+      "bytes": 909209,
+      "sha256": "f46dbc1c3442a0b6b9018a5343906d4d845145abc9c35bf716e2e4e72f763ed3"
+    },
+    {
+      "path": "retained-a/concurrency.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-retained-a-a1.jsonl",
+      "bytes": 421109,
+      "sha256": "2c02eca8fd3e7b6ae8223c407149f3fb8b2ca9df2b803f19ba80548c4602b1da"
+    },
+    {
+      "path": "evicted-a/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-a/report.json",
+      "bytes": 42187,
+      "sha256": "7680e1a46a28839f5cba4ac25d0a9bc05fc84a0fe952d6846d0a45cc47776f30"
+    },
+    {
+      "path": "evicted-a/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-a/queries.jsonl",
+      "bytes": 909302,
+      "sha256": "caddd031e8997498b3f7d9213e635b7d6460f4b033deee04dfe9162a08db7b6e"
+    },
+    {
+      "path": "evicted-a/concurrency.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-evicted-a-a1.jsonl",
+      "bytes": 416835,
+      "sha256": "31244992763f1e4101de3a15ebbf34405f3c2e5bd986a71bc5c0990380a8efff"
+    },
+    {
+      "path": "evicted-b/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-b/report.json",
+      "bytes": 42182,
+      "sha256": "df3d8a2f8d014d25df7013b430e042fa68f586b603257cee59219dad3a4ed8b5"
+    },
+    {
+      "path": "evicted-b/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/evicted-b/queries.jsonl",
+      "bytes": 909364,
+      "sha256": "d0954818b7aed0c00e46884ffcfa0e1c36efc0e2bc00f7f21d7a66e98ddc124f"
+    },
+    {
+      "path": "evicted-b/concurrency.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-evicted-b-a1.jsonl",
+      "bytes": 416834,
+      "sha256": "5831e58de0f5ae084f9be663039bbf9109dd744e25fe780d35dcc2e771ad89c5"
+    },
+    {
+      "path": "retained-b/report.json",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-b/report.json",
+      "bytes": 42186,
+      "sha256": "49eddf023222a19e534a94eb244282520236bcc3f6832f5249a6f6fb4e72eed1"
+    },
+    {
+      "path": "retained-b/queries.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-evidence/dgx/retained-b/queries.jsonl",
+      "bytes": 909209,
+      "sha256": "7928f301e84a14530ac3e221f921786742c147defb098f399b0a278053178c02"
+    },
+    {
+      "path": "retained-b/concurrency.jsonl",
+      "source_path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid113m/search-concurrency-dgx-retained-b-a1.jsonl",
+      "bytes": 421115,
+      "sha256": "1354c308d8566a95d28da69dc3acd7be60784c05fef2f83be1ea62830d2bd518"
+    }
+  ]
+}

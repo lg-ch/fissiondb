@@ -1,0 +1,30 @@
+{
+  "phase": "build",
+  "status": "complete",
+  "count": 1000000,
+  "dimensions": 96,
+  "base": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/base.f16bin",
+  "index": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192",
+  "build_seconds": 7.545144048999646,
+  "elapsed_seconds": 10.652570185993682,
+  "memory": {
+    "rss_peak_bytes": 464936960,
+    "memory.max": 8000000000,
+    "memory.peak": 555900928,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "artifacts": {
+    "fissiondb-engine": "6206a424bb89da8542e0ccb4463924dee0bd598d58a7eb5093aea61f9da33f2b",
+    "libfissiondb_anchor.so": "d82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e"
+  },
+  "meta": "8192 128 2 4 0.2000 1000000 20261206 128 96\n"
+}

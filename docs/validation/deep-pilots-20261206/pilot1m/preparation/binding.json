@@ -1,0 +1,41 @@
+{
+  "small_sha256": {
+    "work/production-scale-20261206/billion/pilot1m-evaluation-a1/preparation.json": "b663ac7e0fd7ce3a5be130a485a9932b8b2871cb476c085d5bc00e79fa2fc11b",
+    "work/production-scale-20261206/billion/pilot1m-evaluation-a1/cases.json": "328a76508b293e28c1423bb02c4cde38beddbf18456f4d4eedf42ebf98d3783b",
+    "work/production-scale-20261206/billion/pilot1m-evaluation-a1/query-vectors.npy": "8be30f4dcab063160cfd1675ea029055f31dd2bcf8ef4db4963b3fdff09ccf73",
+    "work/production-scale-20261206/billion/pilot1m-evaluation-a1/truth.npz": "7608fc44bb06213cde7ea0ce6ad0eefd56affb8bb02e3b10b21ac063ec620c24",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/meta.txt": "165e647a8b6122cc8e4b5ca860e9429b6554168b589d5a01fa9416d104974bdb",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/anchors.bin": "ee49589245823872da219bb755e65f9631af86e574a93007d5f239b88829220d",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/offs.bin": "14b2315136679efe88dc6ead9fef955545a0c7a836a15d132d2a58b7502d5f0c",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/index-8192/scale.bin": "1784a23826892124072d453fcbc5b75763d697868a97317a8fa4b55e4fa909ca",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/residual/residual.meta": "8cb59fbcd1de7a9ab18653188c64f451eb45a1989bb40c729ef021517aab198b",
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/live/ordered-fields.json": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+  },
+  "large_identities": {
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/base.f16bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/base.f16bin",
+      "device": 2050,
+      "inode": 20709382,
+      "size": 192000008,
+      "mtime_ns": 1796583927046198368,
+      "ctime_ns": 1796583927046198368
+    },
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/residual/res512.bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/residual/res512.bin",
+      "device": 2050,
+      "inode": 20709397,
+      "size": 140889024,
+      "mtime_ns": 1796584311971346253,
+      "ctime_ns": 1796584311971346253
+    },
+    "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/live/base-tags.bin": {
+      "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/pilot-1m/evaluation-a1/live/base-tags.bin",
+      "device": 2050,
+      "inode": 20709409,
+      "size": 5503264,
+      "mtime_ns": 1796584312223347624,
+      "ctime_ns": 1796584312233347678
+    }
+  },
+  "note": "Large payload identities bound after verified preparation; only listed small artifacts have full SHA256 here"
+}

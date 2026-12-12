@@ -1,0 +1,36 @@
+{
+  "status": "authorized_operational_amendment",
+  "created_ns": 1796941179695896896,
+  "reason": "Explicit user asks to resume test without complete destination rereads. Root authorizes transit SHA plus fsync admission and fifth readonly metadata link before freeze.",
+  "old_prepare_sha256": "550c96af01a8a145d1be9f8d54cb8f157cddc72ed2288fc6574d36a6f29ae754",
+  "new_prepare_sha256": "bb73867c781cf3e82fe0d455c81798b1c649677c564f2368acdd8ba66683d5ac",
+  "old_versions_preserved": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/prior-readback-contract",
+  "migration_receipt": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/storage/migration-receipt-a2.json",
+  "migration_receipt_sha256": "a965595760b2201e1e738efe90ec55d93a3c78bd50746e627fd29b80c14ca63c",
+  "verification": "Full source byte stream hashed during copy; byte counts and fsync. No independent destination payload reread/hash.",
+  "no_full_base_residual_tags_rehash": true,
+  "small_artifact_hashes_and_identities_preserved": true,
+  "five_links_before_binding": true,
+  "crud_mutable_files_excluded_from_abba_binding": true,
+  "unchanged_measured_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/worker.py": "58c94603408c87ce3973974d76b0324a649ca7e29d720add2bcf2168e60e41af",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/common.py": "fdb5a323bc68bfb2cec558a726e3fcaaa037ca729675f90c96c8c93254b07852",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign.py": "ffa9e2b05f95f468cf461cec1ada7df37e8eeacd56924c915a5390914ca8590f"
+  },
+  "unchanged_parameters": {
+    "nprobe": 2048,
+    "rerank": 400,
+    "warmups": 16,
+    "validation_queries": 64,
+    "order": [
+      "old",
+      "new",
+      "new",
+      "old"
+    ],
+    "memory_max": 4000000000,
+    "cpu": 5,
+    "swap": 0
+  },
+  "validation_scope": "Syntax checked for amended preparation; no new native tests, calibration or review cycle."
+}

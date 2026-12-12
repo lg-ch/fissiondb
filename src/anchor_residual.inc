@@ -35,6 +35,10 @@ int anchor_index_enable_residual(AnchorIndex* idx,const char* dir) {
     return 0;
 }
 
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+#include "../experiments/filtered_residual_io/index.inc"
+#endif
+
 static void residual_heap(ScId* h,int* n,int cap,ScId x) {
     if(*n<cap){int i=(*n)++;while(i&&h[(i-1)/2].s>x.s){h[i]=h[(i-1)/2];i=(i-1)/2;}h[i]=x;return;}
     if(x.s<=h[0].s)return;
@@ -168,15 +172,29 @@ static int anchor_residual_search(AnchorQuery* c,const float* q,int top_k,uint32
     if(!isfinite(n2)||n2<=0)return -1;
     for(int d=0;d<dim;d++){c->qn[d]=q[d]/sqrtf(n2);mx=fmaxf(mx,fabsf(c->qn[d]));}
     for(int d=0;d<dim;d++)c->qn8[d]=(int8_t)lrintf(c->qn[d]*127/(mx+1e-9f));
+    int probes;
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+    if(c->global_active){probes=c->global_count;c->policy_used=probes;}
+    else {
+#endif
     int kept=0;
     for(int k=0;k<idx->meta.K;k++)residual_heap(c->cand,&kept,c->nprobe,(ScId){(float)doti8(c->qn8,idx->A8+(size_t)k*dim,dim),(uint32_t)k});
     qsort(c->cand,kept,sizeof(ScId),scid_cmp);
-    int probes=anchor_adapt_probes(c);
+    probes=anchor_adapt_probes(c);
+#ifdef FISSIONDB_EXPERIMENTAL_GLOBAL_ROUTE
+    }
+#endif
     rot_seeded(c->qn,c->qr,idx->sgn,dim);
     ResidualLiveScore frozen_state={c,UINT32_MAX,0,0,0};
     st->anchor_ms=now_ms()-start;int hn=0;
     int rc=residual_read_score(c,probes,&frozen_state,&hn,st);
     if(rc<0)return rc;
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    c->filtered_ids.candidate_signature[0]=XXH64(c->cand,(size_t)c->policy_used*sizeof(*c->cand),103);
+    c->filtered_ids.candidate_signature[1]=XXH64(c->heap,(size_t)hn*sizeof(*c->heap),107);
+    c->filtered_ids.candidate_signature[2]=(uint64_t)hn;
+    c->filtered_ids.candidate_signature[3]=(uint64_t)c->policy_used;
+#endif
     probes=c->policy_used;
     double t=now_ms();qsort(c->heap,hn,sizeof(ScId),scid_cmp);int nf=0;
     for(int i=0;i<hn&&nf<c->rerank;i++){int dup=0;for(int j=0;j<nf;j++)if(c->fin_all[j].id==c->heap[i].id){dup=1;break;}

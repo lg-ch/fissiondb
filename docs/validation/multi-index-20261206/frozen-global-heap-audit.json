@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "rows": 9216,
+  "cases": 36,
+  "global_route_checks": 3072,
+  "reference_audit_sha256": "b304ad192da34028a5bc08140ad54eafb11757b12aadc00728ee422d5bd4bd94",
+  "verification": "Same source and query hashes; all IDs, scores, recall and selected cells equal the independently audited a1 reference across every row. No numerical recall change from bounded heap.",
+  "clustered_global64_uniform256_rankings_identical": 64,
+  "clustered_qps_gain": 0.5440102510867284,
+  "memory": {
+    "rss_peak_bytes": 164360192,
+    "memory.current": "209334272",
+    "memory.peak": "223047680",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "live_support": false,
+  "scope": "synthetic32k64d frozen-only; neither live nor113M/1B",
+  "report_sha256": "5098461dffd1d37d9ee689b6cbb7d238bfa7b633d54a53ff9151365533531c69"
+}

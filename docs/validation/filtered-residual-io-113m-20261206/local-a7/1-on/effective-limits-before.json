@@ -1,0 +1,21 @@
+{
+  "time_ns": 1796589456259307527,
+  "pid": 37944,
+  "affinity": [
+    5,
+    6
+  ],
+  "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-sidecar-local113m-a7-1-on-20261206.service",
+  "fields": {
+    "memory.max": "3999997952",
+    "memory.peak": "5713920",
+    "memory.current": "5713920",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.max": "200000 100000",
+    "cpuset.cpus.effective": null,
+    "cgroup.events": "populated 1\nfrozen 0"
+  },
+  "rss_peak_bytes": 12746752
+}

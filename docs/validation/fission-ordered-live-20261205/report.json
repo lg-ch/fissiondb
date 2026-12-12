@@ -1,0 +1,191 @@
+{
+  "status": "complete",
+  "scope": "synthetic native fission functional stress, not 113M qualification",
+  "provenance": {
+    "started_utc": "2026-12-05T20:30:19.257193+00:00",
+    "machine": "aarch64",
+    "kernel": "6.17.0-1014-nvidia",
+    "files": [
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py",
+        "sha256": "c0672690e29f63744427bcbf3ab0fc315ce8f85374224804820f00fdcb392dc2"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_ordered.py",
+        "sha256": "926794a0600b7fc802155f0b18c9904cfca07c81b47f688653d221e975c4cb8b"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_anchor_schema.py",
+        "sha256": "afb1756c244df300065cd77384e56e16cd7dcf66a5975a0fac923d7d03852d75"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/_ordered_meta.py",
+        "sha256": "7cbb35dfdbcb989f941b25bc76dcb852704b681366d124539c005ab79aa2e78b"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/metatypes.py",
+        "sha256": "5d65963109e23b3d3064fb6f984b8039779f8678b9a6e4a44955fcd3522fa05c"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor.c",
+        "sha256": "aa6a8b17fddb971a31e107c38550b6197118fbb8641733c577c36b4aa5db4a48"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live.c",
+        "sha256": "2a29c2ff3d8482e519f547e6ca436e460c1739c15a52f7f7867ed0bd2b2c43be"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor.h",
+        "sha256": "29ed30747380ab0de8a326228443c517e57a48e469e0c3495276525e81a75972"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live.h",
+        "sha256": "f0d52956b61526832c2c6bd96ad472846ace0820288cedca3acdf5800b7003a9"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/tests/bench_fission_ordered_live.py",
+        "sha256": "7c1e3d594222deb6961624a9600c610af984579569dd49970a7fd1d673dc687c"
+      },
+      {
+        "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-ordered-20261205/native/libfissiondb_anchor.so",
+        "sha256": "b9fcf549c81a7353aff1a974e3d6bca35af095377625452a0b3489f82f442d22"
+      }
+    ]
+  },
+  "documents_inserted": 110592,
+  "dimensions": 1024,
+  "bm25": false,
+  "seconds": 16.267453341999953,
+  "search_during_ingestion_and_drain": {
+    "count": 3059,
+    "p50_ms": 3.7652080000043497,
+    "p95_ms": 14.61212300000625,
+    "max_ms": 19.336641999871063
+  },
+  "batch_ack_256_vectors": {
+    "count": 432,
+    "p50_ms": 30.427943500058063,
+    "p95_ms": 40.37838500016733,
+    "max_ms": 53.171916000110286
+  },
+  "checkpoints": [
+    {
+      "accepted": 32768,
+      "milliseconds": 30.278916000042955
+    },
+    {
+      "accepted": 65536,
+      "milliseconds": 34.89844299997458
+    },
+    {
+      "accepted": 98304,
+      "milliseconds": 182.43488899997828
+    }
+  ],
+  "drain_seconds": 1.1620400490000975,
+  "fission": {
+    "cells": 575,
+    "splits": 573,
+    "rewritten": 317532,
+    "records": 110593,
+    "largest_cell": 512,
+    "owned_bytes": 1078920,
+    "arena_bytes": 42706944,
+    "max_cells": 4096,
+    "split_total_ms": 11857.942161999876,
+    "split_max_ms": 49.800637000007555,
+    "last_split_ms": 17.13832199992612,
+    "pending_cells": 0,
+    "preparing": 0,
+    "queries_during_prepare": 1233,
+    "delta_records": 1053,
+    "backpressure_waits": 0,
+    "scratch_bytes": 0,
+    "peak_scratch_bytes": 4725956,
+    "publishes": 573,
+    "publish_total_ms": 1.084285997087136,
+    "publish_max_ms": 0.07851299992762506,
+    "last_publish_ms": 0.00033599999733269215,
+    "center_dim": 1024,
+    "center_bytes": 588800,
+    "center_allocated_bytes": 1048576
+  },
+  "reopened": {
+    "allocated_count": 110592,
+    "deleted_count": 1,
+    "maintenance_bytes": 4828,
+    "journal_bytes": 531592988,
+    "idempotency_records": 110592,
+    "active_count": 110591,
+    "ordered_fields": {
+      "date": "timestamp"
+    },
+    "fission": {
+      "cells": 575,
+      "splits": 573,
+      "rewritten": 317532,
+      "records": 110593,
+      "largest_cell": 512,
+      "owned_bytes": 1078920,
+      "arena_bytes": 42706944,
+      "max_cells": 4096,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 1024,
+      "center_bytes": 588800,
+      "center_allocated_bytes": 1048576
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 18588856,
+      "required_records": 221186
+    }
+  },
+  "memory": {
+    "rss_peak_bytes": 99356672,
+    "memory.max": 1999998976,
+    "memory.peak": 1137491968,
+    "memory.current": 1130704896,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "query_rows_sha256": "110254379f4f4543ec88e996c536a9f83de1fa37cb9a905da848274d68820f29",
+  "configuration": {
+    "cell_capacity": 512,
+    "max_cells": 4096,
+    "nprobe": 4096,
+    "rerank": 400,
+    "query_seed": 411,
+    "ingestion_seed": 412,
+    "cpus": [
+      5,
+      6
+    ]
+  },
+  "recall_measured": false,
+  "searches_checked_for_filter_membership_and_unique_ids": true
+}

@@ -1,0 +1,7 @@
+{
+  "signal": 9,
+  "pending_preserved": true,
+  "old_reader_survived": true,
+  "writer_recovered_count": 512,
+  "passed": true
+}

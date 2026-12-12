@@ -1,0 +1,15 @@
+{
+  "unit": "fission-live113m-journal-audit-20261205-a1.service",
+  "properties": {
+    "MainPID": "308460",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "9f9bffc46aa941caa75827e73ec7a10e"
+  }
+}

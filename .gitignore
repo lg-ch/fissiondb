@@ -55,3 +55,7 @@ fissiondb-engine
 /work/qps-20261123/
 
 /work/release-20261126/
+
+# Private campaign state, datasets and generated native builds.
+# Publish only selected evidence under docs/validation.
+/work/

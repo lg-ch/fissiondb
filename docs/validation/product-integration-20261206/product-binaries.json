@@ -1,0 +1,64 @@
+{
+  "status": "built",
+  "default_anchor_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/libfissiondb_anchor.so",
+  "native_snapshot": true,
+  "experimental_global_route": false,
+  "experimental_flags": false,
+  "binaries": [
+    {
+      "file": "fissiondb-engine",
+      "bytes": 283568,
+      "sha256": "5721242c5454f5522f0fac8538933233d61796dfcd4d45e26a2377ef6d25de62"
+    },
+    {
+      "file": "libfissiondb_anchor.so",
+      "bytes": 284344,
+      "sha256": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7"
+    },
+    {
+      "file": "libfission_text_bmw.so",
+      "bytes": 71056,
+      "sha256": "9293a289bcdac8894e8a66a7cb134a505814ae92c2672bc2403f364846eec353"
+    },
+    {
+      "file": "libfissiondb_cascade_128_128.so",
+      "bytes": 421496,
+      "sha256": "05fa586108543b1ab6ef2c1e824f29598df85f7207bb608291c515d1a0bccfe9"
+    },
+    {
+      "file": "libfissiondb_cascade_128_512.so",
+      "bytes": 421520,
+      "sha256": "d176d7833902629d927351f7d0027ef83043ab9e81ce572c7c975ce7ecf09cb4"
+    },
+    {
+      "file": "libfissiondb_cascade_256_256.so",
+      "bytes": 421496,
+      "sha256": "6f7818c7b7dd8e9091afb635480901d65918ec870826460fce0ca4846fc2473e"
+    },
+    {
+      "file": "libfissiondb_cascade_256_512.so",
+      "bytes": 421496,
+      "sha256": "9553086afe665a4ea9eabd978118246e565a64aed4f2dbf6fe26946809671750"
+    },
+    {
+      "file": "libfissiondb_cascade_32_32.so",
+      "bytes": 421520,
+      "sha256": "d90bf0e3036d2c0162f300673104d096fb76297940608bffa30f0d43044b1e7b"
+    },
+    {
+      "file": "libfissiondb_cascade_384_512.so",
+      "bytes": 421496,
+      "sha256": "19ec06f0a83bb631b29860fde28cd49ab33849058a5a703d993c9614e75204c4"
+    },
+    {
+      "file": "libfissiondb_cascade_512_512.so",
+      "bytes": 421496,
+      "sha256": "e5158de3e1fee1afe6d5c80d0fecff26f76ec341bd13c58d480fd1ab31a0c9fb"
+    },
+    {
+      "file": "libfissiondb_cascade_64_64.so",
+      "bytes": 421496,
+      "sha256": "bfaec7a262b3498eac76155c403d9c891c23a8ed95b1c082a51d7382e8989f26"
+    }
+  ]
+}

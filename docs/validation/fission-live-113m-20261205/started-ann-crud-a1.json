@@ -1,0 +1,15 @@
+{
+  "unit": "fission-live113m-ann-crud-20261205-a1.service",
+  "properties": {
+    "MainPID": "327287",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "35d9491431db451e87950b12d5ae9fe9"
+  }
+}

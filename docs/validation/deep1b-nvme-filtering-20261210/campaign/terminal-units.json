@@ -1,0 +1,63 @@
+{
+  "status": "all_workers_and_coordinator_exited_successfully",
+  "checked_ns": 1796941862652019000,
+  "units": {
+    "production-deep1b-nvme-campaign-20261210-a3.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "440420617107",
+      "ExecMainExitTimestampMonotonic": "440808410543",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "21499904",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "d24eaecf224746f69008d3f7c9e2d7b9"
+    },
+    "fission-deep1b-nvme-20261210-a3-pass0.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "440422031071",
+      "ExecMainExitTimestampMonotonic": "440535160632",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "3999997952",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "acea3b8dc07d4eee890cd9a09ca83943"
+    },
+    "fission-deep1b-nvme-20261210-a3-pass1.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "440536401058",
+      "ExecMainExitTimestampMonotonic": "440612363085",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "3999997952",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "5fd9bb0cfab94af3958cb9e8c40b0d56"
+    },
+    "fission-deep1b-nvme-20261210-a3-pass2.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "440612661050",
+      "ExecMainExitTimestampMonotonic": "440692829489",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "3999997952",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "98422a1e5b9948a7b9032e38829200e0"
+    },
+    "fission-deep1b-nvme-20261210-a3-pass3.service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "440692929089",
+      "ExecMainExitTimestampMonotonic": "440807181893",
+      "ExecMainStatus": "0",
+      "MemoryPeak": "3999997952",
+      "ActiveState": "active",
+      "SubState": "exited",
+      "InvocationID": "24759ff0d6d04ca985e1d3c79bfe1c73"
+    }
+  },
+  "audit_sha256": "09deb6365a09d3f5e7b141b8101084e8651adc83e908d295625e738e68b52741",
+  "state_sha256": "679355c77a2f5ff51b5f8cf1559158daf496b5c7a826a7f7a1ee833c8e528e46"
+}

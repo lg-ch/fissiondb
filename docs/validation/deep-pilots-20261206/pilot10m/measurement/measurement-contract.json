@@ -1,0 +1,24 @@
+{
+  "binding_sha256": "8f0f8bef5f3e0441983c867f3222122b42bfec43fc626767287f638931cf0064",
+  "script_sha256": "2a1a844c8f200965289c7bf73ba019c65c57ca3b86a83cbdd1816edb1302268b",
+  "native_library_sha256": "d82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e",
+  "cache_regime": "Two retained passes following calibration; no explicit eviction",
+  "memory": {
+    "rss_peak_bytes": 58470400,
+    "memory.max": 3999997952,
+    "memory.peak": 39628800,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "affinity": [
+    5
+  ]
+}

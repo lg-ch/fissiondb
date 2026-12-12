@@ -1,0 +1,35 @@
+{
+  "time_ns": 1796975334910426629,
+  "units": [
+    {
+      "unit": "production-deep1b-nvme-campaign-20261211-a7.service",
+      "properties": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "SubState": "exited",
+        "InvocationID": "44fd78c243294482b77b5423b2a14c63"
+      }
+    },
+    {
+      "unit": "fission-deep1b-nvme-20261211-a7-pass1.service",
+      "properties": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "SubState": "exited",
+        "InvocationID": "3bb0c2bdea794627988dd194b1ced580"
+      }
+    },
+    {
+      "unit": "fission-deep1b-nvme-20261211-a7-pass2.service",
+      "properties": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "SubState": "exited",
+        "InvocationID": "4e74ef4c766743a5b65b561338842856"
+      }
+    }
+  ]
+}

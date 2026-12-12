@@ -1,0 +1,17 @@
+{
+  "unit": "fission-frozen113m-isolated-write-journal-audit-20261206-a1.service",
+  "properties": {
+    "MainPID": "3349575",
+    "Result": "success",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-frozen113m-isolated-write-journal-audit-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "21b6b86c23fe40d58948432354773645"
+  }
+}

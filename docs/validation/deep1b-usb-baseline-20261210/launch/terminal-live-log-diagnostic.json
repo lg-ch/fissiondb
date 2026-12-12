@@ -1,0 +1,9 @@
+{
+  "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/evaluation-a1/live/live.log",
+  "size": 64,
+  "mtime_ns": 1796935827972485104,
+  "ctime_ns": 1796935827972485104,
+  "sha256": "62ec9f07b02edb12d64f7aa7568c7da66bb753dddd637cade165f320dcce0abd",
+  "hex": "4d4e475241564c31010000000000000092e2944e2e9ec5a600ca9a3b00000000800000000000000000000800000000000200000000000000f2b1c108cda44b5e",
+  "expected_sha256": "416667fdda62ca3da6da7b6aa4649325c032b9d6a733e141cc4cdc408e09c6ce"
+}

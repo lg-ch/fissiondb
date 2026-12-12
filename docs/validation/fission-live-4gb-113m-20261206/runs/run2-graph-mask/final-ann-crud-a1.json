@@ -1,0 +1,21 @@
+{
+  "unit": "fission-live4gb113m-run2-graph-mask-ann-crud-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 17:09:39 CET",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 17:09:51 CET",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "543aca71c0454533a015b055b2ac157d"
+  },
+  "intentional_sigkill": false,
+  "terminal_memory_peak_not_used": "in-process cgroup memory.peak is authoritative"
+}

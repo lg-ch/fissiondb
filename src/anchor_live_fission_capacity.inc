@@ -5,6 +5,9 @@ uint32_t anchor_live_fission_capacity(AnchorLive*l){
     uint32_t cap=l->fission->cap;anchor_live_read_unlock(l);return cap;
 }
 int anchor_live_fission_set_capacity(AnchorLive*l,uint32_t cap){
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l&&l->generation_readonly)return -1;
+#endif
     if(!l||!l->fission||cap<64||cap>65536)return -1;
     pthread_mutex_lock(&l->writer_mutex);live_fission_maintenance_lock(l);
     pthread_rwlock_wrlock(&l->lock);

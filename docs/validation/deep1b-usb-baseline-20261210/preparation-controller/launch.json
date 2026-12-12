@@ -1,0 +1,53 @@
+{
+  "status": "launched",
+  "unit": "fission-deep1b-prepare1b-20261206-a1.service",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-deep1b-prepare1b-20261206-a1.service",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=8000000000",
+    "--property=MemoryHigh=7000000000",
+    "--property=MemorySwapMax=0",
+    "--property=CPUAffinity=9",
+    "--property=CPUQuota=100%",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-prepare-controller-a1/controller.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-prepare-controller-a1/controller.log",
+    "--setenv=OMP_NUM_THREADS=1",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=PYTHONUNBUFFERED=1",
+    "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/native-a1/libfissiondb_anchor.so",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare1b-controller-a1.py"
+  ],
+  "stdout": "",
+  "stderr": "Running as unit: fission-deep1b-prepare1b-20261206-a1.service; invocation ID: fce0e7f040804c7b86983e5d20c92d97\n",
+  "unit_state": {
+    "MainPID": "4148335",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryMax": "8000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "9",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "fce0e7f040804c7b86983e5d20c92d97"
+  },
+  "build_unit_state": {
+    "MainPID": "4098123",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryMax": "8000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "8adb9ac0efbe4655bde6bcf2e0e607c7"
+  },
+  "launched_ns": 1796587805185873148,
+  "controller_sha256": "2d3943a8e02b915f90676bac0001ddfad51956fd1d026fcf8266e4ec691a1a9c",
+  "contract_sha256": "bb1afa66c51ef9e4b7a887e44872aaf52b6028f77efd575fbca8ea812183934f"
+}

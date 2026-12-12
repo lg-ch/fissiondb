@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "count": 10000000,
+  "dimensions": 96,
+  "validation_queries": 64,
+  "validation_measurements": 128,
+  "chosen": {
+    "nprobe": 256,
+    "rerank": 400,
+    "recall": 1.0,
+    "latency_ms": {
+      "count": 16,
+      "median": 38.50693499407498,
+      "p95": 50.27640399930533,
+      "maximum": 50.27640399930533
+    }
+  },
+  "calibrations": [
+    {
+      "nprobe": 128,
+      "rerank": 400,
+      "recall": 0.96875,
+      "latency_ms": {
+        "count": 16,
+        "median": 31.164960499154404,
+        "p95": 41.137061998597346,
+        "maximum": 41.137061998597346
+      }
+    },
+    {
+      "nprobe": 256,
+      "rerank": 400,
+      "recall": 1.0,
+      "latency_ms": {
+        "count": 16,
+        "median": 38.50693499407498,
+        "p95": 50.27640399930533,
+        "maximum": 50.27640399930533
+      }
+    }
+  ],
+  "recall": 0.9640625,
+  "served_ms": {
+    "count": 128,
+    "median": 38.84183849731926,
+    "p95": 54.160610990948044,
+    "maximum": 61.12337800732348
+  },
+  "open_seconds": 0.03385674400487915,
+  "score_max_absolute_error": 3.963120918104579e-07,
+  "cache_regime": "retained_after_calibration",
+  "hardware_scope": "GB10, USB SSD dataset/index, single-thread search",
+  "affinity": [
+    5
+  ],
+  "memory": {
+    "rss_peak_bytes": 71720960,
+    "memory.max": 3999997952,
+    "memory.peak": 179884032,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

@@ -13,13 +13,15 @@ from fissiondb.anchors import AnchorIndex, AnchorBatchError, IdempotencyConflict
 from fissiondb.metatypes import FloatSpec
 
 
-def native_where(where):
+def native_where(where, ordered_fields=None):
     if where is None:
         return None
     if not isinstance(where, dict):
         raise ValueError('where must be an object')
     result = dict(where)
     for field, condition in where.items():
+        if field in (ordered_fields or {}):
+            continue  # Exact ordered predicates are validated by the native adapter codec.
         if isinstance(condition, dict):
             if set(condition) == {'range'} and isinstance(condition['range'], list) and len(condition['range']) == 2:
                 result[field] = ('range', *condition['range'])
@@ -184,7 +186,7 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 try:
                     ids, scores, stats = context.search(body['qvec'], top_k=body.get('top_k', 10),
-                        where=native_where(body.get('where')), allowed_ids=body.get('allowed_ids'))
+                        where=native_where(body.get('where'), index.ordered_fields), allowed_ids=body.get('allowed_ids'))
                 finally:
                     self.server._contexts.put(context)
                 result = {'ids': ids.tolist(), 'scores': scores.tolist(), 'stats': stats}
@@ -252,10 +254,18 @@ def main():
     parser.add_argument('--auto-pack-interval', type=float, default=30)
     parser.add_argument('--s3-url')
     parser.add_argument('--residual-dir')
+    parser.add_argument('--ordered-rank-path', help='Verified ordered-rank sidecar; requires a capable serving library')
+    parser.add_argument('--ordered-rank-memory-bytes', type=int, default=1_500_000_000,
+                        help='Maximum shared sidecar mapping size; included in --memory-bytes')
+    parser.add_argument('--ordered-rank-threads', type=int, default=1,
+                        help='Explicit BSI workers 1..4; ANN/residual query remains single-threaded')
+    parser.add_argument('--metadata-cache-bytes', type=int, default=0,
+                        help='Separate immutable posting-cache reservation; default disabled')
     parser.add_argument('--fission-cell-capacity',type=int,default=None,
                         help='Enable live-cell splitting: 0 chooses max(64, 2*input dimension), or set 64..65536; saved thresholds are retained')
     parser.add_argument('--fission-max-cells',type=int,default=300_000)
     parser.add_argument('--float-specs', default='{}', help='JSON mapping of float fields to decimal precision')
+    parser.add_argument('--ordered-fields', help='Optional exact timestamp/int64/float64 schema JSON; omitted reloads the saved schema')
     args = parser.parse_args()
     if args.collection:
         if any((args.index,args.base,args.live_dir,args.residual_dir)):
@@ -268,12 +278,19 @@ def main():
         parser.error('Provide --collection or --index, --base and --live-dir')
     try:
         precisions = json.loads(args.float_specs)
+        from fissiondb._ordered_meta import schema
+        ordered = None if args.ordered_fields is None else schema(json.loads(args.ordered_fields))
         if not isinstance(precisions, dict) or any(type(v) is not int or not 0 <= v <= 9 for v in precisions.values()):
             raise ValueError('Expected field -> integer precision in [0, 9]')
     except (ValueError, TypeError) as exc:
         parser.error(str(exc))
     with AnchorIndex(args.index, args.base, live_dir=args.live_dir, residual_dir=args.residual_dir,
             float_specs={field: FloatSpec(decimals) for field, decimals in precisions.items()},
+            ordered_fields=ordered,
+            ordered_rank_path=args.ordered_rank_path,
+            ordered_rank_threads=args.ordered_rank_threads,
+            ordered_rank_memory_bytes=args.ordered_rank_memory_bytes,
+            metadata_cache_bytes=args.metadata_cache_bytes,
             auto_compact_bytes=args.auto_compact_bytes,
             auto_compact_interval=args.auto_compact_interval,
             auto_pack_bytes=args.auto_pack_bytes,

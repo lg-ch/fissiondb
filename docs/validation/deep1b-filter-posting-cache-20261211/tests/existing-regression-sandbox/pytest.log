@@ -1,0 +1,1416 @@
+...FFFFFF.......FFFFFFFFEEEEEE.FFFFFFF                                   [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_fresh_overlay_declares_types_updates_deletes_and_reopens _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0xe958494b4c80>, _basetemp=PosixPath('/tmp/pytest-of-chatelet/pytest-147'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def frozen(tmp_path_factory):
+        root = tmp_path_factory.mktemp('ordered-static-base')
+        data = np.random.default_rng(815).normal(size=(96, 128)).astype(np.float32)
+        data /= np.linalg.norm(data, axis=1)[:, None]
+        data = data.astype(np.float16)
+        base = root / 'base.f16bin'
+        base.write_bytes(struct.pack('<II', *data.shape) + data.tobytes())
+        index = root / 'index'
+        index.mkdir()
+        subprocess.run([str(ROOT / 'fissiondb-engine'), 'abuild', str(base), str(index), '8',
+                        '--m', '2', '--eps', '999', '--tqbits', '1', '--seed', '52'],
+                       check=True, capture_output=True, env={**os.environ, 'OMP_NUM_THREADS': '1'})
+        with AnchorIndex(index, base) as handle:
+>           handle.build_residual(root / 'residual')
+
+tests/test_anchor_ordered_base.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95848833770>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/ordered-static-base0/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+_ ERROR at setup of test_existing_legacy_overlay_cannot_gain_ordered_interpretation[metadata] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0xe958494b4c80>, _basetemp=PosixPath('/tmp/pytest-of-chatelet/pytest-147'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def frozen(tmp_path_factory):
+        root = tmp_path_factory.mktemp('ordered-static-base')
+        data = np.random.default_rng(815).normal(size=(96, 128)).astype(np.float32)
+        data /= np.linalg.norm(data, axis=1)[:, None]
+        data = data.astype(np.float16)
+        base = root / 'base.f16bin'
+        base.write_bytes(struct.pack('<II', *data.shape) + data.tobytes())
+        index = root / 'index'
+        index.mkdir()
+        subprocess.run([str(ROOT / 'fissiondb-engine'), 'abuild', str(base), str(index), '8',
+                        '--m', '2', '--eps', '999', '--tqbits', '1', '--seed', '52'],
+                       check=True, capture_output=True, env={**os.environ, 'OMP_NUM_THREADS': '1'})
+        with AnchorIndex(index, base) as handle:
+>           handle.build_residual(root / 'residual')
+
+tests/test_anchor_ordered_base.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95848833770>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/ordered-static-base0/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+_ ERROR at setup of test_existing_legacy_overlay_cannot_gain_ordered_interpretation[update] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0xe958494b4c80>, _basetemp=PosixPath('/tmp/pytest-of-chatelet/pytest-147'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def frozen(tmp_path_factory):
+        root = tmp_path_factory.mktemp('ordered-static-base')
+        data = np.random.default_rng(815).normal(size=(96, 128)).astype(np.float32)
+        data /= np.linalg.norm(data, axis=1)[:, None]
+        data = data.astype(np.float16)
+        base = root / 'base.f16bin'
+        base.write_bytes(struct.pack('<II', *data.shape) + data.tobytes())
+        index = root / 'index'
+        index.mkdir()
+        subprocess.run([str(ROOT / 'fissiondb-engine'), 'abuild', str(base), str(index), '8',
+                        '--m', '2', '--eps', '999', '--tqbits', '1', '--seed', '52'],
+                       check=True, capture_output=True, env={**os.environ, 'OMP_NUM_THREADS': '1'})
+        with AnchorIndex(index, base) as handle:
+>           handle.build_residual(root / 'residual')
+
+tests/test_anchor_ordered_base.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95848833770>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/ordered-static-base0/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+_ ERROR at setup of test_existing_legacy_overlay_cannot_gain_ordered_interpretation[delete] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0xe958494b4c80>, _basetemp=PosixPath('/tmp/pytest-of-chatelet/pytest-147'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def frozen(tmp_path_factory):
+        root = tmp_path_factory.mktemp('ordered-static-base')
+        data = np.random.default_rng(815).normal(size=(96, 128)).astype(np.float32)
+        data /= np.linalg.norm(data, axis=1)[:, None]
+        data = data.astype(np.float16)
+        base = root / 'base.f16bin'
+        base.write_bytes(struct.pack('<II', *data.shape) + data.tobytes())
+        index = root / 'index'
+        index.mkdir()
+        subprocess.run([str(ROOT / 'fissiondb-engine'), 'abuild', str(base), str(index), '8',
+                        '--m', '2', '--eps', '999', '--tqbits', '1', '--seed', '52'],
+                       check=True, capture_output=True, env={**os.environ, 'OMP_NUM_THREADS': '1'})
+        with AnchorIndex(index, base) as handle:
+>           handle.build_residual(root / 'residual')
+
+tests/test_anchor_ordered_base.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95848833770>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/ordered-static-base0/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+_ ERROR at setup of test_existing_legacy_overlay_cannot_gain_ordered_interpretation[insert] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0xe958494b4c80>, _basetemp=PosixPath('/tmp/pytest-of-chatelet/pytest-147'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def frozen(tmp_path_factory):
+        root = tmp_path_factory.mktemp('ordered-static-base')
+        data = np.random.default_rng(815).normal(size=(96, 128)).astype(np.float32)
+        data /= np.linalg.norm(data, axis=1)[:, None]
+        data = data.astype(np.float16)
+        base = root / 'base.f16bin'
+        base.write_bytes(struct.pack('<II', *data.shape) + data.tobytes())
+        index = root / 'index'
+        index.mkdir()
+        subprocess.run([str(ROOT / 'fissiondb-engine'), 'abuild', str(base), str(index), '8',
+                        '--m', '2', '--eps', '999', '--tqbits', '1', '--seed', '52'],
+                       check=True, capture_output=True, env={**os.environ, 'OMP_NUM_THREADS': '1'})
+        with AnchorIndex(index, base) as handle:
+>           handle.build_residual(root / 'residual')
+
+tests/test_anchor_ordered_base.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95848833770>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/ordered-static-base0/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+_ ERROR at setup of test_missing_declaration_on_populated_base_overlay_fails_closed _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0xe958494b4c80>, _basetemp=PosixPath('/tmp/pytest-of-chatelet/pytest-147'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def frozen(tmp_path_factory):
+        root = tmp_path_factory.mktemp('ordered-static-base')
+        data = np.random.default_rng(815).normal(size=(96, 128)).astype(np.float32)
+        data /= np.linalg.norm(data, axis=1)[:, None]
+        data = data.astype(np.float16)
+        base = root / 'base.f16bin'
+        base.write_bytes(struct.pack('<II', *data.shape) + data.tobytes())
+        index = root / 'index'
+        index.mkdir()
+        subprocess.run([str(ROOT / 'fissiondb-engine'), 'abuild', str(base), str(index), '8',
+                        '--m', '2', '--eps', '999', '--tqbits', '1', '--seed', '52'],
+                       check=True, capture_output=True, env={**os.environ, 'OMP_NUM_THREADS': '1'})
+        with AnchorIndex(index, base) as handle:
+>           handle.build_residual(root / 'residual')
+
+tests/test_anchor_ordered_base.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95848833770>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/ordered-static-base0/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+=================================== FAILURES ===================================
+_____________ test_filters_crud_snapshot_and_reopen_exactly_match ______________
+
+filter_libraries = {'baseline': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so'), 'mask': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/mask.so')}
+residual = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_filters_crud_snapshot_and0')
+
+    def test_filters_crud_snapshot_and_reopen_exactly_match(filter_libraries, residual, tmp_path):
+        code = '''
+    prepare_metadata();source=root/'live/base-tags.bin';source_hash=hashlib.sha256(source.read_bytes()).hexdigest()
+    result={'stages':{},'mask_stats':{}}
+    def queries(idx,name,changed,existing=None):
+        with (contextlib.nullcontext(existing) if existing else
+              idx.context(nprobe=32,rerank=5120,memory_bytes=64*1024*1024)) as q:
+            # Alternate large, empty, small and unfiltered predicates on one context.
+            # Metadata-only base ID 1 must remain in frozen eligibility after update.
+            rows={};initial_stats=stats(q)
+            rows['all']=answer(q,x[1],where=all_filter)
+            assert rows['all']['ids'][0]==1
+            assert rows['all']['snapshot']['filter_cardinality']==(5126 if changed else 5120)
+            selected=stats(q)
+            if selected:
+                assert selected[0]==640 and selected[1]==initial_stats[1]+1 and selected[4]>0
+                assert selected[7]==(5118 if changed else 5120)
+            rows['category_date']=answer(q,x[4],where=a_filter)
+            assert rows['category_date']['snapshot']['filter_cardinality']==(4504 if changed else 4500)
+            before=stats(q)
+            rows['empty_where']=answer(q,x[0],where={'bucket':'missing'})
+            rows['empty_allowed']=answer(q,x[0],allowed_ids=[])
+            rows['small']=answer(q,-x[2],allowed_ids=[2,3,5120] if changed else [2,3])
+            assert rows['empty_where']['ids']==rows['empty_allowed']['ids']==[]
+            after=stats(q)
+            if after:assert after[1]==before[1] and after[7]==0
+            rows['unfiltered']=answer(q,x[4])
+            assert rows['unfiltered']['snapshot']['filter_cardinality'] is None
+            rows['large_allowed']=answer(q,x[4],allowed_ids=list(range(4500))+list(range(5120,5128)))
+            rows['intersection']=answer(q,x[4],where=a_filter,allowed_ids=list(range(4500))+list(range(5120,5128)))
+            rows['all_again']=answer(q,x[1],where=all_filter)
+            assert rows['all_again']==rows['all']
+            if changed:
+                rows['vector_replacement']=answer(q,-x[2],where=all_filter)
+                rows['live_vector']=answer(q,-x[4090],where=all_filter)
+                rows['live_replacement']=answer(q,-x[4099],where=all_filter)
+                rows['live_deleted']=answer(q,-x[4092],where=all_filter)
+                rows['deleted']=answer(q,x[3],where=all_filter)
+                assert rows['vector_replacement']['ids'][0]==2
+                assert rows['live_vector']['ids'][0]==5120
+                assert rows['live_replacement']['ids'][0]==5121
+                assert 5122 not in rows['live_deleted']['ids']
+                assert 3 not in rows['deleted']['ids']
+            result['stages'][name]=rows;result['mask_stats'][name]=stats(q)
+    with AnchorIndex(**kwargs) as idx:
+        persistent=idx.context(nprobe=32,rerank=5120,memory_bytes=64*1024*1024)
+        queries(idx,'initial',False,persistent)
+        idx.set_metadata(1,metadata('b',START+1))
+        idx.update(2,-x[2],metadata())
+        idx.delete(3);idx.delete(3)
+        try:idx.update(3,x[3],metadata())
+        except OSError:pass
+        else:raise AssertionError('deleted ID unexpectedly revived')
+        for i in range(8):assert idx.insert(-x[4090+i],metadata())==5120+i
+        idx.update(5121,-x[4099],metadata('b',START+1))
+        idx.delete(5122)
+        idx.flush_fission()
+        queries(idx,'changed',True,persistent)
+        persistent.close()
+    with AnchorIndex(**kwargs) as idx:queries(idx,'reopened',True)
+    assert result['stages']['changed']==result['stages']['reopened']
+    assert hashlib.sha256(source.read_bytes()).hexdigest()==source_hash
+    result['journal_sha256']=hashlib.sha256((root/'live/live.log').read_bytes()).hexdigest()
+    (root/'result.json').write_text(json.dumps(result))
+    '''
+>       results = {mode: run_code(lib, mode, residual, tmp_path/mode, code)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   for mode, lib in filter_libraries.items()}
+
+tests/test_frozen_filter_mask.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+library = PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so')
+mode = 'baseline'
+fixture = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+root = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_filters_crud_snapshot_and0/baseline')
+code = "\nprepare_metadata();source=root/'live/base-tags.bin';source_hash=hashlib.sha256(source.read_bytes()).hexdigest()\nre...hashlib.sha256((root/'live/live.log').read_bytes()).hexdigest()\n(root/'result.json').write_text(json.dumps(result))\n"
+
+    def run_code(library, mode, fixture, root, code):
+        index, base, residual_dir, _ = fixture
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (ROOT/'scripts', ROOT/'tests'))),
+                   FISSIONDB_ANCHOR_LIBRARY=str(library), OPENBLAS_NUM_THREADS='1',
+                   OMP_NUM_THREADS='1', FISSIONDB_INGEST_THREADS='1')
+        result = subprocess.run([sys.executable, '-c', SETUP+code,
+                                 str(root), str(index), str(base), str(residual_dir), mode],
+                                capture_output=True, text=True, env=env, timeout=180)
+>       assert result.returncode == 0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 83, in <module>
+E           File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 781, in context
+E             raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E         ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '-c', "\nimport contextlib,ctypes as C,hashlib,json,shutil,struct,sys,numpy...eters, memory limit or IO setup\')\nValueError: Cannot create context: invalid parameters, memory limit or IO setup\n').returncode
+
+tests/test_frozen_filter_mask.py:88: AssertionError
+_______________ test_budget_declines_mask_without_failing_query ________________
+
+filter_libraries = {'baseline': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so'), 'mask': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/mask.so')}
+residual = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_budget_declines_mask_with0')
+
+    def test_budget_declines_mask_without_failing_query(filter_libraries, residual, tmp_path):
+        code = '''
+    prepare_metadata()
+    with AnchorIndex(**kwargs) as idx:
+        with idx.context(nprobe=32,rerank=400,memory_bytes=8*1024*1024) as q:
+            result=answer(q,x[10],where=all_filter)
+            result['mask_stats']=stats(q)
+    (root/'result.json').write_text(json.dumps(result))
+    '''
+>       results = {mode: run_code(lib, mode, residual, tmp_path/mode, code)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   for mode, lib in filter_libraries.items()}
+
+tests/test_frozen_filter_mask.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+library = PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so')
+mode = 'baseline'
+fixture = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+root = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_budget_declines_mask_with0/baseline')
+code = "\nprepare_metadata()\nwith AnchorIndex(**kwargs) as idx:\n    with idx.context(nprobe=32,rerank=400,memory_bytes=8*10...,x[10],where=all_filter)\n        result['mask_stats']=stats(q)\n(root/'result.json').write_text(json.dumps(result))\n"
+
+    def run_code(library, mode, fixture, root, code):
+        index, base, residual_dir, _ = fixture
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (ROOT/'scripts', ROOT/'tests'))),
+                   FISSIONDB_ANCHOR_LIBRARY=str(library), OPENBLAS_NUM_THREADS='1',
+                   OMP_NUM_THREADS='1', FISSIONDB_INGEST_THREADS='1')
+        result = subprocess.run([sys.executable, '-c', SETUP+code,
+                                 str(root), str(index), str(base), str(residual_dir), mode],
+                                capture_output=True, text=True, env=env, timeout=180)
+>       assert result.returncode == 0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 42, in <module>
+E           File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 781, in context
+E             raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E         ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '-c', "\nimport contextlib,ctypes as C,hashlib,json,shutil,struct,sys,numpy...eters, memory limit or IO setup\')\nValueError: Cannot create context: invalid parameters, memory limit or IO setup\n').returncode
+
+tests/test_frozen_filter_mask.py:88: AssertionError
+___________ test_invalid_frozen_id_is_rejected_before_bitset_lookup ____________
+
+filter_libraries = {'baseline': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so'), 'mask': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/mask.so')}
+residual = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_invalid_frozen_id_is_reje0')
+
+    def test_invalid_frozen_id_is_rejected_before_bitset_lookup(filter_libraries, residual, tmp_path):
+        code = '''
+    corrupt=root/'corrupt';shutil.copytree(residual_path,corrupt)
+    with (corrupt/'res512.bin').open('r+b') as f:f.write(struct.pack('<I',2**32-1))
+    with AnchorIndex(index_path,base_path,residual_dir=corrupt) as idx:
+        with idx.context(nprobe=32,rerank=5120,memory_bytes=64*1024*1024) as q:
+            try:q.search(x[0],allowed_ids=list(range(5000)))
+            except OSError:pass
+            else:raise AssertionError('corrupt frozen ID was accepted')
+            assert q._handle is None
+    (root/'result.json').write_text(json.dumps({'rejected':True}))
+    '''
+        for mode, lib in filter_libraries.items():
+>           assert run_code(lib, mode, residual, tmp_path/mode, code) == {'rejected': True}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_frozen_filter_mask.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+library = PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so')
+mode = 'baseline'
+fixture = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+root = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_invalid_frozen_id_is_reje0/baseline')
+code = "\ncorrupt=root/'corrupt';shutil.copytree(residual_path,corrupt)\nwith (corrupt/'res512.bin').open('r+b') as f:f.write... ID was accepted')\n        assert q._handle is None\n(root/'result.json').write_text(json.dumps({'rejected':True}))\n"
+
+    def run_code(library, mode, fixture, root, code):
+        index, base, residual_dir, _ = fixture
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (ROOT/'scripts', ROOT/'tests'))),
+                   FISSIONDB_ANCHOR_LIBRARY=str(library), OPENBLAS_NUM_THREADS='1',
+                   OMP_NUM_THREADS='1', FISSIONDB_INGEST_THREADS='1')
+        result = subprocess.run([sys.executable, '-c', SETUP+code,
+                                 str(root), str(index), str(base), str(residual_dir), mode],
+                                capture_output=True, text=True, env=env, timeout=180)
+>       assert result.returncode == 0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 43, in <module>
+E           File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 781, in context
+E             raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E         ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '-c', "\nimport contextlib,ctypes as C,hashlib,json,shutil,struct,sys,numpy...eters, memory limit or IO setup\')\nValueError: Cannot create context: invalid parameters, memory limit or IO setup\n').returncode
+
+tests/test_frozen_filter_mask.py:88: AssertionError
+_______________ test_frozen_candidate_pool_and_diagnostics_match _______________
+
+filter_libraries = {'baseline': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so'), 'mask': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/mask.so')}
+residual = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_frozen_candidate_pool_and0')
+
+    def test_frozen_candidate_pool_and_diagnostics_match(filter_libraries, residual, tmp_path):
+        code = '''
+    with AnchorIndex(index_path,base_path,residual_dir=residual_path) as idx:
+        with idx.context(nprobe=32,rerank=400,memory_bytes=64*1024*1024) as q:
+            # Return the entire reranked candidate pool. Native diagnostics are
+            # intentionally limited to an index without a live overlay.
+            result={}
+            for n in (4500,5000):
+                result[str(n)]=answer(q,x[4501],allowed_ids=list(range(n)),
+                                     top_k=400,diagnostic=True)
+            result['unfiltered']=answer(q,x[4501],top_k=400,diagnostic=True)
+            if stats_fn:assert stats(q)[1]==2 and stats(q)[3]==1
+    (root/'result.json').write_text(json.dumps(result))
+    '''
+>       results = {mode: run_code(lib, mode, residual, tmp_path/mode, code)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   for mode, lib in filter_libraries.items()}
+
+tests/test_frozen_filter_mask.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+library = PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so')
+mode = 'baseline'
+fixture = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+root = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_frozen_candidate_pool_and0/baseline')
+code = "\nwith AnchorIndex(index_path,base_path,residual_dir=residual_path) as idx:\n    with idx.context(nprobe=32,rerank=40...)\n        if stats_fn:assert stats(q)[1]==2 and stats(q)[3]==1\n(root/'result.json').write_text(json.dumps(result))\n"
+
+    def run_code(library, mode, fixture, root, code):
+        index, base, residual_dir, _ = fixture
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (ROOT/'scripts', ROOT/'tests'))),
+                   FISSIONDB_ANCHOR_LIBRARY=str(library), OPENBLAS_NUM_THREADS='1',
+                   OMP_NUM_THREADS='1', FISSIONDB_INGEST_THREADS='1')
+        result = subprocess.run([sys.executable, '-c', SETUP+code,
+                                 str(root), str(index), str(base), str(residual_dir), mode],
+                                capture_output=True, text=True, env=env, timeout=180)
+>       assert result.returncode == 0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 41, in <module>
+E           File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 781, in context
+E             raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E         ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '-c', "\nimport contextlib,ctypes as C,hashlib,json,shutil,struct,sys,numpy...eters, memory limit or IO setup\')\nValueError: Cannot create context: invalid parameters, memory limit or IO setup\n').returncode
+
+tests/test_frozen_filter_mask.py:88: AssertionError
+_____________ test_filter_profile_resets_and_bulk_override_counts ______________
+
+filter_libraries = {'baseline': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/baseline.so'), 'mask': PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/mask.so')}
+residual = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_filter_profile_resets_and0')
+
+    def test_filter_profile_resets_and_bulk_override_counts(filter_libraries, residual, tmp_path):
+        code = '''
+    prepare_metadata()
+    fn=_lib.anchor_query_experimental_filter_profile
+    fn.argtypes=[C.c_void_p,C.POINTER(C.c_uint64)];fn.restype=C.c_int
+    def profile(query):
+        out=(C.c_uint64*20)();assert fn(query._handle,out)==0;return list(out)
+    with AnchorIndex(**kwargs) as idx:
+        with idx.context(nprobe=32,rerank=400,memory_bytes=64*1024*1024) as q:
+            out=(C.c_uint64*20)(*([123]*20));assert fn(q._handle,out)==-1
+            assert list(out)==[123]*20
+            answer(q,x[1],where=all_filter)
+            p=profile(q)
+            assert p[0]==1 and p[1]>0 and p[2]>=p[3]>0 and p[4]>0
+            assert p[15]>0 and p[17]==5120 and p[18]==0 and p[19]==1
+            idx.set_metadata(1,metadata('b',START+1))
+            idx.update(2,-x[2],metadata())
+            idx.delete(3)
+            answer(q,x[1],where=all_filter)
+            p=profile(q)
+            assert p[17]==5119 and p[18]==1 and stats(q)[7]==5118
+            from concurrent.futures import ThreadPoolExecutor
+            with idx.context(nprobe=32,rerank=400,memory_bytes=64*1024*1024) as q2:
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    for _ in range(4):
+                        a=pool.submit(answer,q,x[1],where=all_filter)
+                        b=pool.submit(answer,q2,x[1],where=a_filter)
+                        a.result();b.result()
+                        assert profile(q)[17]==5119 and profile(q2)[17]==4498
+                        assert profile(q)[18]==profile(q2)[18]==1
+            assert _lib.anchor_query_search_filtered(q._handle,None,0,None,-1,None,None,0,None,None,None)==-1
+            out=(C.c_uint64*20)(*([789]*20));assert fn(q._handle,out)==-1
+            assert list(out)==[789]*20
+            answer(q,x[1])
+            p=profile(q)
+            assert p==[1]+[0]*19
+            out=(C.c_uint64*20)(*([456]*20));assert fn(None,out)==-1
+            assert list(out)==[456]*20
+    (root/'result.json').write_text(json.dumps({'profile':'pass'}))
+    '''
+>       assert run_code(filter_libraries['mask'], 'mask', residual, tmp_path/'profile', code) == {'profile':'pass'}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_frozen_filter_mask.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+library = PosixPath('/tmp/pytest-of-chatelet/pytest-147/frozen-filter-library0/mask.so')
+mode = 'mask'
+fixture = (PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual0/index'), PosixPath('/tmp/pytest-of-chatelet/pytest-147/residu...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+root = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_filter_profile_resets_and0/profile')
+code = "\nprepare_metadata()\nfn=_lib.anchor_query_experimental_filter_profile\nfn.argtypes=[C.c_void_p,C.POINTER(C.c_uint64)...n(None,out)==-1\n        assert list(out)==[456]*20\n(root/'result.json').write_text(json.dumps({'profile':'pass'}))\n"
+
+    def run_code(library, mode, fixture, root, code):
+        index, base, residual_dir, _ = fixture
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (ROOT/'scripts', ROOT/'tests'))),
+                   FISSIONDB_ANCHOR_LIBRARY=str(library), OPENBLAS_NUM_THREADS='1',
+                   OMP_NUM_THREADS='1', FISSIONDB_INGEST_THREADS='1')
+        result = subprocess.run([sys.executable, '-c', SETUP+code,
+                                 str(root), str(index), str(base), str(residual_dir), mode],
+                                capture_output=True, text=True, env=env, timeout=180)
+>       assert result.returncode == 0, result.stdout+result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 46, in <module>
+E           File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 781, in context
+E             raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E         ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '-c', "\nimport contextlib,ctypes as C,hashlib,json,shutil,struct,sys,numpy...eters, memory limit or IO setup\')\nValueError: Cannot create context: invalid parameters, memory limit or IO setup\n').returncode
+
+tests/test_frozen_filter_mask.py:88: AssertionError
+____________ test_snapshot_matches_filtered_locked_state_and_reopen ____________
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual1/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+
+    def test_snapshot_matches_filtered_locked_state_and_reopen(frozen_metadata):
+        kwargs, vectors = frozen_metadata
+        with AnchorIndex(**kwargs) as index:
+>           with index.context(nprobe=32, rerank=5120) as query:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_anchor_base_tags_native.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95848946000>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+___________ test_payload_checksum_and_ids_are_checked_on_read[False] ___________
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual1/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+bad_ids = False
+
+    @pytest.mark.parametrize('bad_ids', [False, True])
+    def test_payload_checksum_and_ids_are_checked_on_read(frozen_metadata, bad_ids):
+        kwargs, vectors = frozen_metadata
+        path = kwargs['live_dir']/'base-tags.bin'
+        header = (kwargs['live_dir']/'live.log').read_bytes()
+        fingerprint = struct.unpack_from('<Q', header, 16)[0]
+        path.chmod(0o600)
+        write_base_tags(path, {'category=bad':[len(vectors) if bad_ids else 0]}, len(vectors), fingerprint)
+        if not bad_ids:
+            path.chmod(0o600)
+            data = bytearray(path.read_bytes())
+            data[-1] ^= 1
+            path.write_bytes(data)
+        with AnchorIndex(**kwargs) as index:
+>           with index.context(nprobe=32, rerank=5120) as query:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_anchor_base_tags_native.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95846122c00>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+___________ test_payload_checksum_and_ids_are_checked_on_read[True] ____________
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual1/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+bad_ids = True
+
+    @pytest.mark.parametrize('bad_ids', [False, True])
+    def test_payload_checksum_and_ids_are_checked_on_read(frozen_metadata, bad_ids):
+        kwargs, vectors = frozen_metadata
+        path = kwargs['live_dir']/'base-tags.bin'
+        header = (kwargs['live_dir']/'live.log').read_bytes()
+        fingerprint = struct.unpack_from('<Q', header, 16)[0]
+        path.chmod(0o600)
+        write_base_tags(path, {'category=bad':[len(vectors) if bad_ids else 0]}, len(vectors), fingerprint)
+        if not bad_ids:
+            path.chmod(0o600)
+            data = bytearray(path.read_bytes())
+            data[-1] ^= 1
+            path.write_bytes(data)
+        with AnchorIndex(**kwargs) as index:
+>           with index.context(nprobe=32, rerank=5120) as query:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_anchor_base_tags_native.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958461cac60>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+_______ test_fission_compaction_really_rewrites_and_preserves_base_masks _______
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual1/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+
+    def test_fission_compaction_really_rewrites_and_preserves_base_masks(frozen_metadata):
+        kwargs, vectors = frozen_metadata
+        kwargs = dict(kwargs, fission_cell_capacity=64, fission_max_cells=128)
+        with AnchorIndex(**kwargs) as index:
+            for step in range(32):
+                index.set_metadata(0, {'category':'changed', 'published_at':START+step})
+            index.update(2, -vectors[2], {'category':'new', 'published_at':START+90})
+            added = index.insert(vectors[0], {'category':'inserted', 'published_at':START})
+            index.delete(4)
+            before = index.stats()['journal_bytes']
+            index.compact()
+            assert index.stats()['journal_bytes'] < before
+            assert index.documents(start_id=0, limit=1)['rows'][0]['metadata'] == {
+                'category':'changed', 'published_at':START+31}
+            assert 'category=changed' in index.keys()
+        with AnchorIndex(**kwargs) as index:
+>           with index.context(nprobe=32, rerank=5120) as query:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_anchor_base_tags_native.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95846123d10>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+______ test_base_and_live_metadata_replacement_survive_compaction_reopen _______
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual2/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+
+    def test_base_and_live_metadata_replacement_survive_compaction_reopen(frozen_metadata):
+        kwargs, vectors = frozen_metadata
+        source = kwargs['live_dir']/'base-tags.bin'
+        before = hashlib.sha256(source.read_bytes()).digest()
+        with AnchorIndex(**kwargs) as index:
+>           with index.context(nprobe=32, rerank=5120) as query:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fission_base_tags_delivery.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958489447a0>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+_______ test_backup_inventory_restore_and_original_base_are_independent ________
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual2/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_backup_inventory_restore_0')
+
+    def test_backup_inventory_restore_and_original_base_are_independent(frozen_metadata, tmp_path):
+        kwargs, vectors = frozen_metadata
+        saved, restored = tmp_path/'backup', tmp_path/'restored'
+        with AnchorIndex(**kwargs) as index:
+            added = mutate(index, vectors)
+            backup(index, saved)
+        manifest = json.loads((saved/'backup.json').read_text())
+        assert manifest['base_tags'] is True
+        metadata = manifest['files']['live/base-tags.bin']
+        assert metadata['sha256'] == hashlib.sha256((saved/'live/base-tags.bin').read_bytes()).hexdigest()
+        assert (saved/'live/base-tags.bin').stat().st_ino != (kwargs['live_dir']/'base-tags.bin').stat().st_ino
+        with AnchorIndex(**restore(saved, restored), auto_pack_bytes=0) as index:
+>           assert_current(index, vectors, added)
+
+tests/test_fission_base_tags_delivery.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_fission_base_tags_delivery.py:105: in assert_current
+    with index.context(nprobe=32, rerank=5120) as query:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958461c8d10>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+_________ test_missing_or_changed_bound_base_tags_cannot_silently_open _________
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual2/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+
+    def test_missing_or_changed_bound_base_tags_cannot_silently_open(frozen_metadata):
+        kwargs, vectors = frozen_metadata
+        with AnchorIndex(**kwargs) as index:
+            index.set_metadata(0, {'category':'new'})
+        source = kwargs['live_dir']/'base-tags.bin'
+        saved = source.with_suffix('.saved')
+        source.rename(saved)
+        with pytest.raises(OSError):
+            AnchorIndex(**kwargs)
+        source.write_bytes(saved.read_bytes())
+        # Header's fingerprint/checksum binding must not accept another index.
+        content = bytearray(source.read_bytes())
+        content[24] ^= 1
+        content[72:80] = struct.pack('<Q', _xxh64(bytes(content[:72])))
+        source.write_bytes(content)
+        with pytest.raises(OSError):
+            AnchorIndex(**kwargs)
+        source.unlink()
+        saved.rename(source)
+        with AnchorIndex(**kwargs) as index:
+>           with index.context(nprobe=32, rerank=5120) as query:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fission_base_tags_delivery.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958461c9ac0>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+________ test_acknowledged_base_and_live_changes_recover_after_sigkill _________
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual2/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_acknowledged_base_and_liv0')
+
+    def test_acknowledged_base_and_live_changes_recover_after_sigkill(frozen_metadata, tmp_path):
+        kwargs, vectors = frozen_metadata
+        ack = tmp_path/'ack.json'
+        code = '''
+    import json, os, signal, sys
+    from pathlib import Path
+    from fissiondb import AnchorIndex
+    config, ack = json.loads(sys.argv[1]), Path(sys.argv[2])
+    index = AnchorIndex(**config)
+    q = index.get_vector(2)
+    index.set_metadata(0, {})
+    index.add_metadata([0], {'category':'replacement'})
+    index.add_metadata([1], {'mark':'plus'})
+    index.update(2, -q, {'category':'moved', 'published_at':2**53+20})
+    index.delete(3)
+    added = index.insert(index.get_vector(4), {'category':'live', 'published_at':2**53-1}, idempotency_key='crash-live')
+    index.update(added, -q, {'category':'live', 'published_at':2**53-1})
+    dead = index.insert(q, {'category':'dead'}, idempotency_key='crash-dead')
+    index.delete(dead)
+    with ack.open('x') as out:
+        json.dump({'added':added,'deleted':dead}, out); out.flush(); os.fsync(out.fileno())
+    os.kill(os.getpid(), signal.SIGKILL)
+    '''
+        config = {k:str(v) if isinstance(v, Path) else v for k,v in kwargs.items()}
+        result = subprocess.run([sys.executable, '-c', code, json.dumps(config), str(ack)],
+            env={**os.environ, 'PYTHONPATH':str(ROOT/'scripts'), 'OMP_NUM_THREADS':'1',
+                 'OPENBLAS_NUM_THREADS':'1'}, capture_output=True, timeout=30)
+        assert result.returncode == -signal.SIGKILL, result.stderr.decode()
+        receipt = json.loads(ack.read_text())
+        assert receipt == {'added':len(vectors), 'deleted':len(vectors)+1}
+        with AnchorIndex(**kwargs) as index:
+            assert index.count == len(vectors)+2 and index.deleted_count == 2
+>           assert_current(index, vectors, receipt['added'])
+
+tests/test_fission_base_tags_delivery.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_fission_base_tags_delivery.py:105: in assert_current
+    with index.context(nprobe=32, rerank=5120) as query:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958461cb020>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+_________ test_http_frozen_and_live_crud_use_identical_filter_contract _________
+
+frozen_metadata = ({'auto_pack_bytes': 0, 'base_path': PosixPath('/tmp/pytest-of-chatelet/pytest-147/residual2/base.f16bin'), 'directory...83, -0.05377197],
+       [-0.08349609,  0.02062988, -0.01757812, ...,  0.02391052,
+        -0.03884888,  0.02296448]]))
+
+    def test_http_frozen_and_live_crud_use_identical_filter_contract(frozen_metadata):
+        kwargs, vectors = frozen_metadata
+        with AnchorIndex(**kwargs) as index:
+>           server = AnchorServer(('127.0.0.1', 0), index, workers=2, nprobe=32, rerank=5120)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_fission_base_tags_delivery.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/serve_anchors.py:60: in __init__
+    context = index.context(nprobe=nprobe, rerank=rerank, threads=1,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958461c9010>
+
+    def context(self, *, nprobe=None, rerank=400, threads=1, memory_bytes=0,
+                s3_url=None, hedge_ms=0):
+        if memory_bytes < 0:
+            raise ValueError('memory_bytes must be nonnegative')
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if nprobe is None:
+                nprobe = self.default_nprobe
+            handle = _lib.anchor_query_create(self._handle, nprobe, rerank, threads,
+                memory_bytes, s3_url.encode() if s3_url else None, hedge_ms)
+            if not handle:
+>               raise ValueError('Cannot create context: invalid parameters, memory limit or IO setup')
+E               ValueError: Cannot create context: invalid parameters, memory limit or IO setup
+
+scripts/fissiondb/anchors.py:781: ValueError
+____________ test_exact_ordered_predicates_before_and_after_reopen _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_exact_ordered_predicates_0')
+
+    def test_exact_ordered_predicates_before_and_after_reopen(tmp_path):
+        root = tmp_path / 'db'
+        data = vectors(256)
+        metadata = metadata_rows(len(data))
+        # Equal instants with different offsets, microseconds and pre-epoch values.
+        metadata[1]['date'] = '1970-01-01T00:00:00.000001Z'
+        metadata[2]['date'] = datetime(1970, 1, 1, 1, 0, 0, 1,
+                                      tzinfo=timezone(timedelta(hours=1)))
+        metadata[3]['date'] = '1969-12-31T23:59:59.999999Z'
+        metadata[4]['date'] = 2**53 + 1
+        metadata[5]['date'] = 2**53 + 2
+        metadata[6]['date'] = -(2**63)
+        metadata[7]['date'] = 2**63 - 1
+        predicates = [
+            {'category': ['news', 'sport'], 'date': {'gt': START + 40, 'lt': START + 90}},
+            {'category': 'news', 'date': {'gte': START + 40, 'lte': START + 90}},
+            {'date': {'eq': '1970-01-01T02:00:00.000001+02:00'}},
+            {'date': {'lt': 0}},
+            {'date': {'gt': 2**53, 'lt': 2**53 + 2}},
+            {'date': {'in': [-1, 1, 2**63-1]}},
+            {'date': {'gt': 2**63-1}},
+            {'date': {'lt': -(2**63)}},
+            {'date': {'gte': START + 90, 'lte': START + 40}},
+            {'date': {}},
+            {'date': {'exists': True}},
+            {'count': {'in': [-(2**63), 2**53+1, 2**63-1]}},
+            {'count': {'gt': 2**53, 'lt': 2**63-1}},
+            {'count': {'eq': 2**53+1}, 'price': {'gt': 1.0}},
+            {'count': {'in': []}},
+            {'price': {'gt': 0.0, 'lt': 1.0}},
+            {'price': {'eq': -0.0}},
+            {'price': {'in': [np.nextafter(1.0, 2.0).item(), -1.0]}},
+            {'price': {'lte': -float.fromhex('0x1.fffffffffffffp+1023')}},
+        ]
+>       with AnchorIndex.create(root, 64, cell_capacity=64, auto_pack_bytes=0,
+                                ordered_fields=SCHEMA) as index:
+
+tests/test_fission_ordered_live.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/fissiondb/anchors.py:300: in create
+    frozen.build_residual(directory/'residual')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958461e0c50>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_exact_ordered_predicates_0/db/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+_______ test_replacements_deletes_and_multiple_split_cycles_remain_exact _______
+
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_replacements_deletes_and_0')
+
+    def test_replacements_deletes_and_multiple_split_cycles_remain_exact(tmp_path):
+        root = tmp_path / 'db'
+        data = vectors(384, 602)
+        metadata = metadata_rows(len(data))
+        deleted = {2, 70, 180}
+        where = {'category': 'news', 'date': {'gte': START + 40, 'lt': START + 260}}
+>       with AnchorIndex.create(root, 64, cell_capacity=64, auto_pack_bytes=0,
+                                ordered_fields=SCHEMA) as index:
+
+tests/test_fission_ordered_live.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/fissiondb/anchors.py:300: in create
+    frozen.build_residual(directory/'residual')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958461ba720>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_replacements_deletes_and_0/db/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+______________ test_filtered_searches_during_ingestion_and_splits ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_filtered_searches_during_0')
+
+    def test_filtered_searches_during_ingestion_and_splits(tmp_path):
+        root = tmp_path / 'db'
+        data = vectors(768, 603)
+        metadata = [{'category': 'news' if i % 2 else 'sport', 'date': START+i}
+                    for i in range(len(data))]
+        where = {'category': 'news', 'date': {'gt': START+31, 'lt': START+700}}
+        begin = threading.Barrier(3)
+>       with AnchorIndex.create(root, 64, cell_capacity=64, auto_pack_bytes=0,
+                                ordered_fields={'date': 'timestamp'}) as index:
+
+tests/test_fission_ordered_live.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/fissiondb/anchors.py:300: in create
+    frozen.build_residual(directory/'residual')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe9584615c6e0>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_filtered_searches_during_0/db/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+__________ test_ordered_intersection_reaches_native_candidate_filter ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_ordered_intersection_reac0')
+
+    def test_ordered_intersection_reaches_native_candidate_filter(tmp_path):
+        # More than 4096 eligible IDs avoids validating only the sparse exact shortcut.
+        root = tmp_path / 'db'
+        data = vectors(6200, 607)
+        metadata = [{'category': 'news' if i < 5000 else 'sport', 'date': START+i}
+                    for i in range(len(data))]
+        where = {'category': 'news', 'date': {'gte': START, 'lt': START+6000}}
+>       with AnchorIndex.create(root, 64, cell_capacity=512, auto_pack_bytes=0,
+                                ordered_fields={'date': 'timestamp'}) as index:
+
+tests/test_fission_ordered_live.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/fissiondb/anchors.py:300: in create
+    frozen.build_residual(directory/'residual')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958357c8830>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_ordered_intersection_reac0/db/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+_________ test_acknowledged_ordered_tail_recovers_after_process_death __________
+
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_acknowledged_ordered_tail0')
+
+    def test_acknowledged_ordered_tail_recovers_after_process_death(tmp_path):
+        root = tmp_path / 'db'
+        code = '''
+    import os, sys
+    from pathlib import Path
+    import numpy as np
+    from fissiondb import AnchorIndex
+    root = Path(sys.argv[1])
+    x = np.random.default_rng(604).normal(size=(192, 64)).astype(np.float32)
+    index = AnchorIndex.create(root, 64, cell_capacity=64, auto_pack_bytes=0,
+                               ordered_fields={'date': 'timestamp'})
+    for start in (0, 64, 128):
+        rows = [{'category': 'news', 'date': 2**53+i} for i in range(start, start+64)]
+        ids = index.insert_batch(x[start:start+64], rows, group_commit=True)
+        assert ids[-1] == start+63
+        if start == 64: index.pack_live()
+    index.update(1, x[191], {'category': 'news', 'date': -1})
+    index.delete(2)
+    os._exit(0)
+    '''
+        env = {**os.environ, 'PYTHONPATH': str(ROOT/'scripts'),
+               'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1'}
+>       subprocess.run([sys.executable, '-c', code, str(root)], env=env,
+                       check=True, timeout=30)
+
+tests/test_fission_ordered_live.py:284: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 30, check = True
+popenargs = (['/usr/bin/python3', '-c', "\nimport os, sys\nfrom pathlib import Path\nimport numpy as np\nfrom fissiondb import Anc...ate': -1})\nindex.delete(2)\nos._exit(0)\n", '/tmp/pytest-of-chatelet/pytest-147/test_acknowledged_ordered_tail0/db'],)
+kwargs = {'env': {'BROWSER_USE_ACCESS_VERIFYING_IDENTITY': 'MCowBQYDK2VwAyEARJCSsvvRMvIvPt4XRpl1Qq8VDv+w8GO4kI0HtvEqFcg=', 'CHR...SKTOP': 'chatgpt.desktop', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS': '1', ...}}
+process = <Popen: returncode: 1 args: ['/usr/bin/python3', '-c', "\nimport os, sys\nfr...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/usr/bin/python3', '-c', "\nimport os, sys\nfrom pathlib import Path\nimport numpy as np\nfrom fissiondb import AnchorIndex\nroot = Path(sys.argv[1])\nx = np.random.default_rng(604).normal(size=(192, 64)).astype(np.float32)\nindex = AnchorIndex.create(root, 64, cell_capacity=64, auto_pack_bytes=0,\n                           ordered_fields={'date': 'timestamp'})\nfor start in (0, 64, 128):\n    rows = [{'category': 'news', 'date': 2**53+i} for i in range(start, start+64)]\n    ids = index.insert_batch(x[start:start+64], rows, group_commit=True)\n    assert ids[-1] == start+63\n    if start == 64: index.pack_live()\nindex.update(1, x[191], {'category': 'news', 'date': -1})\nindex.delete(2)\nos._exit(0)\n", '/tmp/pytest-of-chatelet/pytest-147/test_acknowledged_ordered_tail0/db']' returned non-zero exit status 1.
+
+/usr/lib/python3.12/subprocess.py:571: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+  File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 300, in create
+    frozen.build_residual(directory/'residual')
+  File "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py", line 450, in build_residual
+    raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+________ test_schema_reload_conflict_and_rejection_on_populated_legacy _________
+
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_schema_reload_conflict_an0')
+
+    def test_schema_reload_conflict_and_rejection_on_populated_legacy(tmp_path):
+        root = tmp_path / 'ordered'
+        x = vectors(1, 605)[0]
+>       with AnchorIndex.create(root, 64, ordered_fields={'date': 'timestamp'},
+                                auto_pack_bytes=0) as index:
+
+tests/test_fission_ordered_live.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/fissiondb/anchors.py:300: in create
+    frozen.build_residual(directory/'residual')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe958357ca0f0>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_schema_reload_conflict_an0/ordered/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+________________ test_backup_restores_ordered_schema_and_values ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_backup_restores_ordered_s0')
+
+    def test_backup_restores_ordered_schema_and_values(tmp_path):
+        root = tmp_path / 'db'
+        data = vectors(128, 606)
+        metadata = metadata_rows(len(data))
+>       with AnchorIndex.create(root, 64, cell_capacity=64, auto_pack_bytes=0,
+                                ordered_fields=SCHEMA) as index:
+
+tests/test_fission_ordered_live.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/fissiondb/anchors.py:300: in create
+    frozen.build_residual(directory/'residual')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fissiondb.anchors.AnchorIndex object at 0xe95835740770>
+output_directory = PosixPath('/tmp/pytest-of-chatelet/pytest-147/test_backup_restores_ordered_s0/db/residual')
+
+    def build_residual(self, output_directory):
+        """Convert immutable TQ to a resumable residual sidecar, one thread.
+    
+        Published output is never overwritten. Keep the source immutable.
+        """
+        with self._lock:
+            if not self._handle:
+                raise RuntimeError('Index is closed')
+            if self.live or self._contexts or self.residual_dir is not None:
+                raise ValueError('Build requires a frozen TQ handle without contexts')
+            destination = Path(output_directory)
+            destination.mkdir(parents=True, exist_ok=True)
+            if _lib.anchor_index_build_residual(self._handle, str(destination).encode()):
+>               raise OSError('Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source')
+E               OSError: Residual build failed: incompatible source, locked/published output or IO failure; unfinished builds can resume with the same source
+
+scripts/fissiondb/anchors.py:450: OSError
+=========================== short test summary info ============================
+FAILED tests/test_frozen_filter_mask.py::test_filters_crud_snapshot_and_reopen_exactly_match
+FAILED tests/test_frozen_filter_mask.py::test_budget_declines_mask_without_failing_query
+FAILED tests/test_frozen_filter_mask.py::test_invalid_frozen_id_is_rejected_before_bitset_lookup
+FAILED tests/test_frozen_filter_mask.py::test_frozen_candidate_pool_and_diagnostics_match
+FAILED tests/test_frozen_filter_mask.py::test_filter_profile_resets_and_bulk_override_counts
+FAILED tests/test_anchor_base_tags_native.py::test_snapshot_matches_filtered_locked_state_and_reopen
+FAILED tests/test_anchor_base_tags_native.py::test_payload_checksum_and_ids_are_checked_on_read[False]
+FAILED tests/test_anchor_base_tags_native.py::test_payload_checksum_and_ids_are_checked_on_read[True]
+FAILED tests/test_anchor_base_tags_native.py::test_fission_compaction_really_rewrites_and_preserves_base_masks
+FAILED tests/test_fission_base_tags_delivery.py::test_base_and_live_metadata_replacement_survive_compaction_reopen
+FAILED tests/test_fission_base_tags_delivery.py::test_backup_inventory_restore_and_original_base_are_independent
+FAILED tests/test_fission_base_tags_delivery.py::test_missing_or_changed_bound_base_tags_cannot_silently_open
+FAILED tests/test_fission_base_tags_delivery.py::test_acknowledged_base_and_live_changes_recover_after_sigkill
+FAILED tests/test_fission_base_tags_delivery.py::test_http_frozen_and_live_crud_use_identical_filter_contract
+FAILED tests/test_fission_ordered_live.py::test_exact_ordered_predicates_before_and_after_reopen
+FAILED tests/test_fission_ordered_live.py::test_replacements_deletes_and_multiple_split_cycles_remain_exact
+FAILED tests/test_fission_ordered_live.py::test_filtered_searches_during_ingestion_and_splits
+FAILED tests/test_fission_ordered_live.py::test_ordered_intersection_reaches_native_candidate_filter
+FAILED tests/test_fission_ordered_live.py::test_acknowledged_ordered_tail_recovers_after_process_death
+FAILED tests/test_fission_ordered_live.py::test_schema_reload_conflict_and_rejection_on_populated_legacy
+FAILED tests/test_fission_ordered_live.py::test_backup_restores_ordered_schema_and_values
+ERROR tests/test_anchor_ordered_base.py::test_fresh_overlay_declares_types_updates_deletes_and_reopens
+ERROR tests/test_anchor_ordered_base.py::test_existing_legacy_overlay_cannot_gain_ordered_interpretation[metadata]
+ERROR tests/test_anchor_ordered_base.py::test_existing_legacy_overlay_cannot_gain_ordered_interpretation[update]
+ERROR tests/test_anchor_ordered_base.py::test_existing_legacy_overlay_cannot_gain_ordered_interpretation[delete]
+ERROR tests/test_anchor_ordered_base.py::test_existing_legacy_overlay_cannot_gain_ordered_interpretation[insert]
+ERROR tests/test_anchor_ordered_base.py::test_missing_declaration_on_populated_base_overlay_fails_closed
+21 failed, 11 passed, 6 errors in 11.99s

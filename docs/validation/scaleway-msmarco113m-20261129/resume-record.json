@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-29",
+  "active_service": "fission-scaleway-msmarco113m-20261129-resume1.service",
+  "original_service": "fission-scaleway-msmarco113m-20261128.service",
+  "reason": "SSH timeout during base transfer; rsync exit255",
+  "original_failure": "progress-original-failure.json",
+  "completed_bytes": 20014831237,
+  "partial_base_bytes_at_restart": 99582443520,
+  "partial_remote_path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/.rsync-partial/base.f16bin",
+  "total_bytes": 252505327245,
+  "resume_log": "resume1.log",
+  "progress": "progress.json",
+  "source_hashes": "source-hashes.json",
+  "transfer_retries_max": 48,
+  "transfer_retry_delay_seconds": 30,
+  "benchmark_launch_replayed": false,
+  "compression_added": false
+}

@@ -1,0 +1,189 @@
+{
+  "ack_completion_seconds": 1258.070804041,
+  "batch_native_ack": {
+    "count": 4688,
+    "max_ms": 701.448691,
+    "median_ms": 225.721498,
+    "p95_ms": 369.310305
+  },
+  "caught_up_at_every_cycle_end": false,
+  "clock_t0_ns": 696013687260494,
+  "cycle_catchup_limit_seconds": 2.0,
+  "cycle_last_ack_lateness": [
+    {
+      "cycle": 1,
+      "last_arrival_ns": 696313719260494,
+      "last_batch_ack_ns": 696313944276912,
+      "lateness_seconds": 0.225016418
+    },
+    {
+      "cycle": 2,
+      "last_arrival_ns": 696613751260494,
+      "last_batch_ack_ns": 696613925328774,
+      "lateness_seconds": 0.17406828
+    },
+    {
+      "cycle": 3,
+      "last_arrival_ns": 696913783260494,
+      "last_batch_ack_ns": 696926554737685,
+      "lateness_seconds": 12.771477191
+    },
+    {
+      "cycle": 4,
+      "last_arrival_ns": 697213815260494,
+      "last_batch_ack_ns": 697271758064535,
+      "lateness_seconds": 57.942804041
+    }
+  ],
+  "final_backlog": {
+    "acknowledged": 1200128,
+    "not_acknowledged": 0,
+    "not_visible": 0,
+    "offered": 1200128,
+    "oldest_not_visible_age_seconds": 0,
+    "oldest_unacknowledged_age_seconds": 0,
+    "time_ns": 697413310308925,
+    "visible": 1200128
+  },
+  "final_first_response_ns": 697365803906459,
+  "final_writer_stats": {
+    "active_count": 114720870,
+    "allocated_count": 114720878,
+    "deleted_count": 8,
+    "fission": {
+      "arena_bytes": 494333952,
+      "backpressure_waits": 0,
+      "cells": 1623,
+      "center_allocated_bytes": 2097152,
+      "center_bytes": 1661952,
+      "center_dim": 1024,
+      "delta_records": 5534,
+      "largest_cell": 2048,
+      "last_publish_ms": 0.0007899999618530273,
+      "last_split_ms": 322.3769359588623,
+      "max_cells": 300000,
+      "owned_bytes": 2271856,
+      "peak_scratch_bytes": 11811644,
+      "pending_cells": 0,
+      "preparing": 0,
+      "publish_max_ms": 3.008481025695801,
+      "publish_total_ms": 9.0619215965271,
+      "publishes": 1621,
+      "queries_during_prepare": 0,
+      "records": 1200136,
+      "rewritten": 3359256,
+      "scratch_bytes": 0,
+      "split_max_ms": 549.792918920517,
+      "split_total_ms": 227921.95642578602,
+      "splits": 1621
+    },
+    "idempotency_records": 1200128,
+    "journal_bytes": 5930159518,
+    "maintenance_bytes": 46048,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "residual_cache": {
+      "allocated_bytes": 0,
+      "budget_bytes": 0,
+      "cached_records": 0,
+      "payload_bytes": 0,
+      "required_bytes": 201648344,
+      "required_records": 2400266,
+      "valid_cells": 0
+    }
+  },
+  "freshness_exact_audit": "pending",
+  "frozen_base_count": 113520750,
+  "idempotent_retries": 4,
+  "independent_oracle": "pending",
+  "last_insert_ack_ns": 697271758064535,
+  "maximum_inter_response_gap_ms": 2397.392967,
+  "maximum_sampled_oldest_not_visible_age_seconds": 452.027087303,
+  "memory": {
+    "memory.current": 2912968704,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 133290,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 658284544
+  },
+  "mutation_calls": 32,
+  "offered_to_final_visibility_seconds": 1352.116645965,
+  "offered_vectors_per_second": 1000,
+  "offered_window_seconds": 1200.128,
+  "opening_seconds_outside_offered_interval": 1.2234964818926528,
+  "p95_strict_under400ms": false,
+  "publication_cycles": 4,
+  "queries_in_offered_to_final_visibility_interval": 2160,
+  "query_latency_in_offered_to_final_visibility_interval": {
+    "count": 2160,
+    "max_ms": 1730.9039109386504,
+    "median_ms": 604.0098844678141,
+    "p95_ms": 901.8515750067309
+  },
+  "reader_open_limitation": "Logical journal replay and derived-row work remain; native prepared Fission load/replay/rebuild counters are recorded for every generation.",
+  "routing_after": {
+    "append_ns": 277918093763,
+    "build_calls": 1,
+    "build_ns": 366004309574,
+    "calls": 4700,
+    "graph_dots": 3118440318,
+    "graph_rows": 1200140,
+    "normalization_ns": 8281946279,
+    "owned_bytes": 37141632,
+    "route_lock_wait_ns": 76497724,
+    "route_ns": 689145584164,
+    "rows": 1200140,
+    "scan_rows": 0
+  },
+  "routing_before": {
+    "append_ns": 0,
+    "build_calls": 1,
+    "build_ns": 366004309574,
+    "calls": 0,
+    "graph_dots": 0,
+    "graph_rows": 0,
+    "normalization_ns": 0,
+    "owned_bytes": 37141632,
+    "route_lock_wait_ns": 0,
+    "route_ns": 0,
+    "rows": 0,
+    "scan_rows": 0
+  },
+  "routing_preparation": {
+    "profile": {
+      "build_ef": 192,
+      "degree": 32,
+      "ef": 128
+    },
+    "stats": {
+      "append_ns": 0,
+      "build_calls": 1,
+      "build_ns": 366004309574,
+      "calls": 0,
+      "graph_dots": 0,
+      "graph_rows": 0,
+      "normalization_ns": 0,
+      "owned_bytes": 37141632,
+      "route_lock_wait_ns": 0,
+      "route_ns": 0,
+      "rows": 0,
+      "scan_rows": 0
+    },
+    "wall_seconds": 366.0043352540815
+  },
+  "scope": "same-host two-process prepared-generation experiment; no external durable arrival queue; no remote transfer; no1Bqualification",
+  "source_insertions": 1200128,
+  "status": "complete_pending_independent_audit",
+  "trial": "steady",
+  "vectors_per_second_including_final_publication_drain": 887.5920606268947
+}

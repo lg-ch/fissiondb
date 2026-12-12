@@ -1,0 +1,42 @@
+[
+  {
+    "doc_id": 113520819,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  },
+  {
+    "doc_id": 113521192,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  },
+  {
+    "doc_id": 113521205,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  },
+  {
+    "doc_id": 113521298,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  },
+  {
+    "doc_id": 113521350,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  },
+  {
+    "doc_id": 113521374,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  },
+  {
+    "doc_id": 113521557,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  },
+  {
+    "doc_id": 113521646,
+    "receipt_survives_update_or_delete": true,
+    "conflicting_payload_rejected": true
+  }
+]

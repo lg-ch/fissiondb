@@ -1,0 +1,13 @@
+{
+  "status": "reviewed_with_followup",
+  "reviewer": "production_console agent",
+  "reviewed_files": [
+    "scripts/fissiondb/frozen_route.py",
+    "experiments/global_route/engine.inc"
+  ],
+  "lifecycle_findings": "No blocking issue identified: contexts reserved across both phases, submitted tasks drained in finally, close drains requests, query locks protect invocation, live handles rejected natively, allocations deducted from memory budget.",
+  "performance_finding": "Initial sorted insertion was O(K * probes); replaced by a deterministic bounded heap O(K log probes).",
+  "measured_native_version": "native-global-a2/libfission-global.so",
+  "heap_followup_native_version": "native-global-a3/libfission-global.so",
+  "heap_followup_status": "20 tests pass; final36cases preserve all IDs/scores/cell choices; same-recall throughput gain54.4% on clustered fixture"
+}

@@ -1,0 +1,245 @@
+{
+  "status": "running",
+  "scope": "Continue the existing private 1B CRUD overlay; exact ordered-rank/cache/CRUD checks.\n\nNo corpus scan, payload copy, new hardlink, tuning, or latency qualification.\nThe immutable synthetic category/date oracle is reused. A floor-sum counts the\nfull 365-day predicate exactly without materializing a billion metadata rows.\nExisting proof files and journal history are retained. Output must be new.\n",
+  "started_ns": 1796975335106898167,
+  "count": 1000000000,
+  "dimensions": 96,
+  "live": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live",
+  "library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a7/libfissiondb_anchor.so",
+  "immutable_identity": {
+    "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+      "device": 66306,
+      "inode": 19414784,
+      "size": 192000000008,
+      "mtime_ns": 1796588074041270894,
+      "ctime_ns": 1796940140415807275,
+      "nlink": 1
+    },
+    "/home/chatelet/fission-production-scale-20261210/deep1b/residual/res512.bin": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/residual/res512.bin",
+      "device": 66306,
+      "inode": 19414791,
+      "size": 142343283744,
+      "mtime_ns": 1796598572696180623,
+      "ctime_ns": 1796940790910643941,
+      "nlink": 1
+    },
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+      "device": 66306,
+      "inode": 19414794,
+      "size": 4436576200,
+      "mtime_ns": 1796598885687368496,
+      "ctime_ns": 1796941206777039500,
+      "nlink": 6
+    },
+    "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin": {
+      "path": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+      "device": 66306,
+      "inode": 19415273,
+      "size": 1250144256,
+      "mtime_ns": 1796973636627606734,
+      "ctime_ns": 1796973637565650344,
+      "nlink": 1
+    }
+  },
+  "small_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a7/libfissiondb_anchor.so": "b563bc9255c2ae755280beb7cebc60bdb9947b68693df172dda90b477fae9139",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/report.json": "f537974979ede68b62d354c1191db04f03e968da6a77a2818317c8dace7e0e00",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/crud/crud_ordered_rank_a6.py": "c7eddc9df3c07ede72cce27f8ecf61a606476a8756894b6f9a0904c2a226d9d8",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/oracle_filtered.py": "733154b08a0d42e8b34737325879f9aea8f212a97c9972df27ad92b0616b8fdd",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/ordered-fields.json": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/meta.txt": "9cdc3fc25566820998aff9094421121385198606ea26a72dd2a67bae8c36dc10",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/anchors.bin": "257455a1299d917526b9851a69d501e4b5a7a1dabca278fa9024815f337fa495",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/offs.bin": "6f1c5e55b807b4172b70815ac48ebd5ae095d151bcac3417109ca6fd2ad7ed85",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/index/scale.bin": "ec116cfb29b4830005b1aabbc2c9ce19e88d91d0d2e135756e734e2685243aba",
+    "/home/chatelet/fission-production-scale-20261210/deep1b/residual/residual.meta": "ace03f28963ee9d9a4a94ccc7df8a65badb93cb9e422bd8b7848df79e8b02864"
+  },
+  "initial_private_files": {
+    "fission.codes": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/fission.codes",
+        "device": 66306,
+        "inode": 19415250,
+        "size": 602112,
+        "mtime_ns": 1796942034786429464,
+        "ctime_ns": 1796942034786429464,
+        "nlink": 1
+      },
+      "sha256": "057767ab8490cc9eb52ef637527acd288be7e9fbfe4df9e16a5445144384ed6f"
+    },
+    "fission.config": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/fission.config",
+        "device": 66306,
+        "inode": 19415252,
+        "size": 40,
+        "mtime_ns": 1796942030237273965,
+        "ctime_ns": 1796942030241274102,
+        "nlink": 1
+      },
+      "sha256": "528e2787d68ac924fc33d3391ad5972958c415619029e71f9c6eefcbce8e0019"
+    },
+    "fission.state": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/fission.state",
+        "device": 66306,
+        "inode": 19415255,
+        "size": 1400,
+        "mtime_ns": 1796942035032437853,
+        "ctime_ns": 1796942035035437955,
+        "nlink": 1
+      },
+      "sha256": "cc969fcd897f9ffd15e6b3abf5cb8eb7895ba8131141a32ea5fdd9479e41f6a4"
+    },
+    "live.lock": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.lock",
+        "device": 66306,
+        "inode": 19415244,
+        "size": 0,
+        "mtime_ns": 1796941444678781672,
+        "ctime_ns": 1796941444678781672,
+        "nlink": 1
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live.log": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.log",
+        "device": 66306,
+        "inode": 19415234,
+        "size": 232716,
+        "mtime_ns": 1796942034987436319,
+        "ctime_ns": 1796942034987436319,
+        "nlink": 1
+      },
+      "sha256": "903bb532ed6e96f7497522345bf63e679b5005b441a8efe404aa0e05a294a9ee"
+    },
+    "live.rows": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/live.rows",
+        "device": 66306,
+        "inode": 19415245,
+        "size": 83456,
+        "mtime_ns": 1796942034987436319,
+        "ctime_ns": 1796942034987436319,
+        "nlink": 1
+      },
+      "sha256": "c5208ef575d90069e016e72ca583daa3137d4b48d6c03a27a913d105bfbe405d"
+    },
+    "ordered-fields.json": {
+      "identity": {
+        "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/ordered-fields.json",
+        "device": 66306,
+        "inode": 19415235,
+        "size": 79,
+        "mtime_ns": 1796941206782590577,
+        "ctime_ns": 1796941206782590577,
+        "nlink": 1
+      },
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+    }
+  },
+  "initial_memory": {
+    "rss_peak_bytes": 35229696,
+    "memory.max": 3999997952,
+    "memory.peak": 20086784,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "where": {
+    "bench_group2": "g0",
+    "published_at": {
+      "gte": 1704067200000000,
+      "lt": 1735603200000000
+    }
+  },
+  "memory_max": 4000000000,
+  "cache_bytes": 268435456,
+  "nprobe": 2048,
+  "rerank": 400,
+  "context_memory_bytes": 2500000000,
+  "rank_threads": 4,
+  "ann_threads": 1,
+  "cpu_affinity": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "ordered_rank_path": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+  "ordered_rank_identity": {
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+    "device": 66306,
+    "inode": 19415273,
+    "size": 1250144256,
+    "mtime_ns": 1796973636627606734,
+    "ctime_ns": 1796973637565650344,
+    "nlink": 1
+  },
+  "new_hardlinks": 0,
+  "large_payload_copies": 0,
+  "prior_stats": {
+    "allocated_count": 1000000163,
+    "deleted_count": 2,
+    "maintenance_bytes": 5929,
+    "journal_bytes": 232716,
+    "idempotency_records": 163,
+    "active_count": 1000000161,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 8,
+      "splits": 6,
+      "rewritten": 652,
+      "records": 166,
+      "largest_cell": 42,
+      "owned_bytes": 2776,
+      "arena_bytes": 602112,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 96,
+      "center_bytes": 768,
+      "center_allocated_bytes": 1536
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 27712,
+      "required_records": 328
+    }
+  },
+  "mutable_base_ids": [
+    31,
+    37
+  ],
+  "new_ids": 1,
+  "oracle": "Exact O(logN) category bit floor-sum, missing-date exclusion, explicit prior/new CRUD deltas"
+}

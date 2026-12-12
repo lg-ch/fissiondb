@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/test_fusion_fallback.py", line 19, in <module>
+    assert p[32:34]==[1,60000] and p[35]==0 and p[36]==1 and 0<p[34]<=60000,p
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [0, 19238, 3, 2, 49344, 2706, 2272, 4338, 5202, 288, 0, 0, 1, 24, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 2, 49344, 0, 64, 10052, 0, 1, 60000, 59400, 1, 0, 56, 6144, 5202]

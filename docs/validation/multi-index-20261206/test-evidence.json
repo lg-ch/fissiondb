@@ -1,0 +1,48 @@
+{
+  "provenance": "Observed pytest outputs from this agent's tool executions; no rerun invented",
+  "runs": [
+    {
+      "library": "native-global-a1/libfission-global.so",
+      "tests": [
+        "tests/test_frozen_route.py",
+        "tests/test_anchor_group.py"
+      ],
+      "result": "14 passed in 0.99s"
+    },
+    {
+      "library": "native-standard-a1/libfission-standard.so",
+      "tests": [
+        "tests/test_anchor_group.py",
+        "tests/test_console_vectors.py",
+        "tests/test_frozen_route.py"
+      ],
+      "result": "12 passed, 7 skipped in 3.15s",
+      "skipped_reason": "Experimental ABI absent when native library built without its flag"
+    },
+    {
+      "library": "native-global-a2/libfission-global.so",
+      "tests": [
+        "tests/test_frozen_route.py",
+        "tests/test_anchor_group.py",
+        "tests/test_console_vectors.py"
+      ],
+      "result": "19 passed in 3.92s"
+    },
+    {
+      "library": "native-global-a3/libfission-global.so",
+      "tests": [
+        "tests/test_frozen_route.py",
+        "tests/test_anchor_group.py",
+        "tests/test_console_vectors.py"
+      ],
+      "result": "20 passed in 3.85s"
+    }
+  ],
+  "environment": {
+    "PYTHONPATH": "scripts",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "FISSIONDB_ANCHOR_LIBRARY": "explicit corresponding absolute private library path"
+  },
+  "final_heap_change": "Covered by final native-global-a3 tests, 36-case benchmark and row-by-row comparison with exact-audited a1 reference"
+}

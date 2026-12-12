@@ -1,0 +1,7 @@
+{
+  "activation_ns": 74833153286091,
+  "bank": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank0",
+  "generation": 5,
+  "manifest": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/generations/g0005.json",
+  "manifest_sha256": "156b090616efc0fbb475fc67882f5b569714df07cfc41115ec384088d6d5f47b"
+}

@@ -1,0 +1,15 @@
+{
+  "unit": "fission-live113m-calibration-20261205-a2.service",
+  "properties": {
+    "MainPID": "225756",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "8ae20d3f2d3b44b0b9d1d112fa21937a"
+  }
+}

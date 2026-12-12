@@ -1,0 +1,137 @@
+{
+  "status": "raw_measurements_audited_terminal_binding_failed",
+  "count": 1000000000,
+  "dimensions": 96,
+  "chosen": {
+    "nprobe": 2048,
+    "rerank": 400,
+    "recall": 0.9906250000000001,
+    "latency_ms": {
+      "count": 64,
+      "median": 4166.4787715126295,
+      "p95": 6075.049876002595,
+      "maximum": 8274.217146041337
+    }
+  },
+  "calibrations": [
+    {
+      "nprobe": 128,
+      "rerank": 400,
+      "recall": 0.8859375,
+      "latency_ms": {
+        "count": 64,
+        "median": 1247.3359030263964,
+        "p95": 2728.2556309946813,
+        "maximum": 2906.1878279899247
+      }
+    },
+    {
+      "nprobe": 256,
+      "rerank": 400,
+      "recall": 0.9421875000000001,
+      "latency_ms": {
+        "count": 64,
+        "median": 1476.8724374880549,
+        "p95": 2912.2884120442905,
+        "maximum": 3259.3980510137044
+      }
+    },
+    {
+      "nprobe": 512,
+      "rerank": 400,
+      "recall": 0.96875,
+      "latency_ms": {
+        "count": 64,
+        "median": 2006.4308279834222,
+        "p95": 3546.4281419990584,
+        "maximum": 4786.200174014084
+      }
+    },
+    {
+      "nprobe": 1024,
+      "rerank": 400,
+      "recall": 0.9828125000000001,
+      "latency_ms": {
+        "count": 64,
+        "median": 2701.8650750105735,
+        "p95": 4450.639774964657,
+        "maximum": 5159.639170975424
+      }
+    },
+    {
+      "nprobe": 2048,
+      "rerank": 400,
+      "recall": 0.9906250000000001,
+      "latency_ms": {
+        "count": 64,
+        "median": 4166.4787715126295,
+        "p95": 6075.049876002595,
+        "maximum": 8274.217146041337
+      }
+    }
+  ],
+  "validation_queries": 64,
+  "validation_measurements": 128,
+  "recall": 0.9859375,
+  "served_ms": {
+    "count": 128,
+    "median": 4137.901641021017,
+    "p95": 6034.2310079722665,
+    "maximum": 6622.560493007768
+  },
+  "passes": [
+    {
+      "repeat": 0,
+      "recall": 0.9859375,
+      "served_ms": {
+        "count": 64,
+        "median": 4137.438814505003,
+        "p95": 5814.216597005725,
+        "maximum": 6570.558398030698
+      }
+    },
+    {
+      "repeat": 1,
+      "recall": 0.9859375,
+      "served_ms": {
+        "count": 64,
+        "median": 4140.679775504395,
+        "p95": 6034.2310079722665,
+        "maximum": 6622.560493007768
+      }
+    }
+  ],
+  "memory": {
+    "rss_peak_bytes": 758738944,
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 9869,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "memory_includes_open_audit_and_close": true,
+  "affinity": [
+    5
+  ],
+  "validation_target_met": true,
+  "served_p95_target_met": false,
+  "score_max_absolute_error": 3.429463748538808e-07,
+  "pre_open_eviction_seconds": 3.866945431975182,
+  "open_seconds": null,
+  "closed_loop": null,
+  "protocol_pass": false,
+  "preserved_failed_report": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-measure-20261210-a1/report.json",
+  "exception": "Only reserved uint64 in64-byte live journal header bound to metadata header hash on initial native open; all other bound artifacts unchanged",
+  "lost_aggregates_not_reconstructed": [
+    "open_seconds",
+    "closed_loop.elapsed_seconds",
+    "closed_loop.qps"
+  ]
+}

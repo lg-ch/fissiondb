@@ -1,0 +1,74 @@
+[
+  {
+    "bytes": 232490496008,
+    "ctime_ns": 1795981381997335666,
+    "dev": 2305,
+    "ino": 50725165,
+    "mtime_ns": 1789344445675668233,
+    "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/base.f16bin"
+  },
+  {
+    "bytes": 942435264,
+    "ctime_ns": 1796584368633721420,
+    "dev": 2305,
+    "ino": 50856125,
+    "mtime_ns": 1796584367130726523,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/metadata-live/base-tags.bin"
+  },
+  {
+    "bytes": 909487432,
+    "ctime_ns": 1796588494525898843,
+    "dev": 2305,
+    "ino": 50856659,
+    "mtime_ns": 1796588494525898843,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual/residual-ids-a5.bin"
+  },
+  {
+    "bytes": 43,
+    "ctime_ns": 1796583825372578841,
+    "dev": 2305,
+    "ino": 50856056,
+    "mtime_ns": 1796583825372578841,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/meta.txt"
+  },
+  {
+    "bytes": 819200000,
+    "ctime_ns": 1796583995294997802,
+    "dev": 2305,
+    "ino": 50856075,
+    "mtime_ns": 1796583995258997927,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/anchors.bin"
+  },
+  {
+    "bytes": 1600008,
+    "ctime_ns": 1796583825932576977,
+    "dev": 2305,
+    "ino": 50856057,
+    "mtime_ns": 1796583825932576977,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/offs.bin"
+  },
+  {
+    "bytes": 4096,
+    "ctime_ns": 1796583825212579375,
+    "dev": 2305,
+    "ino": 50856055,
+    "mtime_ns": 1796583825212579375,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/scale.bin"
+  },
+  {
+    "bytes": 54,
+    "ctime_ns": 1796584193977316040,
+    "dev": 2305,
+    "ino": 50856097,
+    "mtime_ns": 1796584193977316040,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual/residual.meta"
+  },
+  {
+    "bytes": 16338743568,
+    "ctime_ns": 1796584289702989699,
+    "dev": 2305,
+    "ino": 50856098,
+    "mtime_ns": 1796584289702989699,
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual/res512.bin"
+  }
+]

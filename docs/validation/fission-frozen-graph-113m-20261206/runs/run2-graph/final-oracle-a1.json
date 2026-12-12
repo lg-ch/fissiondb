@@ -1,0 +1,21 @@
+{
+  "unit": "fission-frozen113m-run2-graph-oracle-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:24:05 CET",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 16:24:08 CET",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "e5a926c248c94f0899be8669fce1843a"
+  },
+  "intentional_sigkill": false,
+  "terminal_memory_peak_not_used": "in-process cgroup memory.peak is authoritative"
+}

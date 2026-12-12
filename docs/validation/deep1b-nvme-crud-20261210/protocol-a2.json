@@ -1,0 +1,79 @@
+{
+  "status": "sealed_not_launched",
+  "count": 1000000000,
+  "dimensions": 96,
+  "scope": "Private functional CRUD after successful NVMe ABBA, including actual large-filter mask with live mutations; no throughput/recall/latency claim",
+  "previous_protocol": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/crud1b/protocol.json",
+  "previous_protocol_sha256": "9f4c7ca8f6a40e92e52e705c0486bf8d06cb4efcc032164590c31ee1073c25e7",
+  "preparation": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/crud-preparation.json",
+  "candidate": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so",
+  "candidate_sha256": "96a461c8b749d87157e63d96a4f79789a438195a95336062d251be3af124608a",
+  "runner": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/crud1b/crud_a2.py",
+  "runner_sha256": "c606908d06cbf977dbcb49f74db1977f04f6db2870b3493d9d3862a0bda1d3e5",
+  "output": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2",
+  "nprobe": 2048,
+  "rerank": 400,
+  "context_memory": 1000000000,
+  "memory_max": 4000000000,
+  "memory_high": "max",
+  "swap": 0,
+  "cpu": 5,
+  "cpu_quota": "100%",
+  "reserve_bytes": 50000000000,
+  "operations": {
+    "new_ids": 163,
+    "deleted_ids": [
+      19,
+      1000000000
+    ],
+    "modified_base_ids": [
+      17,
+      23
+    ],
+    "checks_expected": 30,
+    "ordinary_reopen": true,
+    "SIGKILL": false
+  },
+  "changes": [
+    "Preserve previous CRUD protocol and scripts unchanged; same30 functional checks and fixed2048/400.",
+    "Reuse an unused private overlay with its fifth frozen-tags hardlink created BEFORE ABBA ctime/nlink binding; tag nlink6.",
+    "Private mutable journal/schema/rows were copied and stabilized offline; verify exact initial identities and small-file SHA before opening.",
+    "No metadata payload copy, new hardlink, or full4.4GB tag rehash during CRUD.",
+    "Tag SHA provenance is the source transfer digest plus fsync; no independent full destination reread. Verify full shared tag identity before/after and native payload checksums on reads.",
+    "Use actual successful storage a2-no-reread units and preparation/campaign/pass a3 units; preserve intentionally stopped a1 attempts.",
+    "Keep fresh4GB cgroup, CPU5/quota100%, no swap,1GB query context, targeted eviction/mincore0, reserve50GB plus16MiB private mutation headroom.",
+    "Thirty checks include four broad predicate searches, metadata-only signature parity, live vector override, deletion, idempotency, Fission splits and normal reopen."
+  ],
+  "admission": [
+    "ABBA a3 audit PASS and256 validation measurements with exact IDs/scorebits/candidates/filter parity.",
+    "Actual storage a2-no-reread and preparation/campaign/pass a3 units exited success/0, with no other named Fission jobs or accessible data readers.",
+    "Frozen sources/library/helper SHA and audited ABBA contract/runtime bindings unchanged.",
+    "Prepared CRUD overlay contents and initial identities/SHA untouched; control output and CRUD unit absent; no blind retry.",
+    "Available NVMe bytes >=50GB +16MiB; served payloads on device66306."
+  ],
+  "fixed_helpers": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare.py": "585956fe5e1139cef9159431b2dbdfecda62591b1f76a54722369d3978714ebd",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/oracle_filtered.py": "733154b08a0d42e8b34737325879f9aea8f212a97c9972df27ad92b0616b8fdd",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/evaluate1b.py": "dac1a6e92ad5dc4be9553fbf076b3919acf4937ec6acb7b0e46b9daca9019297",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/cache_reader_guard.py": "3c0bb27665724c05dbfaa8d3593cca02cd0c0e2f2ac9936087bac3d8fabaa4a8"
+  },
+  "source_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/crud1b/crud_a2.py": "c606908d06cbf977dbcb49f74db1977f04f6db2870b3493d9d3862a0bda1d3e5",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/crud1b/launch_a2.py": "cf9e16892cff829cba5623be6e48f50a2a63a2bbec842f3eac91c5f5c9b4f9eb",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/crud1b/prepared_overlay.py": "75e49daa01e21e06c8708e2e973dad0dfd79473e74cb83653004be57918c8128"
+  },
+  "review": {
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/crud1b-review-a2.json",
+    "sha256": "fa9154b9bbf420092b106ac195b3648b17d0e6772013b66716aa95d614743a69"
+  },
+  "sealed_ns": 1796938836923628837,
+  "control_output": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/crud1b/run-a1",
+  "comparison_audit": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/audit.json",
+  "metadata_sharing": {
+    "mode": "readonly_inode_hardlink_prepared_before_ABBA_freeze",
+    "links_added_during_CRUD": 0,
+    "payload_copy_bytes_during_CRUD": 0,
+    "destination_full_rehash_during_CRUD": false,
+    "expected_nlink": 6
+  }
+}

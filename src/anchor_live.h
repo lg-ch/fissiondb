@@ -40,6 +40,7 @@ int anchor_live_search_fission(const AnchorLive*,int,const float*,const roaring_
 int anchor_live_has_fission(const AnchorLive*);
 int anchor_live_cache_codes(AnchorLive*,uint64_t);
 uint64_t anchor_live_code_cache_bytes(const AnchorLive*);
+uint64_t anchor_live_base_tags_bytes(const AnchorLive*);
 int anchor_live_code_cache_stats(AnchorLive*,uint64_t out[7]);
 int anchor_live_pack(AnchorLive*,AnchorLiveEncode,void*);
 int anchor_live_snapshot(AnchorLive*,const char*);
@@ -64,6 +65,8 @@ void anchor_live_exclude_deleted(const AnchorLive*,roaring_bitmap_t*);
 int anchor_live_lookup(AnchorLive*,const uint8_t*,const uint8_t*,uint32_t*);
 int anchor_live_update(AnchorLive*,uint32_t,const float*,const uint32_t*,const char* const*,int);
 int anchor_live_is_overridden(const AnchorLive*,uint32_t);
+/* Caller holds the live read lock. Clear only vector overrides below base_n. */
+uint64_t anchor_live_clear_overridden_bits(const AnchorLive*,uint64_t*,uint64_t);
 /* Under read lock: 1 if replacement read, 0 if none, -1 on IO failure. */
 int anchor_live_override_vector(const AnchorLive*,uint32_t,float*);
 int anchor_live_delete(AnchorLive*,uint32_t);
@@ -73,12 +76,49 @@ uint64_t anchor_live_request_count(const AnchorLive*);
 uint64_t anchor_live_maintenance_bytes(const AnchorLive*);
 uint64_t anchor_live_deleted_count(const AnchorLive*);
 int anchor_live_keys(AnchorLive* live, char* dst, int capacity);
+/* Allocation-free prefix lookup under an internal read lock: 1/0, -1 on error. */
+int anchor_live_has_tag_prefix(AnchorLive* live, const char* prefix);
 roaring_bitmap_t* anchor_live_filter(const AnchorLive* live, const char* const* keys,
                                     const int* groups, int ngroups);
+/* Optional per-query diagnostics; no clocks are read when profile is NULL. */
+typedef struct {
+    uint64_t values[20];
+#ifdef FISSIONDB_EXPERIMENTAL_FILTER_POSTING_CACHE
+    uint64_t cache_values[12];
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_FILTER_FUSION
+    uint64_t fusion_values[8];
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_ORDERED_RANK
+    uint64_t rank_values[12];
+#ifdef FISSIONDB_EXPERIMENTAL_ORDERED_RANK_PARALLEL
+    uint64_t rank_parallel_values[4];
+#endif
+#endif
+} AnchorFilterProfile;
+#ifdef FISSIONDB_EXPERIMENTAL_FILTER_POSTING_CACHE
+int anchor_live_filter_cache_configure(AnchorLive*,uint64_t);
+uint64_t anchor_live_filter_cache_bytes(const AnchorLive*);
+void anchor_live_filter_cache_state(const AnchorLive*,uint64_t out[3]);
+#endif
+#ifdef FISSIONDB_EXPERIMENTAL_ORDERED_RANK
+int anchor_live_ordered_rank_configure(AnchorLive*,const char*,uint64_t);
+uint64_t anchor_live_ordered_rank_bytes(const AnchorLive*);
+void anchor_live_ordered_rank_state(const AnchorLive*,uint64_t out[12]);
+#ifdef FISSIONDB_EXPERIMENTAL_ORDERED_RANK_PARALLEL
+int anchor_live_ordered_rank_threads_configure(AnchorLive*,int);
+int anchor_live_ordered_rank_threads_get(AnchorLive*);
+#endif
+#endif
+roaring_bitmap_t* anchor_live_filter_profiled(const AnchorLive*,const char*const*,const int*,int,AnchorFilterProfile*);
 /* Merge exact live scores into a descending, unique top list. Caller holds lock. */
 int anchor_live_search(const AnchorLive* live, const uint32_t* cells, int ncells,
                        const float* unit_query, const roaring_bitmap_t* allowed,
                        uint32_t* ids, float* scores, int count, int capacity, uint64_t* entries, uint64_t* bytes);
 int anchor_live_fission_cells(AnchorLive*,uint32_t*,uint32_t*,int);
 int anchor_live_documents(AnchorLive*,uint64_t,int,const char*const*,const int*,int,uint32_t*,uint32_t*,char*,int,uint64_t[5]);
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+int anchor_live_experimental_publish_generation(AnchorLive*,const char*,uint64_t,uint64_t[24]);
+int anchor_live_experimental_generation_stats(AnchorLive*,uint64_t[12]);
+#endif
 #endif

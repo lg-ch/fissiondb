@@ -1,0 +1,70 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_all_prefixes_ranges_missing_and_live_reopen _______________
+
+native = (<CDLL '/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a5/libfissiondb_anchor.so', handle fdf6b00 at 0xf91a49b98500>, <CDLL 'libroaring.so.0', handle fd9a520 at 0xf91a499fe270>)
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-151/test_all_prefixes_ranges_missi0')
+
+    def test_all_prefixes_ranges_missing_and_live_reopen(native,tmp_path):
+        from fissiondb._anchor_ordered import compile as compile_where,encode
+        lib,_=native;live,data,n,path,scalars=fixture(native,tmp_path)
+        handle=lib.anchor_live_open(str(live).encode(),12345,n,8,2,1);assert handle
+        try:
+            assert lib.anchor_live_filter_cache_configure(handle,268435456)==0
+            assert lib.anchor_live_ordered_rank_configure(handle,str(path).encode(),path.stat().st_size-1)==-1
+            assert lib.anchor_live_ordered_rank_configure(handle,str(path).encode(),1500000000)==0
+            assert lib.anchor_live_ordered_rank_bytes(handle)>=path.stat().st_size
+            for tag,ids in data.items():
+                actual,p=query(native,handle,[[tag]]);assert actual==sorted(ids)
+                if tag.startswith('#ord:'):assert p[40]==1 and p[43]==1 and p[44]==0
+            for lo,hi in [(-66,65),(-1,64),(0,0),(-(1<<63),(1<<63)-1),(2,62),(64,63)]:
+                groups=compile_where({'seq':{'range':[lo,hi]}},{'seq':'int64'})
+>               actual,p=query(native,handle,groups)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ordered_rank.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+native = (<CDLL '/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a5/libfissiondb_anchor.so', handle fdf6b00 at 0xf91a49b98500>, <CDLL 'libroaring.so.0', handle fd9a520 at 0xf91a499fe270>)
+handle = 283481456
+groups = (['#ord:seq:int64:64:7fffffffffffffbe', '#ord:seq:int64:64:7fffffffffffffbf', '#ord:seq:int64:60:7fffffffffffffc', '#ord:seq:int64:60:7fffffffffffffd', '#ord:seq:int64:60:7fffffffffffffe', '#ord:seq:int64:60:7ffffffffffffff', ...], [12])
+
+    def query(native,handle,groups):
+>       lib,roaring=native;flat=[key.encode() for group in groups for key in group]
+                                 ^^^^^^^^^^
+E       AttributeError: 'int' object has no attribute 'encode'
+
+tests/test_ordered_rank.py:57: AttributeError
+_____________ test_discontinuous_fallback_and_concurrent_contexts ______________
+
+native = (<CDLL '/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a5/libfissiondb_anchor.so', handle fdf6b00 at 0xf91a49b98500>, <CDLL 'libroaring.so.0', handle fd9a520 at 0xf91a499fe270>)
+tmp_path = PosixPath('/tmp/pytest-of-chatelet/pytest-151/test_discontinuous_fallback_an0')
+
+    def test_discontinuous_fallback_and_concurrent_contexts(native,tmp_path):
+        from concurrent.futures import ThreadPoolExecutor
+        from fissiondb._anchor_ordered import compile as compile_where
+        lib,_=native;live,data,n,path,_=fixture(native,tmp_path)
+        handle=lib.anchor_live_open(str(live).encode(),12345,n,8,2,1);assert handle
+        try:
+            assert lib.anchor_live_ordered_rank_configure(handle,str(path).encode(),1500000000)==0
+            gaps=compile_where({'seq':{'in':[-65,64]}},{'seq':'int64'})
+>           before=query(native,handle,gaps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ordered_rank.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+native = (<CDLL '/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a5/libfissiondb_anchor.so', handle fdf6b00 at 0xf91a49b98500>, <CDLL 'libroaring.so.0', handle fd9a520 at 0xf91a499fe270>)
+handle = 300786416
+groups = (['#ord:seq:int64:64:7fffffffffffffbf', '#ord:seq:int64:64:8000000000000040'], [2])
+
+    def query(native,handle,groups):
+>       lib,roaring=native;flat=[key.encode() for group in groups for key in group]
+                                 ^^^^^^^^^^
+E       AttributeError: 'int' object has no attribute 'encode'
+
+tests/test_ordered_rank.py:57: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_ordered_rank.py::test_all_prefixes_ranges_missing_and_live_reopen
+FAILED tests/test_ordered_rank.py::test_discontinuous_fallback_and_concurrent_contexts
+2 failed, 1 passed in 0.72s

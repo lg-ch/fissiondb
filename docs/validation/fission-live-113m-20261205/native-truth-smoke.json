@@ -1,0 +1,19 @@
+{
+  "deterministic_ties": true,
+  "dimension": 1024,
+  "exhaustive_float64_top100_equal": true,
+  "maximum_gpu_score_error_vs_float64": 1.7541393809716865e-08,
+  "memory": {
+    "maxrss_bytes": 481705984,
+    "memory.current": "548712448",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.max": "8000000000",
+    "memory.peak": "548712448",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "minimum_certificate_margin": 0.017722464441324578,
+  "queries": 6,
+  "status": "pass",
+  "synthetic_vectors": 977
+}

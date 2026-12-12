@@ -1,0 +1,642 @@
+{
+  "created_ns": 1796935967308267294,
+  "scope": "Completed6December4CPUsteadytrial recovered10December without rerun; raw measures and exact audits only, no database or vector payload",
+  "files": [
+    {
+      "file": "steady-simd-4cpu-a1/first-response-0004.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/first-response-0004.json",
+      "sha256": "c79829817ecd99ac4bda5f7e298dd89fc0bb2fe3bdab316dd5fd84637c85cc10",
+      "bytes": 398
+    },
+    {
+      "file": "steady-simd-4cpu-a1/first-response-0005.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/first-response-0005.json",
+      "sha256": "3501db10e2704ef3e9dfc9adecdd087cdcc8b5bfd95f558ea47dd2c51dd2cdc5",
+      "bytes": 399
+    },
+    {
+      "file": "steady-simd-4cpu-a1/final-unit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/final-unit.json",
+      "sha256": "ff902f21d9b68829d97130997067504b9688e7c9173071c8ed39cbd636b8bf32",
+      "bytes": 9573
+    },
+    {
+      "file": "steady-simd-4cpu-a1/writer-checkpoint-0004.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/writer-checkpoint-0004.json",
+      "sha256": "5e61f7bb9c9e795897a6dd4bc79eb7c681437363eff0b5abce3b8d833af8f0af",
+      "bytes": 5511
+    },
+    {
+      "file": "steady-simd-4cpu-a1/audit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/audit.json",
+      "sha256": "998c10d5bce52c498c453ed98d30de625f37959bedab839e702d67eb6c486b7f",
+      "bytes": 68995
+    },
+    {
+      "file": "steady-simd-4cpu-a1/mutations.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/mutations.jsonl",
+      "sha256": "640bf3ec28d9929f9fcbd5b54c59e3feec1daa7427a190ed70b0a36cda6b95ef",
+      "bytes": 47334
+    },
+    {
+      "file": "steady-simd-4cpu-a1/writer-checkpoint-0003.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/writer-checkpoint-0003.json",
+      "sha256": "0a0bc61d7df614241190cdd67fba929611cde0c39d63ddee08bd50526013c1aa",
+      "bytes": 5501
+    },
+    {
+      "file": "steady-simd-4cpu-a1/writer-checkpoint-0001.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/writer-checkpoint-0001.json",
+      "sha256": "704407a13de228642969ef10db2e853ebab2542f6e3670cbe2a05661099459c0",
+      "bytes": 5087
+    },
+    {
+      "file": "steady-simd-4cpu-a1/progress.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/progress.json",
+      "sha256": "a48de0e1f26cc877792a9cee7d0af204d49f2089748da80ef13ee7bd746f92fa",
+      "bytes": 457
+    },
+    {
+      "file": "steady-simd-4cpu-a1/offer.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/offer.json",
+      "sha256": "3ebcddb745ea93becd37248fa9a96d0fcb6f701acf7d762145b76f2b011cf609",
+      "bytes": 256
+    },
+    {
+      "file": "steady-simd-4cpu-a1/prepared-inputs.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/prepared-inputs.json",
+      "sha256": "89df896cbc186e8d48c685287a8fa14afc109fe1793c98d8d226913ec8036630",
+      "bytes": 7011
+    },
+    {
+      "file": "steady-simd-4cpu-a1/terminal-unit-cgroup.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/terminal-unit-cgroup.json",
+      "sha256": "c3d5628da0e217681871794a98443febc127868c427fff05a590218e6b0eb93d",
+      "bytes": 2762
+    },
+    {
+      "file": "steady-simd-4cpu-a1/queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/queries.jsonl",
+      "sha256": "4772346e0c6bbbfa93f897d7cb970345af31748d805958bc108b6d437440ea07",
+      "bytes": 3997949
+    },
+    {
+      "file": "steady-simd-4cpu-a1/reader-ready.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/reader-ready.json",
+      "sha256": "a84ba9efd1f8eb5289e4c90580d8548355536da6d8aaa0e02e42d3d970e73fc7",
+      "bytes": 395
+    },
+    {
+      "file": "steady-simd-4cpu-a1/batches.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/batches.jsonl",
+      "sha256": "019ec7dc904aa4c257ac445dea0e934387511c02d61b649760044ca2bf3f0a80",
+      "bytes": 7798732
+    },
+    {
+      "file": "steady-simd-4cpu-a1/launch.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/launch.json",
+      "sha256": "adfa2f4f28803e81e896cad9573f3f792c155090cf8e924eb0738db321b7cdd5",
+      "bytes": 13422
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-audit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-audit.json",
+      "sha256": "61c8a3004f89a249bc0ba97bdcfe791fef3b1c57c7b16b1e82b26a2a6db57c5c",
+      "bytes": 5636
+    },
+    {
+      "file": "steady-simd-4cpu-a1/initialization.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/initialization.json",
+      "sha256": "bb624329a71267c91d7d7287dfce52948e95e4dbd04a7a5e4d2ccb3e3147cfa6",
+      "bytes": 616
+    },
+    {
+      "file": "steady-simd-4cpu-a1/reader-report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/reader-report.json",
+      "sha256": "dff8ac0770b71994ff7db2da0cf86ba71f7bdbca582a7fda85ba8eb0a642fc30",
+      "bytes": 791
+    },
+    {
+      "file": "steady-simd-4cpu-a1/clock.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/clock.json",
+      "sha256": "1f52e708466b4e85850c3fef2ce342f2b85415f59477d826fddf0cbc9d1c6552",
+      "bytes": 233
+    },
+    {
+      "file": "steady-simd-4cpu-a1/exports.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/exports.jsonl",
+      "sha256": "8afdff25798f63ce9b95c20b9f4743d1c2f1ad2f6ac3fa2f6aaaa2fa918efd8a",
+      "bytes": 6905
+    },
+    {
+      "file": "steady-simd-4cpu-a1/reader-ack.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/reader-ack.json",
+      "sha256": "a9855be3c56d1906fbb20401bda59ff70cd7851936e37bcc33e13c8f0226b042",
+      "bytes": 454
+    },
+    {
+      "file": "steady-simd-4cpu-a1/effective-limits-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/effective-limits-before.json",
+      "sha256": "d71f0a2fcedc01d306db27805ce98f6e5d141dc8cc0e7bc79f532a094692e642",
+      "bytes": 424
+    },
+    {
+      "file": "steady-simd-4cpu-a1/reader-transitions.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/reader-transitions.jsonl",
+      "sha256": "9813d6fda31aec75bf35112274d7f978260a252e911e787d0de16cf1f557c67c",
+      "bytes": 13980
+    },
+    {
+      "file": "steady-simd-4cpu-a1/first-response-0003.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/first-response-0003.json",
+      "sha256": "897d4e3392d22aa0a883d474b0e25d69f34a7a930e79d94cd7d7a34b2f3eb55d",
+      "bytes": 398
+    },
+    {
+      "file": "steady-simd-4cpu-a1/warmup.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/warmup.jsonl",
+      "sha256": "346a61f21071ef0c73c48fac88f82c8a21afb76e6c453413e9a075ccdffb5557",
+      "bytes": 22626
+    },
+    {
+      "file": "steady-simd-4cpu-a1/launch-result.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/launch-result.json",
+      "sha256": "393ae2d408fbeab7b29e95e95d41e303821e08c6cc647efe0782d2e525fa6fec",
+      "bytes": 730
+    },
+    {
+      "file": "steady-simd-4cpu-a1/config.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/config.json",
+      "sha256": "46f9189a162a9042c0dc8ea95905321d5a56e90eed3ad19a39467490606ad2e2",
+      "bytes": 5189
+    },
+    {
+      "file": "steady-simd-4cpu-a1/source-identities-before.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/source-identities-before.json",
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2",
+      "bytes": 1892
+    },
+    {
+      "file": "steady-simd-4cpu-a1/report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/report.json",
+      "sha256": "99be261165bbfb3dfe4381b74f91497c72daa00429f57925738fdc07b2cafbf3",
+      "bytes": 5388
+    },
+    {
+      "file": "steady-simd-4cpu-a1/first-response-0002.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/first-response-0002.json",
+      "sha256": "f018ef066bebeb644c48b1435dad95e9321c23d9b8a9ba8bf9cf9ff06d9ae56b",
+      "bytes": 396
+    },
+    {
+      "file": "steady-simd-4cpu-a1/terminal-memory.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/terminal-memory.json",
+      "sha256": "6219511c349a4a06042a1dcda9b5bbcfac87d627f31f9f31caf8c36fc9d58d4f",
+      "bytes": 600
+    },
+    {
+      "file": "steady-simd-4cpu-a1/first-response-0001.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/first-response-0001.json",
+      "sha256": "3750855391465baf79df56fd6fe198f78d6cef052ce9fd73de766b8aaac64a4d",
+      "bytes": 381
+    },
+    {
+      "file": "steady-simd-4cpu-a1/CURRENT.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/CURRENT.json",
+      "sha256": "f75b9cfc2127d99e041ccb37ab12907045077449c99d79d69ac4dc14e3e14e2a",
+      "bytes": 399
+    },
+    {
+      "file": "steady-simd-4cpu-a1/source-identities-after.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/source-identities-after.json",
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2",
+      "bytes": 1892
+    },
+    {
+      "file": "steady-simd-4cpu-a1/writer-checkpoint-0005.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/writer-checkpoint-0005.json",
+      "sha256": "8b4fefbec3583659c6fc2cfc64d54a945a1841eec5a16fc4d036d9d7ee306b75",
+      "bytes": 5518
+    },
+    {
+      "file": "steady-simd-4cpu-a1/visible.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/visible.json",
+      "sha256": "3501db10e2704ef3e9dfc9adecdd087cdcc8b5bfd95f558ea47dd2c51dd2cdc5",
+      "bytes": 399
+    },
+    {
+      "file": "steady-simd-4cpu-a1/intents.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/intents.jsonl",
+      "sha256": "dca31cdd1205460af4a2aab4eb326f8e2cf5e4110676d5667fb1728329318f74",
+      "bytes": 6069
+    },
+    {
+      "file": "steady-simd-4cpu-a1/writer-checkpoint-0002.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/writer-checkpoint-0002.json",
+      "sha256": "0c754596a8679336a8b9cf7c981c16744b3a5bd644676239c180523d92b5f2d4",
+      "bytes": 5478
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/g0003-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0003-oracle.json",
+      "sha256": "3ba52052b57be222299c92d344378bf12f57983b90d9f47aa04f41240e21a8b8",
+      "bytes": 42201
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/progress.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/progress.json",
+      "sha256": "a571f1c4ba82a029c7323d231619a144c35b046a560f535e30ee50c3d105e5da",
+      "bytes": 119
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/g0001-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0001-oracle.json",
+      "sha256": "44d01938016017e684e6c52a91c53fa745e47c245785e4060e7abd4c8a560e00",
+      "bytes": 41024
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/audited-queries.jsonl",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/audited-queries.jsonl",
+      "sha256": "cf589f5d259c527ecd619f4484a45aba741a0ec7d632f30862204565c148ae6a",
+      "bytes": 850410
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/g0004-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0004-oracle.json",
+      "sha256": "40e9bc95dd0e3960a2259f1a8f48943b873da8541bdb35c2ac1a65df600daf90",
+      "bytes": 42764
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/journal-audit.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/journal-audit.json",
+      "sha256": "1ab7fe2b5aba09a4a32346946d47b0980f7eb8d62f76a8e7f553b098f2941072",
+      "bytes": 3359
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/g0005-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0005-oracle.json",
+      "sha256": "05465ab9d294a5ba79ae83aa40b08985832acd9661c4d47840fcfb1636f6dcac",
+      "bytes": 43330
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/g0002-oracle.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0002-oracle.json",
+      "sha256": "32ba0e4fb5bcb115216c1285a873c8fab40e3668cf1f8bebdc110a3156a85189",
+      "bytes": 41637
+    },
+    {
+      "file": "steady-simd-4cpu-a1/oracle-a1/report.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/report.json",
+      "sha256": "61c8a3004f89a249bc0ba97bdcfe791fef3b1c57c7b16b1e82b26a2a6db57c5c",
+      "bytes": 5636
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205313.969382Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205313.969382Z.json",
+      "sha256": "e865c7af1cf75fda578b806403a99b2f2587f902ab99aca6e6ffc38f562d5fbc",
+      "bytes": 9981
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203305.372314Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203305.372314Z.json",
+      "sha256": "ee1c2243b84b90447343d5c7c7e9d908296432013cf805845fd6728b8e5f4fd5",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203408.671626Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203408.671626Z.json",
+      "sha256": "a4e1978c02f4e08e824fd5b24b8d44f71f2c47dd160d8788ee030549c4c96953",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205035.167534Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205035.167534Z.json",
+      "sha256": "b0ce8c0adbe05a124c5c916b01cddaa69a2160dbf3d684c3324ac53bba322d3f",
+      "bytes": 9963
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203854.569907Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203854.569907Z.json",
+      "sha256": "114e051436d635b181ac68bfb7798ccd0c2df96b533db06e4851df1231b3e6d5",
+      "bytes": 9918
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203026.971950Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203026.971950Z.json",
+      "sha256": "028098bb986c83e614faec3a0f980979754188e569b23d9457db0dac73b07ee9",
+      "bytes": 8994
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204723.871830Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204723.871830Z.json",
+      "sha256": "57ec2b0628aa3fbbd0206d240be528e8fcecb650a3a70619a31bfb9428f6b9f3",
+      "bytes": 9962
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204237.571801Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204237.571801Z.json",
+      "sha256": "1c4ec4a9006ca2e8338e7364115f5ecbc619d7bda4b847097b6d91d1d97aa5fe",
+      "bytes": 9944
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204413.166825Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204413.166825Z.json",
+      "sha256": "a244b7632db519c9d7cd9350737e3efff05248dab1ad32d8826ce39035182924",
+      "bytes": 9943
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205728.272888Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205728.272888Z.json",
+      "sha256": "af7733a84fd6cbbe934e1419a9c7620d120bce2ae343c7c772b93faff2f9c2c1",
+      "bytes": 9984
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204859.571980Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204859.571980Z.json",
+      "sha256": "0d58428d68a585a08491795a29b74620b2f80d2a9c161944c1ac6f033c6ede93",
+      "bytes": 9963
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203058.968142Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203058.968142Z.json",
+      "sha256": "7683481467022048347881e09eb2dffba63f93d68e0ae9eac26d8dba3486adf3",
+      "bytes": 9046
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204444.969818Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204444.969818Z.json",
+      "sha256": "503c17b3d78d6c27db207475810e5b5a0d92ebd54be6beeeefa5b3343ec900cf",
+      "bytes": 9945
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203750.771356Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203750.771356Z.json",
+      "sha256": "09a0c5507ceafb623bad157b1cc8ab0805d1004682b334f8c539f92d751730cb",
+      "bytes": 9913
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203615.271753Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203615.271753Z.json",
+      "sha256": "515c3c44dd3b007bacccfbaf8284469ae29a7a235fcf1e12efc061e8ea6f51c8",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205449.272092Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205449.272092Z.json",
+      "sha256": "79513fd62441bad01f480db6f56d686c3c755fe2b47504bf4a1d2e8b5d5e2f7f",
+      "bytes": 9978
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204029.972498Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204029.972498Z.json",
+      "sha256": "d562ea011cd32a05ef93cf2e7b5a65c1d6250f5cc568e2ff1753e7110282d20f",
+      "bytes": 9923
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203440.367604Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203440.367604Z.json",
+      "sha256": "04c552f5eb9fc1159dde8ad45ec8c38849638f2885c5505f82275235b0fc7e6d",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205656.571912Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205656.571912Z.json",
+      "sha256": "0d1e9823527dbd41aa02caa1b5f93a9b0a00965ac5a49cc4df7b04a5a23ec54b",
+      "bytes": 9987
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204651.877578Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204651.877578Z.json",
+      "sha256": "f588d9220c003bc5125c072c49a58f0aa59276bd3e38d6fb8ce05c4928f661f9",
+      "bytes": 9965
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203512.068875Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203512.068875Z.json",
+      "sha256": "59eb11d43a80df4bbcfb1a72f882d3fc1fdf1be025c46d71378decf27984616a",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203130.569679Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203130.569679Z.json",
+      "sha256": "9f7d9222cc6be93a9161362e853dc3c9c6a14fe7752556a3cbfe0bf65e078724",
+      "bytes": 9046
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205106.970842Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205106.970842Z.json",
+      "sha256": "301bea8b4eb49916b96196933b362be1a2f8557a03b5e0ccfc61fed2c9818f65",
+      "bytes": 9963
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204205.675669Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204205.675669Z.json",
+      "sha256": "858a4f98147581214c05b862adddec8e05240a89fe21596cf851ec60fb5ac4f9",
+      "bytes": 9943
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203647.071270Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203647.071270Z.json",
+      "sha256": "3cadd9575fcdc5e32f417d435fcb0ff1ed0f7473b83726c8eb089893fe943865",
+      "bytes": 9359
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203233.770169Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203233.770169Z.json",
+      "sha256": "c97548531a270d39b0e5d31ec1150f59402be541ac2829b949277f5367e2edcb",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203202.171660Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203202.171660Z.json",
+      "sha256": "638be75968f2cbf049160b855e010a435564cab8c84824549749b6cfa1a6aacb",
+      "bytes": 9046
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205552.871633Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205552.871633Z.json",
+      "sha256": "830670a4fcdf294484cf685af2651c2baae8a563d1007b8f42551fc3c1192648",
+      "bytes": 9979
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205138.670160Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205138.670160Z.json",
+      "sha256": "1a73048dab9d2ecd46171819d6a4606ec22693ec5cd6e07af426b21d910532f8",
+      "bytes": 9963
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204309.471408Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204309.471408Z.json",
+      "sha256": "ebf9136947b3029630d72829196b7d22a0c9bdda18e70d518158a4f4e2c90044",
+      "bytes": 9943
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203926.373621Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203926.373621Z.json",
+      "sha256": "6ce2e25fce7c3e2c4a250b2f710869fbe396381e091cefa85dd97e1c1d2701ca",
+      "bytes": 9918
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204133.771601Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204133.771601Z.json",
+      "sha256": "61bcfd463fda92503045b161bd4f23ebc76003709f34c100a5ad7d9520cb2b23",
+      "bytes": 9932
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203718.871921Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203718.871921Z.json",
+      "sha256": "e55b2145b14c881879d6fbfb06b047ce16340125b21eddd2fad68959e419cc2a",
+      "bytes": 9903
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204341.269368Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204341.269368Z.json",
+      "sha256": "892117a8d82c5e2e04dfc2aea057816e18576c2e28c3c930640a98810041ad18",
+      "bytes": 9943
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203337.067609Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203337.067609Z.json",
+      "sha256": "d31afe18ee964b34d826b21cb8bc6e538d5aa1797ec001b551c01fd74afcdaf9",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203822.568905Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203822.568905Z.json",
+      "sha256": "959ea628668eaeb9b337c31a90d3c6cd8d5a8c31ccbbdf36304663dfaeee0659",
+      "bytes": 9915
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204755.866052Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204755.866052Z.json",
+      "sha256": "166366233338726abcb577332cb868e034dd2c08c0d6f210f94d4d900a4cba07",
+      "bytes": 9961
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205800.068772Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205800.068772Z.json",
+      "sha256": "91af0a00cd2b3f2335bc633f3a7e59168ca3cfe075640501a8cf0b88ac92cf34",
+      "bytes": 9985
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204827.771183Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204827.771183Z.json",
+      "sha256": "fd6b19e31fac01fab9380baf8b057d5e589c3b3027356ddf1b2ad272815dd799",
+      "bytes": 9962
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203958.170255Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203958.170255Z.json",
+      "sha256": "84b1cd91bb20e487d8483e4a601e032aa33cbd90fbea5157d732bbf9d21893fa",
+      "bytes": 9920
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204101.964428Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204101.964428Z.json",
+      "sha256": "157e83c8c0503be393e197e35903b9b6fcf1ff78775978efc07d294c85241302",
+      "bytes": 9923
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204548.569681Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204548.569681Z.json",
+      "sha256": "5294161df07fc273cc570bd945d7fc2e34853eccec57a0a4985c7e6115f33f52",
+      "bytes": 9945
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205521.072579Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205521.072579Z.json",
+      "sha256": "7e8702db5a2c2c471035f5984380ea20a74faf7c59ffbc8670c826a7135d66b9",
+      "bytes": 9979
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205003.365332Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205003.365332Z.json",
+      "sha256": "84118533413e0b75e123cab45271d81f4133910837f39f5fc5c4aa18be03ae8b",
+      "bytes": 9963
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205624.673531Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205624.673531Z.json",
+      "sha256": "d8ce285804a85463caf8b56996e776cd08b146aa8515dd6d585d4164d66dbfb2",
+      "bytes": 9979
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205210.472650Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205210.472650Z.json",
+      "sha256": "8b6c2b4837055d7193999c692688e1d8ccb554d03c06e7d7d8417ce173052f39",
+      "bytes": 9972
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205242.171362Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205242.171362Z.json",
+      "sha256": "6cad65c7dbc808fcc8977dba55268f252542229341c0bf20220840995d27ff36",
+      "bytes": 9975
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T203543.671858Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T203543.671858Z.json",
+      "sha256": "5c909f22d6ab75f2540690e8779d40e1dcf38a2f8ce0f61477cb8da964fd1691",
+      "bytes": 9049
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205903.465711Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205903.465711Z.json",
+      "sha256": "17a14a7db888868e37fac628ef9f1694c5ce44ff54cf2debd46ee69853e03df8",
+      "bytes": 9981
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204620.365015Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204620.365015Z.json",
+      "sha256": "67e86f8262b4acd84a8a1b5a319a108303775c249d1f4fb4562ecd543d2e8881",
+      "bytes": 9945
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205417.572141Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205417.572141Z.json",
+      "sha256": "20ebdd787b7bae12f8fab95c6d8c2474fddbbb108890ec2732da7f9466034277",
+      "bytes": 9978
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204516.771274Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204516.771274Z.json",
+      "sha256": "cd9a59de1955d879f5162bc79ed4e941c4938d0600678c7e44057e694dfe1b61",
+      "bytes": 9945
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205345.767354Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205345.767354Z.json",
+      "sha256": "0bdffde079ce71fe915f22f5b076b52436f0852cc8d8eb7831afd2fdaa575958",
+      "bytes": 9978
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T205831.765789Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T205831.765789Z.json",
+      "sha256": "48e1561a7747b7b3ade9aa0b33d5d7a2c5718a658f877eaa72633dcd2ca4ad56",
+      "bytes": 9981
+    },
+    {
+      "file": "steady-simd-4cpu-a1/observations/20261206T204931.471429Z.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/runs/steady-simd-4cpu-a1/observations/20261206T204931.471429Z.json",
+      "sha256": "280d94a9623173d4698a28c1a56b88cd391eb549f122675e38bc1dd779c42cb6",
+      "bytes": 9964
+    },
+    {
+      "file": "steady-4cpu-a1-protocol.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/work/campaign/steady-4cpu-a1-protocol.json",
+      "sha256": "8290f282d90373e85a260abd69e6f1a6c0b9992a511780c617a94141afa25dd6",
+      "bytes": 1937
+    },
+    {
+      "file": "steady-4cpu-recovery-state-20261210.json",
+      "source": "work/production-scale-20261206/scaleway/evidence-steady-4cpu-a1-20261210/steady-4cpu-recovery-state-20261210.json",
+      "sha256": "d1bbcbee2a32a1af50a38104b90ab4e4838e7b985eb1639a4de0fb72185be357",
+      "bytes": 525
+    },
+    {
+      "file": "steady-4cpu-independent-recovery-audit-20261210.json",
+      "source": "work/production-scale-20261206/scaleway/steady-4cpu-independent-recovery-audit-20261210.json",
+      "sha256": "8ed72252925a8b66fb5e2226025d20f700d7b1ac3fe42a9d76d8a4a969fc62a7",
+      "bytes": 6642
+    }
+  ]
+}

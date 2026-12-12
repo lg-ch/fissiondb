@@ -28,13 +28,15 @@ collections without opening the native journal or populating their routing RAM.
 
 ## Controls
 
-* Create an empty mapped collection in 1..1024 dimensions with typed metadata.
+* Create an empty Fission live index or mapped Collection in 1..1024 dimensions,
+  with an explicit engine choice and typed metadata.
 * Register or discover existing current-format collection directories.
 * Load and unload the native engine, with background job states and errors.
 * Rename a catalog label; this does not rename its files.
 * Insert, replace or delete mapped documents and publish accepted mutations.
 * Inspect legacy anchor histograms and paginated cell details when available.
-* Insert 1..256 vectors, flush fissions or pack a legacy anchor overlay.
+* Insert 1..256 vectors, replace an existing vector and its metadata, delete an
+  ID, flush fissions or pack a Fission live anchor overlay.
 * Remove an unloaded collection from the catalog while retaining its files.
 * Search mapped collections with vectors, BM25 or hybrid queries and typed
   filters. Probe and rerank controls apply to the legacy anchor runtime.
@@ -90,8 +92,10 @@ counter, which also includes updates. Deleted IDs remain in this unloaded count.
 Cell descriptors and vector-row counts can come from different moments while an
 external process is writing; load the index for synchronized live measurements.
 
-**Search timing** displays engine time and wall time; legacy searches include
-construction of a temporary query context, while mapped searches reuse sessions.
+**Search timing** displays engine time and wall time. Single-index legacy
+playground searches include temporary context setup. Vector workspace/pattern
+searches reuse bounded native contexts and report queue/setup/native time
+separately; mapped searches reuse their collection sessions.
 It excludes document-vector lookup and HTTP
 transport. The available OS/device cache is used; this interactive display is not
 a cold-cache benchmark. Direct IO and code-read counters are shown. Highly
@@ -208,7 +212,9 @@ with at most 200 retained field names and eight visible metadata columns.
 ## Mapped collections and index patterns
 
 The console now ships with the mapped `Collection` runtime as well as the
-legacy `AnchorIndex` reader. Creation with a mapping uses `Collection.create`;
+live `AnchorIndex` runtime. API creation with a mapping and no engine option
+continues to use `Collection.create`; `engine:"anchor"` explicitly selects Fission
+live with persisted ordered metadata. The creation dialog defaults to Fission live;
 loading recognizes `collection.json` without opening it just to list indexes.
 The overview shows the mapping, pending mutations and accepted/published
 watermarks. Upsert and delete return durable receipts; **Publish changes**
@@ -225,15 +231,23 @@ SQLite containers include text, metadata and live vector payloads; their bytes
 are not falsely attributed to residual files or to independent RAM per index.
 
 `POST /api/search` accepts `pattern`, `mode`, `vector`/`text`, `where` and
-`top_k`. The default catalog permits two simultaneous searches globally and
-visits selected indexes sequentially within each search, bounding native
-contexts rather than creating a thread per index. At most 64 indexes may be
-selected. Each result includes `index`, `index_id`, document `id` and score.
+`top_k`. The default catalog admits two searches globally. Native pattern
+search uses one shared worker and reuses a bounded pool of contexts across
+requests. `--search-workers` (1..16), `--search-contexts` (1..256) and
+`--max-searches` (1..16) configure explicit ceilings. Actual context capacity is
+`min(search_contexts, loaded_native_indexes * search_workers)`. Each native
+context uses one CPU thread. These are counts, not a process/page-cache RAM cap;
+use a cgroup for a total memory cap. At most 64 native indexes may be loaded in
+the group, and at most 64 indexes may be selected. Each result includes `index`, `index_id`, document `id` and score.
 Same-model vector results merge by exact reranked score. Unknown embedding
 contracts, incompatible mappings, duplicate selected names and unavailable
-indexes fail explicitly. Requests that overlap on one index are serialized by
-its console lifecycle lock; this is an administration console, not a claim of
-maximum service QPS.
+indexes fail explicitly. Unload/flush/pack drains the native group before
+maintenance and a subsequent search recreates it. Native per-index read/write
+locks protect live mutations; there is no atomic snapshot across indexes. The
+mapped Collection branch retains its existing lifecycle guards. These controls
+do not establish maximum service QPS. Short ANN windows fail closed when
+exhaustion cannot be proven; an old native library without `anchor_query_snapshot`
+must be rebuilt from the current source for short/empty pattern results.
 
 `POST /api/query` accepts the small query language and parameters:
 
@@ -252,12 +266,56 @@ tokenization or an older native library fails explicitly rather than falling
 back to incomparable local scores. Per-index snapshots remain consistent through
 publication, but do not provide an atomic transaction spanning all collections.
 
-Browser editors send raw `parameters_json`, `document_json`, `where_json` or
+Browser editors send raw `parameters_json`, `document_json`, `metadata_json`, `where_json` or
 `vector_json` strings for server-side JSON parsing. This avoids rounding int64
 values through JavaScript `Number`. Responses render integers outside the safe
 JavaScript integer range as exact decimal strings. This is a display convention,
 not a change to the API's numeric types. Typed metadata is normalized, including
 UTC-microsecond timestamps; it is not a byte-for-byte original document export.
+
+## Vector workspace
+
+The **Vecteurs** view separates a single write/inspection target from the search
+pattern. It accepts a pasted query vector, top K, category equality and ISO-8601
+date bounds (inclusive start, exclusive end), plus exact raw JSON filters. Both
+category/date field names are editable. A typed timestamp must have been declared
+when the Fission live index was created. Pattern budgets apply only to native
+Fission indexes; incompatible models/dimensions or mixed engines are rejected.
+Every hit retains its source index and ID, and **Open** loads the full vector and
+metadata into the editor.
+
+Fission live inserts allocate IDs. Updates require an existing non-deleted ID
+and replace the vector and **all** metadata. Delete requires typing the ID again
+in the browser and shows the exact target index. Native insert retries retain
+an idempotency key while the draft is unchanged; pending writes cannot be
+submitted again after navigating away and returning. Drafts are memory-only;
+reloading the page loses them. Unknown outcomes after a page reload must be
+resolved by checking the target before submitting a fresh insertion.
+
+Mapped Collection writes use explicit IDs and operation IDs, and display
+**accepted / publication required** rather than immediate visibility. The
+publish button starts a background publication job; its completion is visible in
+the catalog. The UI does not wire the delayed immutable-generation replica
+prototype into the mutable console and makes no 458 ms / billion-vector claim.
+
+Additional native endpoints:
+
+* `POST /api/create`: `engine:"anchor"`, dimension/model mapping and scalar fields;
+  text fields require `engine:"collection"`.
+* `POST /api/indexes/:id/update`: `doc_id`, `vector` (or `vector_json`), complete
+  `document` (or `document_json`).
+* `POST /api/indexes/:id/delete`: `doc_id`; repeating deletion of the same allocated
+  native ID is harmless. It does not remove index files.
+* `POST /api/indexes/:id/insert`: supports `metadata_json` and an
+  `idempotency_keys` array alongside existing `vectors` / `metadata` inputs.
+* `GET /api/indexes/:id/documents/:doc?vector=full`: returns up to 1024 vector
+  components plus a `document_json` string for lossless int64 editing. Timestamps
+  are canonical UTC microseconds. The full-document reconstruction is unavailable
+  for multiple text fields because the stored concatenation loses their boundaries;
+  the UI requires a complete replacement supplied by the operator.
+
+These operations use the existing authentication, origin, allowed-root and
+8 MiB request protections. Loopback remains the default bind.
 
 ## Physical deletion
 

@@ -1,0 +1,37 @@
+{
+  "time_ns": 1796589063578570987,
+  "scope": "Read-only independent review of completed ScalewayABBAa5 evidence",
+  "all_sources_identical_between_passes": true,
+  "cross_architecture": {
+    "returned_ids_order_identical": true,
+    "maximum_score_difference": 1.7881393432617188e-07,
+    "complete_combined_float_candidate_signatures_equal": 0,
+    "comparisons": 256,
+    "limitation": "Combined candidate hashes include float score bits; a mismatch does not identify candidate ID differences. No full candidate ID-only crossarchitecture claim."
+  },
+  "component_profile": {
+    "off": {
+      "mean_ms": {
+        "anchor_ms": 20.487019354477525,
+        "io_ms": 205.2207562122494,
+        "score_ms": 226.5346182268113,
+        "rerank_ms": 6.176991779357195
+      },
+      "mean_id_requests": 0,
+      "mean_code_requests": 0,
+      "mean_native_read_bytes": 1028734656
+    },
+    "on": {
+      "mean_ms": {
+        "anchor_ms": 20.459242881275713,
+        "io_ms": 531.9983979826793,
+        "score_ms": 244.2617401778698,
+        "rerank_ms": 6.344189219176769
+      },
+      "mean_id_requests": 10672.171875,
+      "mean_code_requests": 45100.328125,
+      "mean_native_read_bytes": 344090432
+    }
+  },
+  "source_report_sha256": "06a7a3f81ba0fbee0639a3ad6d20cf2a3c82b5baa2189ceffdd9ef45f390efab"
+}

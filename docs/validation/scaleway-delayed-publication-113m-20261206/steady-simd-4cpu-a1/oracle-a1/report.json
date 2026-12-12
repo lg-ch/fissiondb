@@ -1,0 +1,124 @@
+{
+  "all_raw_ids_scores_validated": true,
+  "all_snapshot_cardinalities_exact": true,
+  "audited_queries_path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/audited-queries.jsonl",
+  "audited_queries_sha256": "cf589f5d259c527ecd619f4484a45aba741a0ec7d632f30862204565c148ae6a",
+  "auditor_sha256": "5f0046b845dcee11bfac9e601e335d868df0a75fa81def659b15bd7fa273d2eb",
+  "exactness": "AllfuturechangedIDs excluded from unchanged aggregate and reinserted in their generation-current state, including original frozen state before its mutation. Every live vector scored. Frozen exacttop100 retains>=88 unaffected entries, sufficient for top10. Tie policy score descending then ID ascending.",
+  "finaljournal_sha256": "2d1c9916623da1cab206cbd93cd9faf013ef68225056fa6d91f434e3ae618868",
+  "generations_coverage": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "input_hashes": {
+    "/home/ubuntu/fission-production-20261206/payload-a1/inputs/cases.json": "adc08de1bab9dfb587e55b576ae7993c0d6c2badd53557f93b6ad859d5258729",
+    "/home/ubuntu/fission-production-20261206/payload-a1/inputs/native-truth.npz": "2b83383db50a9d1c58121cdcb70b50cbd6911301802d5fd8a30c7ed4c062986d",
+    "/home/ubuntu/fission-production-20261206/payload-a1/native/normalizer.so": "95dbf228497c54786684fe7e4c0ca3b2cd5b810b20fd8b2d365e76f7916a729a",
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/batches.jsonl": "019ec7dc904aa4c257ac445dea0e934387511c02d61b649760044ca2bf3f0a80",
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/config.json": "46f9189a162a9042c0dc8ea95905321d5a56e90eed3ad19a39467490606ad2e2",
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/mutations.jsonl": "640bf3ec28d9929f9fcbd5b54c59e3feec1daa7427a190ed70b0a36cda6b95ef"
+  },
+  "journal_audit_path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/journal-audit.json",
+  "journal_audit_sha256": "1ab7fe2b5aba09a4a32346946d47b0980f7eb8d62f76a8e7f553b098f2941072",
+  "latency_ms_offered_to_final_visibility": {
+    "count": 2248,
+    "max": 1200.7865420309827,
+    "median": 561.1008544801734,
+    "p95": 728.604968986474
+  },
+  "maximum_returned_score_error": 2.729367505338587e-07,
+  "memory": {
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 4227,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 110944256
+  },
+  "oracle_files": {
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0001-oracle.json": "44d01938016017e684e6c52a91c53fa745e47c245785e4060e7abd4c8a560e00",
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0002-oracle.json": "32ba0e4fb5bcb115216c1285a873c8fab40e3668cf1f8bebdc110a3156a85189",
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0003-oracle.json": "3ba52052b57be222299c92d344378bf12f57983b90d9f47aa04f41240e21a8b8",
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0004-oracle.json": "40e9bc95dd0e3960a2259f1a8f48943b873da8541bdb35c2ac1a65df600daf90",
+    "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/steady-simd-4cpu-a1/oracle-a1/g0005-oracle.json": "05465ab9d294a5ba79ae83aa40b08985832acd9661c4d47840fcfb1636f6dcac"
+  },
+  "per_generation": {
+    "1": {
+      "count": 113520750,
+      "latency_ms": {
+        "count": 659,
+        "max": 984.9048549076542,
+        "median": 484.12231693509966,
+        "p95": 556.8008580012247
+      },
+      "queries": 659,
+      "recall10": 0.9892261001517451
+    },
+    "2": {
+      "count": 113820782,
+      "latency_ms": {
+        "count": 610,
+        "max": 1006.4908999484032,
+        "median": 528.3232184592634,
+        "p95": 614.7471229778603
+      },
+      "queries": 610,
+      "recall10": 0.9890163934426229
+    },
+    "3": {
+      "count": 114120814,
+      "latency_ms": {
+        "count": 504,
+        "max": 1200.7865420309827,
+        "median": 621.6959469602443,
+        "p95": 759.2589659616351
+      },
+      "queries": 504,
+      "recall10": 0.9892857142857143
+    },
+    "4": {
+      "count": 114420846,
+      "latency_ms": {
+        "count": 475,
+        "max": 1129.2376180645078,
+        "median": 654.9667010549456,
+        "p95": 811.767878010869
+      },
+      "queries": 475,
+      "recall10": 0.9888421052631579
+    },
+    "5": {
+      "count": 114720878,
+      "latency_ms": {
+        "count": 64,
+        "max": 909.6897119889036,
+        "median": 794.4847249309532,
+        "p95": 884.0228599729016
+      },
+      "queries": 64,
+      "recall10": 0.9890625
+    }
+  },
+  "query_count": 2312,
+  "query_count_offered_to_final_visibility": 2248,
+  "raw_queries_sha256": "4772346e0c6bbbfa93f897d7cb970345af31748d805958bc108b6d437440ea07",
+  "rawqueries_sha256": "4772346e0c6bbbfa93f897d7cb970345af31748d805958bc108b6d437440ea07",
+  "recall10_all": 0.9891003460207612,
+  "recall10_equal_query_offered_to_final_visibility": 0.9890625,
+  "recall10_offered_to_final_visibility": 0.9891014234875445,
+  "scope": "Every journal record plus exact64-query oracle at every published generation",
+  "seconds": 248.1440261960961,
+  "status": "pass",
+  "total_query_count": 2312,
+  "utc": "2026-12-06T21:03:23.353140+00:00"
+}

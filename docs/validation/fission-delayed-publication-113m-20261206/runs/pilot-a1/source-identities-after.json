@@ -1,0 +1,74 @@
+[
+  {
+    "bytes": 232490496008,
+    "ctime_ns": 1789344445675668233,
+    "device": 66306,
+    "inode": 195333294,
+    "mtime_ns": 1789344445675668233,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin"
+  },
+  {
+    "bytes": 942435264,
+    "ctime_ns": 1796504097940769674,
+    "device": 66306,
+    "inode": 19535417,
+    "mtime_ns": 1796504097179763741,
+    "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin"
+  },
+  {
+    "bytes": 43,
+    "ctime_ns": 1789509414037921585,
+    "device": 66306,
+    "inode": 196870201,
+    "mtime_ns": 1789509414037921585,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt"
+  },
+  {
+    "bytes": 819200000,
+    "ctime_ns": 1789509413257085119,
+    "device": 66306,
+    "inode": 196870169,
+    "mtime_ns": 1789509413257085119,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin"
+  },
+  {
+    "bytes": 1600008,
+    "ctime_ns": 1789509414034964097,
+    "device": 66306,
+    "inode": 196870180,
+    "mtime_ns": 1789509414034964097,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin"
+  },
+  {
+    "bytes": 4096,
+    "ctime_ns": 1789509414037090389,
+    "device": 66306,
+    "inode": 196870193,
+    "mtime_ns": 1789509414037090389,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin"
+  },
+  {
+    "bytes": 29954363208,
+    "ctime_ns": 1789509413245014928,
+    "device": 66306,
+    "inode": 196870197,
+    "mtime_ns": 1789509413245014928,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin"
+  },
+  {
+    "bytes": 54,
+    "ctime_ns": 1794950857957715538,
+    "device": 66306,
+    "inode": 196870175,
+    "mtime_ns": 1789511367600019651,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.meta"
+  },
+  {
+    "bytes": 16338743568,
+    "ctime_ns": 1794950857957715538,
+    "device": 66306,
+    "inode": 196870207,
+    "mtime_ns": 1789511367583019634,
+    "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin"
+  }
+]

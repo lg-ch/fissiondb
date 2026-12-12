@@ -1,0 +1,18 @@
+{
+  "unit": "fission-frozen113m-isolated-write-initialize-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "63c67744579647d7af6acbf4e5726304"
+  },
+  "terminal_memory_peak_not_used": "use in-process memory.peak recorded in phase report"
+}

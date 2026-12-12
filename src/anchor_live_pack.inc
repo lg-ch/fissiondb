@@ -28,6 +28,9 @@ uint64_t anchor_live_unpacked_bytes(AnchorLive* l) {
     uint64_t n=l->end-(cutoff?cutoff:sizeof(LiveHeader));anchor_live_read_unlock(l);return n;
 }
 int anchor_live_pack(AnchorLive* l,AnchorLiveEncode encode,void* user) {
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l&&l->generation_readonly)return -1;
+#endif
     if(!l||!encode||l->dim>1024||pthread_mutex_trylock(&l->pack_lock))return -1;
     int rc=-1,source=-1,fd=-1;uint64_t *heads=NULL,*offsets=NULL;LiveRecord* r=NULL;
     PackHeader h={PACK_MAGIC,1,0,0,0,0,0,0};struct stat st;

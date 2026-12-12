@@ -1,0 +1,20 @@
+{
+  "observed_ns": 1796935931988937564,
+  "unit": {
+    "MainPID": "3642008",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-deep1b-measure1b-20261210-a1.service",
+    "SubState": "running",
+    "InvocationID": "2060f969bdeb454ea532c4b5dfa7c1fe"
+  },
+  "cgroup": {
+    "memory.max": "3999997952",
+    "memory.peak": "3999997952",
+    "memory.current": "3909894144",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 1128\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.max": "100000 100000",
+    "cgroup.procs": "3642008"
+  },
+  "pid_status": "Name:\tpython3\nUmask:\t0002\nState:\tR (running)\nTgid:\t3642008\nNgid:\t0\nPid:\t3642008\nPPid:\t10425\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t256\nGroups:\t4 27 29 30 46 100 122 1000 \nNStgid:\t3642008\nNSpid:\t3642008\nNSpgid:\t3642008\nNSsid:\t3642008\nKthread:\t0\nVmPeak:\t 1130176 kB\nVmSize:\t  670836 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  729932 kB\nVmRSS:\t  558548 kB\nRssAnon:\t  538528 kB\nRssFile:\t   20020 kB\nRssShmem:\t       0 kB\nVmData:\t  607536 kB\nVmStk:\t     132 kB\nVmExe:\t    6200 kB\nVmLib:\t   33844 kB\nVmPTE:\t    1196 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/511830\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t00020\nCpus_allowed_list:\t5\nMems_allowed:\t00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t18304\nnonvoluntary_ctxt_switches:\t2855\n"
+}

@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "phase": "write_only_diagnostic",
+  "run": "isolated-write",
+  "mode": "graph",
+  "scope": "Separate optional no-reader diagnostic; cannot establish concurrent throughput, query latency or recall",
+  "frozen_base_count": 113520750,
+  "inserted": 65536,
+  "batch_size": 256,
+  "pacing": "none",
+  "vector_source": "existing base rows [0,65536), each inserted under a new ID",
+  "opening_seconds": 1.1286830629978795,
+  "routing_preparation": {
+    "wall_seconds": 189.57523516500078,
+    "profile": {
+      "ef": 128,
+      "degree": 32,
+      "build_ef": 192
+    },
+    "stats": {
+      "calls": 0,
+      "rows": 0,
+      "normalization_ns": 0,
+      "route_ns": 0,
+      "append_ns": 0,
+      "graph_rows": 0,
+      "scan_rows": 0,
+      "graph_dots": 0,
+      "owned_bytes": 37141632,
+      "build_ns": 189575221948,
+      "build_calls": 1,
+      "route_lock_wait_ns": 0
+    }
+  },
+  "routing_ingestion_delta": {
+    "calls": 256,
+    "rows": 65536,
+    "normalization_ns": 156411302,
+    "route_ns": 22549938655,
+    "append_ns": 3601883794,
+    "graph_rows": 65536,
+    "scan_rows": 0,
+    "graph_dots": 177368493,
+    "build_ns": 0,
+    "build_calls": 0,
+    "route_lock_wait_ns": 2169392
+  },
+  "routing_final": {
+    "calls": 256,
+    "rows": 65536,
+    "normalization_ns": 156411302,
+    "route_ns": 22549938655,
+    "append_ns": 3601883794,
+    "graph_rows": 65536,
+    "scan_rows": 0,
+    "graph_dots": 177368493,
+    "owned_bytes": 37141632,
+    "build_ns": 189575221948,
+    "build_calls": 1,
+    "route_lock_wait_ns": 2169392
+  },
+  "producer_times": {
+    "started": 70672.986006138,
+    "last_ack": 70702.545717467,
+    "finished": 70702.548728946,
+    "drain_started": 70702.548729218,
+    "drain_finished": 70702.561147409
+  },
+  "ingestion_seconds": 29.56272280799749,
+  "vectors_per_second": 2216.8458712561755,
+  "ingestion_including_immediate_split_drain_seconds": 29.57514127099421,
+  "vectors_per_second_including_split_drain": 2215.915028080504,
+  "drain_seconds": 0.012418190992320888,
+  "batch_ack": {
+    "count": 256,
+    "median_ms": 118.22036650119117,
+    "p95_ms": 136.40209099685308,
+    "max_ms": 151.1007619992597
+  },
+  "final_stats": {
+    "allocated_count": 113586286,
+    "deleted_count": 0,
+    "maintenance_bytes": 0,
+    "journal_bytes": 323811832,
+    "idempotency_records": 65536,
+    "active_count": 113586286,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 91,
+      "splits": 89,
+      "rewritten": 185268,
+      "records": 65536,
+      "largest_cell": 2041,
+      "owned_bytes": 150792,
+      "arena_bytes": 62361600,
+      "max_cells": 300000,
+      "split_total_ms": 1422.5317150205374,
+      "split_max_ms": 20.95456200838089,
+      "last_split_ms": 15.567752003669739,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 11811644,
+      "publishes": 89,
+      "publish_total_ms": 0.09179198741912842,
+      "publish_max_ms": 0.010112002491950989,
+      "last_publish_ms": 0.00025600194931030273,
+      "center_dim": 1024,
+      "center_bytes": 93184,
+      "center_allocated_bytes": 131072
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 11011536,
+      "required_records": 131072
+    }
+  },
+  "memory": {
+    "rss_peak_bytes": 365105152,
+    "memory.max": 1999998976,
+    "memory.peak": 1986367488,
+    "memory.current": 1721155584,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "search_queries": 0,
+  "concurrent_search": false,
+  "recall_measured": false,
+  "query_latency_measured": false,
+  "journal_integrity": "pending separate full journal audit",
+  "cache_regime": "same source eviction requests before service; no query warmup because no reader"
+}

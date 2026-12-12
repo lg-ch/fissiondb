@@ -1,0 +1,17 @@
+{
+  "unit": "fission-delayed113m-pilot-a1-oracle-20261206-a1.service",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 17:53:30 CET",
+    "ExecMainExitTimestamp": "Sun 2026-12-06 17:53:57 CET",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryPeak": "[not set]",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "SubState": "exited",
+    "InvocationID": "fe582791687a4d0888f6eca3b1c1bb27"
+  },
+  "outside_measurements": true
+}

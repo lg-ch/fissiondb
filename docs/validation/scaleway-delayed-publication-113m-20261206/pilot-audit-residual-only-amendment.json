@@ -1,0 +1,177 @@
+{
+  "time_ns": 1796586322087103707,
+  "reason": "Original auditor expected blocks.bin; native residual-only view explicitly omits it. Version2 verifies the exact eight input paths and absence of blocks.bin. No measured file changed.",
+  "old_audit_sha256": "5a278ac3aca0db5d2eac90ec8d65d209995597a8bbc5d74ae4567f20b4da212b",
+  "new_audit_sha256": "87e97d4816de363e1a737175b9a5ecc0a0cd2e576b8072e7483675740a8d08ee",
+  "old_auditor_sha256": "e35f016dd6d12574b06bead1d3feea698d95ad9e2c016270bdeef4629ed0ace1",
+  "new_auditor_sha256": "97772cbedafba5929631b5e5955eb0c7d247b4e0a8ae236ac88dfbd73687da3a",
+  "oracle_reused_without_reexecution": true,
+  "status": "pass",
+  "summary": {
+    "writer_checkpoint_intervals": [
+      {
+        "generation": 1,
+        "seconds": 0.007834366,
+        "inside_offered_clock": false
+      },
+      {
+        "generation": 2,
+        "seconds": 0.045909161,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 3,
+        "seconds": 0.034359057,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 4,
+        "seconds": 0.040266808,
+        "inside_offered_clock": true
+      },
+      {
+        "generation": 5,
+        "seconds": 0.041438475,
+        "inside_offered_clock": true
+      }
+    ],
+    "writer_checkpoint_seconds_inside_offered_clock": 0.161973501,
+    "offered_vectors_per_second": 1000,
+    "offered_insertions": 262144,
+    "acknowledged_insertions": 262144,
+    "published_insertions": 262144,
+    "elapsed_to_final_first_response_seconds": 352.158396735,
+    "vectors_per_second_including_final_publication_drain": 744.3923030955413,
+    "served_query_latency_ms": {
+      "count": 657,
+      "median": 513.2717379601672,
+      "p95": 629.4079259969294,
+      "max": 1172.3978950176388
+    },
+    "outer_query_call_envelope_ms": {
+      "count": 657,
+      "median": 513.389778,
+      "p95": 629.491236,
+      "max": 1172.516174
+    },
+    "query_calls": 721,
+    "query_calls_during_offered_to_final_visible": 657,
+    "per_generation_query_calls": {
+      "1": 169,
+      "2": 173,
+      "3": 176,
+      "4": 139,
+      "5": 64
+    },
+    "inter_response_gap_ms": {
+      "count": 720,
+      "median": 522.0662110000001,
+      "p95": 671.33878,
+      "max": 1172.801863
+    },
+    "first_visibility_from_arrival_seconds": {
+      "count": 262144,
+      "median": 91.7969497165,
+      "p95": 142.442396735,
+      "max": 155.549396735
+    },
+    "first_visibility_from_ack_seconds": {
+      "count": 262144,
+      "median": 53.523208445,
+      "p95": 90.273927428,
+      "max": 105.323423945
+    },
+    "mutation_first_visibility_from_ack_seconds": {
+      "count": 32,
+      "median": 16.246236339,
+      "p95": 21.876358374,
+      "max": 21.927146871
+    },
+    "per_cycle_ack_lateness": [
+      {
+        "cycle": 1,
+        "insertions": 65536,
+        "ack_ns": 694947928103296,
+        "scheduled_last_arrival_ns": 694932944483103,
+        "lateness_seconds": 14.983620193
+      },
+      {
+        "cycle": 2,
+        "insertions": 131072,
+        "ack_ns": 695031613869471,
+        "scheduled_last_arrival_ns": 694998480483103,
+        "lateness_seconds": 33.133386368
+      },
+      {
+        "cycle": 3,
+        "insertions": 196608,
+        "ack_ns": 695117642743542,
+        "scheduled_last_arrival_ns": 695064016483103,
+        "lateness_seconds": 53.626260439
+      },
+      {
+        "cycle": 4,
+        "insertions": 262144,
+        "ack_ns": 695197727846352,
+        "scheduled_last_arrival_ns": 695129552483103,
+        "lateness_seconds": 68.175363249
+      }
+    ],
+    "per_cycle_visible_throughput": [
+      {
+        "generation": 2,
+        "first_response_ns": 694954393196548,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 86.487605339,
+        "visible_vectors_per_second_between_publications": 757.7501971886339
+      },
+      {
+        "generation": 3,
+        "first_response_ns": 695042721376930,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 88.328180382,
+        "visible_vectors_per_second_between_publications": 741.960263605241
+      },
+      {
+        "generation": 4,
+        "first_response_ns": 695139617488709,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 96.896111779,
+        "visible_vectors_per_second_between_publications": 676.3532488225541
+      },
+      {
+        "generation": 5,
+        "first_response_ns": 695219566879838,
+        "newly_visible": 65536,
+        "seconds_since_previous_first_response": 79.949391129,
+        "visible_vectors_per_second_between_publications": 819.7185628875685
+      }
+    ],
+    "freshness_at_most900s": true,
+    "cycle_ack_catchup_within2s": false,
+    "p95_strict_under400ms": false,
+    "interpretation": "Paced input and finite publication trial; no peak>1000/s, long-term bounded backlog, network replica or1B claim.",
+    "shared_cgroup_process_ids": [
+      1218608,
+      1219451
+    ],
+    "oracle_evidence": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/pilot-a1/oracle-audit.json",
+    "recall10_all": 0.9891816920943135,
+    "recall10_offered_to_final_visibility": 0.9891933028919331,
+    "recall10_equal_query_offered_to_final_visibility": 0.9890625,
+    "exact_oracle_query_count": 721,
+    "exact_oracle_per_generation": {
+      "1": 0.9899408284023669,
+      "2": 0.9890173410404625,
+      "3": 0.9886363636363636,
+      "4": 0.9892086330935251,
+      "5": 0.9890625
+    },
+    "numeric_boundary_ambiguous_query_count": 0,
+    "maximum_returned_score_error": 2.2261596333006395e-07,
+    "terminal_memory_events_available": true,
+    "post_close_memory_events_available": true,
+    "memory_peak_all_captured_phases_bytes": 3999997952,
+    "rss_peak_any_process_bytes": 813158400
+  }
+}

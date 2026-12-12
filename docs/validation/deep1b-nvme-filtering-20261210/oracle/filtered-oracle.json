@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "documents": 1000000000,
+  "queries": 128,
+  "precision": "float64",
+  "metric": "cosine of served FP16 rows",
+  "filtered": true,
+  "algorithm": "filtered-bucket-fp64-v1",
+  "top_k": 10,
+  "elapsed_seconds": 1904.5624172069947,
+  "scored_pairs": 12234121955,
+  "dense_pairs": 128000000000,
+  "scored_pair_fraction": 0.0955790777734375,
+  "rescored_candidates": 911572673,
+  "buckets": 211,
+  "roundoff_guard": 9.237055564881302e-14,
+  "final_rescore_max_abs_delta": 0.0,
+  "memory": {
+    "rss_peak_bytes": 3959640064,
+    "memory.max": 8000000000,
+    "memory.peak": 7002095616,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 6677,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "contract_sha256": "e5ac77e37eba006aa48d6315cd84569df9099ddeb2d52b5b0e8d24ba61bd196b",
+  "source_identity": {
+    "path": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b/full-1b/base.f16bin",
+    "device": 2050,
+    "inode": 20774939,
+    "size": 192000000008,
+    "mtime_ns": 1796588074041270894,
+    "ctime_ns": 1796588074041270894
+  },
+  "artifact_sha256": "63114d5ef2c7fd7f31c4b08b609acb477d5c98b584d3685eb5168ee93b9e4312",
+  "resumed_from": 0
+}

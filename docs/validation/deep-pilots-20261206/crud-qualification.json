@@ -1,0 +1,89 @@
+{
+  "status": "pass",
+  "scope": "Private Fission CRUD on real DEEP prefixes; no served latency or ANN-quality claim",
+  "runner_sha256": "c14a797319c57f3be687d7c3404cf4bd47c935acf6d092f4f576bb195a29399f",
+  "runs": [
+    {
+      "name": "crud1m-a1",
+      "count": 1000000,
+      "new_ids": 163,
+      "checks": 25,
+      "splits": 6,
+      "rss_peak_bytes": 48594944,
+      "cgroup_peak_bytes": 35368960,
+      "library_sha256": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7"
+    },
+    {
+      "name": "crud10m-a1",
+      "count": 10000000,
+      "new_ids": 163,
+      "checks": 25,
+      "splits": 6,
+      "rss_peak_bytes": 57339904,
+      "cgroup_peak_bytes": 85282816,
+      "library_sha256": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7"
+    }
+  ],
+  "files": [
+    {
+      "path": "crud1m-a1/contract.json",
+      "bytes": 3813,
+      "sha256": "1135c5c2681dee1ed9a93f6ede8241d3fb01f917629d578101356a236e4f0287"
+    },
+    {
+      "path": "crud1m-a1/operations.jsonl",
+      "bytes": 3508,
+      "sha256": "29dff3a8b87a71bbe36593e4e74bb2cfff14ba77bb474d2503eeebc708c5c15e"
+    },
+    {
+      "path": "crud1m-a1/report.json",
+      "bytes": 24516,
+      "sha256": "0d32080fbc6e970aacbbe20bf77f603c8fd434cc529f7891d08d4e5d3e29b941"
+    },
+    {
+      "path": "crud1m-a1/terminal-memory.json",
+      "bytes": 266,
+      "sha256": "f37b2af818c16207390535b7d7baca8a67388cf83cc0735b3e0a4d276bf0db3a"
+    },
+    {
+      "path": "crud1m-a1/source-vectors.npz",
+      "bytes": 3746,
+      "sha256": "d3a0f816cb81201393befa00692282eab5f59f61119e2df1572da08241d4f791"
+    },
+    {
+      "path": "crud1m-a1/crud-used.py",
+      "bytes": 16046,
+      "sha256": "c14a797319c57f3be687d7c3404cf4bd47c935acf6d092f4f576bb195a29399f"
+    },
+    {
+      "path": "crud10m-a1/contract.json",
+      "bytes": 3815,
+      "sha256": "be593d7daf7da709ca11ce968035def8fc7557ddfa584807db36417c78283920"
+    },
+    {
+      "path": "crud10m-a1/operations.jsonl",
+      "bytes": 3522,
+      "sha256": "7ca9df80b7757c07bc816a752df1bd079f532859e30c74e02151ea83f3b547d2"
+    },
+    {
+      "path": "crud10m-a1/report.json",
+      "bytes": 24557,
+      "sha256": "231f0ed1262acc80e877b066398ac6e28a9884a3816a0b5ab82518224dd16361"
+    },
+    {
+      "path": "crud10m-a1/terminal-memory.json",
+      "bytes": 266,
+      "sha256": "890021e14e3cb97f80bed3adc6428dbda80585aa86db629e3a14b58871c65db6"
+    },
+    {
+      "path": "crud10m-a1/source-vectors.npz",
+      "bytes": 3746,
+      "sha256": "d3a0f816cb81201393befa00692282eab5f59f61119e2df1572da08241d4f791"
+    },
+    {
+      "path": "crud10m-a1/crud-used.py",
+      "bytes": 16046,
+      "sha256": "c14a797319c57f3be687d7c3404cf4bd47c935acf6d092f4f576bb195a29399f"
+    }
+  ]
+}

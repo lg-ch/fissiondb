@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "rows": 9216,
+  "cases": 36,
+  "exact_route_union_checks": 3072,
+  "distinct_route_queries": 384,
+  "ids_scores_stable_across_loads": true,
+  "recall_recomputed_against_float64_oracle": true,
+  "source_sha256_verified": true,
+  "near_tie_top10_boundaries": [
+    {
+      "distribution": "clustered",
+      "query": 33,
+      "gap": 1.3171882018436776e-06
+    }
+  ],
+  "memory": {
+    "rss_peak_bytes": 167174144,
+    "memory.current": "213155840",
+    "memory.peak": "231841792",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "scope": "synthetic32k64d frozen-only; neither live nor113M/1B",
+  "live_support": false,
+  "report_sha256": "c239f401de471fc7b26e0540011131dc20133dd850eb7fd2ded4a1b5a8dd4ef8"
+}

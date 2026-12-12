@@ -1,0 +1,131 @@
+{
+  "allowed_runtime_seconds": 3600,
+  "attempt": "ids-off-a5-3",
+  "auto_pack_bytes": 0,
+  "base": "/home/ubuntu/fission-avx2-20261128/msmarco113m/base.f16bin",
+  "batch_size": 256,
+  "calibration_dir": "calibration-native",
+  "cases": "/home/ubuntu/fission-production-20261206/payload-a1/inputs/cases.json",
+  "cell_capacity": 2048,
+  "corpus_count": 113520750,
+  "cycle_ack_catchup_seconds": 2.0,
+  "cycles": 4,
+  "dim": 1024,
+  "exact_filter_mask": true,
+  "ids_enabled": false,
+  "ids_sidecar": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual/residual-ids-a5.bin",
+  "index": "/home/ubuntu/fission-production-20261206/payload-a1/data/index",
+  "initial_plan": {
+    "calibration_queries": 16,
+    "calibration_selection": "Evaluate fixed grid before validation; choose lowest median among recall>=98% and p95<400ms; if no joint pass, lowest median quality pass; if no quality pass, highest recall then lowest median. No validation adaptation.",
+    "live_insertions": 262144,
+    "metadata_coverage": "all 113520750 frozen documents plus all live inserts",
+    "mutation_checks": [
+      "base and new IDs",
+      "atomic vector/category/date replacement",
+      "metadata-only replacement",
+      "delete and repeat delete",
+      "no resurrection on update of deleted ID",
+      "post-ACK query visibility",
+      "checkpoint/reopen",
+      "SIGKILL after acknowledged writes, reopen and reconcile"
+    ],
+    "probe_grid": [
+      1536,
+      3072,
+      6144,
+      12288
+    ],
+    "rerank_grid": [
+      400,
+      800,
+      1600
+    ],
+    "served_p95_target_ms": 400,
+    "target_dense_recall": 0.98,
+    "validation_adaptation": false,
+    "validation_queries": 64
+  },
+  "insertions": 262144,
+  "live": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/runs/baseline-ids-off-a5-3/data/writer",
+  "max_cells": 300000,
+  "max_freshness_seconds": 900,
+  "memory_max": 4000000000,
+  "memory_swap_max": 0,
+  "metadata_sha256": "1301a445231d6ed4b2bd263ba53e5bd1ac454bfac915e00044bd83b49017de89",
+  "metadata_source": "/home/ubuntu/fission-production-20261206/payload-a1/data/metadata-live/base-tags.bin",
+  "min_free_disk_bytes": 50000000000,
+  "minimum_total_queries": 128,
+  "mode": "delayed-prepared-generations",
+  "native_build_evidence": {
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/native-sidecar-a5/source-verification.json",
+    "sha256": "5f72e9a0298abf46b32a63aece8ae9ded550f5122ae5849d092c757cbecb158e"
+  },
+  "native_frozen_view": "residual-only, no blocks.bin",
+  "native_library": "/home/ubuntu/fission-production-20261206/payload-a1/native-sidecar-a5/libfission-generation.so",
+  "native_library_sha256": "68eeb186b0eaaca1c6b26484b4773b0313452493a401f4ef6409ceca23cb8329",
+  "normalizer_library": "/home/ubuntu/fission-production-20261206/payload-a1/native/normalizer.so",
+  "offered_rate": 1000,
+  "ordered_fields": {
+    "published_at": "timestamp"
+  },
+  "private_bank_count": 2,
+  "profile_evidence": {
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/inputs/routing-choice.json",
+    "sha256": "6abcca75736fa458af189bd29f5c176ca54f2570f0c14a8a8201543ce7c99560"
+  },
+  "protocol": {
+    "fixed_query_nprobe": 12288,
+    "fixed_query_rerank": 400,
+    "initial_warmup_queries": 16,
+    "minimum_panel_per_generation": 64,
+    "mutations_per_cycle": 8,
+    "native_ack": "native durable indexed ACK; publication has its own later boundary",
+    "native_generation_serial_start": 1,
+    "offered_rate": 1000,
+    "publication_cycles": 4,
+    "rows_per_cycle": 65536,
+    "source_queue": "source-backed virtual arrival schedule, not an external durable ingestion journal",
+    "steady_is_still_bounded_trial": "No multi-day or 1B qualification implied",
+    "writer_checkpoint": "After each Fission drain and before prepared bank export; synchronous time included in unchanged offered clock."
+  },
+  "protocol_document": {
+    "path": "/home/ubuntu/fission-production-20261206/payload-a1/work/campaign/protocol_v2.json",
+    "sha256": "7e8ab38313f67e018e96baf5aca5b085cd406302c5ddbf4de85c395c13f7f98b"
+  },
+  "query_context_memory_bytes": 1000000000,
+  "raw_category": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata/field-2.u32",
+  "raw_date": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata/published_at.i64",
+  "raw_valid": "/home/ubuntu/fission-avx2-20261128/hybrid113m-20261129/metadata/published_at.valid8",
+  "residual": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual",
+  "routing": {
+    "build_ef": 192,
+    "degree": 32,
+    "ef": 128
+  },
+  "rows_per_cycle": 65536,
+  "run_name": "baseline-ids-off-a5-3",
+  "run_number": 2,
+  "runner_entrypoint": "run_baseline_sidecar_a5.py",
+  "runner_source_names": [
+    "run_v2.py",
+    "reader.py",
+    "measure.py",
+    "generation.py",
+    "routing.py",
+    "mask.py",
+    "native_truth.py",
+    "protocol_helpers.py",
+    "run_baseline_sidecar_a5.py",
+    "cache_probe_a5.py"
+  ],
+  "search_cpus": [
+    5,
+    6
+  ],
+  "shared_cgroup": true,
+  "source_policy": "Resident immutable MS MARCO vectors; residual and anchors reconstructed with exact SHA identity. Only private overlays written. No BM25, no corpus transfer.",
+  "trial": "baseline",
+  "truth": "/home/ubuntu/fission-production-20261206/payload-a1/inputs/native-truth.npz",
+  "writer_checkpoint_each_publication": true
+}

@@ -1,0 +1,104 @@
+{
+  "utc": "2026-12-06T16:30:14.001057+00:00",
+  "head": "e807a4485a951f96b70bc35feb24b853b11c73de",
+  "source_identities": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "device": 66306,
+      "inode": 195333294,
+      "bytes": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "ctime_ns": 1789344445675668233
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+      "device": 66306,
+      "inode": 19535417,
+      "bytes": 942435264,
+      "mtime_ns": 1796504097179763741,
+      "ctime_ns": 1796504097940769674
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/native-truth-a1/native-truth.npz",
+      "device": 66306,
+      "inode": 19535506,
+      "bytes": 1415474,
+      "mtime_ns": 1796505068627893711,
+      "ctime_ns": 1796505068627893711
+    },
+    {
+      "path": "/home/chatelet/fission-hybrid113m-20261129/truth/cases.json",
+      "device": 66306,
+      "inode": 19173314,
+      "bytes": 38254,
+      "mtime_ns": 1795980107526166328,
+      "ctime_ns": 1795980107526166328
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt",
+      "device": 66306,
+      "inode": 196870201,
+      "bytes": 43,
+      "mtime_ns": 1789509414037921585,
+      "ctime_ns": 1789509414037921585
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "device": 66306,
+      "inode": 196870169,
+      "bytes": 819200000,
+      "mtime_ns": 1789509413257085119,
+      "ctime_ns": 1789509413257085119
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "device": 66306,
+      "inode": 196870180,
+      "bytes": 1600008,
+      "mtime_ns": 1789509414034964097,
+      "ctime_ns": 1789509414034964097
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "device": 66306,
+      "inode": 196870193,
+      "bytes": 4096,
+      "mtime_ns": 1789509414037090389,
+      "ctime_ns": 1789509414037090389
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin",
+      "device": 66306,
+      "inode": 196870197,
+      "bytes": 29954363208,
+      "mtime_ns": 1789509413245014928,
+      "ctime_ns": 1789509413245014928
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.meta",
+      "device": 66306,
+      "inode": 196870175,
+      "bytes": 54,
+      "mtime_ns": 1789511367600019651,
+      "ctime_ns": 1794950857957715538
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "device": 66306,
+      "inode": 196870207,
+      "bytes": 16338743568,
+      "mtime_ns": 1789511367583019634,
+      "ctime_ns": 1794950857957715538
+    }
+  ],
+  "disk": {
+    "total": 3936289308672,
+    "used": 3560081313792,
+    "free": 176178860032
+  },
+  "reserve_bytes": 50000000000,
+  "filesystem": "/      /dev/nvme0n1p2 ext4",
+  "running_fission_units": "",
+  "prior_report_sha256": "9f50db022c7f8b317813d4cc47d08a1f26e1397ea627cea14b9fde1a757332c6",
+  "scope": "Two rotating private live banks, immutable113M source reuse, offered1000/s, fresh<=900s,4GB total; no deployment or purchase."
+}

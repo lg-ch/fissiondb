@@ -1,0 +1,15 @@
+{
+  "unit": "fission-live113m-ingestion-20261205-a1.service",
+  "properties": {
+    "MainPID": "230205",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "2000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "7283ec6dba68470799959c8d30d38176"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "status": "proposal_only_not_implemented_or_benchmarked",
+  "created_utc": "2026-12-06T15:29:54.443578+00:00",
+  "scope": "Revue en lecture seule après programmation des campagnes 2 Go et 4 Go. Ce document est hors manifest des mesures et ne change aucun paramètre en cours.",
+  "evidence_2gb_only": {
+    "run": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph",
+    "report_sha256": "12f6aad132ceca3bdc09ae7067ef535ee669c42c34a56e5767392e93b4de45ea",
+    "raw_sha256": "39137b2320bc49a602f389f67fab8611629b7abfed4abc7300e60bbfd5553081",
+    "overlapping_queries": 698,
+    "vectors_per_second": 168.45815218533272,
+    "normalization_seconds": 0.155985431,
+    "frozen_graph_route_seconds": 23.2542073,
+    "append_seconds_including_waits": 362.183262098,
+    "mean_query_total_ms": 557.6281339696322,
+    "mean_frozen_score_ms": 478.83866454238193,
+    "mean_live_io_ms": 1.7090453978595899,
+    "mean_live_score_ms": 1.8313420328250245,
+    "backpressure_waits": 34,
+    "limit": "Ces valeurs sont celles de run3 sous 2 Go, pas des résultats du masque sous 4 Go. append_ns ne sépare pas attente de verrou, IO, fsync, encodage et pression."
+  },
+  "conditional_priority": [
+    "Attendre les résultats complets du masque 4 Go et du diagnostic sans lecteur avant tout changement.",
+    "Si le masque atteint les objectifs conjoints, conserver le comportement mesuré et ne pas ajouter d’optimisation non nécessaire.",
+    "Si seul le débit concurrent reste inférieur à 1000/s alors que le débit sans lecteur est suffisant, instrumenter séparément attentes de publication/réservation, publish_mutex, préparation, IO/fsync et backpressure.",
+    "Si les attentes sont dominantes, examiner d’abord le fast path sans croissance décrit ci-dessous ; la politique d’admission des lecteurs est une seconde hypothèse, à mesurer avec le p95 des recherches.",
+    "Si le débit sans lecteur est lui-même insuffisant, traiter les coûts de préparation/IO/fsync ou du worker de fission identifiés par mesures, sans attribuer automatiquement le coût aux lecteurs."
+  ],
+  "minimum_candidate_no_growth": {
+    "proposal": "Séparer un calcul pur des positions d’écriture pour les lots dont TOUTES les cellules tiennent dans leur capacité existante. Il ne consulte que les copies t->cells.old/replacement et t->codes ; il pourrait éviter le premier live.write de réservation, en conservant la publication finale sous live.write.",
+    "stability_argument": [
+      "writer_mutex sérialise les autres append/update/delete et le changement de capacité pendant la transaction.",
+      "publish_mutex reste tenu depuis le plan jusqu’à la fin du commit ; il bloque la croissance des tableaux/chunks par le split et la publication de nouveaux centres/descripteurs.",
+      "Checkpoint/compaction utilisent job_mutex puis publish_mutex, donc ne recyclent pas les positions pendant ce plan.",
+      "Le worker peut continuer les calculs et écrire ses filles privées ; ces zones sont distinctes du préfixe publié et de la queue réservée à cette transaction.",
+      "Le chemin pur ne doit pas accéder aux listes free_runs, à f->chunks, à J, aux centres, au cache ou à un pointeur publié après relâchement du read lock."
+    ],
+    "mandatory_constraints": [
+      "Conserver le chemin verrouillé existant dès qu’une seule cellule grandit, pour les erreurs/poisonnement, et pour le bootstrap vide.",
+      "Ne pas déplacer fission_append_reserve entier hors verrou : il peut realloc, ftruncate et muter l’allocateur.",
+      "Conserver les validations de dépassement, l’ordre des IDs, les checksums, fsync du journal et des lignes avant publication et ACK.",
+      "Conserver le read lock pendant la requête ; les snapshots de métadonnées/versions/slots doivent rester cohérents.",
+      "Le bénéfice dépend de la fréquence réelle des lots sans croissance ; aucune estimation de débit garanti."
+    ]
+  },
+  "other_candidates": {
+    "live_residual_cache": "Le cache existant est un snapshot explicite, chargé sous write avec contextes fermés. Une activation sur l’overlay vide ne couvre aucun record futur ; chaque append/split invalide les cellules modifiées. Il ne fournit donc pas un cache dynamique automatiquement utile ici. Les IO live observées sous 2 Go valent environ 1,7 ms par requête et ne peuvent expliquer seules le blocage de plusieurs centaines de ms.",
+    "buffered_live_reads": "Le champ res_live_direct existe séparément de res_direct, mais l’API actuelle configure les deux ensemble. Un futur réglage live-only pourrait réutiliser le page cache des codes fraîchement écrits en conservant O_DIRECT sur les données figées. Il garde les checksums, filtres et verrous ; son gain attendu doit être justifié par les temps IO live sous 4 Go.",
+    "writer_admission": "La RW lock est créée avec les attributs par défaut. Une préférence écrivain ou une admission équitable des lecteurs pourrait réduire une famine observée, mais ne raccourcit pas une lecture déjà en cours. Avant un attribut non récursif, vérifier tout le graphe d’appels pour les read locks imbriqués ; vérifier aussi que le p95 des recherches ne régresse pas.",
+    "global_unlock_rejected": "Relâcher live.read après construction du masque figé serait incorrect sans versionner aussi les remplacements, suppressions, métadonnées et descripteurs/offsets live. Reprendre le verrou pour le parcours live mélangerait deux snapshots ; ce serait un travail de snapshots/epochs, pas une petite suppression de verrou."
+  },
+  "required_tests_before_any_fast_path": [
+    "Différentiel exact ancien/nouveau : mêmes IDs, bits des scores, filtres et snapshots sur insert/update/delete.",
+    "Lots sans croissance, avec croissance d’une cellule, avec croissance de plusieurs cellules, et aux frontières de chunks/capacité ; conservation des bornes batch256 et cap+512.",
+    "Interleavings déterministes avec split pendant préparation, réservation et publication ; croissance forcée des tableaux de cellules et des chunks ; lecteurs ralentis et plusieurs producteurs.",
+    "Checkpoint, compaction et changement de capacité concurrents ; pas de réutilisation/libération de zones tant que des lecteurs les consultent.",
+    "SIGKILL avant/après fsync et avant/après publication ; audit des reçus d’idempotence, journal et reprise sans perte d’ACK.",
+    "Erreurs IO/allocation et propagation de poison sans publication partielle ; pas de fuite ni deadlock.",
+    "Mesure sous cgroup 4 Go sans swap, mêmes CPU et source113M, débit ACK+drain et latence/recall simultanés ; conserver toutes les tentatives échouées."
+  ],
+  "references": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor.c",
+      "line": 2158,
+      "reason": "La requête garde live.read pendant les filtres, le parcours figé et le parcours live, jusqu’à 2189.",
+      "sha256": "5bcd608a1708dfabc2c164a945c33825d4272097ae217dc0e4c57a8a2db13e91"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_ingest.inc",
+      "line": 150,
+      "reason": "writer_mutex puis publish_mutex protègent la transaction ; réservation sous write à 173, publication sous write à 186.",
+      "sha256": "8d9add6ad351b5286c1c7784a3683944ef39014c7a54243e2a85c02827597e6b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_ingest.inc",
+      "line": 122,
+      "reason": "Le chemin de réservation ne mute l’arène que lorsque old.count+added dépasse sa capacité ; le calcul des positions utilise les copies privées de la transaction.",
+      "sha256": "8d9add6ad351b5286c1c7784a3683944ef39014c7a54243e2a85c02827597e6b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_async.inc",
+      "line": 171,
+      "reason": "Le split prend publish_mutex avant croissance des tableaux et réservation des chunks.",
+      "sha256": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_async.inc",
+      "line": 211,
+      "reason": "Publication des filles et remplacement des centres sous publish_mutex puis live.write.",
+      "sha256": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_async.inc",
+      "line": 151,
+      "reason": "Croissance : allocation privée, échange de pointeurs sous live.write, libération après drainage des lecteurs ; appelée sous publish_mutex.",
+      "sha256": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_slots.inc",
+      "line": 33,
+      "reason": "Réservation : free_runs, chunks, realloc possible, ftruncate et J ; ne doit pas être déplacée globalement hors verrou.",
+      "sha256": "c6fa962cd5e1f20f0e78166b93d576d05b06ea3b23f02f037d713c955b56d2f0"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_async.inc",
+      "line": 47,
+      "reason": "Maintenance : job_mutex puis publish_mutex ; protège checkpoint et remplacement du journal.",
+      "sha256": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_capacity.inc",
+      "line": 7,
+      "reason": "Changement de capacité : writer_mutex puis verrous de maintenance puis live.write.",
+      "sha256": "250555b2a4e41cf137c920a25f5a21bcee3856f998f76806b3261ba02776614f"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_cache.inc",
+      "line": 19,
+      "reason": "Cache explicite : chargement sous live.write, budget borné, snapshot des cellules présentes uniquement.",
+      "sha256": "e26f59ea99db674cd1917658b6216320ebcbcc177335ba367c09a7b011187434"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts/fissiondb/anchors.py",
+      "line": 339,
+      "reason": "API cache : contextes fermés, rechargement explicite ; cellules modifiées invalidées et repli NVMe ; désactivé à la réouverture.",
+      "sha256": "9bdc79675ba5a0c5b98208f83f16c21b3b303741b0f421897ea8118b420ce2c6"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_io.inc",
+      "line": 65,
+      "reason": "Lecture live : cache valide ou IO normale ; la validité exige le même compte de records.",
+      "sha256": "7d9599f03e5b76708851aec0ae7d73c6b9fb5825888efb1dd695e1639c2cac19"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_residual_io.inc",
+      "line": 13,
+      "reason": "API actuelle synchronise res_direct et res_live_direct ; un futur réglage séparé pourrait modifier uniquement les lectures live.",
+      "sha256": "1dc3f0fc6809baf0651e24f569ef6814a76ecfd54f24bf0d05567d80883510ef"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live.c",
+      "line": 285,
+      "reason": "Initialisation actuelle pthread_rwlock_init avec attributs par défaut.",
+      "sha256": "7099c4a9b3338d25967bde0ef428fd1e1353f9513e051383aaf2478588d1b9f5"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/src/anchor_live_fission_async.inc",
+      "line": 54,
+      "reason": "Le scratch de split est dimensionné à cap+512 ; ne pas augmenter naïvement batch256.",
+      "sha256": "057e65e1877bde1e92019d67829b040e518ca7d996801f05d1edb60101fb07b9"
+    }
+  ],
+  "code_modified": false,
+  "benchmark_launched": false,
+  "one_billion_qualification": false
+}

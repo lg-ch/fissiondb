@@ -1,0 +1,42 @@
+{
+  "status": "complete_with_differences",
+  "completed_queries": 600,
+  "total_queries": 600,
+  "recall": 0.9591666666666666,
+  "comparison": {
+    "reference_recall": 0.9591666666666666,
+    "recall_delta": 0.0,
+    "queries_with_id_differences": 0,
+    "queries_with_id_set_differences": 0,
+    "queries_with_score_differences_by_rank": 600,
+    "queries_with_common_id_score_differences": 600,
+    "queries_with_work_differences": 0,
+    "queries_with_lower_recall": 0,
+    "queries_with_higher_recall": 0,
+    "max_score_abs_diff_common_ids": 2.384185791015625e-07,
+    "matching_ids": true,
+    "matching_scores_by_rank": false,
+    "matching_work_counts": true,
+    "work_delta_totals": {
+      "stage1_reads": 0,
+      "stage1_bytes": 0,
+      "stage1_scored": 0,
+      "stage2_reads": 0,
+      "stage2_bytes": 0,
+      "stage2_scored": 0,
+      "rerank_reads": 0,
+      "rerank_bytes": 0
+    },
+    "work_max_abs_deltas": {
+      "stage1_reads": 0,
+      "stage1_bytes": 0,
+      "stage1_scored": 0,
+      "stage2_reads": 0,
+      "stage2_bytes": 0,
+      "stage2_scored": 0,
+      "rerank_reads": 0,
+      "rerank_bytes": 0
+    }
+  },
+  "report": "/home/ubuntu/fission-avx2-20261128/msmarco113m/results/b/report.json"
+}

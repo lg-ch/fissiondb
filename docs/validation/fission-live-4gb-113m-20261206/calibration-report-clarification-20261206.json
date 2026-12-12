@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-06T15:34:24.397017+00:00",
+  "scope": "Report text only; no runner/config/result changed",
+  "change": "State inherited calibration failure at 96.875% and 12288/400 fallback selection before validation",
+  "source": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/choice-before-validation.json",
+  "source_sha256": "06c5e16cea187c87b509807bb36cfdc6e9f1e95f73606d3686c56d0866dfaa11",
+  "publisher_sha256": "d402091c498b074c699c96075e9a0bcc08195cc5ab58c2e9353555944d784da2"
+}

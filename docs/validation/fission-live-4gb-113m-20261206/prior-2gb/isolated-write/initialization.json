@@ -1,0 +1,146 @@
+{
+  "status": "complete",
+  "run": "isolated-write",
+  "private_creation_seconds": 1.1356126980099361,
+  "metadata_copy_and_hash_seconds": 0.7147342499956721,
+  "metadata_copy_method": "bounded 1MiB copy",
+  "metadata_sha256": "1301a445231d6ed4b2bd263ba53e5bd1ac454bfac915e00044bd83b49017de89",
+  "metadata_bytes": 942435264,
+  "source_identities_before_and_after": [
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+      "device": 66306,
+      "inode": 195333294,
+      "bytes": 232490496008,
+      "mtime_ns": 1789344445675668233,
+      "ctime_ns": 1789344445675668233
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-live-113m-20261205/data/live/base-tags.bin",
+      "device": 66306,
+      "inode": 19535417,
+      "bytes": 942435264,
+      "mtime_ns": 1796504097179763741,
+      "ctime_ns": 1796504097940769674
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/meta.txt",
+      "device": 66306,
+      "inode": 196870201,
+      "bytes": 43,
+      "mtime_ns": 1789509414037921585,
+      "ctime_ns": 1789509414037921585
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+      "device": 66306,
+      "inode": 196870169,
+      "bytes": 819200000,
+      "mtime_ns": 1789509413257085119,
+      "ctime_ns": 1789509413257085119
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/offs.bin",
+      "device": 66306,
+      "inode": 196870180,
+      "bytes": 1600008,
+      "mtime_ns": 1789509414034964097,
+      "ctime_ns": 1789509414034964097
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/scale.bin",
+      "device": 66306,
+      "inode": 196870193,
+      "bytes": 4096,
+      "mtime_ns": 1789509414037090389,
+      "ctime_ns": 1789509414037090389
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin",
+      "device": 66306,
+      "inode": 196870197,
+      "bytes": 29954363208,
+      "mtime_ns": 1789509413245014928,
+      "ctime_ns": 1789509413245014928
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/residual.meta",
+      "device": 66306,
+      "inode": 196870175,
+      "bytes": 54,
+      "mtime_ns": 1789511367600019651,
+      "ctime_ns": 1794950857957715538
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+      "device": 66306,
+      "inode": 196870207,
+      "bytes": 16338743568,
+      "mtime_ns": 1789511367583019634,
+      "ctime_ns": 1794950857957715538
+    }
+  ],
+  "stats": {
+    "allocated_count": 113520750,
+    "deleted_count": 0,
+    "maintenance_bytes": 0,
+    "journal_bytes": 64,
+    "idempotency_records": 0,
+    "active_count": 113520750,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 0,
+      "splits": 0,
+      "rewritten": 0,
+      "records": 0,
+      "largest_cell": 0,
+      "owned_bytes": 648,
+      "arena_bytes": 0,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 1024,
+      "center_bytes": 0,
+      "center_allocated_bytes": 0
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 32,
+      "required_records": 0
+    }
+  },
+  "memory": {
+    "rss_peak_bytes": 280530944,
+    "memory.max": 1999998976,
+    "memory.peak": 1999998976,
+    "memory.current": 1763201024,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 101,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

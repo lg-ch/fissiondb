@@ -1,0 +1,119 @@
+{
+  "status": "prior_2gb_campaign_and_optional_diagnostic_complete",
+  "services": [
+    {
+      "unit": "fission-frozen113m-controller-20261206-a1.service",
+      "properties": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "SubState": "exited",
+        "InvocationID": "13940eba8ccc4f438a6a452b6185a3f8"
+      },
+      "launch_sha256": "24e01c848dea1c30c3bab1137e76b0b6758b54dc4d1a1e104e8bd4c4103a88fe"
+    },
+    {
+      "unit": "fission-routingdiag-watch-20261206-a1.service",
+      "properties": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "SubState": "exited",
+        "InvocationID": "20f784e6bf5c48b3b27a159294eca55d"
+      },
+      "launch_sha256": "d0db327d07a508259773967c7c571c863553b6ea20f07146b23da9f9796d4261"
+    }
+  ],
+  "optional_diagnostic_decision": {
+    "concurrent_graph_vps": 169.6885666186697,
+    "target": 1000,
+    "run_diagnostic": true,
+    "reason": "Separate effect of continuous reader; no parameter tuning and no recall claim for write-only run."
+  },
+  "proofs": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run1-baseline/final-initialize-a1.json",
+      "sha256": "e0d8515bbaf449d046b6edd6a133ce58568ee1653e2f8b74083e5c704c874da3"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run1-baseline/final-ingestion-a1.json",
+      "sha256": "6464181fe0f4743b9cae80bbde6f38e744b7f291e31aeab0af60efdcc3484676"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run1-baseline/final-oracle-a1.json",
+      "sha256": "c715342a3bf1df5b0e37434c4ed77fcec22eea8ad6598a136245c5e41cf769a5"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run1-baseline/final-journal-audit-a1.json",
+      "sha256": "0410c6e171c4896c5cd3d5321b9229465e70d2cb7a970bb276219176b8a26ead"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/final-initialize-a1.json",
+      "sha256": "2cfb86901e1dabcc1859db4c5a45baae9906d33626489a4f99b6f2e4337d26ef"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/final-ingestion-a1.json",
+      "sha256": "68b27edc61bc208e446c14dbb0c348dcccd16c2816690b6ad955c34308c01662"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/final-oracle-a1.json",
+      "sha256": "901136d1a042d849178fc03d367f42b786ba2862e64192d3ec78fb16db56ec18"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run2-graph/final-journal-audit-a1.json",
+      "sha256": "57ccfb4687e45f675dd8ae2d0285993c2842a3bf9fc643a04fae25a0553ec446"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/final-initialize-a1.json",
+      "sha256": "49c84f4acf61340497e10298eaaa2a0ebdcd2e18124587cafe63d736733cee87"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/final-ingestion-a1.json",
+      "sha256": "f57e31d3eda6e8113e8bac7b197ca28d1239c0f385df9195156499bf6d90d866"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/final-oracle-a1.json",
+      "sha256": "9a582a362ba57b483de681d5f9deae1559b65f8334addc78996af504f14e130d"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/final-journal-audit-a1.json",
+      "sha256": "239d85f4b86513167078c90c4c91f1f4f9c2b381efdbeb4f7b5811e76ecc8f1b"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run4-baseline/final-initialize-a1.json",
+      "sha256": "38748d058a627cbf27fc4a99c64ffb978c958cdf221d16ec7aaca872a6e8da20"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run4-baseline/final-ingestion-a1.json",
+      "sha256": "3e6e94707d2b2e7fed70ef2b6d7297185b9a8f6ba1545cca8597808a3f9250e2"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run4-baseline/final-oracle-a1.json",
+      "sha256": "5cc3803665471616971cb3ed283c70883a3fa76352cfc767a283f46af52a6a94"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run4-baseline/final-journal-audit-a1.json",
+      "sha256": "15a6f292711003fab64dc659b58f8f450717bc9070abc80969b131c012535207"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/final-recovery-a1.json",
+      "sha256": "34be50dac237d42a55aaec54e5989522870f06c493375c40b5febf417915a2f8"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/runs/run3-graph/final-ann-crud-a1.json",
+      "sha256": "29d60e170863fc40b9daa6dbb1e79226ae24400f0fc05dac5c087cfef847f7e2"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/final-initialize-a1.json",
+      "sha256": "027f75af1a9cb84d39310e06bea7fd20ff8defca86d4f6096a49ef1f82266210"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/final-ingestion-a1.json",
+      "sha256": "f2a4381e43ffd40da473e0d20093cdc6b9bc1e545c49d94a8bc67b59d12caf69"
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-frozen-graph-113m-20261206/isolated-write/final-journal-audit-a1.json",
+      "sha256": "75ef11baaeb57af81ffcff592cddf23e8def2e4f7bfdd9a7987f1fe4c3fdfb50"
+    }
+  ]
+}

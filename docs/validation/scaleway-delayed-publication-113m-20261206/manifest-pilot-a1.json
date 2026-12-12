@@ -1,0 +1,157 @@
+{
+  "scope": "audited scalar pilot and preparation evidence; SIMD steady still running",
+  "files": {
+    "pilot-a1/config.json": {
+      "bytes": 5122,
+      "sha256": "20d2c76a9bb32b95a79f5638759ee54f123bd1d90b04b5587a6f5369aef5874f"
+    },
+    "pilot-a1/report.json": {
+      "bytes": 5366,
+      "sha256": "983e1bba1a92da955f1311a3a6790f0154914c951be804b862da615da493d706"
+    },
+    "pilot-a1/audit.json": {
+      "bytes": 38354,
+      "sha256": "5a278ac3aca0db5d2eac90ec8d65d209995597a8bbc5d74ae4567f20b4da212b"
+    },
+    "pilot-a1/audit-v2.json": {
+      "bytes": 38310,
+      "sha256": "87e97d4816de363e1a737175b9a5ecc0a0cd2e576b8072e7483675740a8d08ee"
+    },
+    "pilot-a1/oracle-audit.json": {
+      "bytes": 5520,
+      "sha256": "384c90715409163cec3d8a49679e30ca16b1dbbb24814081818a263c8f93b69f"
+    },
+    "pilot-a1/final-unit.json": {
+      "bytes": 9409,
+      "sha256": "737301d207f03cd8a6cf02538e3ddf3f3c015b824bd725cb19f50946afbb23e3"
+    },
+    "pilot-a1/terminal-memory.json": {
+      "bytes": 599,
+      "sha256": "c23013b2a8bfcc0d8107eb144c729dea028786fe2fb4de2eb9b595fa463c0cc7"
+    },
+    "pilot-a1/terminal-unit-cgroup.json": {
+      "bytes": 2731,
+      "sha256": "09fcb486aba6579513f9ba8b85c3f4c30e30ca3205cc4d2a6af1128f57f6d97f"
+    },
+    "pilot-a1/effective-limits-before.json": {
+      "bytes": 399,
+      "sha256": "61206de0219fdea547126914f12988d222210aff63ddb64080d075aa843a03b2"
+    },
+    "pilot-a1/source-identities-before.json": {
+      "bytes": 1892,
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2"
+    },
+    "pilot-a1/source-identities-after.json": {
+      "bytes": 1892,
+      "sha256": "bb7c91e955fa947253145aab030c360be22217ca5843760e066ad74fc53261c2"
+    },
+    "pilot-a1/reader-report.json": {
+      "bytes": 788,
+      "sha256": "51ff8db8e7e0541802db539493f5fb482744b3c885c24e14116722c759a3162b"
+    },
+    "pilot-a1/queries.jsonl": {
+      "bytes": 1246295,
+      "sha256": "56d8de5a9d1888e3f876aa698283e6028784a376263a147a49925618a2e05eb3"
+    },
+    "pilot-a1/mutations.jsonl": {
+      "bytes": 46863,
+      "sha256": "be47d7e2047b023ca36363ce5252075b7aacdca6ced829b0933572a27571117e"
+    },
+    "pilot-a1/batches.jsonl": {
+      "bytes": 1686045,
+      "sha256": "ccdc7fea1a6672cf90dc4485b9958e52a4567d7ed871d71fa2cd05072b77d687"
+    },
+    "pilot-a1/exports.jsonl": {
+      "bytes": 6752,
+      "sha256": "243e6a09960a25295bf6f6f35e3bd06e29b3fd56e016b0383b7180d1249e32d7"
+    },
+    "pilot-a1/reader-transitions.jsonl": {
+      "bytes": 13855,
+      "sha256": "882bc9cd16f379cd8680d5d944b28161dbd72ba56d4e515d9604f0363f114f0e"
+    },
+    "pilot-a1/clock.json": {
+      "bytes": 232,
+      "sha256": "dabfec7e149782a38cdbb2587698d251824dcd3b57c86f8d8c1e5cd22f511c08"
+    },
+    "pilot-a1/launch.json": {
+      "bytes": 13152,
+      "sha256": "a018fade41aa5b12e253ededbfc94f04ce1ab7dd35feb1fdd2f574dd9088b086"
+    },
+    "pilot-a1/launch-result.json": {
+      "bytes": 708,
+      "sha256": "ac3093838d22626d9e6055c07ea8eb26685c958a1822e104e8065842fe2ec084"
+    },
+    "pilot-a1/oracle-a1/g0003-oracle.json": {
+      "bytes": 42154,
+      "sha256": "c2d71400ce86a5f49693d9bfc4fe34f1bf3a1054703500d58e265f3dadc896f7"
+    },
+    "pilot-a1/oracle-a1/progress.json": {
+      "bytes": 118,
+      "sha256": "a665da2908139e2381e7b68837fa2940400b81cfe5ce52b1d206ead1434b3168"
+    },
+    "pilot-a1/oracle-a1/g0001-oracle.json": {
+      "bytes": 41024,
+      "sha256": "44d01938016017e684e6c52a91c53fa745e47c245785e4060e7abd4c8a560e00"
+    },
+    "pilot-a1/oracle-a1/audited-queries.jsonl": {
+      "bytes": 264749,
+      "sha256": "82776a3731f47b44b9958e97d0375215e2c4fbd2917b51a96598fb283eaba73e"
+    },
+    "pilot-a1/oracle-a1/g0004-oracle.json": {
+      "bytes": 42717,
+      "sha256": "f3924e42f2bb29f2ddcb0ec22e523ab64c9f5a81d706d4a4ed887b2472ff3eb7"
+    },
+    "pilot-a1/oracle-a1/journal-audit.json": {
+      "bytes": 3354,
+      "sha256": "5e5d78e434b939b6df7cbae0eff9609b0b4a18909d54eeb42616b8648372f6c8"
+    },
+    "pilot-a1/oracle-a1/g0005-oracle.json": {
+      "bytes": 43280,
+      "sha256": "65aaeea1884370c7e59cb4d25071bdaa61c704799058328072029d6b6c191969"
+    },
+    "pilot-a1/oracle-a1/g0002-oracle.json": {
+      "bytes": 41632,
+      "sha256": "ac95753c56fe638c105cb2b32fa3fd3f44d34874d86285bc569ad80038e56805"
+    },
+    "pilot-a1/oracle-a1/report.json": {
+      "bytes": 5520,
+      "sha256": "384c90715409163cec3d8a49679e30ca16b1dbbb24814081818a263c8f93b69f"
+    },
+    "pilot-audit-residual-only-amendment.json": {
+      "bytes": 5821,
+      "sha256": "8c40d867114b66d38e489d16d26221e5098f0970a6e99261d2b1bba82ec504bc"
+    },
+    "followup-stop-before-steady-a1.json": {
+      "bytes": 996,
+      "sha256": "e56234639fa1a2433c03942f5e5b54b7cc076f47da0d5f8673e657b97e74e11a"
+    },
+    "native-simd-a1/source-verification.json": {
+      "bytes": 6104,
+      "sha256": "4e59dde363b134382c452698a1e6e48bed06a8af012b2111c28e26c1399f4ec5"
+    },
+    "native-simd-a1/simd-correctness.json": {
+      "bytes": 644,
+      "sha256": "2b28b0fa6418280b6fa11acba46f1cbf2390c7c46f444051829ca96bbe9de0a1"
+    },
+    "inventory-a1.json": {
+      "bytes": 109262,
+      "sha256": "4c3228700551a8bd8dbb56bfecf186de76171456e939501aea00dbb74461f532"
+    },
+    "baseline-cross-architecture-a1.json": {
+      "bytes": 285,
+      "sha256": "d924ddb861de26d7cda9ef56926497b2eb321d41c4c8240611442d993ea46498"
+    },
+    "simd-arm-correctness-a1.json": {
+      "bytes": 712,
+      "sha256": "9ee4728f98f1d9c8c33221c8b138c2f69d2bd995e9f74d7e9df651d04a062146"
+    },
+    "protocol-port.json": {
+      "bytes": 3152,
+      "sha256": "7510bce5a764f559748282b2ce1792cf25ce339c6a3d71cae5458b295f0e00aa"
+    },
+    "sidecar/ids113m-local-a1-verification.json": {
+      "bytes": 872,
+      "sha256": "1676061c599977e8af0ec098aa372af0a7897c46c50578a0dcfc499fe48878e4"
+    }
+  }
+}

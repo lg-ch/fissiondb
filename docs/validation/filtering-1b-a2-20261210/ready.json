@@ -1,0 +1,23 @@
+{
+  "status": "ready_for_controlled_comparison",
+  "created_ns": 1796937730398341600,
+  "library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so",
+  "library_sha256": "96a461c8b749d87157e63d96a4f79789a438195a95336062d251be3af124608a",
+  "baseline_library_sha256": "d82b54d4015a72c2a502366656b06f7694f35a4dbdfa73cb972aa1e8c6f2eb0e",
+  "changed_sources": [
+    "experiments/frozen_filter_mask/bitmap.inc",
+    "experiments/frozen_filter_mask/engine.inc",
+    "src/anchor.c",
+    "src/anchor_live.c",
+    "src/anchor_live.h",
+    "src/anchor_live_base_tags.inc"
+  ],
+  "proofs": {
+    "work/production-scale-20261210/filtering/native-a2/build.json": "51ed2d0ceb4496ed9cfb499d10e14a038a21708f9b98c3d880393b98bf31b144",
+    "work/production-scale-20261210/filtering/correctness-a2/report.json": "b4e3cf2d1393c2d43ff81f752ab224cde18177f496024db41fe023f14471ba00",
+    "work/production-scale-20261210/filtering/correctness-a2/profile-supplement.json": "98dbe871bb1e42b408cbdcc6814921847febed0d6f1f580f3e5a41d6a3573951",
+    "work/production-scale-20261210/filtering/review.json": "1253a329620eb0c4d4fe4af6ee73ff4cac9fc9c6a8c1f2294825074aec23370f"
+  },
+  "checks": "38 targeted tests passed + strict a1/a2 generated CRUD parity; supplemental invalid-input/concurrent-context profile test passed",
+  "no_performance_claim": true
+}

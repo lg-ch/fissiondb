@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "scope": "small synthetic64d only; no113M/1B inference",
+  "files": [
+    {
+      "path": "benchmark-a1/protocol.json",
+      "bytes": 8251,
+      "sha256": "eb07ef773049b25aed1721ed707563dec3d23de471ee0edf42140647f20fd717",
+      "source": "work/production-scale-20261206/multiindex/benchmark-a1/protocol.json"
+    },
+    {
+      "path": "benchmark-a1/report.json",
+      "bytes": 40667,
+      "sha256": "9cae8903c0dbc1094e5b05d0c758317c41ac9f57d786790dcdcc65e7fde08a8f",
+      "source": "work/production-scale-20261206/multiindex/benchmark-a1/report.json"
+    },
+    {
+      "path": "benchmark-a1-unit-final.json",
+      "bytes": 273,
+      "sha256": "4fe8926c63f509227d57f3179ccb50b05fee447ce36e5dfdc11177aa7293ddc3",
+      "source": "work/production-scale-20261206/multiindex/benchmark-a1-unit-final.json"
+    },
+    {
+      "path": "cpu1-a1/protocol.json",
+      "bytes": 866,
+      "sha256": "132f2e3a387362961912f26d98f1f696483303c2f91e8f5afbba5681c05e67a9",
+      "source": "work/production-scale-20261206/multiindex/cpu1-a1/protocol.json"
+    },
+    {
+      "path": "cpu1-a1/report.json",
+      "bytes": 14435,
+      "sha256": "1f4c4c00e118025d7456fb8a050dea2f81a780ad1cd75d62b59fe0d5bbc312cd",
+      "source": "work/production-scale-20261206/multiindex/cpu1-a1/report.json"
+    },
+    {
+      "path": "cpu1-a1-unit-final.json",
+      "bytes": 273,
+      "sha256": "f776f5248d74832fec5e930a9b43b520287cc1455dae42d68595116d94515e10",
+      "source": "work/production-scale-20261206/multiindex/cpu1-a1-unit-final.json"
+    },
+    {
+      "path": "cpu2-a1/protocol.json",
+      "bytes": 1030,
+      "sha256": "b19968d649fa907e873cb2f20bd4412c1cd474ebcb3959ed5418f769e3f6545e",
+      "source": "work/production-scale-20261206/multiindex/cpu2-a1/protocol.json"
+    },
+    {
+      "path": "cpu2-a1/report.json",
+      "bytes": 14554,
+      "sha256": "444cee394f4507473d6565bd7bd880838de762f2e1035dcbdd9b95b8867b71b5",
+      "source": "work/production-scale-20261206/multiindex/cpu2-a1/report.json"
+    },
+    {
+      "path": "cpu2-a1-unit-final.json",
+      "bytes": 273,
+      "sha256": "983453917c63951a2d9df499c5fb7cc82a7130a3f5758b6ba67f77101bfb628a",
+      "source": "work/production-scale-20261206/multiindex/cpu2-a1-unit-final.json"
+    },
+    {
+      "path": "cpu4-a1/protocol.json",
+      "bytes": 1358,
+      "sha256": "1d3baf8e3fca37c9783543759bb0a25c226bb42110db8c1ac8ec9af12fdce7a8",
+      "source": "work/production-scale-20261206/multiindex/cpu4-a1/protocol.json"
+    },
+    {
+      "path": "cpu4-a1/report.json",
+      "bytes": 14825,
+      "sha256": "1ed6a0811d212040fa47519c8d54f9cd98acf591c8cfd4e46dde612dbaa74ff8",
+      "source": "work/production-scale-20261206/multiindex/cpu4-a1/report.json"
+    },
+    {
+      "path": "cpu4-a1-unit-final.json",
+      "bytes": 273,
+      "sha256": "e941fee7294c3ca54ec755c53af825581a42f0c399d9918bc68adc8648365a55",
+      "source": "work/production-scale-20261206/multiindex/cpu4-a1-unit-final.json"
+    },
+    {
+      "path": "frozen-global-a1/protocol.json",
+      "bytes": 1635,
+      "sha256": "d41890ccf2ddfcf8915ed782483e6769b409c4555e7f2f2262a138db35121c86",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-a1/protocol.json"
+    },
+    {
+      "path": "frozen-global-a1/report.json",
+      "bytes": 44473,
+      "sha256": "c239f401de471fc7b26e0540011131dc20133dd850eb7fd2ded4a1b5a8dd4ef8",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-a1/report.json"
+    },
+    {
+      "path": "frozen-global-a1-unit-final.json",
+      "bytes": 273,
+      "sha256": "e9ab109273f8d5d23fc67086e8fcc7b715f67ed572391fc594836981d77d574b",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-a1-unit-final.json"
+    },
+    {
+      "path": "frozen-global-a2/protocol.json",
+      "bytes": 1632,
+      "sha256": "33959873af0d2a5fd9b9c7e5eb4a22d49aaf136c33be97b1d855dda931ecaca5",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-a2/protocol.json"
+    },
+    {
+      "path": "frozen-global-a2/report.json",
+      "bytes": 44478,
+      "sha256": "5098461dffd1d37d9ee689b6cbb7d238bfa7b633d54a53ff9151365533531c69",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-a2/report.json"
+    },
+    {
+      "path": "frozen-global-a2-unit-final.json",
+      "bytes": 273,
+      "sha256": "df456697fd4a562a44d1b72c149ee333ac064597904c52d6ff8e608e10e4290a",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-a2-unit-final.json"
+    },
+    {
+      "path": "audit.json",
+      "bytes": 2802,
+      "sha256": "87dea26d49eb21f8e01a1526e9ddb7fb0941091dde04bd967d264f480074d865",
+      "source": "work/production-scale-20261206/multiindex/audit.json"
+    },
+    {
+      "path": "frozen-global-audit.json",
+      "bytes": 802,
+      "sha256": "b304ad192da34028a5bc08140ad54eafb11757b12aadc00728ee422d5bd4bd94",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-audit.json"
+    },
+    {
+      "path": "frozen-global-heap-audit.json",
+      "bytes": 897,
+      "sha256": "9b5ae0abdf555803fdd131f2650ab5037543487c26547ea29a376c17176b6992",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-heap-audit.json"
+    },
+    {
+      "path": "test-evidence.json",
+      "bytes": 1527,
+      "sha256": "d5f5e7acd2ea9a28b8f11385ce0c7ce5748ac790057c18956ee6e834edac8aee",
+      "source": "work/production-scale-20261206/multiindex/test-evidence.json"
+    },
+    {
+      "path": "review-notes.json",
+      "bytes": 876,
+      "sha256": "e68c0f5be9b8d338339babaccbfd0b64993f37568824d0bb8c70dc7ea72319e0",
+      "source": "work/production-scale-20261206/multiindex/review-notes.json"
+    },
+    {
+      "path": "compile-overlap-note.json",
+      "bytes": 773,
+      "sha256": "208ac78dc4596da169b17d0eb6fb0d180a728f8dc47d9f3e7311d4141a63885b",
+      "source": "work/production-scale-20261206/multiindex/compile-overlap-note.json"
+    },
+    {
+      "path": "cpu-grid-prelaunch.json",
+      "bytes": 573,
+      "sha256": "68081ef6d5f08ebf73c75b7cceec958ff0b4abe03621b8b9fc4bc6e2c7e1fe23",
+      "source": "work/production-scale-20261206/multiindex/cpu-grid-prelaunch.json"
+    },
+    {
+      "path": "frozen-global-prelaunch.json",
+      "bytes": 1148,
+      "sha256": "50df4db55c029d5ffc6e6564109e8cf3d7af9fd0ca428307ddfe7dab65ede4a5",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-prelaunch.json"
+    },
+    {
+      "path": "frozen-global-heap-prelaunch.json",
+      "bytes": 1505,
+      "sha256": "0fd26e59346b569d7cb0e74f2f934034968faa7862910e07be714221aa8f748d",
+      "source": "work/production-scale-20261206/multiindex/frozen-global-heap-prelaunch.json"
+    },
+    {
+      "path": "selected-queries.jsonl",
+      "bytes": 398467,
+      "sha256": "074fcbcc5d008e9f172e493d4db110af1f342b5e39476390f59cca71b9c03918",
+      "source": "one first row per selected case; not a new benchmark sample"
+    }
+  ]
+}

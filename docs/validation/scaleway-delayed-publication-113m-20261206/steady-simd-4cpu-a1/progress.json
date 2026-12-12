@@ -1,0 +1,22 @@
+{
+  "generation_exports": 5,
+  "inserted": 1200128,
+  "memory": {
+    "memory.current": 3999916032,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 110459,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 640438272
+  },
+  "mutation_events": 32,
+  "time_ns": 699895116091647
+}

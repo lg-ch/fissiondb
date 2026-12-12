@@ -1,0 +1,17 @@
+{
+  "unit": "fission-live4gb113m-paired-unmasked-20261206-a1.service",
+  "properties": {
+    "MainPID": "3433581",
+    "Result": "success",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-live4gb113m-paired-unmasked-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "a07078654f714921b97428ca671e5bc1"
+  }
+}

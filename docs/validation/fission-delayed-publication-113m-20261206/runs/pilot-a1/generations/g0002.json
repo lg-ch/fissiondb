@@ -1,0 +1,264 @@
+{
+  "bank": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1",
+  "bank_files_after_export": {
+    "base-tags.bin": {
+      "bytes": 942435264,
+      "ctime_ns": 1796575647612990319,
+      "device": 66306,
+      "inode": 19537400,
+      "mtime_ns": 1796575381820255018,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/base-tags.bin"
+    },
+    "fission.codes": {
+      "bytes": 62361600,
+      "ctime_ns": 1796575647570443062,
+      "device": 66306,
+      "inode": 19537450,
+      "mtime_ns": 1796575647570443062,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/fission.codes"
+    },
+    "fission.config": {
+      "bytes": 40,
+      "ctime_ns": 1796575647609990281,
+      "device": 66306,
+      "inode": 19537453,
+      "mtime_ns": 1796575647609990281,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/fission.config",
+      "sha256": "bad3b9a28a1a912cec59b3af1591ca8ede8d4df85ae689fac9e21f57680a0de5"
+    },
+    "fission.state": {
+      "bytes": 106376,
+      "ctime_ns": 1796575647609990281,
+      "device": 66306,
+      "inode": 19537452,
+      "mtime_ns": 1796575647605990231,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/fission.state",
+      "sha256": "28209ea9456f5a372634d24d6e46c7fad9761a1043c05bc3385ed2b787e91942"
+    },
+    "generation.seal": {
+      "bytes": 200,
+      "ctime_ns": 1796575647615990357,
+      "device": 66306,
+      "inode": 19537454,
+      "mtime_ns": 1796575647612990319,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/generation.seal",
+      "sha256": "3676bc4fc634382034f12de64011ec5acab53b87ab4f8800129216eb21e4968a"
+    },
+    "live.lock": {
+      "bytes": 0,
+      "ctime_ns": 1796575647187984956,
+      "device": 66306,
+      "inode": 19537448,
+      "mtime_ns": 1796575647187984956,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/live.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "live.log": {
+      "bytes": 323823344,
+      "ctime_ns": 1796575647255382558,
+      "device": 66306,
+      "inode": 19537449,
+      "mtime_ns": 1796575647255382558,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/live.log"
+    },
+    "ordered-fields.json": {
+      "bytes": 79,
+      "ctime_ns": 1796575647184984918,
+      "device": 66306,
+      "inode": 19537447,
+      "mtime_ns": 1796575647184984918,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/data/banks/bank1/ordered-fields.json",
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+    }
+  },
+  "checks": [
+    {
+      "deleted": false,
+      "id": 0,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000001
+      },
+      "source_id": 0
+    },
+    {
+      "deleted": false,
+      "id": 1,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1706400000000000
+      },
+      "source_id": 2007919
+    },
+    {
+      "deleted": true,
+      "id": 2,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1501804800000000
+      },
+      "source_id": 2
+    },
+    {
+      "deleted": false,
+      "id": 113520750,
+      "metadata": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000001
+      },
+      "source_id": 0
+    },
+    {
+      "deleted": false,
+      "id": 113520751,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1706400000000000
+      },
+      "source_id": 2007930
+    },
+    {
+      "deleted": true,
+      "id": 113520752,
+      "metadata": {
+        "bench_group2": "g1",
+        "published_at": 1501804800000000
+      },
+      "source_id": 2
+    }
+  ],
+  "completed_ns": 74622570610953,
+  "cycle": 1,
+  "drain_ended_ns": 74622134202373,
+  "drain_started_ns": 74622134189205,
+  "format": "fission-delayed-generation-v1",
+  "generation": 2,
+  "insertions": 65536,
+  "journal_header_hex": "4d4e475241564c3104000000000000006ed78ecfe7b4765a6e30c406000000000004000000000000400d0300000000000200000000000000d169da61bf70bf75",
+  "last_insert_ack_ns": 74621933223853,
+  "memory": {
+    "memory.current": 3999924224,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 775,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 368062464
+  },
+  "mutation_events": 8,
+  "native": {
+    "base_tags_shared_bytes": 942435264,
+    "call_end_ns": 74622570076626,
+    "call_seconds": 0.435795788,
+    "call_start_ns": 74622134280838,
+    "code_bank_bytes_read": 0,
+    "code_bytes": 62361600,
+    "code_bytes_written": 62361600,
+    "code_source_bytes_read": 62361600,
+    "code_xxh64": 15442213402903856028,
+    "deleted": 2,
+    "fission_cells": 91,
+    "fission_chunks": 1450,
+    "fission_records": 65538,
+    "fullcopy_reason_flags": 1,
+    "generation": 2,
+    "journal_bytes_copied": 323823344,
+    "journal_end": 323823344,
+    "journal_prefix_reused": 0,
+    "journal_prefix_verify_bytes_read": 0,
+    "journal_xxh64": 15906853504565641002,
+    "rc": 0,
+    "requests": 65536,
+    "seal_bytes": 200,
+    "state_bytes_written": 106376,
+    "state_xxh64": 3670286013466323980,
+    "total_count": 113586286,
+    "total_ns": 435734139,
+    "writer_lock_held_ns": 435661578
+  },
+  "non_authoritative_reader_rebuilt_files": [
+    "live.rows"
+  ],
+  "prior_bank_files": {},
+  "seal_sha256": "3676bc4fc634382034f12de64011ec5acab53b87ab4f8800129216eb21e4968a",
+  "small_files": {
+    "fission.config": {
+      "bytes": 40,
+      "sha256": "bad3b9a28a1a912cec59b3af1591ca8ede8d4df85ae689fac9e21f57680a0de5"
+    },
+    "fission.state": {
+      "bytes": 106376,
+      "sha256": "28209ea9456f5a372634d24d6e46c7fad9761a1043c05bc3385ed2b787e91942"
+    },
+    "generation.seal": {
+      "bytes": 200,
+      "sha256": "3676bc4fc634382034f12de64011ec5acab53b87ab4f8800129216eb21e4968a"
+    },
+    "live.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ordered-fields.json": {
+      "bytes": 79,
+      "sha256": "179b1354fef201ba5a3d14fa9667dec5466cc51201cd3765aa9a277eb0822c6a"
+    }
+  },
+  "source_prefix": [
+    0,
+    65536
+  ],
+  "writer_stats": {
+    "active_count": 113586284,
+    "allocated_count": 113586286,
+    "deleted_count": 2,
+    "fission": {
+      "arena_bytes": 62361600,
+      "backpressure_waits": 0,
+      "cells": 91,
+      "center_allocated_bytes": 131072,
+      "center_bytes": 93184,
+      "center_dim": 1024,
+      "delta_records": 0,
+      "largest_cell": 2041,
+      "last_publish_ms": 0.00041601061820983887,
+      "last_split_ms": 35.74854698777199,
+      "max_cells": 300000,
+      "owned_bytes": 150792,
+      "peak_scratch_bytes": 11811644,
+      "pending_cells": 0,
+      "preparing": 0,
+      "publish_max_ms": 0.024848997592926025,
+      "publish_total_ms": 0.09865790605545044,
+      "publishes": 89,
+      "queries_during_prepare": 0,
+      "records": 65538,
+      "rewritten": 185268,
+      "scratch_bytes": 0,
+      "split_max_ms": 35.74854698777199,
+      "split_total_ms": 1497.7123529016972,
+      "splits": 89
+    },
+    "idempotency_records": 65536,
+    "journal_bytes": 323823344,
+    "maintenance_bytes": 11512,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "residual_cache": {
+      "allocated_bytes": 0,
+      "budget_bytes": 0,
+      "cached_records": 0,
+      "payload_bytes": 0,
+      "required_bytes": 11011872,
+      "required_records": 131076,
+      "valid_cells": 0
+    }
+  }
+}

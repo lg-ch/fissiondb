@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "status": "preparing",
+  "scope": "Qualification distincte DEEP1B réel 96d, pas preuve de 1B sémantique 1024d",
+  "source": "/media/chatelet/mangrove/datasets/deep1b/base.1B.fbin",
+  "count": 1000000000,
+  "dimensions": 96,
+  "queries": "/media/chatelet/mangrove/datasets/deep1b/query.10K.fbin",
+  "private_destination": "/media/chatelet/mangrove/fission-production-scale-20261206/deep1b",
+  "input_metric": "Original DEEP1B truth is not reused; engine uses cosine on normalized served FP16",
+  "normalization": "float64 L2 normalization then FP16, reject any zero/nonfinite row, preserve row IDs",
+  "storage": {
+    "source_transport": "USB SSD Crucial X10 8TB",
+    "available_bytes_at_inventory": 3856387203072,
+    "reserve_bytes": 50000000000,
+    "fp16_bytes": 192000000008,
+    "source_immutable": true
+  },
+  "phases": [
+    "resumable FP16 prefix conversion 1M",
+    "build and validate 1M private prefix",
+    "prepare and validate 10M prefix",
+    "full 1B conversion and hierarchical build only after pilot admission",
+    "independent exact cosine references",
+    "frozen filtered search + CRUD + memory + QPS measurements"
+  ],
+  "query_panel": {
+    "calibration": 16,
+    "validation": 64,
+    "seed": 20261206,
+    "no_validation_tuning": true
+  },
+  "metadata": "Synthetic deterministic category and signed int64 timestamp; same predicate used by exact oracle and engine",
+  "build_limits": {
+    "memory_bytes": 8000000000,
+    "swap_bytes": 0,
+    "cpu_maximum": 8
+  },
+  "search_target": {
+    "total_memory_bytes": 4000000000,
+    "served_p95_ms": 400,
+    "recall_target": 0.98
+  },
+  "evidence_rules": [
+    "No extrapolation called measured",
+    "No duplicated113M presented as independent1B",
+    "Explicit opening/truth/cache eviction excluded from servedtimer",
+    "Report cgroup cache inclusive peak, no perprocess substitution",
+    "No concurrent heavy job duringlatencymeasurements",
+    "Failed attempts and originals preserved"
+  ]
+}

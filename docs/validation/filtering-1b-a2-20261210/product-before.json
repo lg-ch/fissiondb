@@ -1,0 +1,16 @@
+{
+  "created_ns": 1796937790752893019,
+  "binaries": {
+    "fissiondb-engine": "5721242c5454f5522f0fac8538933233d61796dfcd4d45e26a2377ef6d25de62",
+    "libfissiondb_anchor.so": "8b938a164d14d620448266be5fddde55741fca690551c579d65fa7fe79319ab7",
+    "libfission_text_bmw.so": "9293a289bcdac8894e8a66a7cb134a505814ae92c2672bc2403f364846eec353",
+    "libfissiondb_cascade_128_128.so": "05fa586108543b1ab6ef2c1e824f29598df85f7207bb608291c515d1a0bccfe9",
+    "libfissiondb_cascade_128_512.so": "d176d7833902629d927351f7d0027ef83043ab9e81ce572c7c975ce7ecf09cb4",
+    "libfissiondb_cascade_256_256.so": "6f7818c7b7dd8e9091afb635480901d65918ec870826460fce0ca4846fc2473e",
+    "libfissiondb_cascade_256_512.so": "9553086afe665a4ea9eabd978118246e565a64aed4f2dbf6fe26946809671750",
+    "libfissiondb_cascade_32_32.so": "d90bf0e3036d2c0162f300673104d096fb76297940608bffa30f0d43044b1e7b",
+    "libfissiondb_cascade_384_512.so": "19ec06f0a83bb631b29860fde28cd49ab33849058a5a703d993c9614e75204c4",
+    "libfissiondb_cascade_512_512.so": "e5158de3e1fee1afe6d5c80d0fecff26f76ec341bd13c58d480fd1ab31a0c9fb",
+    "libfissiondb_cascade_64_64.so": "bfaec7a262b3498eac76155c403d9c891c23a8ed95b1c082a51d7382e8989f26"
+  }
+}

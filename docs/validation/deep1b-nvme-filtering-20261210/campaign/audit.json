@@ -1,0 +1,405 @@
+{
+  "status": "pass",
+  "count": 1000000000,
+  "dimensions": 96,
+  "medium": "NVMe",
+  "order": [
+    "old",
+    "new",
+    "new",
+    "old"
+  ],
+  "validation_measurements": 256,
+  "unique_validation_queries": 64,
+  "warmup_measurements": 64,
+  "no_recalibration": true,
+  "nprobe": 2048,
+  "rerank": 400,
+  "grouped": {
+    "old": {
+      "count": 128,
+      "recall": 0.9859375,
+      "served_ms": {
+        "count": 128,
+        "median": 1308.1887980224565,
+        "p95": 2611.6816439898685,
+        "maximum": 2763.4587609791197
+      },
+      "closed_loop_qps": 0.731142055064582,
+      "closed_loop_seconds": 175.0685781420325,
+      "max_rss_bytes": 751570944,
+      "max_cgroup_bytes": 3999997952,
+      "mask_build_ms": {
+        "count": 128,
+        "median": 356.894281,
+        "p95": 1141.503657,
+        "maximum": 1151.582993
+      },
+      "filter_profile": null
+    },
+    "new": {
+      "count": 128,
+      "recall": 0.9859375,
+      "served_ms": {
+        "count": 128,
+        "median": 938.5108739952557,
+        "p95": 1476.1189910350367,
+        "maximum": 1602.6514620170929
+      },
+      "closed_loop_qps": 1.0850257135704644,
+      "closed_loop_seconds": 117.96955445304047,
+      "max_rss_bytes": 751648768,
+      "max_cgroup_bytes": 3999997952,
+      "mask_build_ms": {
+        "count": 128,
+        "median": 8.849516999999999,
+        "p95": 20.811839,
+        "maximum": 21.182888
+      },
+      "filter_profile": {
+        "total_filter_ns": {
+          "count": 128,
+          "median": 659343249.0,
+          "p95": 1218107603.0,
+          "maximum": 1329051196.0
+        },
+        "base_payload_requests": {
+          "count": 128,
+          "median": 19.0,
+          "p95": 29.0,
+          "maximum": 29.0
+        },
+        "base_payload_reads": {
+          "count": 128,
+          "median": 19.0,
+          "p95": 29.0,
+          "maximum": 29.0
+        },
+        "base_payload_bytes": {
+          "count": 128,
+          "median": 425651097.0,
+          "p95": 1025179664.0,
+          "maximum": 1025179688.0
+        },
+        "base_read_ns": {
+          "count": 128,
+          "median": 141770040.0,
+          "p95": 366182470.0,
+          "maximum": 526904116.0
+        },
+        "base_integrity_ns": {
+          "count": 128,
+          "median": 19832343.5,
+          "p95": 48534111.0,
+          "maximum": 49249816.0
+        },
+        "base_decode_ns": {
+          "count": 128,
+          "median": 52871334.5,
+          "p95": 116904197.0,
+          "maximum": 194020551.0
+        },
+        "base_union_ns": {
+          "count": 128,
+          "median": 332401428.0,
+          "p95": 524286404.0,
+          "maximum": 580202327.0
+        },
+        "metadata_exclude_ns": {
+          "count": 128,
+          "median": 640.0,
+          "p95": 960.0,
+          "maximum": 1472.0
+        },
+        "live_union_ns": {
+          "count": 128,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "group_intersection_ns": {
+          "count": 128,
+          "median": 10683832.5,
+          "p95": 74486508.0,
+          "maximum": 74714134.0
+        },
+        "alias_skips": {
+          "count": 128,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "dedup_peak_bytes": {
+          "count": 128,
+          "median": 840.0,
+          "p95": 1080.0,
+          "maximum": 1320.0
+        },
+        "dedup_fallback_groups": {
+          "count": 128,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_export_ns": {
+          "count": 128,
+          "median": 8849245.0,
+          "p95": 20811423.0,
+          "maximum": 21182360.0
+        },
+        "override_clear_ns": {
+          "count": 128,
+          "median": 376.0,
+          "p95": 656.0,
+          "maximum": 816.0
+        },
+        "mask_selected_before_overrides": {
+          "count": 128,
+          "median": 74719799.5,
+          "p95": 224159411.0,
+          "maximum": 224159432.0
+        },
+        "mask_overrides_removed": {
+          "count": 128,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "mask_containers_exported": {
+          "count": 128,
+          "median": 15259.0,
+          "p95": 15259.0,
+          "maximum": 15259.0
+        }
+      }
+    }
+  },
+  "cross_pass_and_usb_ids_score_bits_candidates_filters_identical": true,
+  "median_speedup": 1.393898391878483,
+  "p95_speedup": 1.7692893729106411,
+  "proof_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/contract.json": "334ed4ed68f5f4c2219648e6804b0fa25bc648471111ccb42be8c566bbaf6ca9",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3/binding.json": "c098dd71ac278e9a43f7249af3c7a498202035fb1583feb48c006cf81ca0deba"
+  },
+  "passes": [
+    {
+      "pass_index": 0,
+      "variant": "old",
+      "status": "complete",
+      "unit": "fission-deep1b-nvme-20261210-a3-pass0.service",
+      "output": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--unit=fission-deep1b-nvme-20261210-a3-pass0.service",
+        "--property=RemainAfterExit=yes",
+        "--property=MemoryMax=4000000000",
+        "--property=MemorySwapMax=0",
+        "--property=CPUQuota=100%",
+        "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+        "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0.log",
+        "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0.log",
+        "--setenv=OMP_NUM_THREADS=1",
+        "--setenv=OPENBLAS_NUM_THREADS=1",
+        "--setenv=FISSIONDB_INGEST_THREADS=1",
+        "--setenv=PYTHONUNBUFFERED=1",
+        "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/native-a1/libfissiondb_anchor.so",
+        "/usr/bin/taskset",
+        "-c",
+        "5",
+        "/usr/bin/python3",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/worker.py",
+        "--proof",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3",
+        "--pass-index",
+        "0",
+        "--output",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass0-old"
+      ],
+      "invocation": "acea3b8dc07d4eee890cd9a09ca83943",
+      "report_sha256": "90fb7bfe3d45c3cbbed77df08a42753bb57f8a75cd30549435bc7554b3313b8f",
+      "terminal": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStartTimestampMonotonic": "440422031071",
+        "ExecMainExitTimestampMonotonic": "440535160632",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "3999997952",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "4000000000",
+        "MemorySwapMax": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "acea3b8dc07d4eee890cd9a09ca83943"
+      }
+    },
+    {
+      "pass_index": 1,
+      "variant": "new",
+      "status": "complete",
+      "unit": "fission-deep1b-nvme-20261210-a3-pass1.service",
+      "output": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--unit=fission-deep1b-nvme-20261210-a3-pass1.service",
+        "--property=RemainAfterExit=yes",
+        "--property=MemoryMax=4000000000",
+        "--property=MemorySwapMax=0",
+        "--property=CPUQuota=100%",
+        "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+        "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1.log",
+        "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1.log",
+        "--setenv=OMP_NUM_THREADS=1",
+        "--setenv=OPENBLAS_NUM_THREADS=1",
+        "--setenv=FISSIONDB_INGEST_THREADS=1",
+        "--setenv=PYTHONUNBUFFERED=1",
+        "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so",
+        "/usr/bin/taskset",
+        "-c",
+        "5",
+        "/usr/bin/python3",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/worker.py",
+        "--proof",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3",
+        "--pass-index",
+        "1",
+        "--output",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass1-new"
+      ],
+      "invocation": "5fd9bb0cfab94af3958cb9e8c40b0d56",
+      "report_sha256": "3f0f8a6e501828c81c890d7c20a1f543363031d26344261337b19dd21f19c2dc",
+      "terminal": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStartTimestampMonotonic": "440536401058",
+        "ExecMainExitTimestampMonotonic": "440612363085",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "3999997952",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "4000000000",
+        "MemorySwapMax": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "5fd9bb0cfab94af3958cb9e8c40b0d56"
+      }
+    },
+    {
+      "pass_index": 2,
+      "variant": "new",
+      "status": "complete",
+      "unit": "fission-deep1b-nvme-20261210-a3-pass2.service",
+      "output": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--unit=fission-deep1b-nvme-20261210-a3-pass2.service",
+        "--property=RemainAfterExit=yes",
+        "--property=MemoryMax=4000000000",
+        "--property=MemorySwapMax=0",
+        "--property=CPUQuota=100%",
+        "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+        "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2.log",
+        "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2.log",
+        "--setenv=OMP_NUM_THREADS=1",
+        "--setenv=OPENBLAS_NUM_THREADS=1",
+        "--setenv=FISSIONDB_INGEST_THREADS=1",
+        "--setenv=PYTHONUNBUFFERED=1",
+        "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/filtering/native-a2/libfissiondb_anchor.so",
+        "/usr/bin/taskset",
+        "-c",
+        "5",
+        "/usr/bin/python3",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/worker.py",
+        "--proof",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3",
+        "--pass-index",
+        "2",
+        "--output",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass2-new"
+      ],
+      "invocation": "98422a1e5b9948a7b9032e38829200e0",
+      "report_sha256": "d1cbd4005f7a6012616f70e89829d2af92d350731e3c0cc59bf42cc47fb364cd",
+      "terminal": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStartTimestampMonotonic": "440612661050",
+        "ExecMainExitTimestampMonotonic": "440692829489",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "3999997952",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "4000000000",
+        "MemorySwapMax": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "98422a1e5b9948a7b9032e38829200e0"
+      }
+    },
+    {
+      "pass_index": 3,
+      "variant": "old",
+      "status": "complete",
+      "unit": "fission-deep1b-nvme-20261210-a3-pass3.service",
+      "output": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old",
+      "command": [
+        "systemd-run",
+        "--user",
+        "--unit=fission-deep1b-nvme-20261210-a3-pass3.service",
+        "--property=RemainAfterExit=yes",
+        "--property=MemoryMax=4000000000",
+        "--property=MemorySwapMax=0",
+        "--property=CPUQuota=100%",
+        "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+        "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3.log",
+        "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3.log",
+        "--setenv=OMP_NUM_THREADS=1",
+        "--setenv=OPENBLAS_NUM_THREADS=1",
+        "--setenv=FISSIONDB_INGEST_THREADS=1",
+        "--setenv=PYTHONUNBUFFERED=1",
+        "--setenv=FISSIONDB_ANCHOR_LIBRARY=/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/native-a1/libfissiondb_anchor.so",
+        "/usr/bin/taskset",
+        "-c",
+        "5",
+        "/usr/bin/python3",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/worker.py",
+        "--proof",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/preparation-a3",
+        "--pass-index",
+        "3",
+        "--output",
+        "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261210/nvme-filtering/campaign-a3/pass3-old"
+      ],
+      "invocation": "24759ff0d6d04ca985e1d3c79bfe1c73",
+      "report_sha256": "1ae4210ebc93e17ac815f3dd7f022769579b01748512fb75f626f0185cd0bbaf",
+      "terminal": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStartTimestampMonotonic": "440692929089",
+        "ExecMainExitTimestampMonotonic": "440807181893",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "3999997952",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "4000000000",
+        "MemorySwapMax": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "InvocationID": "24759ff0d6d04ca985e1d3c79bfe1c73"
+      }
+    }
+  ],
+  "created_ns": 1796941833365026022,
+  "limitations": [
+    "Same64 validation queries reused for exact implementation/hardware comparison; no new unbiased ANN tuning claim",
+    "Single-client sequential QPS, not live ingestion or distributed capacity",
+    "New filter profile is unavailable in old library; shared mask-build delta is separately labeled",
+    "Reader exclusion is point-in-time and access-limited, with inaccessible processes disclosed"
+  ]
+}

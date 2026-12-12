@@ -1,0 +1,98 @@
+{
+  "status": "all_source_data_pages_nonresident",
+  "inside_measured_cgroup": true,
+  "outside_served_timer": true,
+  "global_drop_caches": false,
+  "files": [
+    {
+      "path": "/home/ubuntu/fission-avx2-20261128/msmarco113m/base.f16bin",
+      "bytes": 232490496008,
+      "before_pages": 0,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 20.627275179023854
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/metadata-live/base-tags.bin",
+      "bytes": 942435264,
+      "before_pages": 0,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 0.08370228693820536
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual/residual-ids-a5.bin",
+      "bytes": 909487432,
+      "before_pages": 0,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 0.08072091604117304
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/meta.txt",
+      "bytes": 43,
+      "before_pages": 1,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 5.389994475990534e-05
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/anchors.bin",
+      "bytes": 819200000,
+      "before_pages": 0,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 0.07265467999968678
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/offs.bin",
+      "bytes": 1600008,
+      "before_pages": 0,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 0.0001822600606828928
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/index/scale.bin",
+      "bytes": 4096,
+      "before_pages": 0,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 3.762997221201658e-05
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual/residual.meta",
+      "bytes": 54,
+      "before_pages": 1,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 3.923999611288309e-05
+    },
+    {
+      "path": "/home/ubuntu/fission-production-20261206/payload-a1/data/residual/res512.bin",
+      "bytes": 16338743568,
+      "before_pages": 0,
+      "after_pages": 0,
+      "attempts": [
+        0
+      ],
+      "seconds": 1.4491506710182875
+    }
+  ]
+}

@@ -30,7 +30,19 @@ static int residual_buffers(AnchorQuery* c,int probes){
         if(bytes>largest)largest=bytes;
     }
     unsigned buffers=c->res_overlap?2:1;
-    uint64_t budget=(c->block_limit/buffers)&~UINT64_C(4095);
+    uint64_t available=c->block_limit;
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    /* An optional previous-query scratch buffer cannot make an otherwise
+     * admissible larger cell fail its ordinary IO allocation. */
+    if(c->filtered_ids.stats[0]>available||
+       largest>((available-c->filtered_ids.stats[0])/buffers&~UINT64_C(4095))){
+        free(c->filtered_ids.ids);free(c->filtered_ids.pages);
+        c->filtered_ids.ids=c->filtered_ids.pages=NULL;
+        c->filtered_ids.capacity=c->filtered_ids.page_capacity=0;c->filtered_ids.stats[0]=0;
+    }
+    available-=c->filtered_ids.stats[0];
+#endif
+    uint64_t budget=(available/buffers)&~UINT64_C(4095);
     uint64_t capacity=8u*1024*1024;
     if(capacity>budget)capacity=budget;
     largest=(largest+4095)&~UINT64_C(4095);
@@ -105,12 +117,22 @@ static int residual_wait(AnchorQuery* c,ResidualBatch* b,AnchorStats* st){
 }
 static int residual_score_batch(AnchorQuery* c,const ResidualBatch* b,ResidualLiveScore* state,int* hn,AnchorStats* st){
     const AnchorIndex* idx=c->index;double t=now_ms();
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+    const uint64_t* eligible=c->frozen_filter_active?c->frozen_filter_mask:NULL;
+#endif
     for(int j=b->first;j<b->end;j++){
         uint32_t cell=c->cand[j].id;int slot=j-b->first;
         st->entries+=b->count[slot];
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+        c->frozen_filter_stats[eligible?4:5]+=b->count[slot];
+#endif
         for(uint64_t e=0;e<b->count[slot];e++){
             const uint8_t* p=b->records[slot]+e*72;uint32_t id;memcpy(&id,p,4);
             if((uint64_t)id>=(uint64_t)idx->meta.n)return -1;
+#ifdef FISSIONDB_EXPERIMENTAL_FROZEN_FILTER_MASK
+            if(eligible){if(!(eligible[id>>6]&(UINT64_C(1)<<(id&63))))continue;}
+            else
+#endif
             if(anchor_live_is_deleted(idx->live,id)||anchor_live_is_overridden(idx->live,id)||
                (c->allowed&&!roaring_bitmap_contains(c->allowed,id)))continue;
             anchor_trace_mark(c,id,0);float value=residual_score_live(state,cell,p+4);
@@ -120,8 +142,14 @@ static int residual_score_batch(AnchorQuery* c,const ResidualBatch* b,ResidualLi
     }
     st->score_ms+=now_ms()-t;return 0;
 }
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+#include "../experiments/filtered_residual_io/query.inc"
+#endif
 static int residual_read_score(AnchorQuery* c,int probes,ResidualLiveScore* state,int* hn,AnchorStats* st){
     int rc=residual_buffers(c,probes);if(rc)return rc;
+#ifdef FISSIONDB_EXPERIMENTAL_FILTERED_RESIDUAL_IO
+    rc=fr_read_score(c,probes,state,hn,st);if(rc!=1)return rc;
+#endif
     ResidualBatch b[2]={0};int current=0;
     rc=residual_prepare(c,&b[0],0,probes,c->res_buffer[0]);if(rc)return rc;
     if(residual_submit(c,&b[0],st)||residual_wait(c,&b[0],st))return -1;

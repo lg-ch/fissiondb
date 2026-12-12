@@ -1,0 +1,4 @@
+2026-12-10T21:50:23+01:00 promaxgb10-08ab systemd[10425]: Started fission-deep1b-measure1b-20261210-a1.service - /usr/bin/taskset -c 5 /usr/bin/python3 /home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/evaluate1b.py measure --proof /home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-evaluation-a1 --output /home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/full1b-measure-20261210-a1.
+2026-12-10T22:12:24+01:00 promaxgb10-08ab systemd[10425]: fission-deep1b-measure1b-20261210-a1.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-10T22:12:24+01:00 promaxgb10-08ab systemd[10425]: fission-deep1b-measure1b-20261210-a1.service: Failed with result 'exit-code'.
+2026-12-10T22:12:24+01:00 promaxgb10-08ab systemd[10425]: fission-deep1b-measure1b-20261210-a1.service: Consumed 9min 24.018s CPU time, 3.7G memory peak, 0B memory swap peak.

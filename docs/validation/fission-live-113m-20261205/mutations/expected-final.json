@@ -1,0 +1,195 @@
+{
+  "documents": {
+    "94395085": {
+      "state": null,
+      "revision": null
+    },
+    "5709921": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000001
+      },
+      "revision": "vectors/0010-5709921.npy"
+    },
+    "63624349": {
+      "state": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000002
+      },
+      "revision": "vectors/0014-63624349.npy"
+    },
+    "30077630": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000003
+      },
+      "revision": "vectors/0018-30077630.npy"
+    },
+    "59050218": {
+      "state": null,
+      "revision": null
+    },
+    "89588813": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000005
+      },
+      "revision": "vectors/0028-89588813.npy"
+    },
+    "88791622": {
+      "state": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000006
+      },
+      "revision": "vectors/0032-88791622.npy"
+    },
+    "25118841": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000007
+      },
+      "revision": "vectors/0036-25118841.npy"
+    },
+    "113520819": {
+      "state": null,
+      "revision": null
+    },
+    "113521192": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000009
+      },
+      "revision": "vectors/0046-113521192.npy"
+    },
+    "113521205": {
+      "state": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000010
+      },
+      "revision": "vectors/0050-113521205.npy"
+    },
+    "113521298": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000011
+      },
+      "revision": "vectors/0054-113521298.npy"
+    },
+    "113521350": {
+      "state": null,
+      "revision": null
+    },
+    "113521374": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000013
+      },
+      "revision": "vectors/0064-113521374.npy"
+    },
+    "113521557": {
+      "state": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000014
+      },
+      "revision": "vectors/0068-113521557.npy"
+    },
+    "113521646": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000015
+      },
+      "revision": "vectors/0072-113521646.npy"
+    },
+    "113651822": {
+      "state": null,
+      "revision": null
+    },
+    "113651823": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000001
+      },
+      "revision": "vectors/0077-113651823.npy"
+    },
+    "113651824": {
+      "state": null,
+      "revision": null
+    },
+    "113651825": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000001
+      },
+      "revision": "vectors/0082-113651825.npy"
+    },
+    "113651826": {
+      "state": null,
+      "revision": null
+    },
+    "113651827": {
+      "state": {
+        "bench_group2": "g1",
+        "published_at": 1429574400000001
+      },
+      "revision": "vectors/0087-113651827.npy"
+    },
+    "113651828": {
+      "state": null,
+      "revision": null
+    },
+    "113651829": {
+      "state": {
+        "bench_group2": "g0",
+        "published_at": 1697760000000001
+      },
+      "revision": "vectors/0093-113651829.npy"
+    }
+  },
+  "index": {
+    "allocated_count": 113651830,
+    "deleted_count": 8,
+    "maintenance_bytes": 214804,
+    "journal_bytes": 647886789,
+    "idempotency_records": 131080,
+    "active_count": 113651822,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "fission": {
+      "cells": 181,
+      "splits": 179,
+      "rewritten": 374727,
+      "records": 131121,
+      "largest_cell": 2043,
+      "owned_bytes": 300936,
+      "arena_bytes": 124809216,
+      "max_cells": 300000,
+      "split_total_ms": 0.0,
+      "split_max_ms": 0.0,
+      "last_split_ms": 0.0,
+      "pending_cells": 0,
+      "preparing": 0,
+      "queries_during_prepare": 0,
+      "delta_records": 0,
+      "backpressure_waits": 0,
+      "scratch_bytes": 0,
+      "peak_scratch_bytes": 0,
+      "publishes": 0,
+      "publish_total_ms": 0.0,
+      "publish_max_ms": 0.0,
+      "last_publish_ms": 0.0,
+      "center_dim": 1024,
+      "center_bytes": 185344,
+      "center_allocated_bytes": 262144
+    },
+    "residual_cache": {
+      "budget_bytes": 0,
+      "allocated_bytes": 0,
+      "payload_bytes": 0,
+      "valid_cells": 0,
+      "cached_records": 0,
+      "required_bytes": 22031256,
+      "required_records": 262242
+    }
+  }
+}

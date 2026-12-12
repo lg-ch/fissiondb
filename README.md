@@ -47,8 +47,9 @@ still needs qualification.
 
 Queries share immutable routing and metadata structures. Each concurrent
 session owns IO buffers and scratch. ARM NEON and runtime-selected x86 AVX2 /
-AVX-512 kernels already exist; the newly integrated path still requires its
-own dedicated x86 performance validation. Searches never compile native code.
+AVX-512 kernels already exist. The integrated vector path has a dedicated EPYC
+AVX2 measurement; the combined hybrid workload still needs x86 qualification.
+Searches never compile native code.
 
 Local index-pattern searches use common BM25 corpus statistics before lexical
 candidate pruning, merge exact cosine scores for the dense branch and apply
@@ -58,6 +59,21 @@ this is not a distributed transaction or a network replication protocol.
 
 The older `AnchorIndex` API retains adaptive live-cell fission and its existing
 formats. Its ingestion/storage behavior differs from mapped `Collection`.
+For continuous semantic ingestion with category and precise date filters,
+`AnchorIndex.create(..., ordered_fields={"published_at": "timestamp"})` now
+persists exact ordered types in the native live journal's metadata path.
+Insertions, replacements, deletions, background cell splits and crash recovery
+are tested together; CLI/HTTP and portable backups preserve the declaration.
+The [live validation](docs/validation/fission-ordered-live-20261205.md) covers
+functional stress; subsequent [113M measurements](docs/production-topology.md)
+separate readonly search, concurrent ingestion and remaining latency targets.
+The [DEEP1B filtered-search qualification](docs/validation/deep1b-ordered-rank-final-20261211.md)
+measures one billion 96d vectors on one NVMe: 315 ms median, 437 ms p95,
+98.59% recall@10 and a 2.70 GB total memory peak, with four filter workers.
+The optional [ordered-rank build](experiments/ordered_rank/README.md) can be
+compiled from a clean checkout; it preserves live changes and deletions.
+The 400 ms p95 target remains unmet, and these are sequential native timings,
+not concurrent HTTP or distributed-replica measurements.
 [Mapped collection guide](docs/Collections.md),
 [legacy engine operations](docs/OPERATIONS.md) and
 [architecture](docs/ARCHITECTURE.md) describe those boundaries.
@@ -142,14 +158,19 @@ anchor HTTP service; mapped collections use the integrated console/API process.
 
 ## Measured retrieval performance
 
-The integrated ARM engine was rechecked on the existing 113M index. The first
-row below measures its installed wheel; the older reader is retained separately
-for historical context. Neither is a latency promise for arbitrary hardware or
-a benchmark of concurrent ingestion, metadata and BM25 together.
+The following 113M table measures **vector-only retrieval**. The integrated ARM
+row uses the installed wheel; the EPYC row uses the same index and query panel
+with the integrated native source build. The older reader is retained separately.
+These are not latency promises for arbitrary hardware or measurements of
+concurrent ingestion, metadata and BM25 together. The separate
+[113M GB10 hybrid campaign](docs/validation/hybrid113m-gb10-results-20261201.md)
+measured BM25 with category/date filters; that campaign was subsequently stopped.
+The current ingestion work uses semantic search with category/date filters.
 
 | Path and corpus | Vectors | Dimensions | Recall@10 | Median | p95 | Measured memory peak |
 |---|---:|---:|---:|---:|---:|---:|
 | Integrated cascade, MS MARCO v2 | 113,520,750 | 1024 | **95.92%** | **44.25 ms** | **49.50 ms** | **515.82 MB RSS / 731.37 MB total cgroup** |
+| Integrated cascade, MS MARCO v2, dedicated EPYC 7232P / AVX2 | 113,520,750 | 1024 | **95.92%** | **95.75 ms** | **108.01 ms** | **521.00 MB RSS / 757.69 MB total cgroup** |
 | Historical frozen residual reader, MS MARCO v2 | 113,520,750 | 1024 | 96.25% | 52.69 ms | 62.59 ms | 261.74 MB reported RAM |
 
 The integrated comparison used one GB10 CPU core, O_DIRECT on local NVMe,
@@ -160,6 +181,12 @@ The previous cascade measured 44.13 ms median; the installed package measured
 44.25 ms. Opening took 0.425–0.426 seconds and is excluded from query latency;
 memory peaks include opening and the cgroup total includes charged file cache.
 [Installed-build qualification and retained regression evidence](docs/validation/release-integration-20261126.md).
+
+The dedicated EPYC AVX2 run also used one CPU and a fresh 1 GB cgroup per pass,
+without swap. Its two 600-query passes preserved ranked IDs, recall and all
+eight candidate/IO counters; score differences from ARM were at most 2.3842e-7.
+Opening took 0.614–0.625 seconds, outside search latency.
+[Dedicated x86 protocol and evidence](docs/validation/scaleway-msmarco113m-20261129.md).
 
 The frozen run used one GB10 CPU core, 200,000 representatives, 1,536 cells and
 400 reranks. Original vectors were on local NVMe. Its 600 query-to-document
@@ -194,10 +221,34 @@ On an aligned **1M-passage hybrid fixture**, grouped lexical postings gave
 bounded RRF reference, and **673 MB peak total memory**, one GB10 core.
 [Hybrid protocol](docs/validation/bm25-hybrid-1m-20261122.md) distinguishes exact
 BM25, vector recall and hybrid agreement; these are not judged RAG relevance.
+Adding category and date filters on that **1M** fixture measured **372.85 ms
+median / 465.39 ms p95** with the bounded SQLite cache reused, or **519.42 /
+599.52 ms** with SQLite evicted before every query. Agreement with the exact
+bounded RRF reference was **99.8438%**; maximum total cgroup memory across the
+indexed runs was **798.83 MB**. These selective cases use larger search budgets
+than the vector-only 113M test. [Complete hybrid/filter protocol](docs/validation/hybrid-date-range-index-1m-20261122.md).
+Vector + category + date **without BM25** was separately measured at 113.5M
+on ARM; the [earlier filtered-vector result](docs/validation/cascade-ranges-113m-20261122.md)
+uses a different path from the live experiments below.
 A separate **6,000-operation live test** under 1 GB measured a maximum observed
 acknowledgement-to-publication delay of **60.33 seconds**.
 [Mutation protocol](docs/validation/live-hybrid-1m-20261123.md). It validates that
 finite workload, not unlimited ingestion or a universal freshness SLA.
+
+For native Fission with category/date filters on **113.5M × 1024d**, the
+[readonly topology test](docs/validation/fission-topology113m-20261206.md)
+measured **98.90625% recall, 345.720 ms p95 and 3.293 QPS** with one GB10 CPU
+and one client. More clients increased throughput but also tail latency.
+The separate [delayed-publication trial](docs/validation/fission-delayed-publication-113m-20261206.md)
+made **1,200,128 additions visible at 940.971 vectors/s**, final publication
+included, at the same recall, **457.719 ms p95** and at most **375.317 s**
+arrival-to-visibility lag. Writer, reader and loader shared a **4 GB cgroup**.
+These are local, bounded trials, not a distributed service or a billion-vector
+performance claim. [Scaleway measurements](docs/validation/scaleway-delayed-publication-113m-20261206.md)
+record the AVX2 port and its separate hardware results. Native pattern search
+and the [CRUD console](docs/console.md) use the standard product path; delayed
+publication and [global frozen routing](docs/multi-index-native.md) remain opt-in
+experiments with their documented limitations.
 
 ## Scope and remaining release work
 
@@ -223,8 +274,12 @@ finite workload, not unlimited ingestion or a universal freshness SLA.
   1–5B result yet; a single 5B collection requires an identity/format change.
 
 See the [release checklist](docs/release-roadmap.md). The ARM development artifacts
-and retained 113M vector path are locally qualified; dedicated x86 and broader
-large-corpus qualification remain open.
+and retained 113M vector path are locally qualified. Dedicated x86 kernels,
+filtered semantic search and bounded live-ingestion measurements are recorded.
+The [product integration](docs/validation/product-integration-20261206.md)
+passed 409 tests and an installed-wheel CRUD/pattern smoke test. Sustained
+production load, distributed failover and billion-scale measurements remain
+separate qualification work.
 
 ## License
 

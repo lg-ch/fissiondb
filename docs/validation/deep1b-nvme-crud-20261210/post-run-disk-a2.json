@@ -1,0 +1,95 @@
+{
+  "time_ns": 1796942153369674341,
+  "status": "post_run_reserve_below_threshold",
+  "worker_terminal_status": "pass",
+  "available_bytes": 49109377024,
+  "reserve_bytes": 50000000000,
+  "newly_owned_allocated_bytes": 643072,
+  "files": [
+    {
+      "path": "contract.json",
+      "size": 6481,
+      "allocated_bytes": 8192,
+      "nlink": 1
+    },
+    {
+      "path": "live/base-tags.bin",
+      "size": 4436576200,
+      "allocated_bytes": 4436582400,
+      "nlink": 6
+    },
+    {
+      "path": "live/fission.codes",
+      "size": 602112,
+      "allocated_bytes": 126976,
+      "nlink": 1
+    },
+    {
+      "path": "live/fission.config",
+      "size": 40,
+      "allocated_bytes": 4096,
+      "nlink": 1
+    },
+    {
+      "path": "live/fission.state",
+      "size": 1400,
+      "allocated_bytes": 4096,
+      "nlink": 1
+    },
+    {
+      "path": "live/live.lock",
+      "size": 0,
+      "allocated_bytes": 0,
+      "nlink": 1
+    },
+    {
+      "path": "live/live.log",
+      "size": 232716,
+      "allocated_bytes": 233472,
+      "nlink": 1
+    },
+    {
+      "path": "live/live.rows",
+      "size": 83456,
+      "allocated_bytes": 86016,
+      "nlink": 1
+    },
+    {
+      "path": "live/ordered-fields.json",
+      "size": 79,
+      "allocated_bytes": 4096,
+      "nlink": 1
+    },
+    {
+      "path": "operations.jsonl",
+      "size": 3708,
+      "allocated_bytes": 4096,
+      "nlink": 1
+    },
+    {
+      "path": "pre-open-eviction.json",
+      "size": 124287,
+      "allocated_bytes": 126976,
+      "nlink": 1
+    },
+    {
+      "path": "report.json",
+      "size": 34336,
+      "allocated_bytes": 36864,
+      "nlink": 1
+    },
+    {
+      "path": "source-vectors.npz",
+      "size": 3746,
+      "allocated_bytes": 4096,
+      "nlink": 1
+    },
+    {
+      "path": "terminal-memory.json",
+      "size": 269,
+      "allocated_bytes": 4096,
+      "nlink": 1
+    }
+  ],
+  "interpretation": "Frozen worker final reserve check passed; subsequent filesystem availability fell below50GB. CRUD-owned files excluding shared tags allocate less than1MB; source of other filesystem allocations not established by this task. No files removed."
+}

@@ -1,0 +1,28 @@
+{
+  "unit": "fission-delayed113m-pilot-a1-oracle-20261206-a1.service",
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-delayed113m-pilot-a1-oracle-20261206-a1.service",
+    "--property=Type=exec",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=4000000000",
+    "--property=MemorySwapMax=0",
+    "--property=AllowedCPUs=5",
+    "--property=CPUAffinity=5",
+    "--property=RuntimeMaxSec=1800",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/oracle-worker.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1/oracle-worker.log",
+    "--setenv=PYTHONPATH=/home/chatelet/.codex/worktrees/0e30/FissionDB/scripts",
+    "--setenv=OPENBLAS_NUM_THREADS=1",
+    "--setenv=OMP_NUM_THREADS=1",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/offline_oracle.py",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/pilot-a1",
+    "--attempt",
+    "a1"
+  ],
+  "oracle_sha256": "71f8c2295d7564ca9f7d4d14b19aec636380abfd8999d86c12eb225bd50a52ce",
+  "outside_measurements": true
+}

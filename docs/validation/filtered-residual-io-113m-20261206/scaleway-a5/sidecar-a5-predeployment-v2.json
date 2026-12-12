@@ -1,0 +1,17 @@
+{
+  "time_ns": 1796588178584651114,
+  "reason": "Freeze exact pre-measurement runner hashes and record sidecar opening separately from served latency",
+  "sources": {
+    "run_baseline_sidecar_a5.py": "850c830fb5c61e6398a5b366987af6da7e7e857196b1b8ea27605b92338c44da",
+    "cache_probe_a5.py": "ba1673d1f65a317d376aafacad6eae0f3b0c9c9d45f0fd1d0d1b91f4bb311f4a",
+    "sidecar_correctness_remote_a5.py": "b90ba7879720a412d3e3b4e585b99fe156104fa38e426fbe65026e3d189fb2f1",
+    "prepare_sidecar_remote_a5.py": "fb3e33e0733b23b39fb2ba6cad37b7b21affa68503e05760f2d133a926f7091d",
+    "run_sidecar_comparison_a5.py": "a677235bc76e8a48dd1056bf3fefb29fd2696415704546d35027fe0ed9bb47aa",
+    "run_sidecar_local_a5.py": "b694d16e564938099693ff5624ba10c5649ddc84c9edf0683deded0d136f8acf",
+    "sidecar_local_worker_a5.py": "a186d89f2dadf9f74f7d4c1a4d5d4687d4bb07b56c64df1e7b306dc2bf02853b",
+    "test_filtered_residual_io_a5.py": "13c1cb700a7cbd97a5c798e07533c403db18bec90057ee93f1a0e9e486dbc200",
+    "sidecar-protocol-a5.json": "faa30830f3b099f01c326dbea9e337f942ad19ef0f463088002ac8a7fc86e490"
+  },
+  "native_source_snapshot_unchanged": "1350bb5d06dcd0ad439306fa396f50e63c743d83ee4783a3c00a8a9389982fc6",
+  "measurement_started": false
+}

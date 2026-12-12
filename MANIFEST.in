@@ -1,6 +1,8 @@
 include Makefile LICENSE NOTICE README.md Dockerfile .dockerignore
 include scripts/allow_uring_seccomp.py
+include scripts/build_base_tags.py scripts/audit_ingest_journal.py
 recursive-include src *.c *.h *.inc
+recursive-include experiments *.c *.h *.inc *.py *.md
 recursive-include docs *.md
 recursive-include docs/images *.jpg *.png
 recursive-include docs/validation/release-integration-20261126 *

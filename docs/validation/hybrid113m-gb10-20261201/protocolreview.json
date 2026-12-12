@@ -1,0 +1,172 @@
+{
+  "status": "Independent review complete for the listed script hashes; no blocking issue remains in the reviewed full113M preparation/search protocol. Execution still requires root-approved search-ready and runtime prerequisite gates.",
+  "scope": "Independent implementation/protocol review only. No new service, corpus GT or retrieval benchmark launched by reviewer.",
+  "reviewed_at_unix": 1795980510.5141828,
+  "reviewed_scripts_sha256": {
+    "hybrid1m/recover_and_fetch.py": "feda0fccf692951e4f2ced55cf8e843e9d3975ca099df69f67a84ac471c4227f",
+    "hybrid1m/recovery_preparation.py": "3af4f6547fa12671bc42e155b7c2a2dea66ae5a33c945749620ce3604b8b28ad",
+    "hybrid1m/run-recovery.sh": "046fca4ff799b5a67f08b0ecf66ce3e319230202ffdb00d8d5a7646a775f03b0",
+    "hybrid113m/prepare_vectors.py": "e912bb61d0b44f922c3fa6af72d82d67be9227015986670b5f138be0fd9cfffa",
+    "hybrid113m/prepare_truth.py": "c331f15044791c50b806ecfeaa0f7b5dc3cb8234fab62278fbd633f9f27204ef",
+    "hybrid113m/bench_full_hybrid.py": "35780dd03422c8b0736d2c75007caa0951dc5a33a667c0bdedd008cbc89429f3",
+    "hybrid113m/run_search_campaign.py": "1f5b521e4837de4c5263cb41ab19345fd7233366207a08e98b09d6de5515bcf8"
+  },
+  "findings": [
+    {
+      "severity": "medium",
+      "component": "1M recovery transfer after lost SSH",
+      "detail": "The recovery runner publishes retrieval-recovery.exit_code before its evidence tar finishes. Normal systemd-run --wait is safe. If SSH disconnects, driver polling can see exit_code while archiving remains active and fetch an incomplete tar.",
+      "required_action": "After a lost SSH session, wait for the recovery unit to become inactive and archive size to stabilize before fetching evidence. No second launch; retain partial artifacts if retrieval failed.",
+      "runtime_scripts_changed_by_reviewer": false
+    }
+  ],
+  "required_full113m_checks": [
+    {
+      "id": "corpus-and-global-ids",
+      "check": "Require exactly113520750 rows,1024 storedfloat16 dimensions,200000 unchanged cells. Text rowids, vector base rows and raw metadata use the same global zero-based IDs. No1M local_to_global file or1M GT substitutes for this corpus.",
+      "evidence": "Base header/size, full text build finalization and60 shard counts/EOF-CRC/docid alignment checkpoints. Distinguish those checks from an unperformed113M body-to-body re-comparison."
+    },
+    {
+      "id": "metadata",
+      "check": "Use original full113M field-2.u32, published_at.i64 and validity bytes. Labels g0/g1, integerUTCmicroseconds, gte-inclusive/lt-exclusive and missing dates excluded. Attributes are synthetic.",
+      "evidence": "Raw stream hashes, independent eligible count/hash for the two fixed predicates, native protected-payload hashes after rebind, predicate membership for oracle and returned IDs."
+    },
+    {
+      "id": "query-and-split",
+      "check": "Use the verified80 real query texts and aligned embeddings,16 calibration plus64 validation, with alternating fixed predicates. Freeze one configuration shared across architectures before validation.",
+      "evidence": "Published query/split hashes and panel manifest; calibration reports and frozen-config SHA. This panel has been used previously and is not a newly independent holdout."
+    },
+    {
+      "id": "dense-oracle",
+      "check": "New exhaustive top100 over the complete113M base: dot(normalized query, storedf16 row), without re-normalizing documents. No ANN shortlist or old top10 cosine reference.",
+      "evidence": "Complete streamed base/metadata hashes, globalID NPZ, FP32 cuBLAS PEDANTIC/TF32disabled arithmetic, independent float64 spot checks and explicit tie/precision caveats. CPUfloat64 fallback uses the same metric."
+    },
+    {
+      "id": "lexical-oracle",
+      "check": "BM25 uses statistics from the complete113M FTS corpus, with raw eligible IDs applied before top100. Do not compute BM25 on an eligible-only subcorpus or postfilter an unfiltered top100.",
+      "evidence": "Per-machine exact FTS5 reference, same tokenization, text generation, SQLite source ID, database full SHA/identity and final full-build manifest. Native BMW must match its local exact reference."
+    },
+    {
+      "id": "rrf-vs-relevance",
+      "check": "Freeze dense100 + lexical100, RRFconstant60, finaltop10. Report semantic recall@10/@100 and exact finite-window RRF agreement separately.",
+      "evidence": "Branch rankings plus independently recomputed RRF. Do not describe qrels, document-level relevance or unbounded hybrid quality as ANN recall/RRF agreement."
+    },
+    {
+      "id": "native-path",
+      "check": "One real product hybrid_search call per measured request; capture the actual dense/lexical branches. Same source revision/layout/query/filter budgets across ARM and x86.",
+      "evidence": "Source and library hashes, actual nativeBMW backend, direct read-only descriptors for base/prefix/suffix, metadata column/page binding proofs, branch scores and work counters."
+    },
+    {
+      "id": "resource-budget",
+      "check": "Each retrieval pass owns a fresh single-process cgroup with one pinnedCPU, totalmemory<=1000000000bytes, swap0 and noOOM. Include charged file cache, not onlyRSS.",
+      "evidence": "Initial/final cgroup paths, memory.current/peak/stat/events, affinity, process/child checks, RSS and fresh unit nonce from controller. Report opening/preloading separately from query latency; preparation8GB/build2GB are distinct budgets."
+    },
+    {
+      "id": "cache-state",
+      "check": "Use same retained/evicted protocol on both hosts. O_DIRECT bypasses OS cache for vector payloads; SQLite/metadata remain buffered. DONTNEED and SQLite shrink do not establish an empty SSD/device cache.",
+      "evidence": "Per-query eviction actions outside timers, initial eviction, physical versus logical read counters, explicit shared-cache charging caveat and no claim that evicted means hardware-cold."
+    },
+    {
+      "id": "nonconcurrency",
+      "check": "Complete text/BMW builds, denseGT, page generation, rebind/hardlinks and large transfers before timed queries on that host. Do not use a pause between stages of another campaign.",
+      "evidence": "Controller stage barriers and observed services/processes/IO/steal/frequency; per-pass cgroup uniqueness alone does not prove whole-machine exclusivity. Hardlinks change sourcectime and must precede benchmark identity snapshots."
+    },
+    {
+      "id": "validation-integrity",
+      "check": "Retain all64 validation queries in each retained/evicted/evicted/retained pass, including misses, outliers and failures. No retuning budgets or changing eligible predicates after seeing validation.",
+      "evidence": "Frozen calibration manifest, per-query JSONL, pass completion counts, source immutability checks and recorded failures. Do not average percentiles or mix configurations when comparing hosts."
+    },
+    {
+      "id": "comparison-and-publication",
+      "check": "Compare IDs/ranks, scores, branch candidate/IO counts and latency distribution, with ARM/x86 numerical differences visible. These measurements are machine-specific, not universal54ms guarantees.",
+      "evidence": "Same frozen corpus/queries/config, full113M complete reports and cgroup peaks. Keep1M porting control clearly separate; never label its latency as full113M hybrid."
+    }
+  ],
+  "pending_before_controller_approval": [
+    "Root creates search-ready.json with exact reviewed hashes and explicit calibration amendment.",
+    "Runtime controllers must pass all prerequisite, no-contention and artifact-identity gates.",
+    "Final scientific acceptance requires actual complete113M hybrid results; preparation and1M porting results cannot substitute."
+  ],
+  "local_recovery_observation": {
+    "phase": "complete",
+    "driver_exit_observed": "success",
+    "evidence_directory": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/scaleway-avx2-20261128/hybrid1m/evidence-recovery",
+    "recovery_proof": "Canonical text/metadata/FTS fingerprint equals untouched source snapshot; vector/column payloads unchanged;64 existing lexical reference rows reverified. Original failure preserved.",
+    "note": "No competing1M performance summary written; another agent owns that audit. Historical SSH/archive race did not occur on observed successful recovery."
+  },
+  "review_completed_at_unix": 1795981084.8893945,
+  "controller_review": {
+    "stage_gates": [
+      "Completed1M portability control",
+      "Both full113M text builds finalized with full database SHA and row/generation identity",
+      "Full exhaustive dense top100 reference complete",
+      "Archive and source transfers complete",
+      "Native vector/column/page preparation proofs complete",
+      "No observed active competing heavy task on either host"
+    ],
+    "phase_order": [
+      "Per-machine exact lexical oracle,8GB separately",
+      "Four calibration settings on16DGXqueries only",
+      "Same frozen configuration copied to both hosts before validation",
+      "Four sequential64-query passes on each host, separate1GB cgroups"
+    ],
+    "reviewed_grid": [
+      [
+        1536,
+        4000,
+        400
+      ],
+      [
+        3072,
+        4000,
+        400
+      ],
+      [
+        6144,
+        4000,
+        400
+      ],
+      [
+        12288,
+        8000,
+        800
+      ]
+    ],
+    "ready_must_document_amendment": "Root explicitly authorized fourth calibration tier12288/8000/800 and mean dense/RRF targets>=0.95, superseding the initial protocol plan RRF0.98 target before any calibration. The active GT source/plan were not modified.",
+    "source_integrity": "search-ready hashes controller/harness/GTwrapper, protocol-plan and exact product/oracle dependencies. Deployment verifies or refuses unknown existing bytes. Full study manifests/eligible IDs are transferred by frozen SHA.",
+    "resume_safety": "Persist unique launch intent before systemd launch; reattach existing unit after transport uncertainty; no blind relaunch. Failed phases require explicit retry into a new output/attempt. Completed reports and raw rows are rehashed.",
+    "memory_and_process": "Worker exec replaces controller process before retrieval. One pinned CPU and sole process in fresh1GB/no-swap query cgroup. Worker InvocationID must match unit. After-exit memory.events may fall back to hash-verified final in-process snapshot bound to the same cgroup path.",
+    "quality_reporting": "statuscomplete means measurements finished; calibration_quality_passed and validation_quality_passed are separate. Low recall remains visible, with no holdout retuning.",
+    "tests_executed": "py_compile previously verified by author; reviewer independently ran controller --self-test and default plan-only. Seven pure selection/resume cases passed, including no duplicate launch and removed-cgroup fallback; no external service/network/corpus search."
+  },
+  "corrections_confirmed": [
+    "Missing protocol-plan deployment added with approved SHA",
+    "Readable protocol errors distinguished from network unavailability",
+    "After-exit cgroup disappearance handled using authenticated in-process final resource proof",
+    "Validation quality flags separated from measurement completion",
+    "Oracle IDs checked against independent eligible sets and code_unchanged required by harness"
+  ],
+  "full_dense_preparation_observation": {
+    "documents": 113520750,
+    "queries": 80,
+    "top_k": 100,
+    "cases": 1,
+    "verified": true,
+    "source_unchanged": true,
+    "code_unchanged": true,
+    "total_seconds": 646.2079289959984,
+    "cgroup_peak_bytes": 1546661888,
+    "rss_peak_bytes": 1174806528,
+    "memory_limit_bytes": 8000000000,
+    "swap_limit_bytes": 0,
+    "oom_events": 0,
+    "eligible_counts": [
+      561625,
+      561754
+    ],
+    "metric": "dot(normalized query, storedfloat16 row), no document renormalization",
+    "arithmetic": "FP32 cuBLAS PEDANTIC; TF32 disabled",
+    "max_error_vs_float64": 6.573039086354981e-07,
+    "scope": "Ground-truth preparation only, not retrieval latency or the1GB search budget."
+  }
+}

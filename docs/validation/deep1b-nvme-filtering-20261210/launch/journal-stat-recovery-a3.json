@@ -1,0 +1,10 @@
+{
+  "time_ns": 1796941404644466405,
+  "reason": "The native private journal header is rewritten with identical64bytes; byte/hash/value equality is required, timestamp identity is not immutable",
+  "old_prepare_sha256": "bb73867c781cf3e82fe0d455c81798b1c649677c564f2368acdd8ba66683d5ac",
+  "new_prepare_sha256": "4d56683dec15e1343f53f5a0139a954b875350d562340b0075895a9f51521df2",
+  "failed_attempt_preserved": true,
+  "reused_banks": true,
+  "new_hardlinks": 0,
+  "unchanged_native_and_search_parameters": true
+}

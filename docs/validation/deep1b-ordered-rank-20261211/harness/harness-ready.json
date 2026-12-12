@@ -1,0 +1,74 @@
+{
+  "status": "ready_for_root_controlled_preparation",
+  "comparison": "noninterleaved_reused_A_baseline",
+  "candidate_library": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a5/libfissiondb_anchor.so",
+  "candidate_library_sha256": "33fea6062cb5d3b907de01bcb0bf8b0e3cb1888d4183c9902d87f44f5f41a7e3",
+  "source_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/campaign.py": "d4c0c3330fdda7ef7ce5cf3f7bcaa6f79538b31064673de6fc7e90ca7c8cbcc2",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/common.py": "5704f660dfd7f14619129c92c8178595b13478354ba2e4c2dfb014bdac802687",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/prepare.py": "f202ade0d21965918599583f039f8b926599c6042a5fb8445887ac7c3ba884ed",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/test_contract.py": "5452e396f8f3aaa69e9b878993b18642e81245edad77d875cb706011297ba780",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/worker.py": "8b3b52400b8ed9a5dab65ca096b61dedef181660ec3fd15a23cc35b76d71b64a",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/nvme-filtering-a5/README.md": "2141d2885b3e524cf0f7daf268cfe6f56f54fc1aed2e33cfe4826b3e8ce94962"
+  },
+  "proof_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/ready-a5.json": "d2b611f88e596fa1b7b05b233b6d10a77f977981b9d89c18cba3a3a09d3122ee",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/correctness-a5.json": "09d5ca548e5c79f5e43ccc24e634592fc0463f5ef1a40b2abbf825283c4885aa",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/native-a5/build.json": "21649f21841c34c540b464f669a6ed77e03dac24477d5da2eaa1146ff0b96688",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/existing-regression-a5-final-host/report.json": "089d18c5f7dc6fc765bba21d5018ceab2d654645ec5eb888bd10bbc37c4f54db",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder-a5/report.json": "26d3e0976da3ea0ad083d18d11dc1fe1e0c801815b59c1560fd3e7b3571afc2e",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261211/filtering/builder-terminal-a5.json": "badf6ad890a607306a1df49961d508a946bd358863341bc3f2a3179e618a5e5c"
+  },
+  "tests": {
+    "status": "pass",
+    "kind": "pure_contract_tests",
+    "passed": 17,
+    "failed": 0,
+    "seconds": 0.006,
+    "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 work/production-scale-20261211/nvme-filtering-a5/test_contract.py -v",
+    "python_syntax_files": 5
+  },
+  "run_pass_indices": [
+    1,
+    2
+  ],
+  "reused_A_pass_indices": [
+    0,
+    3
+  ],
+  "total_memory_bytes": 4000000000,
+  "context_memory_bytes": 2500000000,
+  "posting_cache_bytes": 268435456,
+  "ordered_rank_max_shared_bytes": 1500000000,
+  "reserve_bytes": 48000000000,
+  "ordered_rank": {
+    "api": "anchor_index_experimental_ordered_rank",
+    "getter": "anchor_query_experimental_ordered_rank_stats",
+    "version": 1,
+    "field_count": 12,
+    "path": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+    "sha256": "d01ba137133068896f71c3162ce8e6420085cce709e67b279eeab6a0b7b2cf83",
+    "sha256_provenance": "Builder full-file SHA; not rehashed by harness",
+    "output_identity": {
+      "ctime_ns": 1796973637565650344,
+      "device": 66306,
+      "inode": 19415273,
+      "mtime_ns": 1796973636627606734,
+      "size": 1250144256
+    },
+    "context_budget_includes_index_bytes": true,
+    "load_before_context": true,
+    "load_outside_served_timer": true,
+    "load_inside_measured_cgroup": true,
+    "query_stats_after_success": true,
+    "logical_plane_bytes_upper_bound_not_physical_IO": true,
+    "positive_measured_acceleration_required": true,
+    "zero_fusion_allowed": true
+  },
+  "runtime_contract_created": false,
+  "native_corpus_opened": false,
+  "benchmark_jobs_launched": false,
+  "runtime_payloads_hashed": false,
+  "runtime_payloads_copied": false,
+  "created_ns": 1796973822234718975
+}

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-06T16:37:28.111389+00:00",
+  "status": "pass",
+  "tests": 7,
+  "command": [
+    "/usr/bin/python3",
+    "work/fission-delayed-publication-113m-20261206/test_protocol.py"
+  ],
+  "exit_code": 0,
+  "output": "test_ack_cannot_overtake_offered_input (__main__.ProtocolTests.test_ack_cannot_overtake_offered_input) ... ok\ntest_arrival_boundaries_are_fixed_when_ack_is_slow (__main__.ProtocolTests.test_arrival_boundaries_are_fixed_when_ack_is_slow) ... ok\ntest_final_drain_is_not_new_source_arrivals (__main__.ProtocolTests.test_final_drain_is_not_new_source_arrivals) ... ok\ntest_generation_evidence_never_overwrites (__main__.ProtocolTests.test_generation_evidence_never_overwrites) ... ok\ntest_native_batching_does_not_change_record_arrival (__main__.ProtocolTests.test_native_batching_does_not_change_record_arrival) ... ok\ntest_sigkill_after_current_replace_keeps_whole_new_generation (__main__.ProtocolTests.test_sigkill_after_current_replace_keeps_whole_new_generation) ... ok\ntest_sigkill_before_current_replace_keeps_old_generation (__main__.ProtocolTests.test_sigkill_before_current_replace_keeps_old_generation) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.052s\n\nOK\n",
+  "sources": {
+    "work/fission-delayed-publication-113m-20261206/test_protocol.py": "06ca9204b054639cba8dbbaae9b9f06995ba87c1ab81892b0537e5b0f482f3b2",
+    "work/fission-delayed-publication-113m-20261206/protocol_helpers.py": "5c8bb177e8f88ba38a06cd1c6c537cb5b095de783b755c05d633d8a382815548"
+  }
+}

@@ -241,7 +241,8 @@ static int fission_load(AnchorLive*l){
     if(read_all(fd,&h,sizeof(h),0)||fstat(fd,&st)||fstat(l->log_fd,&log)||fstat(f->fd,&code)||h.magic!=FISSION_MAGIC||(h.version!=1&&h.version!=2)||
        h.fingerprint!=l->header.fingerprint||h.log_device!=(uint64_t)log.st_dev||h.log_inode!=(uint64_t)log.st_ino||h.code_device!=(uint64_t)code.st_dev||h.code_inode!=(uint64_t)code.st_ino||
        h.end<sizeof(LiveHeader)||h.end>l->end||h.dim!=(uint64_t)l->dim||h.cap<64||h.cap>65536||h.maximum!=f->maximum||h.K>f->maximum||h.J>UINT32_MAX||
-       (h.K==1)||h.J>(uint64_t)code.st_size/(FISSION_CHUNK*FISSION_ENTRY))goto done;
+       (h.K==1)||h.J>(uint64_t)code.st_size/(FISSION_CHUNK*FISSION_ENTRY)||
+       (LIVE_GENERATION_READONLY(l)&&h.cap!=f->cap))goto done;
     if(fission_cells(l,h.K)||fission_chunks(f,h.J))goto done;
     size_t sizes[]={sizeof(h),(size_t)h.K*sizeof(*f->cells),(size_t)h.K*l->dim,(size_t)h.K*4,(size_t)h.J*sizeof(*f->chunks)};
     void*blocks[]={&h,f->cells,f->centers,f->scales,f->chunks};uint64_t bytes=8;for(int i=0;i<5;i++)bytes+=sizes[i];if(bytes!=(uint64_t)st.st_size)goto done;
@@ -263,16 +264,26 @@ static int fission_load(AnchorLive*l){
 done:if(hash)XXH64_freeState(hash);close(fd);return rc;
 }
 static int fission_replay(AnchorLive*l,uint64_t from){
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    if(l->generation_readonly)return -1;
+#endif
     size_t cap=sizeof(LiveRecord)+(size_t)l->dim*4+TAG_BYTES_MAX+64;LiveRecord*r=malloc(cap);if(!r)return -1;int rc=-1;
     for(uint64_t off=from;off<l->end;){
         if(read_all(l->log_fd,r,sizeof(*r),off)||r->magic!=RECORD_MAGIC||r->bytes<sizeof(*r)||r->bytes>cap||r->bytes>l->end-off||read_all(l->log_fd,r+1,r->bytes-sizeof(*r),off+sizeof(*r)))goto done;
         uint64_t sum=r->checksum;r->checksum=0;if(XXH64(r,r->bytes,0)!=sum)goto done;
         if((r->kind==1||r->kind==6||r->kind==7)&&fission_current(l,r->id,off)&&live_fission_observe(l,r,off))goto done;
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+        l->generation_fission_replays++;
+#endif
         off+=r->bytes;
     }rc=0;
 done:free(r);return rc;
 }
 static int live_fission_rebuild(AnchorLive*l){
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+    l->generation_fission_rebuilds++;
+    if(l->generation_readonly)return -1;
+#endif
     /* A crash after truncation must not revive an older checkpoint that names
        the same arena inode. Invalidate it durably before replacing any bytes. */
     if(unlinkat(l->dir_fd,"fission.state",0)&&errno!=ENOENT)return -1;
@@ -301,19 +312,27 @@ int anchor_live_enable_fission(AnchorLive*l,uint32_t cap,uint32_t maximum,const 
     pthread_mutex_init(&f->work_mutex,NULL);pthread_mutex_init(&f->job_mutex,NULL);pthread_mutex_init(&f->publish_mutex,NULL);pthread_cond_init(&f->work_cond,NULL);
     pthread_rwlock_wrlock(&l->lock);int rc=-1;if(l->poisoned)goto done;l->fission=f;
     if(fission_migration_recover(l))goto done;
-    f->fd=openat(l->dir_fd,"fission.codes",O_RDWR|O_CREAT|O_NOFOLLOW,0600);if(f->fd<0)goto done;
+    f->fd=openat(l->dir_fd,"fission.codes",(LIVE_GENERATION_READONLY(l)?O_RDONLY:(O_RDWR|O_CREAT))|O_NOFOLLOW,0600);if(f->fd<0)goto done;
     f->direct_fd=openat(l->dir_fd,"fission.codes",O_RDONLY|O_DIRECT|O_NOFOLLOW);
     uint32_t saved_cap=0,saved_max=0;int config=anchor_live_fission_config(l,&saved_cap,&saved_max);
-    if(config<0||(config&&(saved_cap!=cap||saved_max!=maximum)))goto done;
-    if(fission_load(l)){if(live_fission_rebuild(l))goto done;}
-    else {if(f->layout_version==1&&fission_slots_migrate(l))goto done;
+    if(config<0||(LIVE_GENERATION_READONLY(l)&&config!=1)||(config&&(saved_cap!=cap||saved_max!=maximum)))goto done;
+    if(fission_load(l)){if(LIVE_GENERATION_READONLY(l)||live_fission_rebuild(l))goto done;}
+    else {if(LIVE_GENERATION_READONLY(l)&&f->layout_version!=2)goto done;
+        if(f->layout_version==1&&fission_slots_migrate(l))goto done;
+#ifdef FISSIONDB_EXPERIMENTAL_DEFERRED_GENERATION
+        if(l->generation_readonly){
+            if(f->layout_version!=2||f->checkpoint_end!=l->end||f->K!=l->generation.cells||
+               f->J!=l->generation.chunks||f->records!=l->generation.records||f->splits!=l->generation.splits)goto done;
+            l->generation_prepared_loads++;
+        }else
+#endif
         if(fission_replay(l,f->checkpoint_end))goto done;}
     if(!config){
         uint64_t h[5]={FISSION_MAGIC,1,cap,maximum,0};h[4]=XXH64(h,32,0);
         int fd=openat(l->dir_fd,".fission.config.tmp",O_WRONLY|O_CREAT|O_TRUNC|O_NOFOLLOW,0600);if(fd<0)goto done;
         int bad=write_all(fd,h,sizeof(h),0)||fsync(fd);close(fd);if(bad||renameat(l->dir_fd,".fission.config.tmp",l->dir_fd,"fission.config")||fsync(l->dir_fd))goto done;
     }
-    if(fission_worker_start(l))goto done;
+    if(!LIVE_GENERATION_READONLY(l)&&fission_worker_start(l))goto done;
     rc=0;
 done:
     if(rc){fission_graph_clear(f);l->fission=NULL;if(f->fd>=0)close(f->fd);if(f->direct_fd>=0)close(f->direct_fd);free(f->cells);free(f->chunks);free(f->centers);free(f->scales);free(f->queue_next);free(f->queued);pthread_cond_destroy(&f->work_cond);pthread_mutex_destroy(&f->work_mutex);pthread_mutex_destroy(&f->job_mutex);pthread_mutex_destroy(&f->publish_mutex);free(f);}
@@ -324,7 +343,7 @@ static void live_fission_close(AnchorLive*l){
     fission_worker_stop(l);
     fission_graph_clear(f);
     free(f->code_cache);f->code_cache=NULL;
-    if(!l->poisoned)fission_checkpoint_locked(l);
+    if(!l->poisoned&&!LIVE_GENERATION_READONLY(l))fission_checkpoint_locked(l);
     if(f->fd>=0)close(f->fd);
     if(f->direct_fd>=0)close(f->direct_fd);
     free(f->cells);free(f->chunks);free(f->centers);free(f->scales);free(f->queue_next);free(f->queued);
@@ -332,7 +351,7 @@ static void live_fission_close(AnchorLive*l){
 }
 int anchor_live_has_fission(const AnchorLive*l){return l&&l->fission;}
 static uint64_t live_fission_end(const AnchorLive*l){return l->fission?l->fission->checkpoint_end:0;}
-int anchor_live_fission_checkpoint(AnchorLive*l){if(!l||!l->fission)return -1;live_fission_maintenance_lock(l);pthread_rwlock_wrlock(&l->lock);int rc=fission_checkpoint_locked(l);pthread_rwlock_unlock(&l->lock);live_fission_maintenance_unlock(l);return rc;}
+int anchor_live_fission_checkpoint(AnchorLive*l){if(!l||!l->fission||LIVE_GENERATION_READONLY(l))return -1;live_fission_maintenance_lock(l);pthread_rwlock_wrlock(&l->lock);int rc=fission_checkpoint_locked(l);pthread_rwlock_unlock(&l->lock);live_fission_maintenance_unlock(l);return rc;}
 int anchor_live_fission_stats(AnchorLive*l,uint64_t v[8],double t[3]){
     if(!l||!l->fission||!v||!t||anchor_live_read_lock(l))return -1;
     LiveFission*f=l->fission;uint32_t largest=0;

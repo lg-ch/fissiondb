@@ -1,0 +1,190 @@
+{
+  "after": {
+    "active_count": 114420840,
+    "allocated_count": 114420846,
+    "deleted_count": 6,
+    "fission": {
+      "arena_bytes": 432058368,
+      "backpressure_waits": 3,
+      "cells": 1226,
+      "center_allocated_bytes": 2097152,
+      "center_bytes": 1255424,
+      "center_dim": 1024,
+      "delta_records": 2412,
+      "largest_cell": 2047,
+      "last_publish_ms": 0.0004000067710876465,
+      "last_split_ms": 280.8659750074148,
+      "max_cells": 300000,
+      "owned_bytes": 2271880,
+      "peak_scratch_bytes": 11811644,
+      "pending_cells": 0,
+      "preparing": 0,
+      "publish_max_ms": 0.10926300287246704,
+      "publish_total_ms": 2.7217837125062943,
+      "publishes": 1226,
+      "queries_during_prepare": 0,
+      "records": 900102,
+      "rewritten": 2535245,
+      "scratch_bytes": 0,
+      "split_max_ms": 564.6683879941702,
+      "split_total_ms": 94058.40801288188,
+      "splits": 1224
+    },
+    "idempotency_records": 900096,
+    "journal_bytes": 4447609161,
+    "maintenance_bytes": 34536,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "residual_cache": {
+      "allocated_bytes": 0,
+      "budget_bytes": 0,
+      "cached_records": 0,
+      "payload_bytes": 0,
+      "required_bytes": 151236448,
+      "required_records": 1800200,
+      "valid_cells": 0
+    }
+  },
+  "before": {
+    "active_count": 114420840,
+    "allocated_count": 114420846,
+    "deleted_count": 6,
+    "fission": {
+      "arena_bytes": 432058368,
+      "backpressure_waits": 3,
+      "cells": 1226,
+      "center_allocated_bytes": 2097152,
+      "center_bytes": 1255424,
+      "center_dim": 1024,
+      "delta_records": 2412,
+      "largest_cell": 2047,
+      "last_publish_ms": 0.0004000067710876465,
+      "last_split_ms": 280.8659750074148,
+      "max_cells": 300000,
+      "owned_bytes": 2271880,
+      "peak_scratch_bytes": 11811644,
+      "pending_cells": 0,
+      "preparing": 0,
+      "publish_max_ms": 0.10926300287246704,
+      "publish_total_ms": 2.7217837125062943,
+      "publishes": 1226,
+      "queries_during_prepare": 0,
+      "records": 900102,
+      "rewritten": 2535245,
+      "scratch_bytes": 0,
+      "split_max_ms": 564.6683879941702,
+      "split_total_ms": 94058.40801288188,
+      "splits": 1224
+    },
+    "idempotency_records": 900096,
+    "journal_bytes": 4447609161,
+    "maintenance_bytes": 34536,
+    "ordered_fields": {
+      "published_at": "timestamp"
+    },
+    "residual_cache": {
+      "allocated_bytes": 0,
+      "budget_bytes": 0,
+      "cached_records": 0,
+      "payload_bytes": 0,
+      "required_bytes": 151236448,
+      "required_records": 1800200,
+      "valid_cells": 0
+    }
+  },
+  "cycle": 3,
+  "ended_ns": 76264436137855,
+  "generation": 4,
+  "header": [
+    3552864332391074118,
+    2,
+    6518596418378061678,
+    66306,
+    19537513,
+    4447609161,
+    66306,
+    19537516,
+    1024,
+    2048,
+    300000,
+    1226,
+    10046,
+    1224,
+    2535245,
+    900102
+  ],
+  "included_in_offered_clock": true,
+  "inputs": {
+    "fission.codes": {
+      "bytes": 432058368,
+      "ctime_ns": 1796577289478070469,
+      "device": 66306,
+      "inode": 19537516,
+      "mtime_ns": 1796577289478070469,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/writer/fission.codes"
+    },
+    "fission.state": {
+      "bytes": 907832,
+      "ctime_ns": 1796576989172401866,
+      "device": 66306,
+      "inode": 19537578,
+      "mtime_ns": 1796576989169505053,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/writer/fission.state"
+    },
+    "live.log": {
+      "bytes": 4447609161,
+      "ctime_ns": 1796577289204071633,
+      "device": 66306,
+      "inode": 19537513,
+      "mtime_ns": 1796577289204071633,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/writer/live.log"
+    }
+  },
+  "memory": {
+    "memory.current": 3999498240,
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 41194,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.max": 3999997952,
+    "memory.peak": 3999997952,
+    "memory.swap.current": 0,
+    "memory.swap.max": 0,
+    "rss_peak_bytes": 558465024
+  },
+  "outputs": {
+    "fission.codes": {
+      "bytes": 432058368,
+      "ctime_ns": 1796577289478070469,
+      "device": 66306,
+      "inode": 19537516,
+      "mtime_ns": 1796577289478070469,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/writer/fission.codes"
+    },
+    "fission.state": {
+      "bytes": 1355544,
+      "ctime_ns": 1796577289489070422,
+      "device": 66306,
+      "inode": 19537577,
+      "mtime_ns": 1796577289488780775,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/writer/fission.state"
+    },
+    "live.log": {
+      "bytes": 4447609161,
+      "ctime_ns": 1796577289204071633,
+      "device": 66306,
+      "inode": 19537513,
+      "mtime_ns": 1796577289204071633,
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/fission-delayed-publication-113m-20261206/runs/steady-a1/data/writer/live.log"
+    }
+  },
+  "purpose": "Persist writer topology and enable retired arena run reuse; does not shrink arena high-water size.",
+  "source_state_sha256": "5164222970e7258f2fe434bf3233255c07352af97fa788c797ed6bf50958005d",
+  "started_ns": 76264424587520,
+  "wall_seconds": 0.011550335
+}

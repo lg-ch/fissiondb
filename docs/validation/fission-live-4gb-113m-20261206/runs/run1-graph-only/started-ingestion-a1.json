@@ -1,0 +1,19 @@
+{
+  "unit": "fission-live4gb113m-run1-graph-only-ingestion-20261206-a1.service",
+  "properties": {
+    "MainPID": "3350193",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-06 16:42:19 CET",
+    "ExecMainExitTimestamp": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/fission-live4gb113m-run1-graph-only-ingestion-20261206-a1.service",
+    "AllowedCPUs": "5-6",
+    "MemoryMax": "4000000000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "5-6",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "fb49e89f98e84eb685bcf26ad08ea17a"
+  }
+}
