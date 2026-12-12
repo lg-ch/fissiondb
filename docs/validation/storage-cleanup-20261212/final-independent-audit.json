@@ -1,0 +1,1736 @@
+{
+  "format": "fission-storage-cleanup-independent-audit-v1",
+  "created_utc": "2026-12-12T08:49:23.639722+00:00",
+  "status": "pass",
+  "run": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/storage-cleanup-20261212/admin-20261212T084229",
+  "scope": "Read-only reconciliation of root plan, intent/deletion ledger and final result; metadata-only verification of removed paths and final datasets. No corpus hashing.",
+  "input_sha256": {
+    "plan.json": "b434d3f79abef1a9ca94f0ac183d31e151c7d62308b1bc2da71a0596b34278e8",
+    "preflight.json": "affa7a9841e0245b863697d0eed0d2878526fdfdc54cae62f8873baae26dbe89",
+    "deletions.jsonl": "32e71b89990703112f15dc29a44d7a16c21507f3ec6ad9e0c235640dcd8887a4",
+    "result.json": "08f2a9196209896379a18e5f257a281f58a78473e7da8adc28ae4f533becd5f3"
+  },
+  "reviewed_script_sha256": "5068ea61ea7d3346f3a67504d945ea7682ea1e2d077782e7fb594e6105dfdae1",
+  "git_head": "35fec2f275d2f9150169c47f457942645d29e6f3",
+  "publication_audit": {
+    "path": "work/storage-cleanup-20261212/benchmark-publication-audit.json",
+    "sha256": "c2f1cec0ac8213e26ffb0ed8b6ab6bf364103b105d2bb83e6b213e896591a9f4",
+    "commit": "49521bcbf92eb4773299b3bcc7a2be43bc005364",
+    "manifests": 17,
+    "verified_files": 1516
+  },
+  "planned_group_count": 2163,
+  "deleted_group_count": 2156,
+  "deleted_file_count": 2156,
+  "deleted_hardlink_group_count": 0,
+  "allocated_bytes_unlinked": 1766885658624,
+  "before": {
+    "total": 3936289308672,
+    "available": 217207259136,
+    "free_including_reserved": 417236393984
+  },
+  "after": {
+    "total": 3936289308672,
+    "available": 1984103456768,
+    "free_including_reserved": 2184132591616
+  },
+  "target_available_bytes": 1973144654336,
+  "available_fraction_after": 0.5040542757862948,
+  "available_now": 1984072138752,
+  "target_overshoot_bytes": 10958802432,
+  "last_group_allocated_bytes": 16338751488,
+  "last_deleted_paths": [
+    "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin"
+  ],
+  "next_planned_group_not_deleted": [
+    "/root/mangrove-datasets/msmarco-e78737fe/index-200k/assign.bin"
+  ],
+  "protected_path_violations": [],
+  "post_deletion_path_checks": {
+    "absent": 1872,
+    "unverifiable_access": 284
+  },
+  "post_deletion_access_errors": [
+    {
+      "path": "/root/mangrove-adaptive-generic/index-sift400/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-generic/index-sift400/postings.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-113m/index-adaptive/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-113m/index-adaptive/postings.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-113m/index-fixed/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-113m/index-fixed/postings.bin'"
+    },
+    {
+      "path": "/root/mangrove-gb10-opti-20260921/index-slots/slots.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-gb10-opti-20260921/index-slots/slots.bin'"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/codes.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/codes.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-loss/index-A-plus-1M/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-loss/index-A-plus-1M/postings.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-113m/index-A/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-113m/index-A/postings.bin'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Thinking-2507-FP8/blobs/02aaf6585f78668f72de6c78f5d8fd2a93e2104c93d1dbd453dc7969da886bf0",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Thinking-2507-FP8/blobs/02aaf6585f78668f72de6c78f5d8fd2a93e2104c93d1dbd453dc7969da886bf0'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507-FP8/blobs/b6154d74332140fd6dfbfbe70bbb3650dd6955861132bd59dda6789e6322b485",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507-FP8/blobs/b6154d74332140fd6dfbfbe70bbb3650dd6955861132bd59dda6789e6322b485'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--google--gemma-2-2b/blobs/1425aa066ec77e3eb79aac14a5bdea3ebcec46aa5c96cd40608c5c1fd70d193d",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--google--gemma-2-2b/blobs/1425aa066ec77e3eb79aac14a5bdea3ebcec46aa5c96cd40608c5c1fd70d193d'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--google--gemma-2-2b/blobs/96c111d3dcdbde9271595e463b5d9f7fc4810ad8b79e736309c0a1833e6c0d35",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--google--gemma-2-2b/blobs/96c111d3dcdbde9271595e463b5d9f7fc4810ad8b79e736309c0a1833e6c0d35'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/adee7bcb930aed22e0677e58d4873b48dadb1ed8001cb5c6a0487286eadb3478",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/adee7bcb930aed22e0677e58d4873b48dadb1ed8001cb5c6a0487286eadb3478'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Thinking-2507/blobs/57b5bd1f667d420350f169342a90b50e5ffc2aa202ba1819da1af3367ff2261f",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Thinking-2507/blobs/57b5bd1f667d420350f169342a90b50e5ffc2aa202ba1819da1af3367ff2261f'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/c9080d718e9c5f9e337443225aa417d4c24d00ae7995d76ee3f1cc296b557d15",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/c9080d718e9c5f9e337443225aa417d4c24d00ae7995d76ee3f1cc296b557d15'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Thinking-2507/blobs/98178c1cddbca8ad76102afdbf76e4df79b64b82377ad4dca34c755cac00571a",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Thinking-2507/blobs/98178c1cddbca8ad76102afdbf76e4df79b64b82377ad4dca34c755cac00571a'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/4b6a6d495053089f4a80e7cbc82e848fba44e2c0c60122233d8fdff79fa7b296",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/4b6a6d495053089f4a80e7cbc82e848fba44e2c0c60122233d8fdff79fa7b296'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/69fc3ae0316482288afdcdd0b9eb7d626703ae26f7567e89aa3fc8d1ffd4ff5b",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/69fc3ae0316482288afdcdd0b9eb7d626703ae26f7567e89aa3fc8d1ffd4ff5b'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/9e5e63fd1cc7d6848330c1fa363dfcb661bbc2ac87e672d0e28b71c9cb7f3c7f",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/9e5e63fd1cc7d6848330c1fa363dfcb661bbc2ac87e672d0e28b71c9cb7f3c7f'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/246560e66570fe746653b8443e245dc334c9b8b831ea43d2d9f1b7d98623994e",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/246560e66570fe746653b8443e245dc334c9b8b831ea43d2d9f1b7d98623994e'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/778e7f76602f05042b69ba7f3ec91f1fdffef390540b16074041c258fb81d154",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/778e7f76602f05042b69ba7f3ec91f1fdffef390540b16074041c258fb81d154'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/be823e33c5cb6120ad3769d081f34a2449dc2358041fca7c29d636c1ba19130d",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/be823e33c5cb6120ad3769d081f34a2449dc2358041fca7c29d636c1ba19130d'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/043fb525f6625c2f2acb75e65a9959ee3fa7b6e3fdd2034b5cfe1859b01d3cfb",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/043fb525f6625c2f2acb75e65a9959ee3fa7b6e3fdd2034b5cfe1859b01d3cfb'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/ca083a1d1aa64f8e8a785998f543a43374f13436dc85d396eee4e72c7a84e1ae",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/ca083a1d1aa64f8e8a785998f543a43374f13436dc85d396eee4e72c7a84e1ae'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/def207fb42d7db31efb512755557763c23233c6e4d4c433027cb5102a7bce2f7",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/def207fb42d7db31efb512755557763c23233c6e4d4c433027cb5102a7bce2f7'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/391acd27420cdce5935ff18152423c70620d19dac3c39a5ef1a81d369f82d737",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/391acd27420cdce5935ff18152423c70620d19dac3c39a5ef1a81d369f82d737'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/12d7db38689ba3c8af74b23ef8523eca41e0cd95db870583d0663a3ee8a6bd60",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/12d7db38689ba3c8af74b23ef8523eca41e0cd95db870583d0663a3ee8a6bd60'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/8f7d72178d3f4431864978e5bcfa4c6cb1c204bc00590644d90bb19d6d522eeb",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/8f7d72178d3f4431864978e5bcfa4c6cb1c204bc00590644d90bb19d6d522eeb'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/864d52ca7768a36f514069222e8de8626264ae124097ba8fcce5b5da2c6e2ed7",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/864d52ca7768a36f514069222e8de8626264ae124097ba8fcce5b5da2c6e2ed7'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/a836047305d0f7a7b50f0815d09d5c03ec03d59ec2c763fcdc4bf7e9936bf902",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/a836047305d0f7a7b50f0815d09d5c03ec03d59ec2c763fcdc4bf7e9936bf902'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/bb9755bc8ebd638e6a9994ae75064f9a6ac3f56541c00a10a90b7a930d24cc4f",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/bb9755bc8ebd638e6a9994ae75064f9a6ac3f56541c00a10a90b7a930d24cc4f'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--BAAI--bge-reranker-v2-m3/blobs/d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--BAAI--bge-reranker-v2-m3/blobs/d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/1a97404220077ed3d4182e10385b152004cab608377f50cec9f54a6b8d28b613",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/1a97404220077ed3d4182e10385b152004cab608377f50cec9f54a6b8d28b613'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/c5547d9077fa4c12aea2050381fd543ef80fc609b032184040c3325250c77fe9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/c5547d9077fa4c12aea2050381fd543ef80fc609b032184040c3325250c77fe9'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/a89d547c6f9d0b535ee5ea2f2478f163089539f3f0dd330cb23d278a19d76123",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/a89d547c6f9d0b535ee5ea2f2478f163089539f3f0dd330cb23d278a19d76123'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/ada4ae48f3d48fe01b4c53f2f82bce25e798a9631fd33959c881156fef2ccbce",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/ada4ae48f3d48fe01b4c53f2f82bce25e798a9631fd33959c881156fef2ccbce'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/33a20fb20a21379bf43c84a43105f9c0cc35bd50d740b1c302dcbe4b700f5425",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/33a20fb20a21379bf43c84a43105f9c0cc35bd50d740b1c302dcbe4b700f5425'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--BeIR--msmarco/blobs/57d6fc19851d4a363fff8b3e9acb0b549d97d4b141bd2aedd1522149dfeb8bd6",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/datasets--BeIR--msmarco/blobs/57d6fc19851d4a363fff8b3e9acb0b549d97d4b141bd2aedd1522149dfeb8bd6'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--tomaarsen--reranker-ModernBERT-large-gooaq-bce/blobs/b53f83157337251e4336e61b91d6e1218ae65a3a67aa2c563e24f81f45dfbb7c",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--tomaarsen--reranker-ModernBERT-large-gooaq-bce/blobs/b53f83157337251e4336e61b91d6e1218ae65a3a67aa2c563e24f81f45dfbb7c'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/t_tebn8cO6pr5hsq9jA8Z/flash_attn_3/_C.abi3.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/t_tebn8cO6pr5hsq9jA8Z/flash_attn_3/_C.abi3.so'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/blobs/f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/blobs/f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/fb8df2743eae4d03ca5c93224fd93a84ac0304c6b2a6507439b33bdd1a61f0ad",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/fb8df2743eae4d03ca5c93224fd93a84ac0304c6b2a6507439b33bdd1a61f0ad'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/c22cca9bee00964fd1988a7165ece5bba92570fcd5b0c4921e09304b0c0b9ee3",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/c22cca9bee00964fd1988a7165ece5bba92570fcd5b0c4921e09304b0c0b9ee3'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/88f2dfd2b9e73e4b70be533dbf61bcfa3c9a0003758900fcbc9d9b96f5751d4b",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/88f2dfd2b9e73e4b70be533dbf61bcfa3c9a0003758900fcbc9d9b96f5751d4b'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/030b93a3902b5bb78399331383c5de3b6190c886499336d234812ecf2ae9b6b6",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/datasets--sentence-transformers--msmarco-hard-negatives/blobs/030b93a3902b5bb78399331383c5de3b6190c886499336d234812ecf2ae9b6b6'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--microsoft--harrier-oss-v1-0.6b/blobs/6bb124227f33c3dbf7fbbd38119b2afa8be959e93666d3c9be7142b66708b66c",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--microsoft--harrier-oss-v1-0.6b/blobs/6bb124227f33c3dbf7fbbd38119b2afa8be959e93666d3c9be7142b66708b66c'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--jinaai--jina-embeddings-v5-text-small/blobs/045fa75ff963a528cda2589fb1ca0a9ad848b53511780ed4f08f6fe10f6167c3",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--jinaai--jina-embeddings-v5-text-small/blobs/045fa75ff963a528cda2589fb1ca0a9ad848b53511780ed4f08f6fe10f6167c3'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--jinaai--jina-embeddings-v5-text-small-retrieval/blobs/0362107c2b13e18284c5152c4d4f667a4dec4665abdfe4f5e43a9bb799ba2276",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--jinaai--jina-embeddings-v5-text-small-retrieval/blobs/0362107c2b13e18284c5152c4d4f667a4dec4665abdfe4f5e43a9bb799ba2276'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/e8c05e23131b1dd45a455ec38cfac7db14667358268623c3938d00cf3e959a68",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/e8c05e23131b1dd45a455ec38cfac7db14667358268623c3938d00cf3e959a68'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/a31a954bb72d1c714e751bf0aabf2ff533f5a509693ebf7dd22ad6e90be46f67",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/a31a954bb72d1c714e751bf0aabf2ff533f5a509693ebf7dd22ad6e90be46f67'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/7180392817fe3ecb3a27a1da43b7ff22c1a94806bac49975f9f122c3126df675",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/7180392817fe3ecb3a27a1da43b7ff22c1a94806bac49975f9f122c3126df675'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/e356e3943cf3852b76bb8992e674f3256013e27d54b78e8250514151cdc29637",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/e356e3943cf3852b76bb8992e674f3256013e27d54b78e8250514151cdc29637'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/708644ad34f1de727bf484f396944d8ec628645d52c183e9a992e65671685e21",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B/blobs/708644ad34f1de727bf484f396944d8ec628645d52c183e9a992e65671685e21'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--BeIR--msmarco/blobs/40d6b1dec7d9c68357298e5a75cba6b8086987dc205bad88652706bead9b692f",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/datasets--BeIR--msmarco/blobs/40d6b1dec7d9c68357298e5a75cba6b8086987dc205bad88652706bead9b692f'"
+    },
+    {
+      "path": "/root/wikiit/block-graph/index-v2/blocks/codes.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/wikiit/block-graph/index-v2/blocks/codes.bin'"
+    },
+    {
+      "path": "/root/wikiit/block-graph/index-v1/blocks/codes.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/wikiit/block-graph/index-v1/blocks/codes.bin'"
+    },
+    {
+      "path": "/root/wikiit/block-graph/index-v2/reference/codes.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/wikiit/block-graph/index-v2/reference/codes.bin'"
+    },
+    {
+      "path": "/root/wikiit/block-graph/index-v1/reference/codes.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/wikiit/block-graph/index-v1/reference/codes.bin'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/3e9c9fef90a5c02314cf27eeccc72f9f61ce711c12c869244c7127c787b5bd7d",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/3e9c9fef90a5c02314cf27eeccc72f9f61ce711c12c869244c7127c787b5bd7d'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/dbbaab6eef74ab4f24d374ce94203c8f439019a26d322d8b02fb1cee6ed70267",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/dbbaab6eef74ab4f24d374ce94203c8f439019a26d322d8b02fb1cee6ed70267'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/52e7905b111b6fbfb2b91b9f5b4fd748e61c93cbd39e988d1fabbcd9e00f4f20",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/52e7905b111b6fbfb2b91b9f5b4fd748e61c93cbd39e988d1fabbcd9e00f4f20'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/027f68acf35eb9e9fc41ae12154c18da1b0126bee7eaf16a177cfcbeaafbc7a6",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/027f68acf35eb9e9fc41ae12154c18da1b0126bee7eaf16a177cfcbeaafbc7a6'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/9e40e51e6b2fbd04642cdfe3e66f4936bb74ef880ea8ff5417ec2075c47a938f",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/9e40e51e6b2fbd04642cdfe3e66f4936bb74ef880ea8ff5417ec2075c47a938f'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/8c64b42cb8abc93ff5e5ac801c556da6eb81545a151c10320618bae250c9efd9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/8c64b42cb8abc93ff5e5ac801c556da6eb81545a151c10320618bae250c9efd9'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/a3fcd9cfeeb8ef52b749041df0986865cd2b6822a67bd69d0e0692571e49cfde",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/a3fcd9cfeeb8ef52b749041df0986865cd2b6822a67bd69d0e0692571e49cfde'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/99db8f52e91928e6a362c4510b15112c0c5d2eb0e9279b3413ec1db2016f1b2b",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/99db8f52e91928e6a362c4510b15112c0c5d2eb0e9279b3413ec1db2016f1b2b'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/5cc57c2d6e18830429e2c9ea27a0b7d15e6502c74463d3d4ec6b621c699a5ef8",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/5cc57c2d6e18830429e2c9ea27a0b7d15e6502c74463d3d4ec6b621c699a5ef8'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/292aa0e63dfbd0c757945021b0995b83d7f561985202df9fbfe591c61911f9fa",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/292aa0e63dfbd0c757945021b0995b83d7f561985202df9fbfe591c61911f9fa'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/918c26a832494ea368013e5fce8dba0e98923cc62f69d0b21f752dfeb241d404",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/918c26a832494ea368013e5fce8dba0e98923cc62f69d0b21f752dfeb241d404'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/154e2b6da74a5c7921382d1738a57d4a7a9465594f68aa2f7e269340cef27d76",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/154e2b6da74a5c7921382d1738a57d4a7a9465594f68aa2f7e269340cef27d76'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/2cd43a74c05a8f112c4f137f8139f217601a6035f6474c256b4bac315ccf5c39",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/2cd43a74c05a8f112c4f137f8139f217601a6035f6474c256b4bac315ccf5c39'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/7d4bbdc09e40a3ccfa503c5149c7bb477b07bf8a75ca81613aa68031d995cbf8",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/7d4bbdc09e40a3ccfa503c5149c7bb477b07bf8a75ca81613aa68031d995cbf8'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/f293aff9b2498b7a86303bfb928a03b62b1763bf71f0fe35c14d2d1712292673",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/f293aff9b2498b7a86303bfb928a03b62b1763bf71f0fe35c14d2d1712292673'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/29a35db86d591da297ac0ff46f773bf5e5386035172b6c637e00cf0786b0fdc9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/29a35db86d591da297ac0ff46f773bf5e5386035172b6c637e00cf0786b0fdc9'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0eb974e0b80092a722d10140647aedc14647831007ea7d898b892064c9fb4d0d",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0eb974e0b80092a722d10140647aedc14647831007ea7d898b892064c9fb4d0d'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/94e7674ffb28f4cd9cf8859c6d0440cbd5d4d3a6dc33193a0442642ae303cd17",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/94e7674ffb28f4cd9cf8859c6d0440cbd5d4d3a6dc33193a0442642ae303cd17'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/18ca830020bd0c7af5f99257112e1c5ba457673d4fd926e6eafcb3127edb06b5",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/18ca830020bd0c7af5f99257112e1c5ba457673d4fd926e6eafcb3127edb06b5'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/f52d1343ed110f00a661fcdc17e530a5f3c22a9397469bd2f41e22c8a2ffe9f1",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/f52d1343ed110f00a661fcdc17e530a5f3c22a9397469bd2f41e22c8a2ffe9f1'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0c6c07e10d047dd742b90fdfdbe734d5b4627fcae7728f8319413194c8d6f171",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0c6c07e10d047dd742b90fdfdbe734d5b4627fcae7728f8319413194c8d6f171'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/79205dfb7fe145b26e5941f1b9590a870bc9e1df3127a67bd1ac32f1a12ad75f",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/79205dfb7fe145b26e5941f1b9590a870bc9e1df3127a67bd1ac32f1a12ad75f'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/bcc4ad3526f6bb99ae9af57cc319da6bfd69228e5d0bcbd678590323f240cccb",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/bcc4ad3526f6bb99ae9af57cc319da6bfd69228e5d0bcbd678590323f240cccb'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0601aa7cd21d29efdd6330614aaff2b9a7e4b599d1de894fdb50525033c8725a",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0601aa7cd21d29efdd6330614aaff2b9a7e4b599d1de894fdb50525033c8725a'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/969ed52b6d4a45e1c919115aed81a48a00004625a0406eebf630e829ff97c5bf",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/969ed52b6d4a45e1c919115aed81a48a00004625a0406eebf630e829ff97c5bf'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/7ca3668d7dde8c47e796186f9a459afe6f86a60e547bc2f72fcc87543e4a718e",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/7ca3668d7dde8c47e796186f9a459afe6f86a60e547bc2f72fcc87543e4a718e'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/9b6714f0a7b7f9f7ed9eceefc31af655de1863bd83a23d735aa8dbad2cc03dfe",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/9b6714f0a7b7f9f7ed9eceefc31af655de1863bd83a23d735aa8dbad2cc03dfe'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/3fda002efe01809173b2a9179d529e04f1a9e28d58038cf47fea02b1251c544e",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/3fda002efe01809173b2a9179d529e04f1a9e28d58038cf47fea02b1251c544e'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/85f08db02168b263497757002827eb15c44c9ae46962ec26f19a648a0f5fb826",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/85f08db02168b263497757002827eb15c44c9ae46962ec26f19a648a0f5fb826'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/a4284bb825ff85f6166208edfb8315897771db03dae82a078bc69014c695502a",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/a4284bb825ff85f6166208edfb8315897771db03dae82a078bc69014c695502a'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/f2bc291ccdccde1094f34e5d2f506e2b8a3857327faa9ffbd2d3a5d75de9d23a",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/f2bc291ccdccde1094f34e5d2f506e2b8a3857327faa9ffbd2d3a5d75de9d23a'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/b1bc3e93c3a22adc01a77b4a2d5e2171e9588e2478ed648526596700ffa566c7",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/b1bc3e93c3a22adc01a77b4a2d5e2171e9588e2478ed648526596700ffa566c7'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/a079648624f32732831382efa86c72bf03bc58336dcfe6b8ae11f4fcba33e2ea",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/a079648624f32732831382efa86c72bf03bc58336dcfe6b8ae11f4fcba33e2ea'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/786c965fcbc9544aa97524e986ff7e1e2303b6c22812249b283b8c590ada7a77",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/786c965fcbc9544aa97524e986ff7e1e2303b6c22812249b283b8c590ada7a77'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0f85558bc82b754230204607f55a3035fd39a6ad4e7f0f5613aa40a632566cab",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0f85558bc82b754230204607f55a3035fd39a6ad4e7f0f5613aa40a632566cab'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/51a7c63c51959faa40c369c80ddac42233cd13d7ad6603e75574bbeeca72e98d",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/51a7c63c51959faa40c369c80ddac42233cd13d7ad6603e75574bbeeca72e98d'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/9ebbd0a7aa2f82f516ec339b66b317f5a7d710d244c42d00f4fea22478bac7da",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/9ebbd0a7aa2f82f516ec339b66b317f5a7d710d244c42d00f4fea22478bac7da'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/21073b1a747d3736b46dc4f84ed66ae287ee3acb699807757a06d77de98af99e",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/21073b1a747d3736b46dc4f84ed66ae287ee3acb699807757a06d77de98af99e'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/48829a4c312ecaf44e03bd9266245549982c326c0311b37694eb29dde4f30c62",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/48829a4c312ecaf44e03bd9266245549982c326c0311b37694eb29dde4f30c62'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0e347a8527fb41e4dde7e92a359feb0709d770d2b7ab4f2081c940205b85dba9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/0e347a8527fb41e4dde7e92a359feb0709d770d2b7ab4f2081c940205b85dba9'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/ec6d9082f26b2e3d6010114cac16d71626836a53812782690bce582bf2baac51",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/blobs/ec6d9082f26b2e3d6010114cac16d71626836a53812782690bce582bf2baac51'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-adaptive/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-adaptive/postings.bin'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00002-of-00005.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00002-of-00005.arrow'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-fixed-refined-A/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-fixed-refined-A/postings.bin'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00000-of-00005.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00000-of-00005.arrow'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00001-of-00005.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00001-of-00005.arrow'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00003-of-00005.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00003-of-00005.arrow'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-fixed/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-fixed/postings.bin'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/0PObTp9CWrrPUtUP76mCP/nvidia/cublas/lib/libcublasLt.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/0PObTp9CWrrPUtUP76mCP/nvidia/cublas/lib/libcublasLt.so.12'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/gvy-HbT8UC3kPpD8tprGL/nvidia/cublas/lib/libcublasLt.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/gvy-HbT8UC3kPpD8tprGL/nvidia/cublas/lib/libcublasLt.so.12'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/1bNr0iYauvczEV4zLQ9yz/torch/lib/libtorch_cuda.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/1bNr0iYauvczEV4zLQ9yz/torch/lib/libtorch_cuda.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/m7QpHVjNHB5CRCVF0Ngog/torch/lib/libtorch_cuda.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/m7QpHVjNHB5CRCVF0Ngog/torch/lib/libtorch_cuda.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/G5H9hqQHJRrnAolE6u_fR/nvidia/cu13/lib/libcublasLt.so.13",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/G5H9hqQHJRrnAolE6u_fR/nvidia/cu13/lib/libcublasLt.so.13'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-fixed-matched/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-fixed-matched/postings.bin'"
+    },
+    {
+      "path": "/root/.cache/pip/http-v2/4/3/2/6/e/4326ea11649455e87c952a4bcc21fa1eff64ad449efe9df5fd2f232f.body",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/pip/http-v2/4/3/2/6/e/4326ea11649455e87c952a4bcc21fa1eff64ad449efe9df5fd2f232f.body'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--microsoft--harrier-oss-v1-270m/blobs/90933b6826b61afd9331e0ebe3c0598b421a32eda5fb301a114fe36f306cb51a",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--microsoft--harrier-oss-v1-270m/blobs/90933b6826b61afd9331e0ebe3c0598b421a32eda5fb301a114fe36f306cb51a'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--ibm-granite--granite-docling-258M/blobs/1cdad234deb1cde18ee6a586f849057f19851daf1fedce2e40aff791dbe46f61",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--ibm-granite--granite-docling-258M/blobs/1cdad234deb1cde18ee6a586f849057f19851daf1fedce2e40aff791dbe46f61'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00002-of-00004.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00002-of-00004.arrow'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00000-of-00004.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00000-of-00004.arrow'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___nq/corpus/0.0.0/b84726e65fd226125cf7c0cbeeb5c214d49e8187/nq-corpus-00000-of-00003.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___nq/corpus/0.0.0/b84726e65fd226125cf7c0cbeeb5c214d49e8187/nq-corpus-00000-of-00003.arrow'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___nq/corpus/0.0.0/b84726e65fd226125cf7c0cbeeb5c214d49e8187/nq-corpus-00001-of-00003.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___nq/corpus/0.0.0/b84726e65fd226125cf7c0cbeeb5c214d49e8187/nq-corpus-00001-of-00003.arrow'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00001-of-00004.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00001-of-00004.arrow'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/8nmEzjR4McjcwGRAeC9bb/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/8nmEzjR4McjcwGRAeC9bb/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/cxGLg4-RxE593WJYCVz_R/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/cxGLg4-RxE593WJYCVz_R/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--google--gemma-2-2b/blobs/4e08abc64d1767fdacd2c94da7f2ec4b8c65b25b19a53e87d19dc432901b5f02",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--google--gemma-2-2b/blobs/4e08abc64d1767fdacd2c94da7f2ec4b8c65b25b19a53e87d19dc432901b5f02'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/hBVI0NbfE2yU_sFLMqH_Q/nvidia/cusparselt/lib/libcusparseLt.so.0",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/hBVI0NbfE2yU_sFLMqH_Q/nvidia/cusparselt/lib/libcusparseLt.so.0'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/3d8Ea1hiKW9DSNCIasuB-/nvidia/cusparselt/lib/libcusparseLt.so.0",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/3d8Ea1hiKW9DSNCIasuB-/nvidia/cusparselt/lib/libcusparseLt.so.0'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/DTrCT1kKXvLR8WU6u2NuA/nvidia/cusparselt/lib/libcusparseLt.so.0",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/DTrCT1kKXvLR8WU6u2NuA/nvidia/cusparselt/lib/libcusparseLt.so.0'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--bert-base-uncased/blobs/68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--bert-base-uncased/blobs/68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--colbert-ir--colbertv2.0/blobs/3f58890b1dfdfec066ef12ba431fa9d56992da9e30a53489242c4156e37e9017",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--colbert-ir--colbertv2.0/blobs/3f58890b1dfdfec066ef12ba431fa9d56992da9e30a53489242c4156e37e9017'"
+    },
+    {
+      "path": "/root/.cache/ms-playwright/chromium-1194/chrome-linux/chrome",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/ms-playwright/chromium-1194/chrome-linux/chrome'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/6HrpE0g_2uSOFwPs9FU85/triton/_C/libtriton.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/6HrpE0g_2uSOFwPs9FU85/triton/_C/libtriton.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/zxKlqJAEo77AgeXuGSsgu/triton/_C/libtriton.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/zxKlqJAEo77AgeXuGSsgu/triton/_C/libtriton.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/xFU7mou-EXq20mWFcAVK6/triton/_C/libtriton.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/xFU7mou-EXq20mWFcAVK6/triton/_C/libtriton.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/kdj7YbtI4Z8a9de1oKzy-/torch/lib/libtorch_cuda.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/kdj7YbtI4Z8a9de1oKzy-/torch/lib/libtorch_cuda.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/Gumj9_V8fRDoP9cswNRo9/torch/lib/libtorch_cuda.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/Gumj9_V8fRDoP9cswNRo9/torch/lib/libtorch_cuda.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/4IyfrmEVy54Ps_uFeTEA7/nvidia/nccl/lib/libnccl.so.2",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/4IyfrmEVy54Ps_uFeTEA7/nvidia/nccl/lib/libnccl.so.2'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/0XehOQDSb6h0LsPZ-Lw-o/nvidia/nccl/lib/libnccl.so.2",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/0XehOQDSb6h0LsPZ-Lw-o/nvidia/nccl/lib/libnccl.so.2'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/Ul_dkjz3D5OEOE7wFFKRb/nvidia/cusparse/lib/libcusparse.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/Ul_dkjz3D5OEOE7wFFKRb/nvidia/cusparse/lib/libcusparse.so.12'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/uLNPZox1rG-723XIfe4lG/nvidia/cusparse/lib/libcusparse.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/uLNPZox1rG-723XIfe4lG/nvidia/cusparse/lib/libcusparse.so.12'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___nq/corpus/0.0.0/b84726e65fd226125cf7c0cbeeb5c214d49e8187/nq-corpus-00002-of-00003.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___nq/corpus/0.0.0/b84726e65fd226125cf7c0cbeeb5c214d49e8187/nq-corpus-00002-of-00003.arrow'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-A/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-A/postings.bin'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/d6abfcd90b091e93ff452479f45035ccaed21bb67c6de05b40b30da3c302df10",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/d6abfcd90b091e93ff452479f45035ccaed21bb67c6de05b40b30da3c302df10'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/f3cee0d393bc046706c1812c5e921c92774d8641cf11f767d4716fc1b9e48b1c",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/f3cee0d393bc046706c1812c5e921c92774d8641cf11f767d4716fc1b9e48b1c'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/310eed5af08670c2bb4cf1ab5a9edb3167988a3d4bcc9f8efe448181e39f1d38",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/310eed5af08670c2bb4cf1ab5a9edb3167988a3d4bcc9f8efe448181e39f1d38'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/7c34b2f9482458ba1b205e03b8ec9277778ae718b2fae42274c519755d7d3843",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--google--gemma-scope-2b-pt-res/blobs/7c34b2f9482458ba1b205e03b8ec9277778ae718b2fae42274c519755d7d3843'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/QSH85z_XKvHazcPmwGG7w/nvidia/cu13/lib/libcufft.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/QSH85z_XKvHazcPmwGG7w/nvidia/cu13/lib/libcufft.so.12'"
+    },
+    {
+      "path": "/root/.cache/ms-playwright/chromium_headless_shell-1194/chrome-linux/headless_shell",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/ms-playwright/chromium_headless_shell-1194/chrome-linux/headless_shell'"
+    },
+    {
+      "path": "/root/.cache/pip/http-v2/1/5/e/f/6/15ef6298001b945815ec58597a40b25e81de0225736f5683ca69489d.body",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/pip/http-v2/1/5/e/f/6/15ef6298001b945815ec58597a40b25e81de0225736f5683ca69489d.body'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/OOZ_nBWAHWn_2y73xdr1X/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/OOZ_nBWAHWn_2y73xdr1X/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/O6_ygf6OfziqOChAe_S7k/nvidia/cufft/lib/libcufft.so.11",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/O6_ygf6OfziqOChAe_S7k/nvidia/cufft/lib/libcufft.so.11'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/aitRohGqh2c1EIpN0Ma5G/nvidia/cufft/lib/libcufft.so.11",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/aitRohGqh2c1EIpN0Ma5G/nvidia/cufft/lib/libcufft.so.11'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/ChipSeUt6FzD--afcQnAt/nvidia/cusparselt/lib/libcusparseLt.so.0",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/ChipSeUt6FzD--afcQnAt/nvidia/cusparselt/lib/libcusparseLt.so.0'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/cxGLg4-RxE593WJYCVz_R/nvidia/cudnn/lib/libcudnn_adv.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/cxGLg4-RxE593WJYCVz_R/nvidia/cudnn/lib/libcudnn_adv.so.9'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/8nmEzjR4McjcwGRAeC9bb/nvidia/cudnn/lib/libcudnn_adv.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/8nmEzjR4McjcwGRAeC9bb/nvidia/cudnn/lib/libcudnn_adv.so.9'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/kdj7YbtI4Z8a9de1oKzy-/torch/lib/libtorch_cpu.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/kdj7YbtI4Z8a9de1oKzy-/torch/lib/libtorch_cpu.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/Gumj9_V8fRDoP9cswNRo9/torch/lib/libtorch_cpu.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/Gumj9_V8fRDoP9cswNRo9/torch/lib/libtorch_cpu.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/1bNr0iYauvczEV4zLQ9yz/torch/lib/libtorch_cpu.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/1bNr0iYauvczEV4zLQ9yz/torch/lib/libtorch_cpu.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/m7QpHVjNHB5CRCVF0Ngog/torch/lib/libtorch_cpu.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/m7QpHVjNHB5CRCVF0Ngog/torch/lib/libtorch_cpu.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/ifMoTtPmD1TQ3uENetVjE/nvidia/cusolver/lib/libcusolver.so.11",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/ifMoTtPmD1TQ3uENetVjE/nvidia/cusolver/lib/libcusolver.so.11'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/fLQ-65swj6DGWamukSvSw/nvidia/cusolver/lib/libcusolver.so.11",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/fLQ-65swj6DGWamukSvSw/nvidia/cusolver/lib/libcusolver.so.11'"
+    },
+    {
+      "path": "/root/.cache/JetBrains/RemoteDev/dist/26827bbb486f1_pycharm-261.24374.71-aarch64/jbr/lib/libcef.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/JetBrains/RemoteDev/dist/26827bbb486f1_pycharm-261.24374.71-aarch64/jbr/lib/libcef.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/-lOE7T6Buv4UHgxJ8wud2/torch/lib/libtorch_cpu.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/-lOE7T6Buv4UHgxJ8wud2/torch/lib/libtorch_cpu.so'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/wmXoiIxUhjwgdhHRct7v3/nvidia/nccl/lib/libnccl.so.2",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/wmXoiIxUhjwgdhHRct7v3/nvidia/nccl/lib/libnccl.so.2'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--docling-project--docling-models/blobs/2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--docling-project--docling-models/blobs/2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/sH-Ba9Rb5xV2EE92R7JaS/torch/lib/libtorch_cpu.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/sH-Ba9Rb5xV2EE92R7JaS/torch/lib/libtorch_cpu.so'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/datasets--mteb--trec-covid/blobs/5befacfb140bab87bc9d8026439b3575aa78ce9b11a4b9b34d6a6a3fb9e2a6bb",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/datasets--mteb--trec-covid/blobs/5befacfb140bab87bc9d8026439b3575aa78ce9b11a4b9b34d6a6a3fb9e2a6bb'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/AaWrAWXK_aCHjPGFCgUmB/_polars_runtime_32/_polars_runtime.abi3.so",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/AaWrAWXK_aCHjPGFCgUmB/_polars_runtime_32/_polars_runtime.abi3.so'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/trec-covid-corpus.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/trec-covid-corpus.arrow'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-202ed7d90a1d78ef.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-202ed7d90a1d78ef.arrow'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/u_mM29pE0EZGMlw5D6zGK/nvidia/cu13/lib/libcusparse.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/u_mM29pE0EZGMlw5D6zGK/nvidia/cu13/lib/libcusparse.so.12'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--docling-project--docling-layout-heron/blobs/00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--docling-project--docling-layout-heron/blobs/00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-generic/index-pilot/postings.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-generic/index-pilot/postings.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-113m/index-adaptive/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-113m/index-adaptive/state.bin'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/Wb-yZr2VqQWG12eKinfmZ/nvidia/nvshmem/lib/libnvshmem_host.so.3",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/Wb-yZr2VqQWG12eKinfmZ/nvidia/nvshmem/lib/libnvshmem_host.so.3'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/8PFY8navJ_w-OIpC5ErOj/nvidia/nvshmem/lib/libnvshmem_host.so.3",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/8PFY8navJ_w-OIpC5ErOj/nvidia/nvshmem/lib/libnvshmem_host.so.3'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/ifMoTtPmD1TQ3uENetVjE/nvidia/cusolver/lib/libcusolverMg.so.11",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/ifMoTtPmD1TQ3uENetVjE/nvidia/cusolver/lib/libcusolverMg.so.11'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/fLQ-65swj6DGWamukSvSw/nvidia/cusolver/lib/libcusolverMg.so.11",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/fLQ-65swj6DGWamukSvSw/nvidia/cusolver/lib/libcusolverMg.so.11'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00004-of-00005.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/BeIR___msmarco/corpus/0.0.0/a918e0d11a77ed33f42f29d98340b655593b96ad/msmarco-corpus-00004-of-00005.arrow'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/H17e0Jkcv9cT1anhfl4Ys/nvidia/cu13/lib/libcusolver.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/H17e0Jkcv9cT1anhfl4Ys/nvidia/cu13/lib/libcusolver.so.12'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/rd_VZJo5UnkGvUrGDnFBw/nvidia/cu13/lib/libcurand.so.10",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/rd_VZJo5UnkGvUrGDnFBw/nvidia/cu13/lib/libcurand.so.10'"
+    },
+    {
+      "path": "/root/.cache/pyright-python/nodeenv/src/node-v26.1.0-linux-arm64/bin/node",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/pyright-python/nodeenv/src/node-v26.1.0-linux-arm64/bin/node'"
+    },
+    {
+      "path": "/root/.cache/pyright-python/nodeenv/bin/node",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/pyright-python/nodeenv/bin/node'"
+    },
+    {
+      "path": "/root/.cache/huggingface/hub/models--docling-project--docling-models/blobs/3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/hub/models--docling-project--docling-models/blobs/3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/4Rt6fy3sNtnJovQF8Goys/nvidia/curand/lib/libcurand.so.10",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/4Rt6fy3sNtnJovQF8Goys/nvidia/curand/lib/libcurand.so.10'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/6M4-pSnZCQFQDCHv0hIgw/nvidia/curand/lib/libcurand.so.10",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/6M4-pSnZCQFQDCHv0hIgw/nvidia/curand/lib/libcurand.so.10'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/OOZ_nBWAHWn_2y73xdr1X/nvidia/cudnn/lib/libcudnn_adv.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/OOZ_nBWAHWn_2y73xdr1X/nvidia/cudnn/lib/libcudnn_adv.so.9'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-136c30c8f9406309.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-136c30c8f9406309.arrow'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/0PObTp9CWrrPUtUP76mCP/nvidia/cublas/lib/libcublas.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/0PObTp9CWrrPUtUP76mCP/nvidia/cublas/lib/libcublas.so.12'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/gvy-HbT8UC3kPpD8tprGL/nvidia/cublas/lib/libcublas.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/gvy-HbT8UC3kPpD8tprGL/nvidia/cublas/lib/libcublas.so.12'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/H17e0Jkcv9cT1anhfl4Ys/nvidia/cu13/lib/libcusolverMg.so.12",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/H17e0Jkcv9cT1anhfl4Ys/nvidia/cu13/lib/libcusolverMg.so.12'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-a730709de50c874e.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-a730709de50c874e.arrow'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/cxGLg4-RxE593WJYCVz_R/nvidia/cudnn/lib/libcudnn_ops.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/cxGLg4-RxE593WJYCVz_R/nvidia/cudnn/lib/libcudnn_ops.so.9'"
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/8nmEzjR4McjcwGRAeC9bb/nvidia/cudnn/lib/libcudnn_ops.so.9",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/uv/archive-v0/8nmEzjR4McjcwGRAeC9bb/nvidia/cudnn/lib/libcudnn_ops.so.9'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-0493e7573bff67f7.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___trec-covid/corpus/0.0.0/bb9466bac8153a0349341eb1b22e06409e78ef4e/cache-0493e7573bff67f7.arrow'"
+    },
+    {
+      "path": "/root/.cache/pip/http-v2/3/d/7/0/b/3d70b5e70c0636f286e7fb36d4cdf069851e3137876d51761125e319.body",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/pip/http-v2/3/d/7/0/b/3d70b5e70c0636f286e7fb36d4cdf069851e3137876d51761125e319.body'"
+    },
+    {
+      "path": "/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00003-of-00004.arrow",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/.cache/huggingface/datasets/mteb___hotpot_qa/corpus/0.0.0/60b39fafe9b0b81ce6be80c295de49ace5b7a14e/hotpot_qa-corpus-00003-of-00004.arrow'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-generic/index-sift400/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-generic/index-sift400/state.bin'"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/sketch256.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/sketch256.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-113m/index-fixed/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-113m/index-fixed/state.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-loss/index-A-plus-1M/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-loss/index-A-plus-1M/state.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-113m/index-A/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-113m/index-A/state.bin'"
+    },
+    {
+      "path": "/root/wikiit/block-graph/index-v2/blocks/assignment.u32",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/wikiit/block-graph/index-v2/blocks/assignment.u32'"
+    },
+    {
+      "path": "/root/wikiit/block-graph/index-v1/blocks/assignment.u32",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/wikiit/block-graph/index-v1/blocks/assignment.u32'"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/sketch128.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/sketch128.bin'"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/graph128.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/graph128.bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_oversized_cells_use_bound0/db/live/fission.codes",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_oversized_cells_use_bound0/db/live/fission.codes'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_oversized_cells_use_bound0/db/live/fission.codes",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_oversized_cells_use_bound0/db/live/fission.codes'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_oversized_cells_use_bound0/db/live/fission.codes",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_oversized_cells_use_bound0/db/live/fission.codes'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_live_batched_reads_match_1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_live_batched_reads_match_1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_live_batched_reads_match_1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_one_read_per_cell_through2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_one_read_per_cell_through2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_one_read_per_cell_through2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/sketch64.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-datasets/msmarco-e78737fe/block-graph-1024-v1/sketch64.bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search2/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search2/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search1/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search1/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_retarget_preserves_search1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_retarget_preserves_search1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search2/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search2/db/live/live.rows'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search1/db/live/live.rows",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_retarget_preserves_search1/db/live/live.rows'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-adaptive/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-adaptive/state.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-fixed-matched/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-fixed-matched/state.bin'"
+    },
+    {
+      "path": "/root/mangrove-adaptive-anchors/index-fixed-refined-A/state.bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/mangrove-adaptive-anchors/index-fixed-refined-A/state.bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_oversized_cells_use_bound0/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_oversized_cells_use_bound0/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_oversized_cells_use_bound0/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_oversized_cells_use_bound0/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_oversized_cells_use_bound0/db/live/live.log",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_oversized_cells_use_bound0/db/live/live.log'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/residual2/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/residual2/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/residual1/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/residual1/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a1/bad-restore/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a1/bad-restore/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a1/restored/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a1/restored/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a1/backup/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a1/backup/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_converter_accepts_valid_b0/extended.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_converter_accepts_valid_b0/extended.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/residual0/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/residual0/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a0/bad-restore/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a0/bad-restore/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a0/restored/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a0/restored/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a0/backup/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_portable_backup_restore_a0/backup/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/residual2/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/residual2/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/residual1/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/residual1/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a1/bad-restore/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a1/bad-restore/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a1/restored/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a1/restored/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a1/backup/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a1/backup/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_converter_accepts_valid_b0/extended.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_converter_accepts_valid_b0/extended.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/residual0/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/residual0/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a0/bad-restore/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a0/bad-restore/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a0/restored/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a0/restored/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a0/backup/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_portable_backup_restore_a0/backup/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/residual2/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/residual2/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/residual1/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/residual1/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a1/bad-restore/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a1/bad-restore/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a1/restored/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a1/restored/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a1/backup/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a1/backup/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_converter_accepts_valid_b0/extended.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_converter_accepts_valid_b0/extended.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/residual0/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/residual0/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a0/bad-restore/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a0/bad-restore/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a0/restored/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a0/restored/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a0/backup/base.f16bin",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_portable_backup_restore_a0/backup/base.f16bin'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-2/test_selective_filter_before_c0/db/live/fission.codes",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-2/test_selective_filter_before_c0/db/live/fission.codes'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-3/test_selective_filter_before_c0/db/live/fission.codes",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-3/test_selective_filter_before_c0/db/live/fission.codes'"
+    },
+    {
+      "path": "/root/fission-test-tmp/pytest-of-root/pytest-4/test_selective_filter_before_c0/db/live/fission.codes",
+      "errno": 13,
+      "error": "[Errno 13] Permission denied: '/root/fission-test-tmp/pytest-of-root/pytest-4/test_selective_filter_before_c0/db/live/fission.codes'"
+    }
+  ],
+  "final_datasets": {
+    "msmarco113m": {
+      "files": [
+        {
+          "path": "/root/mangrove-datasets/msmarco-e78737fe/base.f16bin",
+          "size_before": 232490496008,
+          "deleted_in_ledger": true,
+          "inode_before": 195333294,
+          "device_before": 66306,
+          "state": "deleted_and_absent"
+        },
+        {
+          "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/blocks.bin",
+          "size_before": 29954363208,
+          "deleted_in_ledger": true,
+          "inode_before": 196870197,
+          "device_before": 66306,
+          "state": "deleted_and_absent"
+        },
+        {
+          "path": "/root/mangrove-datasets/msmarco-e78737fe/residual-200k/res512.bin",
+          "size_before": 16338743568,
+          "deleted_in_ledger": true,
+          "inode_before": 196870207,
+          "device_before": 66306,
+          "state": "deleted_and_absent"
+        },
+        {
+          "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/assign.bin",
+          "size_before": 1816336112,
+          "deleted_in_ledger": false,
+          "inode_before": 196870191,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 196870191,
+            "size": 1816336112,
+            "mtime_ns": 1789506723502228917,
+            "nlink": 1
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/root/mangrove-datasets/msmarco-e78737fe/index-200k/anchors.bin",
+          "size_before": 819200000,
+          "deleted_in_ledger": false,
+          "inode_before": 196870169,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 196870169,
+            "size": 819200000,
+            "mtime_ns": 1789509413257085119,
+            "nlink": 1
+          },
+          "state": "preserved_same_identity"
+        }
+      ],
+      "deleted_count": 3,
+      "preserved_same_identity_count": 2
+    },
+    "deep1b": {
+      "files": [
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/base.f16bin",
+          "size_before": 192000000008,
+          "deleted_in_ledger": false,
+          "inode_before": 19414784,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414784,
+            "size": 192000000008,
+            "mtime_ns": 1796588074041270894,
+            "nlink": 1
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/residual/res512.bin",
+          "size_before": 142343283744,
+          "deleted_in_ledger": false,
+          "inode_before": 19414791,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414791,
+            "size": 142343283744,
+            "mtime_ns": 1796598572696180623,
+            "nlink": 1
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/live/base-tags.bin",
+          "size_before": 4436576200,
+          "deleted_in_ledger": false,
+          "inode_before": 19414794,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414794,
+            "size": 4436576200,
+            "mtime_ns": 1796598885687368496,
+            "nlink": 6
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/crud-a2/live/base-tags.bin",
+          "size_before": 4436576200,
+          "deleted_in_ledger": false,
+          "inode_before": 19414794,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414794,
+            "size": 4436576200,
+            "mtime_ns": 1796598885687368496,
+            "nlink": 6
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass2-new/base-tags.bin",
+          "size_before": 4436576200,
+          "deleted_in_ledger": false,
+          "inode_before": 19414794,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414794,
+            "size": 4436576200,
+            "mtime_ns": 1796598885687368496,
+            "nlink": 6
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass1-new/base-tags.bin",
+          "size_before": 4436576200,
+          "deleted_in_ledger": false,
+          "inode_before": 19414794,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414794,
+            "size": 4436576200,
+            "mtime_ns": 1796598885687368496,
+            "nlink": 6
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass0-old/base-tags.bin",
+          "size_before": 4436576200,
+          "deleted_in_ledger": false,
+          "inode_before": 19414794,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414794,
+            "size": 4436576200,
+            "mtime_ns": 1796598885687368496,
+            "nlink": 6
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/live-abba-a2/pass3-old/base-tags.bin",
+          "size_before": 4436576200,
+          "deleted_in_ledger": false,
+          "inode_before": 19414794,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414794,
+            "size": 4436576200,
+            "mtime_ns": 1796598885687368496,
+            "nlink": 6
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/ordered-rank-published_at-a5.bin",
+          "size_before": 1250144256,
+          "deleted_in_ledger": false,
+          "inode_before": 19415273,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19415273,
+            "size": 1250144256,
+            "mtime_ns": 1796973636627606734,
+            "nlink": 1
+          },
+          "state": "preserved_same_identity"
+        },
+        {
+          "path": "/home/chatelet/fission-production-scale-20261210/deep1b/index/anchors.bin",
+          "size_before": 268435456,
+          "deleted_in_ledger": false,
+          "inode_before": 19414787,
+          "device_before": 66306,
+          "after": {
+            "type": "regular",
+            "device": 66306,
+            "inode": 19414787,
+            "size": 268435456,
+            "mtime_ns": 1796593068402861809,
+            "nlink": 1
+          },
+          "state": "preserved_same_identity"
+        }
+      ],
+      "deleted_count": 0,
+      "preserved_same_identity_count": 10
+    }
+  },
+  "held_external_hardlink_paths": 19,
+  "preflight_open_inodes": 0,
+  "preflight_inaccessible_processes": 0,
+  "source_review_guards": [
+    "os.walk followlinks=False; symlink directories excluded",
+    "regular files on root device only; canonical path checked",
+    "hardlink group complete and stat identity checked before unlink",
+    "open fd/mmap scan at preflight and repeated for each group",
+    "available-space target tested before each entire group"
+  ],
+  "limits": [
+    "No retrospective syscall trace: nofollow and per-group process checks are supported by reviewed script plus matching execution SHA and ledger, not a separate trace.",
+    "The final result has no per-group free-space samples; earliest possible threshold crossing is not independently reconstructed.",
+    "No content hashes or open-index functional tests of surviving large payloads; preservation means matching lstat identities."
+  ],
+  "warnings": [
+    "Some removed paths cannot be independently restatted as the unprivileged user; their deletion is attested by the root ledger."
+  ],
+  "failures": [],
+  "publication_commit_is_ancestor_of_head": true,
+  "publication_files_retained_in_current_head": {
+    "checked": 1533,
+    "changed_or_missing": []
+  },
+  "audit_corrections": [
+    {
+      "prior_audit_sha256": "64132f16abdc38bc43714e917155fee02b9c4ba653eecc43fe565d3752009875",
+      "prior_check": "git_head_matches_audited_publication",
+      "correction": "Exact HEAD equality is not required: the publication commit must remain an ancestor and all audited publication blobs must remain unchanged in current HEAD. Parent created a newer commit during this audit."
+    }
+  ]
+}

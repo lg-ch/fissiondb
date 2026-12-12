@@ -11,6 +11,16 @@
       "sha256": "d2dbaa69fc1fb620ca73f336b0b0d8233e077f325675a4b64d16a5de4878db7c"
     },
     {
+      "path": "final-independent-audit.json",
+      "bytes": 98932,
+      "sha256": "f61d82e068ce3ca62bea7c9f0e877ec86913569d117e22f4e1a974b34e541833"
+    },
+    {
+      "path": "final-summary.json",
+      "bytes": 5980,
+      "sha256": "90c40a10ac2186fd630a610c457c22e23a0ff1c34c9dacb5a648275bef7c9023"
+    },
+    {
       "path": "local-deletions.jsonl",
       "bytes": 103589,
       "sha256": "724ff22789c1e61e28cbc6aa6aa1cab06e7935967685b634334ddd1c30ef1769"

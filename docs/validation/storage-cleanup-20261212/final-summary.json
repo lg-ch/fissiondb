@@ -1,0 +1,205 @@
+{
+  "utc": "2026-12-12T08:47:45.366493+00:00",
+  "status": "pass",
+  "admin_result": {
+    "utc": "2026-12-12T08:47:29.786033+00:00",
+    "status": "complete",
+    "before": {
+      "total": 3936289308672,
+      "available": 217207259136,
+      "free_including_reserved": 417236393984
+    },
+    "after": {
+      "total": 3936289308672,
+      "available": 1984103456768,
+      "free_including_reserved": 2184132591616
+    },
+    "target_available_bytes": 1973144654336,
+    "files_deleted": 2156,
+    "allocated_bytes_unlinked": 1766885658624,
+    "skipped": [],
+    "scan_errors": [],
+    "run": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/storage-cleanup-20261212/admin-20261212T084229"
+  },
+  "before_first_phase": {
+    "total": 3936289308672,
+    "available": 45672570880,
+    "free_including_reserved": 245701705728
+  },
+  "current": {
+    "total": 3936289308672,
+    "available": 1984100564992,
+    "percent_available": 50.40535411411066
+  },
+  "total_allocated_bytes_unlinked": 1938692485120,
+  "total_files_deleted": 2614,
+  "admin_by_root": {
+    "/root/mangrove-adaptive-113m": {
+      "files": 8,
+      "allocated_bytes": 276883599360
+    },
+    "/root/fissiondb-qdrant50m": {
+      "files": 54,
+      "allocated_bytes": 80733765632
+    },
+    "/root/mangrove-adaptive-generic": {
+      "files": 3,
+      "allocated_bytes": 68584562688
+    },
+    "/root/fission-qdrant10m-contiguous-20260927": {
+      "files": 5,
+      "allocated_bytes": 99492192256
+    },
+    "/root/fission-qdrant10m-aws-20261003": {
+      "files": 5,
+      "allocated_bytes": 89478062080
+    },
+    "/root/mangrove-datasets": {
+      "files": 1511,
+      "allocated_bytes": 519359447040
+    },
+    "/root/mangrove-campaign": {
+      "files": 2,
+      "allocated_bytes": 38404284416
+    },
+    "/root/mangrove-gb10-opti-20260921": {
+      "files": 1,
+      "allocated_bytes": 16663937024
+    },
+    "/root/workspace": {
+      "files": 217,
+      "allocated_bytes": 184139812864
+    },
+    "/root/wikiit": {
+      "files": 15,
+      "allocated_bytes": 21112471552
+    },
+    "/root/mangrove-adaptive-loss": {
+      "files": 2,
+      "allocated_bytes": 9653633024
+    },
+    "/root/mangrove-adaptive-anchors": {
+      "files": 10,
+      "allocated_bytes": 11524341760
+    },
+    "/root/.cache": {
+      "files": 178,
+      "allocated_bytes": 193799397376
+    },
+    "/home/chatelet/T\u00e9l\u00e9chargements/Voxtral": {
+      "files": 11,
+      "allocated_bytes": 48527622144
+    },
+    "/home/chatelet/.local/share/Trash/files": {
+      "files": 9,
+      "allocated_bytes": 39759966208
+    },
+    "/root/wikiall": {
+      "files": 18,
+      "allocated_bytes": 15093243904
+    },
+    "/root/fission-live-controlled-20260926": {
+      "files": 6,
+      "allocated_bytes": 16983633920
+    },
+    "/root/fission-live-regression-base": {
+      "files": 3,
+      "allocated_bytes": 8488857600
+    },
+    "/root/fission-native-comparison-20260927": {
+      "files": 6,
+      "allocated_bytes": 15317372928
+    },
+    "/root/fission-live-regression-io": {
+      "files": 3,
+      "allocated_bytes": 8496939008
+    },
+    "/root/wiki40m": {
+      "files": 4,
+      "allocated_bytes": 1341464576
+    },
+    "/home/chatelet/.cache": {
+      "files": 8,
+      "allocated_bytes": 1341825024
+    },
+    "/root/deep100m": {
+      "files": 1,
+      "allocated_bytes": 268480512
+    },
+    "/root/deep10m": {
+      "files": 1,
+      "allocated_bytes": 134221824
+    },
+    "/root/fission-test-tmp": {
+      "files": 75,
+      "allocated_bytes": 1302523904
+    }
+  },
+  "codex_protection": [
+    {
+      "path": "/home/chatelet/.codex/sessions",
+      "exists": true,
+      "same_directory_inode": true
+    },
+    {
+      "path": "/home/chatelet/.codex/archived_sessions",
+      "exists": true,
+      "same_directory_inode": true
+    },
+    {
+      "path": "/home/chatelet/.config/Codex",
+      "exists": true,
+      "same_directory_inode": true
+    }
+  ],
+  "latest_payloads": {
+    "deep1b_base_present": true,
+    "deep1b_residual_present": true,
+    "msmarco113m_base_present": false,
+    "msmarco113m_residual_present": false
+  },
+  "checks": {
+    "unique_deletion_paths": true,
+    "no_protected_session_or_git_path_deleted": true,
+    "no_result_or_source_suffix_deleted": true,
+    "initial_open_or_mapped_targets": 0,
+    "initial_inaccessible_processes": 0,
+    "admin_scan_errors": 0,
+    "admin_successful_unlinks_recorded": 2156,
+    "postcheck_absent_confirmed": 1872,
+    "postcheck_inaccessible_to_current_user": 284,
+    "postcheck_present": 0
+  },
+  "private_execution_proofs": [
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/storage-cleanup-20261212/admin-20261212T084229/plan.json",
+      "sha256": "b434d3f79abef1a9ca94f0ac183d31e151c7d62308b1bc2da71a0596b34278e8",
+      "bytes": 1251666
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/storage-cleanup-20261212/admin-20261212T084229/preflight.json",
+      "sha256": "affa7a9841e0245b863697d0eed0d2878526fdfdc54cae62f8873baae26dbe89",
+      "bytes": 84
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/storage-cleanup-20261212/admin-20261212T084229/deletions.jsonl",
+      "sha256": "32e71b89990703112f15dc29a44d7a16c21507f3ec6ad9e0c235640dcd8887a4",
+      "bytes": 776484
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/storage-cleanup-20261212/admin-20261212T084229/result.json",
+      "sha256": "08f2a9196209896379a18e5f257a281f58a78473e7da8adc28ae4f533becd5f3",
+      "bytes": 579
+    },
+    {
+      "path": "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/storage-cleanup-20261212/post-unlink-visibility.json",
+      "sha256": "521f9a360dd5a9339a5b9a6d1c1b5bec427256ce967f51815af88c2b009639c7",
+      "bytes": 32075
+    }
+  ],
+  "independent_audit": {
+    "path": "final-independent-audit.json",
+    "sha256": "f61d82e068ce3ca62bea7c9f0e877ec86913569d117e22f4e1a974b34e541833",
+    "status": "pass"
+  }
+}
