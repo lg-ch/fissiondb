@@ -1,0 +1,48 @@
+{
+  "scope": "Real DEEP1B96d capacity preparation on USB SSD",
+  "count": 1000000000,
+  "phases": [
+    [
+      256,
+      null
+    ],
+    [
+      8192,
+      256
+    ],
+    [
+      131072,
+      128
+    ],
+    [
+      524288,
+      64
+    ]
+  ],
+  "spill": 2,
+  "eps": 0.2,
+  "seed": 20261206,
+  "omp_threads": 8,
+  "memory_cgroup_limit": 8000000000,
+  "cell_buffer_bytes": 4096,
+  "allocation_limit": 3000000000,
+  "reserve_bytes": 50000000000,
+  "fixed_sha256": {
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/build1b-a3.py": "4ba8ee99fae0e2eb06678c38059e9fd4ae2987f0329228f7f4319beb65634a29",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/fast-build-a2/run.py": "6de46c050a94bb31bcd43016934cfb19be492c2db8567aabc44f4c24e08da22e",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/prepare.py": "585956fe5e1139cef9159431b2dbdfecda62591b1f76a54722369d3978714ebd",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/fast-build-a2/build-proof.json": "80e0370f71281c26c29f24569210095d99a780d949a399ad26f74bfd1360c2ff",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/fast-build-a2/fast-engine": "9d0cdbc9420ae97bd48a0ebb9069526df323f2559e1f63c98b1b252a2b85f1ca"
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+  ],
+  "note": "Preparation only; other correctness jobs may overlap; not isolated build throughput"
+}

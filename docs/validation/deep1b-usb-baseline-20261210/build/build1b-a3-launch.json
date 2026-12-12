@@ -1,0 +1,40 @@
+{
+  "status": "started",
+  "utc_unix": 1796586790.5721912,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=fission-deep1b-build1b-20261206-a3.service",
+    "--property=RemainAfterExit=yes",
+    "--property=MemoryMax=8000000000",
+    "--property=MemoryHigh=7000000000",
+    "--property=MemorySwapMax=0",
+    "--property=CPUQuota=800%",
+    "--property=WorkingDirectory=/home/chatelet/.codex/worktrees/0e30/FissionDB",
+    "--property=StandardOutput=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/build1b-a3.log",
+    "--property=StandardError=append:/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/build1b-a3.log",
+    "/usr/bin/taskset",
+    "-c",
+    "0-3,5-8",
+    "/usr/bin/env",
+    "OMP_NUM_THREADS=8",
+    "OPENBLAS_NUM_THREADS=1",
+    "PYTHONUNBUFFERED=1",
+    "/usr/bin/python3",
+    "/home/chatelet/.codex/worktrees/0e30/FissionDB/work/production-scale-20261206/billion/build1b-a3.py"
+  ],
+  "old_controller": {
+    "MainPID": "0",
+    "LoadState": "not-found",
+    "SubState": "dead",
+    "InvocationID": ""
+  },
+  "new_controller": {
+    "MainPID": "4098123",
+    "LoadState": "loaded",
+    "SubState": "running",
+    "InvocationID": "8adb9ac0efbe4655bde6bcf2e0e607c7"
+  },
+  "script_sha256": "4ba8ee99fae0e2eb06678c38059e9fd4ae2987f0329228f7f4319beb65634a29",
+  "scope": "Replacement waiting controller; conversion untouched; reviewed a3 admission before real1B preparation"
+}
