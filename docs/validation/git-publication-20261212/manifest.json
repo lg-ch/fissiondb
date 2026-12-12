@@ -1,0 +1,58 @@
+{
+  "code_commit": "a96e42276a388de53f732a5f56677e1d3ab69619",
+  "branch": "codex/release-integration",
+  "unique_python_tests_passed": 1012,
+  "python_tests_skipped": 18,
+  "initial_full_run": {
+    "passed": 1010,
+    "skipped": 18,
+    "setup_errors": 2
+  },
+  "retry_after_header_path_configuration": {
+    "passed": 2,
+    "failed": 0
+  },
+  "engine_code_changed_for_retry": false,
+  "entries": [
+    {
+      "path": "build.json",
+      "bytes": 150,
+      "sha256": "01ba1aaae38cbd4070f070c9b6dc1817f24e84af9dafce12660a9d1704637445"
+    },
+    {
+      "path": "pytest.json",
+      "bytes": 176,
+      "sha256": "ec937cd10b4be17b6299d6e538ddcc15621030a2cddd1ba1115c2fa7be214c2a"
+    },
+    {
+      "path": "pytest.log",
+      "bytes": 12617,
+      "sha256": "fe856a7784d539572b952e305f7f73c43589a12a9e469b892b83d52839696420"
+    },
+    {
+      "path": "pytest-retry.json",
+      "bytes": 359,
+      "sha256": "10b69c2f1a7fd4060ce5889347b814d8a7eb009bc5d89d8d9f8afe7fbe4fc9d3"
+    },
+    {
+      "path": "pytest-retry.log",
+      "bytes": 98,
+      "sha256": "c9104009f8d316fbd88020f3dfb1ea271692c623b1a4c29dd4a2d2c07cbc4862"
+    },
+    {
+      "path": "console-tests.json",
+      "bytes": 1084,
+      "sha256": "0e6e3c70e27035ca84f65b63b4d337b8c189eac50b5b79ba43ca6c5df9c62fe3"
+    },
+    {
+      "path": "sdist.json",
+      "bytes": 513,
+      "sha256": "624156c79031c4d975310227aec5a68870b4b33736f1202bd29b544ae3195f33"
+    },
+    {
+      "path": "push.json",
+      "bytes": 292,
+      "sha256": "724c1706b340945187a7fef3d85ff071455244de5bd7060a73bde857738d2c60"
+    }
+  ]
+}

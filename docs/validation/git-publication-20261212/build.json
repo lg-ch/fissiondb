@@ -1,0 +1,10 @@
+{
+  "command": [
+    "make",
+    "-j4",
+    "product"
+  ],
+  "exit_code": 0,
+  "seconds": 12.921,
+  "log": "/tmp/fissiondb-push-20261212/build.log"
+}

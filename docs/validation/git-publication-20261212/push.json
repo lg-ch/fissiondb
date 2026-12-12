@@ -1,0 +1,8 @@
+{
+  "status": "pushed_and_verified",
+  "branch": "codex/release-integration",
+  "local_commit": "a96e42276a388de53f732a5f56677e1d3ab69619",
+  "remote_commit": "a96e42276a388de53f732a5f56677e1d3ab69619",
+  "working_tree_clean": true,
+  "remote_url": "https://github.com/lg-ch/fissiondb.git"
+}

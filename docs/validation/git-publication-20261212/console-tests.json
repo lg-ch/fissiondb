@@ -1,0 +1,24 @@
+{
+  "node_version": "v22.24.0",
+  "verified_archive_sha256": "2c80687029b236cb3db838be270e061391b6cee0bf32ac9aa303a3f15c405152",
+  "results": [
+    {
+      "test": "tests/test_workspace_ui.cjs",
+      "exit_code": 0,
+      "stdout": "{\n  \"passed\": 32,\n  \"handoffQuery\": \"FROM \\\"Qdrant \u00b710M\\\"\\nSEARCH TEXT(text=:_search_text)\\nWHERE sequence>=:min\\n  AND sequence <= 9223372036854775807\\n  AND language IN (\\\"fr\\\", \\\"en\\\")\\n  AND category = \\\"quoted \\\\\\\"word\\\\\\\"\\\"\\n  AND published_at >= \\\"2026-01-01T00:00:00Z\\\"\\n  AND EXISTS(active)\\nLIMIT 10\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/test_discover_ui.cjs",
+      "exit_code": 0,
+      "stdout": "{\"passed\":40,\"scope\":\"Discover exact literals and supported filter operators\"}\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/test_vectors_ui.cjs",
+      "exit_code": 0,
+      "stdout": "vectors UI: precision, typed filters, stable retries, delete confirmation, draft targets, pattern budgets, pending remount passed\n",
+      "stderr": ""
+    }
+  ]
+}

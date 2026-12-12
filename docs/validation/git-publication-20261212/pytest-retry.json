@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_text_bmw_eligibility.py::test_sparse_overflow_reverts_to_exact_batches",
+    "tests/test_text_bmw_eligibility.py::test_sparse_multi_group_fallback_is_bounded"
+  ],
+  "exit_code": 0,
+  "seconds": 0.511,
+  "sqlite_headers_sha256_verified": true,
+  "environment_only_fix": true
+}

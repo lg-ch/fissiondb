@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "archive": "/tmp/fissiondb-push-20261212/dist/fissiondb-0.3.0.dev0.tar.gz",
+  "required_sources_present": [
+    "scripts/build_base_tags.py",
+    "scripts/audit_ingest_journal.py",
+    "experiments/filter_native/build.py",
+    "experiments/ordered_rank/engine.inc",
+    "experiments/ordered_rank/dense.inc",
+    "experiments/filter_posting_cache/engine.inc",
+    "experiments/frozen_filter_mask/engine.inc",
+    "tests/test_ordered_rank_serving.py"
+  ],
+  "private_work_included": false
+}

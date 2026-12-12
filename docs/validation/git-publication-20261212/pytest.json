@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "tests",
+    "-q"
+  ],
+  "exit_code": 1,
+  "seconds": 225.509,
+  "log": "/tmp/fissiondb-push-20261212/pytest.log"
+}
