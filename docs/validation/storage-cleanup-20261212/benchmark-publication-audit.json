@@ -1,0 +1,204 @@
+{
+  "format": "fission-benchmark-publication-audit-v1",
+  "created_utc": "2026-12-12T08:39:59.112000+00:00",
+  "commit": "49521bcbf92eb4773299b3bcc7a2be43bc005364",
+  "head_at_audit": "49521bcbf92eb4773299b3bcc7a2be43bc005364",
+  "scope": "17 priority publication manifests; SHA-256 and sizes verified from committed Git blobs only; no corpus or index reads",
+  "manifests": [
+    {
+      "path": "docs/validation/fission-live-113m-20261205/manifest.json",
+      "git_blob": "d77de722ec49a3718eb58cc41125cb3d0a5ab6f8",
+      "sha256": "a1bde5e6e7d857c3b957e5c6e152ec18100c26c21edd5118ae67c706c153580a",
+      "entry_count": 214,
+      "verified_files": 214,
+      "verified_bytes": 8536520,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/fission-live-4gb-113m-20261206/manifest.json",
+      "git_blob": "f16b8d7c4d3ca45533072ecc01be78586d63ed35",
+      "sha256": "11349dc39cf91645bd6e39e58ded929e5c2b8bd2ddcfc2587d1ff52c0978b322",
+      "entry_count": 212,
+      "verified_files": 212,
+      "verified_bytes": 6605407,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/hybrid113m-gb10-20261201/manifest.json",
+      "git_blob": "1cea58fae919731ed95c1de40b25cd0d7f8a799f",
+      "sha256": "a65d323a9c6972442a419eeb7969937229e68bd5517ac3eb244d49d87fac57c7",
+      "entry_count": 40,
+      "verified_files": 40,
+      "verified_bytes": 11400861,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/fission-frozen-graph-113m-20261206/manifest.json",
+      "git_blob": "602ba38b0f35c808cf9cb054ff5cf2870ca296d9",
+      "sha256": "4f7983a64babede5c0ce0db40d1b1229f50bee445543429260d20e072bad79b9",
+      "entry_count": 200,
+      "verified_files": 200,
+      "verified_bytes": 10082358,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/fission-delayed-publication-113m-20261206/manifest.json",
+      "git_blob": "e18abbd448958682893c64ee01889059dad21f07",
+      "sha256": "ef08be676dfe137796f7ac9ebe35650d31745ce707bf6c0f06d51f61da17dbe8",
+      "entry_count": 234,
+      "verified_files": 234,
+      "verified_bytes": 23049307,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/fission-topology113m-20261206/manifest.json",
+      "git_blob": "f9421733cecf2c5223229b1ba9e4281875efdb0a",
+      "sha256": "93d383dcb3d058ebd99dfafd24544413b6c75326d7e82d5823b3ff250fee43d6",
+      "entry_count": 48,
+      "verified_files": 48,
+      "verified_bytes": 2911076,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/scaleway-msmarco113m-20261129/manifest.json",
+      "git_blob": "d84dd4093cc89bc9bf7daf3281286d447d59ee3e",
+      "sha256": "bd720982bbe6c0ece9e98ef1d94aa075050e15b32080b9158a15b02e8c41873f",
+      "entry_count": 19,
+      "verified_files": 19,
+      "verified_bytes": 605718,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep1b-ordered-rank-final-20261211/manifest.json",
+      "git_blob": "2221c97f9a867ca74f7b61f62b6bf10f92b1223f",
+      "sha256": "fc268bbbe8e2d7e5e6002192f8f959bc8b537169cecee1cc52c379fb08629a67",
+      "entry_count": 137,
+      "verified_files": 137,
+      "verified_bytes": 4290844,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep1b-ordered-rank-20261211/manifest.json",
+      "git_blob": "0ffa469c8bd2cd6e5d9f13dc999e1a37502571ff",
+      "sha256": "5ae65aaae1db7f676c5960f4136ec65ae4f53c9e6dfad762cf9af4704a9005ac",
+      "entry_count": 63,
+      "verified_files": 63,
+      "verified_bytes": 1553674,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep1b-filter-posting-cache-20261211/manifest.json",
+      "git_blob": "19e97f4cc25f9b30e7d01d7dffc8b56e17a5c725",
+      "sha256": "24bce2ed776b1adb86f1070bee8a75fe13b6d63412992a99275a142e0bad99fb",
+      "entry_count": 61,
+      "verified_files": 61,
+      "verified_bytes": 1737910,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep1b-filter-fusion-20261211/manifest.json",
+      "git_blob": "9499748c800a7523b59b49764e88c7e3b54cf44d",
+      "sha256": "55466f453109680ac292f94e8eb239767eacd096369ee9864b95fbc2e00963ec",
+      "entry_count": 52,
+      "verified_files": 52,
+      "verified_bytes": 1431116,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep1b-nvme-filtering-20261210/manifest.json",
+      "git_blob": "28cd4a172365a21ae57869f4964fc6a82de9722c",
+      "sha256": "20bb1f1d924a488b583f10fea50f2039aa994064c6bfc6cf6cd21415ede0f0d2",
+      "entry_count": 74,
+      "verified_files": 74,
+      "verified_bytes": 1439346,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep1b-nvme-crud-20261210/manifest.json",
+      "git_blob": "b9d11873ca758f15f93e545407b3516320643adb",
+      "sha256": "0ac86748dc47d4baf206d8e8e5c326d566e3a661a3a6aa10c077613b2163ccd8",
+      "entry_count": 24,
+      "verified_files": 24,
+      "verified_bytes": 343971,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep1b-usb-baseline-20261210/manifest.json",
+      "git_blob": "c0b8272bdc083a5c3a5aee088ce9c6db72b81a00",
+      "sha256": "089fa7c5b309330046e8b39fc6ed2086f660febc7f76c9d4f2c2143c86bee18e",
+      "entry_count": 55,
+      "verified_files": 55,
+      "verified_bytes": 1000009,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep-pilots-20261206/manifest.json",
+      "git_blob": "7cae2d167312ca8665b37a23e21870dd6ab9c976",
+      "sha256": "2f33f87af1a46164159723eae015c25fc5f8724692fc56524de627b6102d8497",
+      "entry_count": 45,
+      "verified_files": 45,
+      "verified_bytes": 545746,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/deep-pilot-memory-20261206/manifest.json",
+      "git_blob": "19822c05c35d17ca5cf49ba582002719597d743f",
+      "sha256": "80bdab2dd7e5ad66865fbb2cbf2132a411ae5276d9a7a4937788c9756e0304af",
+      "entry_count": 16,
+      "verified_files": 16,
+      "verified_bytes": 103176,
+      "failures": [],
+      "status": "pass"
+    },
+    {
+      "path": "docs/validation/filtering-1b-a2-20261210/manifest.json",
+      "git_blob": "0106662f4646686c770b46ea8a990343acadc6c3",
+      "sha256": "200c3965b01cfd9eea20f33187303538a6022d9cb88ad343cd1e5b11a5b03f92",
+      "entry_count": 22,
+      "verified_files": 22,
+      "verified_bytes": 281801,
+      "failures": [],
+      "status": "pass"
+    }
+  ],
+  "failures": [],
+  "manifest_count": 17,
+  "entries_checked": 1516,
+  "verified_file_references": 1516,
+  "verified_unique_files": 1516,
+  "verified_bytes": 75918840,
+  "status": "pass",
+  "corrected_usb_proofs": [
+    {
+      "path": "docs/validation/deep1b-usb-baseline-20261210/build/build1b-a3-contract.json",
+      "verified": true
+    },
+    {
+      "path": "docs/validation/deep1b-usb-baseline-20261210/build/build1b-a3-admission.json",
+      "verified": true
+    },
+    {
+      "path": "docs/validation/deep1b-usb-baseline-20261210/build/build1b-a3-launch.json",
+      "verified": true
+    },
+    {
+      "path": "docs/validation/deep1b-usb-baseline-20261210/build/build1b-a3-state.json",
+      "verified": true
+    }
+  ]
+}

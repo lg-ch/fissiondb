@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "utc": "2026-12-12T08:32:59.353714+00:00",
+  "files_deleted": 458,
+  "allocated_bytes_unlinked": 171806826496,
+  "before": {
+    "total": 3936289308672,
+    "available": 45672570880,
+    "free_including_reserved": 245701705728
+  },
+  "after": {
+    "total": 3936289308672,
+    "available": 217479184384,
+    "free_including_reserved": 417508319232
+  },
+  "all_paths_absent": true
+}
